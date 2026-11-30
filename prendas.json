@@ -165050,5 +165050,9691 @@
     ]
    }
   ]
+ },
+ "ig_18027613466945679": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.95,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     423.1,
+     728.6,
+     512.4,
+     779.8
+    ]
+   }
+  ]
+ },
+ "ig_18030091967864593": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.987,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     211.3,
+     534.8,
+     387.2,
+     944.1
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.655,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     188.8,
+     313.3,
+     406.8,
+     588.1
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.944,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     240.5,
+     907.8,
+     407.5,
+     968.2
+    ]
+   }
+  ]
+ },
+ "ig_18049306916830089": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.682,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     120.2,
+     523.0,
+     391.3,
+     966.4
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.388,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     171.6,
+     279.1,
+     445.7,
+     708.3
+    ]
+   }
+  ]
+ },
+ "ig_18103864250632581": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18085375301349435": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.638,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     185.2,
+     368.3,
+     339.2,
+     557.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.797,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     226.2,
+     526.3,
+     316.0,
+     703.0
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.953,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     245.5,
+     669.2,
+     319.4,
+     731.6
+    ]
+   }
+  ]
+ },
+ "ig_18102814076453775": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.381,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     337.3,
+     452.2,
+     488.5,
+     650.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.392,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     377.2,
+     598.8,
+     457.7,
+     741.1
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.971,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     396.0,
+     738.8,
+     453.3,
+     875.0
+    ]
+   }
+  ]
+ },
+ "ig_18111569957218538": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.884,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     2.7,
+     256.4,
+     443.1,
+     1023.9
+    ]
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.894,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     2.2,
+     250.6,
+     440.6,
+     1021.1
+    ]
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.475,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     246.4,
+     253.7,
+     575.2,
+     872.6
+    ]
+   }
+  ]
+ },
+ "ig_18149584939599426": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.472,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     172.1,
+     337.3,
+     392.0,
+     639.7
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.815,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     228.4,
+     566.2,
+     355.8,
+     975.9
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.615,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     247.2,
+     868.9,
+     345.3,
+     1020.4
+    ]
+   }
+  ]
+ },
+ "ig_18503622958107061": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.878,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     307.2,
+     622.5,
+     455.9,
+     949.8
+    ]
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.739,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     303.3,
+     456.8,
+     486.0,
+     641.4
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.934,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     280.7,
+     931.3,
+     470.4,
+     985.6
+    ]
+   }
+  ]
+ },
+ "ig_18123711841957968": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.488,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     217.9,
+     408.3,
+     417.5,
+     725.8
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.77,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     253.0,
+     578.3,
+     392.6,
+     923.2
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.662,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     255.5,
+     806.4,
+     399.5,
+     959.0
+    ]
+   }
+  ]
+ },
+ "ig_18134545501703005": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18474405925185388": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.893,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.9,
+     425.0,
+     321.4,
+     1022.5
+    ]
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.375,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     1.6,
+     433.2,
+     320.9,
+     1023.0
+    ]
+   }
+  ]
+ },
+ "ig_18123507224000920": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.929,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     150.0,
+     348.7,
+     435.2,
+     693.8
+    ]
+   }
+  ]
+ },
+ "ig_18001634361102587": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.761,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     145.8,
+     374.6,
+     722.5,
+     861.1
+    ]
+   },
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.512,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     613.6,
+     261.3,
+     759.0,
+     468.3
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.622,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     228.1,
+     334.0,
+     326.9,
+     432.0
+    ]
+   },
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.56,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     243.1,
+     233.8,
+     320.0,
+     328.1
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.381,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     142.1,
+     360.1,
+     212.0,
+     428.6
+    ]
+   }
+  ]
+ },
+ "ig_18133208179869924": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.331,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     119.5,
+     255.3,
+     747.9,
+     819.1
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.746,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     382.0,
+     631.4,
+     712.3,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18140531677731902": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Short",
+    "p_tipo": 0.761,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     191.8,
+     711.3,
+     484.5,
+     935.5
+    ]
+   },
+   {
+    "tipo": "Top",
+    "p_tipo": 0.461,
+    "cat": "ropa_superior",
+    "deteccion": "sling",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     281.0,
+     389.7,
+     490.5,
+     660.8
+    ]
+   }
+  ]
+ },
+ "ig_18113667611335669": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.86,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     239.1,
+     657.7,
+     764.0,
+     911.0
+    ]
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.351,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     161.6,
+     549.6,
+     373.0,
+     751.5
+    ]
+   }
+  ]
+ },
+ "ig_17990720094120543": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.55,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     103.6,
+     393.5,
+     611.1,
+     829.5
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.881,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     84.4,
+     692.1,
+     536.8,
+     932.4
+    ]
+   }
+  ]
+ },
+ "ig_18140938297726004": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.358,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     1.9,
+     494.3,
+     573.6,
+     1015.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.82,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.3,
+     519.5,
+     575.1,
+     1022.2
+    ]
+   }
+  ]
+ },
+ "ig_17965269294254121": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.448,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     3.0,
+     408.2,
+     766.8,
+     1011.8
+    ]
+   }
+  ]
+ },
+ "ig_18047795891830094": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.971,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     306.0,
+     728.4,
+     487.5,
+     1023.4
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.265,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     163.7,
+     404.5,
+     316.6,
+     648.1
+    ]
+   },
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.355,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     319.6,
+     405.9,
+     490.0,
+     582.9
+    ]
+   },
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.354,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     614.2,
+     423.9,
+     752.5,
+     587.2
+    ]
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.467,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     474.3,
+     416.9,
+     619.9,
+     563.5
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.526,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     355.4,
+     554.5,
+     463.7,
+     669.5
+    ]
+   }
+  ]
+ },
+ "ig_18419341087089066": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.841,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     362.0,
+     486.3,
+     540.3,
+     1000.6
+    ]
+   }
+  ]
+ },
+ "ig_18023200847987058": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.219,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     139.3,
+     493.5,
+     370.5,
+     712.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.907,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     157.0,
+     603.2,
+     306.2,
+     887.8
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.591,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     245.1,
+     879.1,
+     325.7,
+     998.9
+    ]
+   }
+  ]
+ },
+ "ig_18025628507930832": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.629,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     3.2,
+     636.9,
+     573.3,
+     976.5
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.611,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     0.3,
+     630.7,
+     575.1,
+     980.3
+    ]
+   }
+  ]
+ },
+ "ig_17999749887048174": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.285,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     497.8,
+     688.4,
+     769.4,
+     785.3
+    ]
+   }
+  ]
+ },
+ "ig_18104760059536588": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.888,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     3.7,
+     49.8,
+     549.9,
+     1024.0
+    ]
+   }
+  ]
+ },
+ "ig_17955124956344350": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.298,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     255.2,
+     98.8,
+     510.6,
+     333.0
+    ]
+   },
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.532,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     255.6,
+     100.9,
+     509.7,
+     327.0
+    ]
+   }
+  ]
+ },
+ "ig_17875209552644037": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18657102145029555": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.92,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     108.0,
+     574.2,
+     510.1,
+     1020.6
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.34,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     177.5,
+     353.0,
+     482.2,
+     693.3
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.563,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     303.3,
+     704.0,
+     384.5,
+     857.6
+    ]
+   }
+  ]
+ },
+ "ig_18120848341966433": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.712,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     323.3,
+     474.1,
+     472.4,
+     968.5
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.397,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     324.1,
+     583.5,
+     470.8,
+     971.8
+    ]
+   },
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.488,
+    "cat": "ropa_superior",
+    "deteccion": "sling",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     337.0,
+     470.2,
+     437.1,
+     612.5
+    ]
+   }
+  ]
+ },
+ "ig_18432086353148609": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.722,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     236.2,
+     567.6,
+     339.8,
+     676.7
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.802,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     244.4,
+     668.3,
+     317.7,
+     797.0
+    ]
+   }
+  ]
+ },
+ "ig_18022137209978762": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.327,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     111.0,
+     273.7,
+     405.6,
+     751.1
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.835,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     73.2,
+     706.5,
+     456.6,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18578248183073991": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.941,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     191.8,
+     580.7,
+     480.9,
+     814.5
+    ]
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.524,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     165.2,
+     445.4,
+     287.6,
+     656.0
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.541,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     348.2,
+     748.0,
+     535.2,
+     820.7
+    ]
+   }
+  ]
+ },
+ "ig_17924093769461062": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.406,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     98.9,
+     527.8,
+     574.3,
+     1023.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.45,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     95.1,
+     529.0,
+     555.2,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_17946690009382647": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.296,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "amarillo",
+    "visible": true,
+    "caja": [
+     128.0,
+     293.9,
+     247.2,
+     494.2
+    ]
+   },
+   {
+    "tipo": "Zapatillas deportivas",
+    "p_tipo": 0.277,
+    "cat": "calzado",
+    "deteccion": "footwear (x5)",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     132.2,
+     509.4,
+     260.6,
+     658.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.515,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     133.2,
+     463.3,
+     206.1,
+     628.1
+    ]
+   }
+  ]
+ },
+ "ig_18152399902488333": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.931,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     133.3,
+     274.4,
+     414.0,
+     573.8
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.692,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     208.4,
+     451.7,
+     347.7,
+     820.3
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.919,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": false,
+    "caja": [
+     233.6,
+     719.4,
+     329.8,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18357258310302124": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18111561329270165": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.395,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     99.4,
+     352.5,
+     713.3,
+     1024.0
+    ]
+   }
+  ]
+ },
+ "ig_18478182757136106": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.718,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     282.4,
+     515.2,
+     499.9,
+     971.7
+    ]
+   },
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.931,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     316.1,
+     345.0,
+     435.1,
+     527.8
+    ]
+   }
+  ]
+ },
+ "ig_18010389279008514": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.343,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     162.0,
+     90.3,
+     775.0,
+     875.6
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.444,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     156.0,
+     97.1,
+     774.1,
+     873.4
+    ]
+   }
+  ]
+ },
+ "ig_18122764102978058": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.625,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     316.2,
+     370.1,
+     450.6,
+     454.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.705,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     327.1,
+     446.1,
+     417.7,
+     562.3
+    ]
+   }
+  ]
+ },
+ "ig_18458826766125136": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.832,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     261.0,
+     412.7,
+     727.7,
+     766.1
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.962,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     281.6,
+     655.7,
+     588.5,
+     1023.3
+    ]
+   }
+  ]
+ },
+ "ig_18025742192943389": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.824,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     238.2,
+     466.5,
+     343.7,
+     674.9
+    ]
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.84,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     234.2,
+     332.3,
+     337.1,
+     492.3
+    ]
+   }
+  ]
+ },
+ "ig_18237719848324589": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.281,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     80.4,
+     351.1,
+     321.4,
+     713.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.733,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     102.9,
+     609.5,
+     283.4,
+     1017.7
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.774,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     105.9,
+     916.0,
+     252.4,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18211632652370930": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.613,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     159.0,
+     187.8,
+     566.0,
+     589.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.589,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     328.0,
+     409.1,
+     485.6,
+     909.1
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.465,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     328.6,
+     841.2,
+     496.2,
+     928.3
+    ]
+   }
+  ]
+ },
+ "ig_18104467004434689": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.531,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     9.5,
+     341.9,
+     469.6,
+     960.2
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.698,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     100.3,
+     770.6,
+     401.9,
+     1023.5
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.322,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     402.9,
+     912.9,
+     455.3,
+     963.1
+    ]
+   }
+  ]
+ },
+ "ig_17912313327327132": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.925,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     156.2,
+     523.8,
+     329.5,
+     774.7
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.619,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     132.5,
+     739.8,
+     318.3,
+     816.6
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.568,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     199.9,
+     313.8,
+     454.7,
+     564.4
+    ]
+   }
+  ]
+ },
+ "ig_18644153629028448": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.253,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     599.1,
+     282.9,
+     1019.7,
+     758.4
+    ]
+   }
+  ]
+ },
+ "ig_17917286586590203": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.576,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     244.0,
+     413.9,
+     410.1,
+     627.9
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.321,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     308.0,
+     834.0,
+     362.8,
+     931.3
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.741,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     268.7,
+     546.6,
+     462.2,
+     704.4
+    ]
+   }
+  ]
+ },
+ "ig_18002297829012538": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.665,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     78.3,
+     241.7,
+     509.6,
+     847.7
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.356,
+    "cat": "ropa_superior",
+    "deteccion": "sling",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     79.4,
+     243.0,
+     507.8,
+     829.9
+    ]
+   }
+  ]
+ },
+ "pr_9e8cf86ba8": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.399,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     300.2,
+     385.6,
+     722.1,
+     639.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.486,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     298.4,
+     369.0,
+     725.6,
+     639.0
+    ]
+   }
+  ]
+ },
+ "pr_040fff2f9c": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.815,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     402.3,
+     245.9,
+     646.1,
+     538.0
+    ]
+   }
+  ]
+ },
+ "pr_a2d7e3972e": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.912,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     266.5,
+     121.2,
+     790.7,
+     766.8
+    ]
+   },
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.778,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     263.9,
+     132.0,
+     790.1,
+     768.0
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.395,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     262.3,
+     161.1,
+     355.5,
+     339.9
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.348,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     774.7,
+     416.6,
+     819.7,
+     466.6
+    ]
+   }
+  ]
+ },
+ "pr_45df672692": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.575,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     161.0,
+     368.2,
+     779.7,
+     503.8
+    ]
+   }
+  ]
+ },
+ "pr_e86a24bc84": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.213,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     343.6,
+     221.0,
+     679.9,
+     969.8
+    ]
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.355,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     59.3,
+     293.4,
+     405.0,
+     577.0
+    ]
+   }
+  ]
+ },
+ "pr_f44abfa503": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.926,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     226.4,
+     104.6,
+     464.0,
+     804.8
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.793,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     259.4,
+     819.7,
+     473.1,
+     970.2
+    ]
+   },
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.334,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     279.6,
+     17.6,
+     460.5,
+     120.2
+    ]
+   }
+  ]
+ },
+ "pr_5b8771fde2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.282,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     392.9,
+     245.6,
+     780.0,
+     575.4
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.508,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     389.2,
+     238.3,
+     783.4,
+     574.8
+    ]
+   }
+  ]
+ },
+ "pr_f3fd24e8f8": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.956,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     283.6,
+     425.0,
+     481.1,
+     925.2
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.623,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     215.6,
+     211.2,
+     465.5,
+     519.8
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.789,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     274.9,
+     778.8,
+     486.6,
+     953.9
+    ]
+   }
+  ]
+ },
+ "pr_b9dac618c2": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.263,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     10.6,
+     329.1,
+     713.9,
+     574.6
+    ]
+   }
+  ]
+ },
+ "pr_ec548856fc": {
+  "n_personas": 3,
+  "prendas": []
+ },
+ "pr_e436d21f1c": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.409,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     109.6,
+     273.5,
+     539.7,
+     905.5
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.656,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     178.5,
+     756.9,
+     481.1,
+     1023.2
+    ]
+   }
+  ]
+ },
+ "pr_e57ba0f47b": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.45,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     45.8,
+     321.0,
+     666.4,
+     1023.3
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.498,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     189.5,
+     784.9,
+     573.8,
+     1023.3
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.492,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     617.2,
+     560.6,
+     767.3,
+     1022.4
+    ]
+   }
+  ]
+ },
+ "pr_f76070d1ff": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.471,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     349.1,
+     194.4,
+     744.9,
+     575.7
+    ]
+   }
+  ]
+ },
+ "pr_d3bea4cd53": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.62,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     64.9,
+     328.3,
+     416.5,
+     612.4
+    ]
+   }
+  ]
+ },
+ "pr_fd75785311": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.323,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     168.5,
+     369.2,
+     602.4,
+     886.9
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.738,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     265.8,
+     621.4,
+     498.8,
+     753.6
+    ]
+   }
+  ]
+ },
+ "pr_cf9b790fc0": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.461,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     607.1,
+     363.9,
+     1005.0,
+     680.8
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.476,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     560.2,
+     347.2,
+     724.4,
+     678.2
+    ]
+   }
+  ]
+ },
+ "pr_f7d5b94ff7": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.367,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     32.4,
+     149.3,
+     368.3,
+     494.7
+    ]
+   }
+  ]
+ },
+ "pr_d992b3f35f": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.589,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     218.2,
+     262.7,
+     466.8,
+     741.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.866,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     206.5,
+     512.7,
+     405.6,
+     926.6
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.955,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     180.0,
+     886.3,
+     380.1,
+     976.4
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.681,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     166.0,
+     265.4,
+     238.7,
+     394.2
+    ]
+   }
+  ]
+ },
+ "tw_2126360580613452039_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.412,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.0,
+     421.1,
+     740.5,
+     1013.8
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.548,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     101.5,
+     257.6,
+     733.5,
+     811.8
+    ]
+   }
+  ]
+ },
+ "tw_2126246682077655487_4": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.368,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     307.2,
+     406.1,
+     573.1,
+     598.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.614,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     351.9,
+     579.7,
+     512.7,
+     790.2
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.929,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     337.4,
+     733.7,
+     535.9,
+     866.8
+    ]
+   }
+  ]
+ },
+ "tw_2127296577190731840_1": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "tw_2127130475575533781_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.562,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     323.9,
+     163.3,
+     716.2,
+     653.8
+    ]
+   }
+  ]
+ },
+ "tw_2126331223010050557_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.59,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     1.6,
+     256.9,
+     680.5,
+     1022.1
+    ]
+   }
+  ]
+ },
+ "tw_2127085501374968059_2": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "tw_2126722790422159564_2": {
+  "n_personas": 2,
+  "prendas": []
+ },
+ "tw_2127139191964455001_1": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.55,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     49.9,
+     105.0,
+     336.2,
+     494.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.837,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     108.5,
+     400.6,
+     289.8,
+     522.7
+    ]
+   }
+  ]
+ },
+ "tw_2126496340868006352_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.234,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     27.3,
+     278.0,
+     557.2,
+     996.9
+    ]
+   }
+  ]
+ },
+ "ig_17991087321106391": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.757,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     99.5,
+     278.2,
+     430.7,
+     805.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.517,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     416.7,
+     529.4,
+     638.0,
+     910.7
+    ]
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.472,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     400.6,
+     140.0,
+     714.5,
+     403.6
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.673,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     168.6,
+     840.2,
+     373.6,
+     968.2
+    ]
+   }
+  ]
+ },
+ "ig_17911490028329676": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.967,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     13.9,
+     300.1,
+     296.3,
+     860.3
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.993,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     13.5,
+     309.0,
+     296.8,
+     863.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.958,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     22.9,
+     597.8,
+     235.5,
+     1023.0
+    ]
+   }
+  ]
+ },
+ "ig_18126007147917672": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.958,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     158.8,
+     502.3,
+     420.6,
+     1008.4
+    ]
+   },
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.537,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     229.5,
+     327.7,
+     438.0,
+     509.9
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.477,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "azul",
+    "visible": false,
+    "caja": [
+     284.2,
+     920.1,
+     327.4,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_17987216168900757": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Short",
+    "p_tipo": 0.642,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     0.0,
+     441.2,
+     766.9,
+     1021.3
+    ]
+   },
+   {
+    "tipo": "Top",
+    "p_tipo": 0.742,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     156.9,
+     175.7,
+     721.8,
+     496.6
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.392,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     658.6,
+     965.1,
+     766.8,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18287182270288371": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.242,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     71.1,
+     305.0,
+     765.6,
+     990.8
+    ]
+   },
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.738,
+    "cat": "cuerpo_entero",
+    "deteccion": "short_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     73.1,
+     309.4,
+     761.6,
+     990.6
+    ]
+   }
+  ]
+ },
+ "ig_18143011168618250": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.773,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     331.8,
+     479.0,
+     569.4,
+     864.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.892,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     413.5,
+     736.6,
+     537.5,
+     1023.3
+    ]
+   }
+  ]
+ },
+ "ig_17957991327297835": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.536,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     1.0,
+     288.1,
+     342.5,
+     899.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.55,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     0.3,
+     803.1,
+     286.0,
+     899.3
+    ]
+   }
+  ]
+ },
+ "ig_18343559266256619": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.748,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     179.8,
+     455.1,
+     524.6,
+     940.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.896,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     71.9,
+     753.1,
+     540.3,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "ig_17896801257685704": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.881,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     245.7,
+     485.7,
+     412.5,
+     818.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.929,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     264.0,
+     603.4,
+     363.5,
+     858.2
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.468,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     257.1,
+     825.9,
+     348.2,
+     888.3
+    ]
+   }
+  ]
+ },
+ "ig_18138596141508917": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.556,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     211.7,
+     390.8,
+     558.7,
+     926.5
+    ]
+   },
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.406,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     224.8,
+     146.6,
+     512.5,
+     445.3
+    ]
+   },
+   {
+    "tipo": "Zapatillas casual/lifestyle",
+    "p_tipo": 0.732,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "gris",
+    "visible": false,
+    "caja": [
+     209.9,
+     831.9,
+     592.9,
+     957.6
+    ]
+   }
+  ]
+ },
+ "ig_17943843987403207": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.194,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     1.8,
+     1.6,
+     762.8,
+     980.6
+    ]
+   }
+  ]
+ },
+ "ig_18081326549740429": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.621,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     84.3,
+     100.9,
+     470.6,
+     536.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.974,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     215.5,
+     417.8,
+     421.6,
+     995.7
+    ]
+   },
+   {
+    "tipo": "Zapatillas casual/lifestyle",
+    "p_tipo": 0.472,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": false,
+    "caja": [
+     203.0,
+     939.5,
+     366.6,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_17980740111138640": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.537,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "amarillo",
+    "visible": true,
+    "caja": [
+     0.0,
+     128.1,
+     768.0,
+     928.5
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.524,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     163.2,
+     820.8,
+     643.3,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "ig_17989318941086296": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.535,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     309.9,
+     262.5,
+     459.4,
+     517.2
+    ]
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.597,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     360.6,
+     583.2,
+     427.4,
+     757.2
+    ]
+   }
+  ]
+ },
+ "ig_18054786644818530": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.323,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     283.2,
+     454.4,
+     413.2,
+     655.5
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.414,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     298.0,
+     592.4,
+     382.8,
+     672.6
+    ]
+   }
+  ]
+ },
+ "ig_18101555858407817": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.579,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     3.4,
+     685.2,
+     412.8,
+     1022.5
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.404,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     0.2,
+     680.0,
+     417.6,
+     1023.2
+    ]
+   }
+  ]
+ },
+ "ig_18084682544405035": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.42,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     2.2,
+     543.3,
+     575.4,
+     1023.6
+    ]
+   }
+  ]
+ },
+ "ig_18091604609284835": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.252,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     6.9,
+     466.4,
+     593.7,
+     950.0
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.622,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     0.3,
+     892.7,
+     577.6,
+     975.6
+    ]
+   }
+  ]
+ },
+ "ig_18057050627809683": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.384,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.0,
+     0.0,
+     819.6,
+     794.8
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.706,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     99.1,
+     517.5,
+     817.6,
+     1024.0
+    ]
+   }
+  ]
+ },
+ "ig_18118881476021358": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.613,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     197.4,
+     479.6,
+     281.7,
+     549.8
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.932,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     191.1,
+     593.9,
+     284.6,
+     652.4
+    ]
+   }
+  ]
+ },
+ "ig_18125208202820647": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.951,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     490.0,
+     335.9,
+     678.8,
+     797.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.946,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     493.5,
+     636.0,
+     629.9,
+     980.6
+    ]
+   }
+  ]
+ },
+ "ig_18655875529052827": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.765,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     232.4,
+     564.6,
+     390.4,
+     1001.2
+    ]
+   },
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.676,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     228.7,
+     360.1,
+     370.7,
+     580.4
+    ]
+   },
+   {
+    "tipo": "Zapatillas casual/lifestyle",
+    "p_tipo": 0.641,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "blanco",
+    "visible": false,
+    "caja": [
+     231.8,
+     947.7,
+     392.5,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_17954240187341640": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.878,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     340.3,
+     255.7,
+     563.9,
+     527.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.585,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     357.5,
+     480.9,
+     517.9,
+     729.6
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.976,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     320.6,
+     714.2,
+     521.1,
+     879.1
+    ]
+   }
+  ]
+ },
+ "ig_18118231889137489": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_17969008575233806": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.369,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     1.7,
+     17.5,
+     573.8,
+     1020.0
+    ]
+   }
+  ]
+ },
+ "ig_18136178963511522": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.957,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     241.7,
+     243.4,
+     451.3,
+     1000.0
+    ]
+   },
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.812,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     108.2,
+     302.2,
+     252.9,
+     946.3
+    ]
+   },
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.504,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     47.9,
+     295.2,
+     253.1,
+     520.7
+    ]
+   }
+  ]
+ },
+ "ig_18125955883945591": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.948,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     210.8,
+     469.5,
+     455.2,
+     816.8
+    ]
+   }
+  ]
+ },
+ "ig_18094572416291663": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.985,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     279.3,
+     210.5,
+     547.6,
+     707.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.873,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     310.3,
+     470.3,
+     483.3,
+     915.2
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.698,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     269.2,
+     885.2,
+     461.2,
+     964.1
+    ]
+   }
+  ]
+ },
+ "ig_18325288987303309": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.473,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     2.4,
+     8.3,
+     574.6,
+     983.7
+    ]
+   }
+  ]
+ },
+ "ig_18108722339099125": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.584,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     3.5,
+     541.9,
+     574.7,
+     1023.9
+    ]
+   }
+  ]
+ },
+ "ig_18116839712132407": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.386,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     378.7,
+     303.2,
+     603.5,
+     764.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.862,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     401.6,
+     531.3,
+     633.3,
+     905.0
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.457,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     629.0,
+     623.1,
+     713.5,
+     825.9
+    ]
+   }
+  ]
+ },
+ "ig_18098834045671625": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.661,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     47.0,
+     145.9,
+     694.5,
+     928.2
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.768,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     46.8,
+     449.5,
+     700.0,
+     930.2
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.383,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     34.2,
+     866.8,
+     693.1,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_17910752646598247": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.711,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     105.8,
+     488.8,
+     540.4,
+     1021.9
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.401,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     215.8,
+     214.7,
+     746.8,
+     623.6
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.403,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     231.4,
+     804.4,
+     320.6,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18124559726063050": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.79,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.0,
+     467.4,
+     575.2,
+     1023.3
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.883,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     359.3,
+     52.1,
+     476.1,
+     379.6
+    ]
+   }
+  ]
+ },
+ "ig_18081393503450797": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.567,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     210.1,
+     518.5,
+     407.7,
+     952.0
+    ]
+   },
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.868,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     196.4,
+     351.5,
+     331.8,
+     567.6
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.331,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     195.9,
+     864.8,
+     422.1,
+     954.9
+    ]
+   }
+  ]
+ },
+ "ig_18652061902055221": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.663,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     377.4,
+     138.6,
+     647.3,
+     322.9
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.857,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     34.2,
+     247.3,
+     175.3,
+     291.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.904,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     155.7,
+     191.1,
+     428.9,
+     308.3
+    ]
+   }
+  ]
+ },
+ "ig_18051000476826398": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.575,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     206.2,
+     358.0,
+     576.5,
+     768.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.898,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     133.8,
+     715.3,
+     572.8,
+     1023.7
+    ]
+   }
+  ]
+ },
+ "ig_18121328351000543": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.436,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     258.4,
+     390.4,
+     591.4,
+     655.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.743,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     374.4,
+     561.6,
+     591.1,
+     862.7
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.87,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     375.9,
+     805.4,
+     498.8,
+     923.1
+    ]
+   }
+  ]
+ },
+ "ig_18667428061061558": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.312,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     2.5,
+     513.5,
+     572.7,
+     1022.3
+    ]
+   }
+  ]
+ },
+ "ig_18379394713240250": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.789,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     148.6,
+     236.7,
+     435.9,
+     647.3
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.897,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     321.7,
+     732.7,
+     400.0,
+     961.0
+    ]
+   }
+  ]
+ },
+ "ig_17988078927103366": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.93,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     4.9,
+     293.6,
+     576.0,
+     1024.0
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.519,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "blanco",
+    "visible": false,
+    "caja": [
+     114.9,
+     869.5,
+     482.4,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18456222331123409": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Short",
+    "p_tipo": 0.889,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     304.8,
+     280.5,
+     419.6,
+     389.6
+    ]
+   }
+  ]
+ },
+ "ig_18136644964708392": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.376,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.8,
+     408.9,
+     576.0,
+     1012.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.623,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     43.9,
+     876.0,
+     574.7,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18000371499050087": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.631,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     91.8,
+     179.7,
+     441.4,
+     560.0
+    ]
+   }
+  ]
+ },
+ "pr_b80aa957f5": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.39,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     279.1,
+     3.5,
+     1003.0,
+     577.0
+    ]
+   }
+  ]
+ },
+ "pr_1639e6e2bc": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.723,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     174.4,
+     381.8,
+     709.9,
+     824.8
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.914,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     183.7,
+     548.4,
+     603.3,
+     828.1
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.582,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     415.9,
+     368.1,
+     728.4,
+     586.2
+    ]
+   },
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.283,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     79.3,
+     550.3,
+     291.4,
+     773.8
+    ]
+   }
+  ]
+ },
+ "pr_3af16ccb37": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.509,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     274.4,
+     209.3,
+     677.3,
+     573.6
+    ]
+   }
+  ]
+ },
+ "pr_9773ec09df": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.938,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     358.3,
+     105.0,
+     837.4,
+     519.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.844,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     330.4,
+     412.3,
+     717.8,
+     758.1
+    ]
+   },
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.426,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     356.4,
+     249.0,
+     790.8,
+     526.3
+    ]
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.33,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     650.7,
+     110.0,
+     877.6,
+     278.4
+    ]
+   },
+   {
+    "tipo": "Zapatillas casual/lifestyle",
+    "p_tipo": 0.657,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "blanco",
+    "visible": false,
+    "caja": [
+     482.8,
+     650.9,
+     798.2,
+     766.8
+    ]
+   }
+  ]
+ },
+ "pr_660b7769d4": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.878,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     103.6,
+     106.5,
+     739.1,
+     859.6
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.507,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     234.2,
+     740.4,
+     690.7,
+     1019.8
+    ]
+   }
+  ]
+ },
+ "pr_5ecb1d4cb2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.489,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     178.7,
+     297.0,
+     427.9,
+     507.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.475,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     255.9,
+     491.8,
+     425.1,
+     682.0
+    ]
+   }
+  ]
+ },
+ "pr_7ba42606a2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.99,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     115.8,
+     612.9,
+     571.3,
+     827.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.912,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     121.3,
+     610.3,
+     568.2,
+     824.8
+    ]
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.602,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     117.8,
+     607.7,
+     572.7,
+     824.8
+    ]
+   }
+  ]
+ },
+ "pr_15e0e17d00": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.335,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     15.3,
+     311.3,
+     697.0,
+     537.3
+    ]
+   }
+  ]
+ },
+ "pr_b3ce76e7ad": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.562,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     0.6,
+     356.8,
+     322.9,
+     999.2
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.542,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "rojo",
+    "visible": false,
+    "caja": [
+     0.2,
+     953.2,
+     94.7,
+     1022.1
+    ]
+   }
+  ]
+ },
+ "pr_9bff11f477": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.63,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     102.7,
+     261.3,
+     506.1,
+     848.5
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.666,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     167.2,
+     706.3,
+     450.8,
+     959.2
+    ]
+   }
+  ]
+ },
+ "pr_d632212f2a": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.601,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     17.9,
+     128.7,
+     743.5,
+     908.6
+    ]
+   }
+  ]
+ },
+ "pr_cf3bb223a4": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.449,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     56.3,
+     138.1,
+     383.7,
+     460.9
+    ]
+   }
+  ]
+ },
+ "pr_748240385b": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.614,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     61.6,
+     82.4,
+     700.3,
+     805.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.635,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     1.1,
+     531.6,
+     562.0,
+     959.2
+    ]
+   }
+  ]
+ },
+ "pr_f5ee933e6d": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.386,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     276.4,
+     340.9,
+     567.7,
+     736.8
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.814,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     328.4,
+     820.5,
+     646.8,
+     996.5
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.813,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     323.0,
+     545.0,
+     633.8,
+     993.3
+    ]
+   }
+  ]
+ },
+ "pr_af050c9d9d": {
+  "n_personas": 3,
+  "prendas": []
+ },
+ "pr_e543b5f66e": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.297,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "amarillo",
+    "visible": true,
+    "caja": [
+     274.7,
+     89.8,
+     527.0,
+     450.8
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.911,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     307.1,
+     328.1,
+     470.9,
+     723.3
+    ]
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.301,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     325.6,
+     755.6,
+     432.9,
+     795.6
+    ]
+   }
+  ]
+ },
+ "pr_64255b289b": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.327,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     5.5,
+     124.8,
+     924.1,
+     1022.4
+    ]
+   }
+  ]
+ },
+ "tw_2125636071463514299_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.854,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     0.0,
+     457.8,
+     512.6,
+     1023.2
+    ]
+   },
+   {
+    "tipo": "Top",
+    "p_tipo": 0.402,
+    "cat": "ropa_superior",
+    "deteccion": "sling",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     209.3,
+     455.3,
+     501.3,
+     719.4
+    ]
+   }
+  ]
+ },
+ "tw_2126246682077655487_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.242,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     170.2,
+     1.9,
+     652.4,
+     940.3
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.521,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     135.4,
+     682.9,
+     605.3,
+     1024.0
+    ]
+   }
+  ]
+ },
+ "tw_2126994599000309810_2": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.979,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     365.9,
+     240.3,
+     767.2,
+     898.3
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.465,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     408.3,
+     902.7,
+     603.2,
+     1010.2
+    ]
+   }
+  ]
+ },
+ "tw_2127130475575533781_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.712,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     252.7,
+     217.5,
+     606.8,
+     949.2
+    ]
+   }
+  ]
+ },
+ "tw_2126331223010050557_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.464,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     33.1,
+     366.6,
+     683.0,
+     855.7
+    ]
+   }
+  ]
+ },
+ "tw_2126391817423700149_4": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.721,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     0.7,
+     423.2,
+     389.1,
+     883.0
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.283,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     0.4,
+     53.8,
+     691.6,
+     498.2
+    ]
+   }
+  ]
+ },
+ "tw_2126722790422159564_1": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.524,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     108.2,
+     380.6,
+     793.6,
+     818.3
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.602,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     103.7,
+     380.9,
+     778.2,
+     818.3
+    ]
+   }
+  ]
+ },
+ "tw_2127123908939980848_3": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "tw_2126496340868006352_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.515,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     146.5,
+     236.9,
+     718.5,
+     882.3
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.378,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     141.3,
+     558.6,
+     564.0,
+     999.7
+    ]
+   }
+  ]
+ },
+ "ig_18140525005633068": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.91,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     72.9,
+     272.7,
+     746.8,
+     998.7
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.775,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     150.7,
+     659.1,
+     763.7,
+     1023.0
+    ]
+   }
+  ]
+ },
+ "ig_18120781195802114": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.957,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.3,
+     175.4,
+     354.4,
+     1020.7
+    ]
+   }
+  ]
+ },
+ "ig_17883699216547846": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.907,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     170.4,
+     520.4,
+     419.3,
+     976.2
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.773,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     215.6,
+     325.0,
+     470.4,
+     642.1
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.502,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     320.5,
+     958.0,
+     371.3,
+     1015.3
+    ]
+   }
+  ]
+ },
+ "ig_18112628216218554": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.627,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     66.7,
+     220.3,
+     456.4,
+     890.1
+    ]
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.594,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     66.0,
+     858.6,
+     489.3,
+     1003.0
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.617,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     66.1,
+     0.5,
+     496.2,
+     273.9
+    ]
+   }
+  ]
+ },
+ "ig_18144737068623780": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.655,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     71.2,
+     470.1,
+     653.2,
+     1022.4
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.558,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     68.0,
+     467.5,
+     665.6,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18159394846479526": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.492,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     143.0,
+     171.2,
+     413.2,
+     598.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.943,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     254.8,
+     370.7,
+     439.4,
+     624.1
+    ]
+   }
+  ]
+ },
+ "ig_17982905703129225": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.94,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     186.2,
+     217.4,
+     425.2,
+     579.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.931,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     261.0,
+     396.1,
+     364.5,
+     715.2
+    ]
+   }
+  ]
+ },
+ "ig_18381226072246701": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.457,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     0.0,
+     416.5,
+     564.4,
+     906.8
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.537,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     88.4,
+     830.8,
+     421.2,
+     1023.6
+    ]
+   }
+  ]
+ },
+ "ig_18121591435966520": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.334,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     92.6,
+     247.4,
+     429.5,
+     698.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.504,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     152.8,
+     646.3,
+     408.1,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18175265710482287": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.377,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     0.0,
+     343.0,
+     768.0,
+     1024.0
+    ]
+   }
+  ]
+ },
+ "ig_17884352211545208": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.833,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     117.0,
+     1.4,
+     429.2,
+     527.2
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.417,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     111.1,
+     459.3,
+     504.6,
+     821.8
+    ]
+   }
+  ]
+ },
+ "ig_17983620024135727": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.622,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     332.6,
+     426.2,
+     1022.1,
+     839.0
+    ]
+   }
+  ]
+ },
+ "ig_18340576051276524": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.515,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     166.7,
+     313.6,
+     462.7,
+     948.8
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.819,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     208.8,
+     614.9,
+     372.9,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "ig_18198093745401945": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.827,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     328.1,
+     324.1,
+     713.9,
+     873.7
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.443,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     390.6,
+     755.2,
+     649.4,
+     1023.6
+    ]
+   }
+  ]
+ },
+ "ig_17997920436110570": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.937,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     26.8,
+     383.1,
+     643.8,
+     1022.2
+    ]
+   }
+  ]
+ },
+ "ig_18132037976308863": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.983,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     180.9,
+     336.8,
+     440.0,
+     837.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.852,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     219.6,
+     596.2,
+     357.9,
+     968.4
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.85,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": false,
+    "caja": [
+     212.3,
+     926.2,
+     347.6,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18362410156217605": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.479,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     27.6,
+     203.3,
+     679.3,
+     404.1
+    ]
+   }
+  ]
+ },
+ "ig_18117187955129067": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.373,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     460.1,
+     180.4,
+     861.7,
+     670.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.447,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "beige",
+    "visible": false,
+    "caja": [
+     517.4,
+     614.0,
+     779.3,
+     682.4
+    ]
+   }
+  ]
+ },
+ "ig_18103730756551203": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.427,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     216.1,
+     162.4,
+     571.3,
+     801.4
+    ]
+   },
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.723,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     294.7,
+     176.4,
+     530.8,
+     870.2
+    ]
+   }
+  ]
+ },
+ "ig_18041366423656473": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18157994599541587": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.547,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     133.5,
+     286.5,
+     576.0,
+     1016.3
+    ]
+   },
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.257,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     231.8,
+     0.7,
+     575.0,
+     489.4
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.466,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     382.2,
+     595.5,
+     513.5,
+     835.1
+    ]
+   }
+  ]
+ },
+ "ig_18112136051216903": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.467,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     90.0,
+     503.0,
+     554.6,
+     941.8
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.535,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     109.5,
+     885.8,
+     441.3,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_17885544915629492": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.445,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     357.4,
+     601.8,
+     572.6,
+     1021.8
+    ]
+   }
+  ]
+ },
+ "ig_17986105527152931": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.981,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     236.9,
+     511.9,
+     503.1,
+     955.7
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.661,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     360.8,
+     210.9,
+     631.5,
+     606.9
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.49,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     288.4,
+     931.3,
+     401.3,
+     996.9
+    ]
+   }
+  ]
+ },
+ "ig_17973301490998817": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18117412288853886": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_17878527246594464": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.419,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "amarillo",
+    "visible": true,
+    "caja": [
+     78.9,
+     163.7,
+     457.0,
+     856.1
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.53,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     176.8,
+     567.0,
+     358.2,
+     869.1
+    ]
+   }
+  ]
+ },
+ "ig_18083591945732970": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.804,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     155.8,
+     174.6,
+     729.0,
+     881.6
+    ]
+   }
+  ]
+ },
+ "ig_18107549447547523": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.881,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     463.7,
+     643.7,
+     540.7,
+     803.1
+    ]
+   },
+   {
+    "tipo": "Top",
+    "p_tipo": 0.203,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     465.6,
+     578.3,
+     525.8,
+     648.7
+    ]
+   }
+  ]
+ },
+ "ig_17887355400526591": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.686,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     75.7,
+     691.2,
+     329.0,
+     985.9
+    ]
+   }
+  ]
+ },
+ "ig_18436772245145755": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.621,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     39.0,
+     359.7,
+     575.5,
+     1005.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.809,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     102.6,
+     789.5,
+     489.2,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18170682310480255": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.317,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     1.9,
+     397.5,
+     576.0,
+     1022.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.557,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     112.3,
+     863.6,
+     574.3,
+     1023.3
+    ]
+   }
+  ]
+ },
+ "ig_18019886153987950": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.619,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     751.5,
+     142.2,
+     1002.8,
+     467.4
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.372,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     741.3,
+     395.9,
+     936.0,
+     610.0
+    ]
+   }
+  ]
+ },
+ "pr_2cecb53604": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.466,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     211.5,
+     3.5,
+     769.4,
+     444.0
+    ]
+   }
+  ]
+ },
+ "pr_f60b02d02a": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.58,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     297.3,
+     413.6,
+     455.6,
+     986.3
+    ]
+   }
+  ]
+ },
+ "pr_f8bc059b49": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.511,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     123.7,
+     131.7,
+     413.5,
+     520.9
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.801,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     180.8,
+     424.8,
+     379.1,
+     562.5
+    ]
+   }
+  ]
+ },
+ "pr_968b56d59a": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.558,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     119.0,
+     364.1,
+     641.8,
+     503.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.799,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     116.9,
+     358.7,
+     644.2,
+     503.0
+    ]
+   }
+  ]
+ },
+ "pr_5679541a76": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.804,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     152.5,
+     62.4,
+     704.4,
+     842.0
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.491,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     222.6,
+     711.9,
+     606.4,
+     1021.2
+    ]
+   }
+  ]
+ },
+ "pr_7b1558563c": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.621,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     340.2,
+     261.0,
+     705.6,
+     575.5
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.462,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     337.9,
+     255.7,
+     705.9,
+     575.2
+    ]
+   }
+  ]
+ },
+ "pr_58a1ab7157": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.949,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     87.7,
+     579.1,
+     676.8,
+     873.0
+    ]
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.776,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     89.2,
+     575.0,
+     676.8,
+     871.9
+    ]
+   }
+  ]
+ },
+ "pr_a0297ff524": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.764,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     594.8,
+     288.8,
+     835.2,
+     683.0
+    ]
+   }
+  ]
+ },
+ "pr_4d5dd677d3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.602,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     114.6,
+     280.5,
+     570.4,
+     901.3
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.442,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     185.7,
+     759.6,
+     481.3,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "pr_cb3362e0d8": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.416,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     44.2,
+     325.8,
+     681.2,
+     503.2
+    ]
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.336,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     31.4,
+     329.1,
+     665.2,
+     504.0
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.342,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     7.6,
+     346.5,
+     192.8,
+     503.2
+    ]
+   }
+  ]
+ },
+ "pr_b1a96d6630": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.684,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     104.3,
+     48.4,
+     355.0,
+     389.1
+    ]
+   }
+  ]
+ },
+ "pr_0273bfdabc": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.571,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     184.3,
+     235.6,
+     526.9,
+     629.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.96,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     210.5,
+     536.5,
+     446.7,
+     880.2
+    ]
+   }
+  ]
+ },
+ "pr_c53b5dd670": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.228,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     0.5,
+     483.2,
+     1022.5,
+     707.9
+    ]
+   }
+  ]
+ },
+ "pr_4121649f01": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.717,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     355.7,
+     259.6,
+     587.2,
+     848.9
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.911,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     378.0,
+     855.6,
+     499.6,
+     973.3
+    ]
+   }
+  ]
+ },
+ "pr_dfbc480040": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Short",
+    "p_tipo": 0.332,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     6.3,
+     255.2,
+     122.2,
+     314.3
+    ]
+   }
+  ]
+ },
+ "pr_44b334e2ec": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.698,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     272.7,
+     257.8,
+     544.0,
+     739.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.896,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     334.1,
+     512.8,
+     510.3,
+     952.8
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.666,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     296.8,
+     920.1,
+     498.2,
+     993.8
+    ]
+   }
+  ]
+ },
+ "tw_2124911072432038321_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.728,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     233.9,
+     313.5,
+     576.0,
+     1022.4
+    ]
+   }
+  ]
+ },
+ "tw_2126246682077655487_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.337,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     292.2,
+     184.6,
+     631.2,
+     537.0
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.651,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     364.3,
+     500.2,
+     504.7,
+     631.2
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.658,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     357.9,
+     622.1,
+     500.6,
+     705.0
+    ]
+   }
+  ]
+ },
+ "tw_2126994599000309810_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.469,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     71.5,
+     385.6,
+     738.4,
+     1022.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.874,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     68.4,
+     406.0,
+     744.1,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "tw_2127130475575533781_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.673,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     44.9,
+     203.1,
+     817.6,
+     849.4
+    ]
+   }
+  ]
+ },
+ "tw_2125971800613941365_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.594,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     50.8,
+     58.0,
+     716.7,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "tw_2126391817423700149_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.855,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     71.3,
+     193.7,
+     524.5,
+     837.9
+    ]
+   },
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.45,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     375.7,
+     178.1,
+     773.7,
+     852.1
+    ]
+   }
+  ]
+ },
+ "tw_2126360403861004470_2": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.632,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     399.6,
+     585.2,
+     774.0,
+     818.1
+    ]
+   }
+  ]
+ },
+ "tw_2127123908939980848_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.857,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     63.1,
+     0.2,
+     759.9,
+     1023.2
+    ]
+   }
+  ]
+ },
+ "tw_2126307602456097119_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.33,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     193.9,
+     218.1,
+     588.9,
+     681.7
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.975,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     256.3,
+     528.4,
+     501.2,
+     1023.1
+    ]
+   }
+  ]
+ },
+ "ig_18128387351480901": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.614,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     10.6,
+     260.6,
+     645.8,
+     850.5
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.575,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     455.5,
+     681.5,
+     733.2,
+     1022.7
+    ]
+   }
+  ]
+ },
+ "ig_18294037585288200": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.922,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     206.4,
+     497.9,
+     450.2,
+     924.6
+    ]
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.482,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     265.4,
+     273.0,
+     452.2,
+     522.8
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.851,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     320.5,
+     899.6,
+     455.0,
+     942.6
+    ]
+   }
+  ]
+ },
+ "ig_17965359324235101": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.581,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     172.9,
+     514.8,
+     421.9,
+     942.9
+    ]
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.288,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     209.2,
+     306.3,
+     464.0,
+     565.0
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.933,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     144.5,
+     891.4,
+     366.7,
+     973.3
+    ]
+   }
+  ]
+ },
+ "ig_18605139250067745": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.733,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     149.7,
+     226.8,
+     420.1,
+     695.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.759,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     193.9,
+     445.0,
+     346.6,
+     834.3
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.892,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     182.0,
+     796.2,
+     339.6,
+     870.9
+    ]
+   }
+  ]
+ },
+ "ig_18143582392661998": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.88,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     132.7,
+     495.8,
+     382.2,
+     1023.8
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.651,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     134.5,
+     259.2,
+     448.4,
+     556.9
+    ]
+   }
+  ]
+ },
+ "ig_18118772117599039": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.366,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     416.8,
+     228.3,
+     992.7,
+     650.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.761,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     451.2,
+     522.3,
+     950.0,
+     774.8
+    ]
+   }
+  ]
+ },
+ "ig_18123962392965314": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.473,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     176.5,
+     163.9,
+     433.9,
+     653.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.986,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     214.7,
+     437.3,
+     398.8,
+     946.5
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.641,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     226.7,
+     921.1,
+     412.1,
+     999.9
+    ]
+   }
+  ]
+ },
+ "ig_17991770097109917": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.722,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     187.4,
+     145.7,
+     410.2,
+     375.5
+    ]
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.219,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     191.4,
+     0.7,
+     325.9,
+     263.5
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.895,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     147.2,
+     708.1,
+     339.6,
+     875.0
+    ]
+   }
+  ]
+ },
+ "ig_18046658549848275": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_17978193807171664": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.66,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     11.2,
+     365.8,
+     812.3,
+     1015.3
+    ]
+   }
+  ]
+ },
+ "ig_17987726375917655": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.98,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     96.2,
+     687.6,
+     269.5,
+     1023.6
+    ]
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.781,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     92.4,
+     457.1,
+     314.5,
+     706.0
+    ]
+   }
+  ]
+ },
+ "ig_18139740103680028": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.979,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     166.5,
+     0.0,
+     650.8,
+     964.7
+    ]
+   }
+  ]
+ },
+ "ig_18080672399760179": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.626,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     67.2,
+     312.8,
+     491.4,
+     1024.0
+    ]
+   },
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.979,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     145.0,
+     342.5,
+     362.0,
+     821.2
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.926,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": false,
+    "caja": [
+     199.0,
+     964.1,
+     313.6,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18133471594886109": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.28,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     262.7,
+     391.7,
+     512.5,
+     701.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.977,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     308.0,
+     610.0,
+     499.3,
+     971.9
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.753,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     342.9,
+     935.4,
+     535.7,
+     995.8
+    ]
+   }
+  ]
+ },
+ "ig_18105528713037470": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.977,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     208.2,
+     555.3,
+     418.2,
+     1022.2
+    ]
+   },
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.397,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     168.5,
+     309.5,
+     460.3,
+     601.7
+    ]
+   }
+  ]
+ },
+ "ig_18034814051683030": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.748,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     0.0,
+     194.6,
+     575.0,
+     1015.3
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.434,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     43.7,
+     858.0,
+     508.5,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18055501244823972": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.772,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.6,
+     260.3,
+     802.3,
+     1024.0
+    ]
+   }
+  ]
+ },
+ "ig_18123843379945157": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.732,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.5,
+     488.6,
+     572.8,
+     1023.3
+    ]
+   }
+  ]
+ },
+ "ig_17912224395328164": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.776,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     88.4,
+     361.4,
+     513.2,
+     1022.7
+    ]
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.689,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     0.2,
+     2.2,
+     571.7,
+     473.9
+    ]
+   }
+  ]
+ },
+ "ig_18029528141939978": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.478,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     6.2,
+     338.1,
+     574.8,
+     1021.2
+    ]
+   }
+  ]
+ },
+ "ig_18118684973024285": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.457,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     95.4,
+     262.1,
+     423.2,
+     647.9
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.632,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     145.6,
+     530.4,
+     341.6,
+     930.8
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.763,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     222.0,
+     761.3,
+     327.5,
+     992.8
+    ]
+   }
+  ]
+ },
+ "ig_18109022453348884": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.256,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     41.0,
+     361.7,
+     575.1,
+     1003.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.755,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     103.1,
+     790.3,
+     490.0,
+     1023.4
+    ]
+   }
+  ]
+ },
+ "ig_18120864686107222": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.857,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     0.0,
+     581.1,
+     556.0,
+     1012.7
+    ]
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.41,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.6,
+     354.2,
+     431.1,
+     647.7
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.555,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     371.8,
+     970.2,
+     489.9,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_17969099811231340": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.482,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     112.1,
+     332.7,
+     421.0,
+     657.1
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.492,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     174.6,
+     554.7,
+     320.9,
+     855.0
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.689,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     253.1,
+     811.5,
+     355.2,
+     1004.0
+    ]
+   }
+  ]
+ },
+ "pr_006be1fab5": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.433,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     24.2,
+     373.0,
+     667.2,
+     1024.0
+    ]
+   }
+  ]
+ },
+ "pr_ef0ead809b": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.668,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     214.7,
+     228.7,
+     751.2,
+     767.3
+    ]
+   }
+  ]
+ },
+ "pr_3ac8f17480": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.989,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     294.4,
+     342.3,
+     764.4,
+     572.9
+    ]
+   }
+  ]
+ },
+ "pr_7be3cd9a72": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.769,
+    "cat": "ropa_superior",
+    "deteccion": "sling",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     375.7,
+     167.5,
+     531.1,
+     322.6
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.854,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     361.3,
+     385.4,
+     559.4,
+     500.2
+    ]
+   }
+  ]
+ },
+ "pr_98991ead98": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Short",
+    "p_tipo": 0.452,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     253.0,
+     298.8,
+     522.9,
+     574.1
+    ]
+   }
+  ]
+ },
+ "pr_546bee8ad5": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.511,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     51.1,
+     341.3,
+     652.1,
+     924.7
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.521,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": false,
+    "caja": [
+     177.5,
+     860.6,
+     542.7,
+     1023.3
+    ]
+   }
+  ]
+ },
+ "pr_963f7e656e": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.462,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     255.4,
+     529.3,
+     953.0,
+     1023.0
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.929,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     245.8,
+     519.7,
+     947.2,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "pr_2e8e07cf74": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.417,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     294.9,
+     182.5,
+     705.6,
+     574.8
+    ]
+   }
+  ]
+ },
+ "pr_bc09262e67": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.803,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     165.4,
+     243.2,
+     625.3,
+     880.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.913,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     240.8,
+     707.9,
+     520.1,
+     1023.0
+    ]
+   }
+  ]
+ },
+ "pr_a38ebb9505": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.692,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     182.7,
+     140.3,
+     467.9,
+     669.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.956,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     253.6,
+     447.7,
+     392.3,
+     843.9
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.649,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     273.5,
+     750.2,
+     373.0,
+     885.0
+    ]
+   }
+  ]
+ },
+ "pr_549e7e50fc": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.732,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     231.7,
+     404.8,
+     543.4,
+     997.4
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.395,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     304.9,
+     643.7,
+     486.6,
+     759.7
+    ]
+   }
+  ]
+ },
+ "pr_2a03784b0e": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.189,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     76.2,
+     232.5,
+     578.9,
+     682.0
+    ]
+   }
+  ]
+ },
+ "pr_debff008dd": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.771,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     36.6,
+     48.5,
+     357.2,
+     609.4
+    ]
+   }
+  ]
+ },
+ "pr_40305e6c73": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.225,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     408.6,
+     268.2,
+     661.5,
+     587.5
+    ]
+   },
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.234,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     410.4,
+     268.2,
+     662.1,
+     588.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.718,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     405.3,
+     519.6,
+     576.1,
+     882.1
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.574,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     433.4,
+     870.9,
+     515.3,
+     941.6
+    ]
+   }
+  ]
+ },
+ "tw_2126246682077655487_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.264,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     175.2,
+     153.8,
+     683.1,
+     1019.0
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.51,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     250.7,
+     516.7,
+     610.0,
+     1024.0
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.777,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "blanco",
+    "visible": false,
+    "caja": [
+     209.5,
+     807.4,
+     633.5,
+     1022.5
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.249,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     174.4,
+     144.9,
+     638.1,
+     603.6
+    ]
+   }
+  ]
+ },
+ "tw_2125998021066596512_4": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "tw_2127085180401656248_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.723,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     128.2,
+     400.9,
+     537.7,
+     813.6
+    ]
+   }
+  ]
+ },
+ "tw_2125971800613941365_1": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.352,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     112.6,
+     396.6,
+     817.5,
+     1021.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.808,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     124.1,
+     506.0,
+     302.1,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "tw_2126391817423700149_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.396,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     0.0,
+     210.7,
+     812.7,
+     889.3
+    ]
+   }
+  ]
+ },
+ "tw_2126360403861004470_1": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.791,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     194.7,
+     146.7,
+     460.1,
+     817.8
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.667,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     119.9,
+     134.3,
+     494.8,
+     568.4
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.634,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     80.4,
+     661.3,
+     204.3,
+     716.2
+    ]
+   }
+  ]
+ },
+ "tw_2127123908939980848_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.746,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     36.2,
+     200.9,
+     752.7,
+     965.5
+    ]
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.369,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     44.0,
+     196.3,
+     759.3,
+     946.6
+    ]
+   }
+  ]
+ },
+ "tw_2126307602456097119_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.436,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     240.9,
+     159.6,
+     550.2,
+     535.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.997,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     277.3,
+     388.1,
+     446.0,
+     964.1
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.992,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     250.8,
+     925.2,
+     448.9,
+     1007.1
+    ]
+   }
+  ]
+ },
+ "ig_18099776012141913": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18094664735222757": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.811,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     233.9,
+     258.3,
+     487.8,
+     740.8
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.997,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     293.4,
+     486.6,
+     434.3,
+     895.5
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.648,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     313.0,
+     821.8,
+     422.0,
+     924.2
+    ]
+   }
+  ]
+ },
+ "ig_17946079587097743": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.602,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     204.7,
+     314.0,
+     374.3,
+     630.4
+    ]
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.431,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     258.8,
+     868.9,
+     407.1,
+     979.5
+    ]
+   }
+  ]
+ },
+ "ig_17995053249085737": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.98,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     58.7,
+     19.9,
+     574.2,
+     1011.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.808,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     169.6,
+     520.2,
+     393.1,
+     1022.9
+    ]
+   }
+  ]
+ },
+ "ig_18065658698531661": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.838,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     227.4,
+     493.7,
+     392.6,
+     819.7
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.642,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     245.2,
+     612.3,
+     370.5,
+     868.4
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.477,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     232.8,
+     810.5,
+     381.1,
+     905.7
+    ]
+   }
+  ]
+ },
+ "ig_18110877371281324": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.632,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     79.3,
+     291.3,
+     602.7,
+     1022.8
+    ]
+   }
+  ]
+ },
+ "ig_18437839051150722": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.777,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     178.8,
+     277.7,
+     353.9,
+     908.0
+    ]
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.803,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     200.0,
+     466.0,
+     338.8,
+     880.7
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.556,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     249.6,
+     935.4,
+     340.7,
+     1017.3
+    ]
+   }
+  ]
+ },
+ "ig_18217212940321550": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.735,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     276.1,
+     241.8,
+     574.5,
+     628.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.884,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     220.5,
+     590.5,
+     481.2,
+     1023.2
+    ]
+   }
+  ]
+ },
+ "ig_18142454080622126": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.778,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     51.8,
+     265.6,
+     806.4,
+     1020.5
+    ]
+   }
+  ]
+ },
+ "ig_17969323596212614": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_18107711300345388": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.425,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     172.2,
+     0.7,
+     510.2,
+     450.8
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.86,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     180.2,
+     264.6,
+     358.1,
+     853.9
+    ]
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.847,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     184.6,
+     846.3,
+     320.0,
+     982.5
+    ]
+   }
+  ]
+ },
+ "ig_18023822183956844": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.983,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     316.3,
+     545.3,
+     474.2,
+     974.6
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.799,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     314.5,
+     290.9,
+     521.0,
+     619.1
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.865,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     320.5,
+     956.9,
+     433.4,
+     1008.1
+    ]
+   }
+  ]
+ },
+ "ig_18137054701678935": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.391,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     37.5,
+     304.2,
+     795.2,
+     1023.0
+    ]
+   }
+  ]
+ },
+ "ig_17986544423901063": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.7,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     173.5,
+     538.0,
+     337.8,
+     818.6
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.676,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     192.1,
+     409.3,
+     361.0,
+     643.4
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.64,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     139.4,
+     806.4,
+     298.4,
+     911.9
+    ]
+   }
+  ]
+ },
+ "ig_18003272490044885": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.699,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     61.3,
+     305.8,
+     481.8,
+     1021.7
+    ]
+   },
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.88,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     125.5,
+     320.1,
+     345.5,
+     1017.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.947,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     123.7,
+     617.3,
+     346.9,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "ig_18132576911284042": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.45,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.4,
+     340.5,
+     817.8,
+     1022.1
+    ]
+   }
+  ]
+ },
+ "ig_17894076645460415": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.321,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     104.8,
+     183.0,
+     624.9,
+     789.0
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.717,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     222.7,
+     596.1,
+     561.9,
+     1023.3
+    ]
+   }
+  ]
+ },
+ "ig_18131466877873711": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.979,
+    "cat": "cuerpo_entero",
+    "deteccion": "short_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     79.5,
+     126.6,
+     351.9,
+     557.3
+    ]
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.732,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     203.3,
+     669.3,
+     367.1,
+     766.8
+    ]
+   }
+  ]
+ },
+ "pr_ccb762dfa8": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.621,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     189.1,
+     366.1,
+     781.5,
+     887.0
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.622,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     184.4,
+     369.6,
+     774.2,
+     885.6
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.767,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "azul",
+    "visible": false,
+    "caja": [
+     165.0,
+     825.8,
+     317.3,
+     885.5
+    ]
+   }
+  ]
+ },
+ "pr_c5293c8004": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.77,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     186.7,
+     338.9,
+     496.2,
+     888.5
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.61,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     444.3,
+     880.1,
+     546.7,
+     930.3
+    ]
+   }
+  ]
+ },
+ "pr_15bc1c4da9": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.577,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     190.3,
+     265.6,
+     313.1,
+     572.6
+    ]
+   },
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.281,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     184.8,
+     120.0,
+     314.2,
+     279.9
+    ]
+   }
+  ]
+ },
+ "pr_39282d0d11": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.575,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     320.0,
+     295.5,
+     579.0,
+     502.6
+    ]
+   }
+  ]
+ },
+ "pr_15efb00dd3": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.866,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     175.0,
+     420.5,
+     853.3,
+     576.0
+    ]
+   }
+  ]
+ },
+ "pr_80c32282ca": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.786,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     55.7,
+     202.8,
+     361.2,
+     558.0
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.883,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     121.5,
+     472.6,
+     287.4,
+     876.8
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.93,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     169.8,
+     870.9,
+     229.8,
+     955.9
+    ]
+   }
+  ]
+ },
+ "pr_0eb984f221": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.682,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     197.7,
+     217.2,
+     470.6,
+     588.9
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.915,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     246.5,
+     482.4,
+     465.2,
+     919.7
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.806,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     294.7,
+     897.5,
+     508.5,
+     942.6
+    ]
+   }
+  ]
+ },
+ "pr_b13ad3a966": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Polo",
+    "p_tipo": 0.503,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     485.5,
+     34.5,
+     851.4,
+     502.2
+    ]
+   }
+  ]
+ },
+ "pr_926d507346": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.339,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     127.9,
+     104.5,
+     326.7,
+     367.7
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.984,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     158.4,
+     282.0,
+     285.8,
+     619.8
+    ]
+   }
+  ]
+ },
+ "pr_434351460d": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.225,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     305.5,
+     382.3,
+     618.4,
+     844.8
+    ]
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.996,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.4,
+     815.5,
+     260.6,
+     949.5
+    ]
+   }
+  ]
+ },
+ "pr_1f080ff466": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.44,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     56.1,
+     234.2,
+     673.3,
+     766.8
+    ]
+   }
+  ]
+ },
+ "pr_d4bc24c9ba": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.991,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     14.8,
+     25.2,
+     387.7,
+     409.7
+    ]
+   }
+  ]
+ },
+ "pr_3ea5affd8e": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.364,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     363.5,
+     206.1,
+     778.4,
+     574.5
+    ]
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.383,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     363.0,
+     206.7,
+     778.6,
+     574.1
+    ]
+   }
+  ]
+ },
+ "tw_2125883754824544507_4": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.258,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     144.7,
+     268.6,
+     644.2,
+     791.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.873,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     233.0,
+     669.7,
+     566.2,
+     1023.2
+    ]
+   }
+  ]
+ },
+ "tw_2125998021066596512_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.51,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     161.3,
+     252.9,
+     668.5,
+     936.3
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.572,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     255.6,
+     818.7,
+     606.3,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "tw_2127039881402515957_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.519,
+    "cat": "ropa_superior",
+    "deteccion": "shirt (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.4,
+     415.2,
+     581.1,
+     987.6
+    ]
+   }
+  ]
+ },
+ "tw_2125961365890253261_3": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.262,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     0.0,
+     155.0,
+     398.0,
+     602.5
+    ]
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.537,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     157.2,
+     401.9,
+     525.5,
+     761.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.946,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     0.3,
+     749.9,
+     215.1,
+     1023.0
+    ]
+   }
+  ]
+ },
+ "tw_2125856802948673896_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Zapatillas casual/lifestyle",
+    "p_tipo": 0.944,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": false,
+    "caja": [
+     0.4,
+     0.5,
+     817.8,
+     1022.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.34,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     581.0,
+     1.9,
+     818.0,
+     440.8
+    ]
+   }
+  ]
+ },
+ "tw_2126880093272424585_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.296,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     112.7,
+     63.0,
+     744.9,
+     998.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.497,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     327.9,
+     777.7,
+     748.4,
+     999.2
+    ]
+   }
+  ]
+ },
+ "tw_2126300265397866557_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.423,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     214.5,
+     169.3,
+     513.0,
+     584.5
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.958,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     268.3,
+     439.2,
+     462.1,
+     946.1
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.939,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     279.2,
+     904.7,
+     443.5,
+     1014.3
+    ]
+   }
+  ]
+ },
+ "ig_18097676291690123": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.959,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     250.4,
+     537.6,
+     561.1,
+     1023.5
+    ]
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.527,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     255.7,
+     242.1,
+     637.4,
+     627.2
+    ]
+   }
+  ]
+ },
+ "ig_18654720415039374": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.775,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     63.7,
+     479.4,
+     471.0,
+     883.2
+    ]
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.812,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     159.6,
+     236.1,
+     441.1,
+     497.7
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.932,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     147.4,
+     835.1,
+     435.3,
+     960.0
+    ]
+   }
+  ]
+ },
+ "ig_18136870057745887": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.976,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     159.8,
+     290.9,
+     539.7,
+     1004.0
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.884,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     230.1,
+     603.7,
+     455.1,
+     1023.0
+    ]
+   }
+  ]
+ },
+ "ig_18040684472895370": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.243,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     99.6,
+     294.5,
+     355.1,
+     631.4
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.812,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     145.4,
+     548.1,
+     306.4,
+     1007.6
+    ]
+   }
+  ]
+ },
+ "ig_18499717363109613": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Short",
+    "p_tipo": 0.394,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     39.8,
+     117.6,
+     425.6,
+     1024.0
+    ]
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.9,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     371.3,
+     277.0,
+     697.7,
+     691.7
+    ]
+   }
+  ]
+ },
+ "ig_17918785560470858": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.492,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     325.7,
+     357.8,
+     517.8,
+     627.0
+    ]
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.853,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     321.3,
+     584.2,
+     528.6,
+     731.3
+    ]
+   }
+  ]
+ },
+ "ig_18385850977233483": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.292,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     173.8,
+     371.7,
+     561.5,
+     799.3
+    ]
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.976,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     131.0,
+     589.8,
+     560.7,
+     926.5
+    ]
+   }
+  ]
+ },
+ "ig_18122578361517098": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.366,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     398.0,
+     227.1,
+     788.3,
+     660.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.863,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     432.5,
+     523.6,
+     621.2,
+     1022.7
+    ]
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.908,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     307.5,
+     726.5,
+     465.6,
+     889.3
+    ]
+   }
+  ]
+ },
+ "ig_17906827221673076": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.359,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     285.1,
+     484.7,
+     379.8,
+     573.6
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.597,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     306.0,
+     554.3,
+     351.4,
+     672.8
+    ]
+   }
+  ]
+ },
+ "ig_18206790178377905": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.58,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     185.1,
+     401.0,
+     470.7,
+     679.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.369,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     287.8,
+     554.4,
+     437.1,
+     906.7
+    ]
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.627,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     293.4,
+     910.8,
+     401.1,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_17959667400327744": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.252,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     304.8,
+     388.0,
+     632.9,
+     814.2
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.651,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     348.3,
+     620.1,
+     534.2,
+     1023.3
+    ]
+   }
+  ]
  }
 }
