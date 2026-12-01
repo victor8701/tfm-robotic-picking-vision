@@ -1,5 +1,7 @@
 # Manual de RobotStudio para `MOD_CajaPinza.mod` (versión 3, para no expertos)
 
+**Solo los comandos, para copiar y pegar:** [`comandos.md`](comandos.md).
+
 ## Qué hace la celda en simulación
 
 Cada caja sigue este recorrido:
@@ -90,7 +92,7 @@ Orden de arranque:
    .\PuenteEgm.exe "C:\Users\Viktor\Desktop\TFM_RAPID\config.celda.json"
    ```
    Sin `--prueba`. La consola debe decir `semantica=absoluta`, `socket de RAPID TCP 127.0.0.1:5010 ...` y `Puente en marcha. Ctrl+C para parar.` (cuando RAPID se conecte, añadirá `RAPID conectado al socket desde 127.0.0.1:...`); no cierres esa ventana. Ese `.exe` es del clon `TFM_Windows` (compilado el 15-nov): el código de la carpeta de WSL no se compila solo. Si cambias el C#, cópialo a `TFM_Windows` y compila en `...\puente_egm\PuenteEgm` con `dotnet build -c Release`. Con `config.celda.json` no hay problema: ya pone `"semantica": "absoluta"`, y el clon aún tiene `desplazamiento` como valor por defecto.
-2. **PC**, en **otra ventana de PowerShell de Windows**. El WSL está en modo NAT y no alcanza el puente, que escucha en el `127.0.0.1` de Windows:
+2. **PC**, en **otra ventana de PowerShell de Windows**. El PC busca el puente en `puente.host` de su configuración (`172.27.48.1`, la IP de Windows hacia WSL2), que tiene que ser **la misma** que `ip_control` del puente (sale en su consola: `control TCP ...:7001`). Con esa IP el mismo puente sirve para este ciclo y para ROS 2:
    ```
    cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
    & "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_windows.json
@@ -122,7 +124,7 @@ Busca con Ctrl+F `ip_control`, cambia solo la IP y guarda:
 ```
 "ip_control": "172.27.48.1",
 ```
-No pongas `0.0.0.0`: abriría el control del robot (que no pide contraseña) a la Wi-Fi. Con esa IP, `python -m celda.ciclo` desde Windows ya no conecta con el puente; para volver a esa prueba, pon `"127.0.0.1"`. Para comprobar el cambio: **Windows (PowerShell)**
+No pongas `0.0.0.0`: abriría el control del robot (que no pide contraseña) a la Wi-Fi. El ciclo de Python de Windows también usa esa IP (`puente.host` de `config_celda_windows.json`). Para comprobar el cambio: **Windows (PowerShell)**
 ```
 Select-String -Path C:\Users\Viktor\Desktop\TFM_RAPID\config.celda.json -Pattern '"ip_control"'
 ```
@@ -181,7 +183,7 @@ Saca una línea JSON por hecho: `inicio`, `caja`, `pinza`, `fin` o `error`. Con 
 
 *Si falla:*
 - RAPID se para con `El PC no ha dirigido la caja N: paro. Revisa el PC.` y la app deja **Valores por defecto**, **Cargar de fichero** y los ajustes en gris: el aviso es la consecuencia; la causa está en la terminal del `ros2 launch` (línea `el ciclo de la celda se ha parado: ...`), y `nodo_celda` ya ha terminado (hay que relanzar la celda, g). La app bloquea los ajustes mientras RAPID está en error y **ABORTAR** no vale con el programa parado: en RobotStudio, **Reset** y **Play**; RAPID vuelve a esperar INICIAR y entonces los ajustes se pueden cambiar (pestaña Parámetros, **Valores por defecto**).
-- El ciclo de **Python en Windows** (`python -m celda.ciclo celda\config_celda_windows.json`) se queda en `Esperando al socket de RAPID del puente...` con `timed out` (en Windows, un puerto sin nadie escuchando tarda ~2 s en rechazar y sale como `timed out`): ese ciclo busca el puente en `127.0.0.1`, y con `ip_control` puesto a la IP de WSL2 el puente ya no escucha ahí. Con esa IP, lanza la celda por ROS 2 (g); para el ciclo de Python de Windows, vuelve a poner `"127.0.0.1"` en `ip_control` (c) y reinicia el puente.
+- El ciclo de **Python en Windows** se queda en `Esperando al socket de RAPID del puente...` con `timed out` (en Windows, un puerto sin nadie escuchando tarda ~2 s en rechazar y sale como `timed out`): el puente no está en marcha, o `puente.host` del JSON del ciclo no es la `ip_control` del puente (su consola dice `control TCP ...:7001`). Pon la misma en los dos; cambia al reiniciar el PC (el puente falla entonces con el error 10049): los comandos para actualizarla están en `comandos.md`, apartado 0.
 - `ros2 topic ...` da un traceback largo con `xmlrpc`: el demonio de ROS está colgado. **Linux (WSL2):**
 ```
 source /opt/ros/humble/setup.bash
@@ -375,26 +377,57 @@ d) **El móvil como cámara** (en vez de la webcam). Vale para ver, calibrar y c
 
 Pulsa **Deploy Web Service**. Arriba sale la dirección del servicio, por ejemplo `https://celda-camara.onrender.com` (si el nombre estaba cogido, lleva unas letras de más). La tuya, para el móvil y para el PC, es esa dirección más `/c/` más tu clave: `https://celda-camara.onrender.com/c/TU-CLAVE`.
 
-*Cada vez:*
-1. **Móvil:** abre la dirección en Chrome o Safari, permite la cámara y ponlo **en horizontal**, fijo. Abajo pone «Enviando; el PC todavía no mira». Deja la página delante y la pantalla encendida (mejor enchufado y con Wi-Fi: gasta datos).
-2. **PC:** los mismos comandos que con la webcam, cambiando `--indice N` por `--url` y **tu** dirección, **entre comillas simples** (si la clave lleva `$` o `&`, sin ellas PowerShell la cambia). En el móvil pasa a poner «El PC está mirando». **Windows (PowerShell)**, en la carpeta `robotica`:
+*Probarlo, paso a paso.* El servicio está en `https://celda-camara.onrender.com`. En todo lo que sigue, cambia `TU-CLAVE` por la `CLAVE` del servicio (Render → **Environment**); no la escribas en el repositorio.
+
+**Paso 0. El servidor está en marcha.** En el navegador del PC abre `https://celda-camara.onrender.com`. Debe poner «Cámara de la celda en marcha. Abre /c/<tu clave>.». Si estaba dormido tarda como un minuto.
+
+**Paso 1. El móvil.** En Chrome (Android) o Safari (iPhone) abre `https://celda-camara.onrender.com/c/TU-CLAVE`, permite la cámara y pon el móvil **en horizontal**. Debes ver la imagen y debajo «Enviando; el PC todavía no mira · 1280×720 · N fotos», con N subiendo. Deja esa página delante y la pantalla encendida (mejor enchufado y con Wi-Fi: gasta datos).
+- «clave o dirección incorrecta»: lo que va detrás de `/c/` no es la `CLAVE` de Render.
+- «Sin permiso de cámara»: permítela (junto a la dirección) y pulsa **Encender la cámara**.
+- «Gira el móvil»: está en vertical; quita el bloqueo de rotación.
+
+**Paso 2. Verlo en el PC.** **Windows (PowerShell)**. Las dos primeras líneas valen mientras no cierres esa ventana (las **comillas simples** evitan que PowerShell cambie una clave con `$` o `&`):
 ```
-& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url 'https://celda-camara.onrender.com/c/TU-CLAVE' --alto 120
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 ```
 ```
-& "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --url 'https://celda-camara.onrender.com/c/TU-CLAVE' --salida celda\camara_webcam.json
+$camara = 'https://celda-camara.onrender.com/c/TU-CLAVE'
 ```
 ```
-& "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_webcam.json --url 'https://celda-camara.onrender.com/c/TU-CLAVE'
+& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url $camara --alto 120
 ```
-3. Al acabar, cierra la ventana del PC y la página del móvil.
+Se abre una ventana con lo que ve el móvil («camara del movil (URL)  |  VISTA PREVIA»), una foto por segundo, y en el móvil pasa a poner «El PC está mirando». Pon una caja de cartón marrón sobre una superficie lisa, vista desde arriba: contorno, punto verde en el centro e hilo. Si la caja es **negra**, añade `--color negro` y ponla **cerrada** sobre una superficie clara. Se sale con `q`.
+
+**Paso 3. Calibrar.** Fija el móvil mirando hacia abajo y **no lo muevas más**. Una de las tres (todas sustituyen la calibración de la webcam, `celda\camara_webcam.json`):
+- **Con tu caja (lo más rápido, sin imprimir nada).** Móvil mirando **recto hacia abajo** y la caja **cerrada**, en el centro de la imagen, sobre una superficie plana de otro color. `--caja-real` = largo x ancho de la tapa en mm; `--alto` = alto de la caja; `--altura` = del móvil a esa superficie (vale aproximada); `--color negro` si es negra (si es marrón, quítalo). El programa ajusta la escala hasta que la caja mide lo que mide, guarda y abre la ventana («calibrada con tu caja»; se sale con `q`).
+```
+& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url $camara --altura 800 --alto 120 --caja-real 310x210 --color negro --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
+```
+  Si dice que **no cuadra**, el móvil está inclinado o no ve entera solo tu caja. Una inclinación pequeña no la nota: **comprueba** girando la caja y moviéndola (con el comando de «verla con lo guardado», abajo); debe seguir marcando casi lo mismo.
+- Rápida y aproximada, con el móvil mirando **recto hacia abajo**: `--altura` es la distancia del móvil a la mesa y `--alto` el alto de la caja, en mm. Este comando solo **guarda** esa cámara supuesta: su ventana sigue poniendo «SIN CALIBRAR» (se sale con `q`).
+```
+& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url $camara --altura 700 --fov 70 --alto 120 --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
+```
+  Para verla con lo guardado (ya sin «SIN CALIBRAR», aunque sigue siendo aproximada): `... -m vision.ver_camara --url $camara --calibracion celda\camara_webcam.json --z 220 --alto 120`, con tu alto (y `--color negro` si es negra).
+- Con medidas reales: el asistente (los pasos de 11.3 c).
+```
+& "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --url $camara --salida celda\camara_webcam.json
+```
+
+**Paso 4. Que RobotStudio coja la caja.** La preparación y los pasos de **11.4** (puente, Reset y Play, recogida en modo **Cámara**, modo **Real**), lanzando la celda con:
+```
+& "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_movil.json --url $camara
+```
+Antes, en `celda\config_celda_real_movil.json`, dentro de `camara`: `alto_mm` = el alto de tu caja (viene 120) y `color` = `negro` o `marron`. El terminal dice `Cámara del móvil: ...`; en la app, **INICIAR TANDA**, pon la caja y pulsa **CAJA EN POSICIÓN**.
+
+Al acabar, cierra la ventana del PC y la página del móvil.
 
 *Ojo con lo gratis de Render:*
 - **5 GB de bajada al mes**, compartidos con tus otros servicios gratis (el panel de ingesta). Con el PC mirando se baja como mucho una foto por segundo, del orden de 0,3 a 0,7 GB por hora. Si se agota y no hay tarjeta puesta, Render **para todos los servicios gratis** hasta el mes siguiente. Para sesiones largas, usa d.2 o d.3.
 - Sin visitas durante 15 minutos se duerme: la primera vez tarda **alrededor de un minuto** en abrirse (ábrela primero en el móvil).
 - Las fotos pasan por el servidor de Render. Solo guarda la última, en memoria.
 
-*Si falla:* `no reconoce ... CLAVE` → la dirección del PC no es la misma que la del móvil, o la clave no es la de Render. `el móvil no está enviando fotos` → la página no está delante, la cámara está apagada, el móvil en vertical o la pantalla bloqueada. `la imagen mide AxB y la calibracion ... CxD` → ese `camara.json` es de otra cámara o resolución: calibra con el móvil (segundo comando). *Probada en el PC con un navegador y una cámara simulada; sin probar en Render ni con un móvil.*
+*Si falla:* `no reconoce ... CLAVE` → la dirección del PC no es la misma que la del móvil, o la clave no es la de Render. `el móvil no está enviando fotos` → la página no está delante, la cámara está apagada, el móvil en vertical o la pantalla bloqueada. `la imagen mide AxB y la calibracion ... CxD` → ese `camara.json` es de otra cámara o resolución: calibra con el móvil (paso 3). `--url necesita su valor` o `expected one argument` → es otra ventana de PowerShell: repite la línea `$camara = ...`. *Comprobado: el servicio contesta en Render (28-nov-2026) y la página funciona en el PC con un navegador y una cámara simulada; sin probar con un móvil real ni con RobotStudio.*
 
 **d.2) Con una aplicación que crea una webcam virtual en el PC** (Android e iPhone: DroidCam, Iriun Webcam, Camo, EpocCam...): instalas la aplicación en el móvil y su programa en Windows, los conectas (misma Wi-Fi o USB) y en el PC aparece **una cámara más**. Se ve en `... --listar --ver` con su número y se usa como cualquier cámara, con `--indice N` (11.3 a). Apaga en la aplicación el zoom digital, la estabilización y el HDR si deja.
 
@@ -443,7 +476,7 @@ cd ~/repos/tfm-robotica-bimanual/robotica && python3 -m vision.generar_ejemplos 
 | Calibración aproximada | Windows | `& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --indice 1 --altura 700 --fov 62 --alto 120 --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0` |
 | Celda con la webcam | Windows | `& "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_webcam.json --indice 1` |
 | Ver la cámara del móvil (11.3 d) | Windows | `& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url 'https://celda-camara.onrender.com/c/TU-CLAVE' --alto 120` |
-| Celda con el móvil | Windows | `& "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_webcam.json --url 'https://celda-camara.onrender.com/c/TU-CLAVE'` |
+| Celda con el móvil | Windows | `& "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_movil.json --url 'https://celda-camara.onrender.com/c/TU-CLAVE'` |
 | Celda con fotos de ejemplo (ROS 2) | Linux (WSL2) | el `ros2 launch` de 11.1 con `config_celda_real_casa.json` |
 | Fotos de ejemplo | Linux (WSL2) | `python3 -m vision.generar_ejemplos ejemplos_vision` |
 | Medir fotos (sin celda) | Linux (WSL2) | `python3 -m vision.probar_en_casa ejemplos_vision/celda --calibracion ejemplos_vision/celda/camara.json --z 220` |

@@ -421,3 +421,75 @@ def test_ver_camara_con_url_pide_la_camara_del_movil(monkeypatch, capsys):
     monkeypatch.setattr(V, "abrir_camara_usb", abre)
     assert V.main(["--sin-ventana", "--segundos", "0.2", "--url", "http://192.168.1.50:8080/video"]) == 0
     assert pedidas == ["http://192.168.1.50:8080/video"] and camara.cerrada is True
+
+
+def test_una_caja_negra_se_ve_con_color_negro():
+    from vision.deteccion import detectar_cajas
+    modelo = camara_cenital(tam=(1280, 720), altura_mm=700.0)
+    img = np.full((720, 1280, 3), 150, np.uint8)                                   # superficie clara
+    cv2.fillConvexPoly(img, cv2.boxPoints(((640.0, 360.0), (330.0, 210.0), 20.0)).astype(np.int32), (12, 10, 9))
+    assert detectar_cajas(img, modelo, 0.0, 100.0) == []                            # buscando cartón marrón no sale
+    cajas = detectar_cajas(img, modelo, 0.0, 100.0, {"color": "negro"})
+    assert len(cajas) == 1 and not cajas[0].recortada
+    with pytest.raises(ValueError, match="color de caja desconocido"):
+        detectar_cajas(img, modelo, 0.0, 100.0, {"color": "morado"})
+
+
+def test_un_alto_que_llega_a_la_camara_se_dice_en_vez_de_no_detectar_nada(capsys):
+    from vision.proveedores import Fotograma
+    from vision.ver_camara import main
+
+    class Fija:
+        def siguiente(self):
+            return Fotograma(np.zeros((720, 1280, 3), np.uint8), None, "x")
+
+    assert main(["--alto", "700", "--altura", "600", "--sin-ventana", "--segundos", "0"], proveedor=Fija()) == 2
+    assert "--alto es el alto de la CAJA" in capsys.readouterr().out
+
+
+class _Quieta:
+    def __init__(self, bgr):
+        self.bgr = bgr
+
+    def siguiente(self):
+        from vision.proveedores import Fotograma
+        return Fotograma(self.bgr, None, "x")
+
+
+@pytest.mark.parametrize("altura_real, fov_real", [(800.0, 100.0), (1100.0, 65.0), (600.0, 80.0)])
+def test_calibrar_con_la_caja_acierta_aunque_la_distancia_y_el_campo_supuestos_sean_otros(tmp_path, capsys, altura_real, fov_real):
+    from vision.deteccion import detectar_cajas
+    from vision.ver_camara import main
+    verdad = camara_cenital(tam=(1280, 720), altura_mm=altura_real, fov_horizontal_deg=fov_real)
+    foto = escena(verdad, [CajaSintetica(310.0, 210.0, 120.0, 15.0, (0.0, 0.0))])
+    ruta = tmp_path / "camara.json"
+    argumentos = ["--altura", "840", "--fov", "70", "--alto", "120", "--caja-real", "210x310", "--guardar-calibracion", str(ruta), "--z", "220",
+                  "--centro", "700,0", "--sin-ventana", "--segundos", "0"]
+    assert main(argumentos, proveedor=_Quieta(foto)) == 0
+    assert "Calibrada con tu caja" in capsys.readouterr().out
+    caja = detectar_cajas(foto, ModeloCamara.cargar(ruta), 220.0, 120.0)[0]
+    assert caja.largo == pytest.approx(310.0, abs=5) and caja.ancho == pytest.approx(210.0, abs=5)
+    assert caja.centro == pytest.approx((700.0, 0.0), abs=4)
+
+
+@pytest.mark.parametrize("giro", [45.0, 90.0])        # no toda inclinación se nota en una sola caja (con giro 0 se compensa)
+def test_calibrar_con_la_caja_se_niega_si_la_camara_esta_muy_inclinada(tmp_path, capsys, giro):
+    from vision.ver_camara import main
+    inclinada = camara_cenital(tam=(1280, 720), altura_mm=800.0, inclinacion_deg=45.0)
+    foto = escena(inclinada, [CajaSintetica(310.0, 210.0, 120.0, giro, (0.0, 800.0))])
+    ruta = tmp_path / "camara.json"
+    argumentos = ["--altura", "800", "--alto", "120", "--caja-real", "310x210", "--guardar-calibracion", str(ruta), "--sin-ventana", "--segundos", "0"]
+    assert main(argumentos, proveedor=_Quieta(foto)) == 2
+    salida = capsys.readouterr().out
+    assert "recto hacia abajo" in salida and "No he guardado nada" in salida and not ruta.exists()
+
+
+def test_calibrar_con_la_caja_sin_verla_o_sin_guardar(tmp_path, capsys):
+    from vision.ver_camara import main
+    vacia = np.full((720, 1280, 3), 150, np.uint8)
+    ruta = tmp_path / "camara.json"
+    base = ["--altura", "800", "--alto", "120", "--caja-real", "310x210", "--sin-ventana", "--segundos", "0"]
+    assert main(base + ["--guardar-calibracion", str(ruta)], proveedor=_Quieta(vacia)) == 2
+    assert "verla entera" in capsys.readouterr().out and not ruta.exists()
+    assert main(base, proveedor=_Quieta(vacia)) == 2
+    assert "--guardar-calibracion" in capsys.readouterr().out

@@ -6,13 +6,13 @@
   ],
   "K": [
     [
-      1065.1388687043316,
+      581.3438784321163,
       0.0,
       640.0
     ],
     [
       0.0,
-      1065.1388687043316,
+      581.3438784321163,
       360.0
     ],
     [
@@ -32,7 +32,7 @@
     "t": [
       700.0,
       0.0,
-      820.0
+      1270.0
     ],
     "q": [
       0.0,
@@ -43,9 +43,9 @@
   },
   "info": {
     "origen": "cenital aproximada (vision.ver_camara)",
-    "altura_sobre_la_cinta_mm": 600.0,
+    "altura_sobre_la_cinta_mm": 1050.0,
     "z_cinta_mm": 220.0,
-    "fov_horizontal_deg": 62.0,
+    "fov_horizontal_deg": 95.49913582634741,
     "centro_de_la_imagen_en_la_base_mm": [
       700.0,
       0.0

@@ -141,7 +141,7 @@ class FuenteCamara:
         if not c.get("calibracion"):
             raise ValueError("camara.calibracion: falta la ruta del camara.json de calibracion.camara")
         params = dict(c.get("params") or {})
-        for clave in ("modo", "hsv_bajo", "hsv_alto", "umbral_fondo"):
+        for clave in ("modo", "color", "hsv_bajo", "hsv_alto", "umbral_fondo"):
             if clave in c:
                 params[clave] = c[clave]
         fondo = None

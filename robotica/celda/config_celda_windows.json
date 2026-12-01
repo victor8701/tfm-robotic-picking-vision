@@ -6,7 +6,7 @@
     "csv_caja": "C:/Users/Viktor/Documents/RobotStudio/Projects/TFM_3/Virtual Controllers/ControllerTFG_EGM/HOME/caja.csv"
   },
   "puente": {
-    "host": "127.0.0.1",
+    "host": "172.25.240.1",
     "puerto_control": 7001
   },
   "socket_rapid": {

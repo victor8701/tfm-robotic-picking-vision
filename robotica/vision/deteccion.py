@@ -39,8 +39,18 @@ PARAMS_POR_DEFECTO = {
 }
 
 
+COLORES = {                              # params["color"]: rangos HSV ya preparados (hsv_bajo/hsv_alto, si se dan, mandan)
+    "marron": {"hsv_bajo": (10, 65, 60), "hsv_alto": (30, 255, 255)},
+    "negro": {"hsv_bajo": (0, 0, 0), "hsv_alto": (180, 255, 45)},    # necesita una superficie claramente más clara que la caja
+}
+
+
 def _params(params) -> dict:
-    return {**PARAMS_POR_DEFECTO, **(params or {})}
+    propios = dict(params or {})
+    color = propios.get("color")
+    if color is not None and color not in COLORES:
+        raise ValueError(f"color de caja desconocido: {color!r} ({' o '.join(COLORES)})")
+    return {**PARAMS_POR_DEFECTO, **COLORES.get(color, {}), **propios}
 
 
 @dataclass(frozen=True)
