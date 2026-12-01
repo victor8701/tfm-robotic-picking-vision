@@ -23,18 +23,19 @@
     <script src="app.js"></script>
 </head>
 
-<body>
+<body data-perfil="operario" data-modo="sim">
     <div class="app">
         <header class="barra">
-            <div class="barra-titulo">Celda de cajas · GoFa</div>
+            <div class="barra-titulo">Celda de cajas · GoFa <span id="marca-real" class="marca-real" hidden>MODO REAL</span></div>
             <div id="chips" class="chips"></div>
             <div id="btn-abortar" class="boton-abortar" title="Para RAPID y vuelve al principio (no es un paro de emergencia)"></div>
         </header>
 
         <nav class="pestanas">
             <button id="tab-tanda" class="pestana activa" type="button">Tanda</button>
-            <button id="tab-mesa" class="pestana" type="button">Mesa de depósito</button>
-            <button id="tab-parametros" class="pestana" type="button">Parámetros</button>
+            <button id="tab-mesa" class="pestana solo-tecnico" type="button">Mesa de depósito</button>
+            <button id="tab-parametros" class="pestana solo-tecnico" type="button">Parámetros</button>
+            <button id="btn-perfil" class="pestana-perfil" type="button">Modo técnico…</button>
         </nav>
 
         <main id="vista-tanda" class="cuadricula">
@@ -64,21 +65,19 @@
                 </div>
 
                 <ol id="pasos" class="pasos"></ol>
-                <div class="acciones">
-                    <div class="accion">
-                        <div id="btn-iniciar" class="boton-grande"></div>
-                        <div id="motivo-iniciar" class="motivo"></div>
-                    </div>
-                    <div class="accion">
-                        <div id="btn-caja" class="boton-grande"></div>
-                        <div id="motivo-caja" class="motivo"></div>
-                    </div>
-                </div>
+
+                <!-- Resumen de la tanda: aparece al acabar (terminada, abortada o con error) -->
+                <section id="resumen-tanda" class="resumen-tanda" hidden>
+                    <h3 id="resumen-titulo" class="resumen-titulo"></h3>
+                    <dl id="resumen-datos" class="resumen-datos"></dl>
+                    <p id="resumen-historial" class="motivo"></p>
+                </section>
             </section>
 
             <!-- Columna 2: ajustes de la tanda -->
             <section class="tarjeta">
                 <h2>Ajustes de la tanda</h2>
+                <div id="banda-modo" class="banda-modo" hidden>MODO REAL · el robot mueve cajas de verdad</div>
 
                 <div class="fila">
                     <span class="etiqueta">Cajas</span>
@@ -115,19 +114,21 @@
                 </div>
                 <div id="nota-giro" class="motivo"></div>
 
-                <div class="fila fila-switch">
-                    <div id="sw-confirmar"></div>
+                <div class="solo-tecnico">
+                    <div class="fila fila-switch">
+                        <div id="sw-confirmar"></div>
+                    </div>
+                    <div id="nota-confirmar" class="motivo"></div>
+                    <div class="fila fila-switch">
+                        <div id="sw-mensajes"></div>
+                    </div>
+                    <div class="motivo">Apagado, los avisos de RAPID no abren la ventana de mensajes del FlexPendant: se ven solo aquí.</div>
                 </div>
-                <div id="nota-confirmar" class="motivo"></div>
-                <div class="fila fila-switch">
-                    <div id="sw-mensajes"></div>
-                </div>
-                <div class="motivo">Apagado, los avisos de RAPID no abren la ventana de mensajes del FlexPendant: se ven solo aquí.</div>
                 <div id="nota-ajustes" class="motivo"></div>
             </section>
 
-            <!-- Columna 3: orientacion de la caja, lista de giros y senales -->
-            <section class="tarjeta">
+            <!-- Columna 3 (solo tecnico): orientacion de la caja, lista de giros y senales -->
+            <section class="tarjeta solo-tecnico">
                 <h2>Orientación de la caja</h2>
                 <div class="orientacion">
                     <svg id="svg-caja" viewBox="0 0 240 240" role="img" aria-label="Caja vista desde arriba">
@@ -165,6 +166,18 @@
                 <ul id="senales" class="senales"></ul>
             </section>
         </main>
+
+        <!-- Acciones de la tanda: fijas al pie de la pantalla, a la vista aunque la pantalla sea pequena -->
+        <div id="barra-acciones" class="barra-acciones">
+            <div class="accion">
+                <div id="btn-iniciar" class="boton-grande"></div>
+                <div id="motivo-iniciar" class="motivo"></div>
+            </div>
+            <div class="accion">
+                <div id="btn-caja" class="boton-grande"></div>
+                <div id="motivo-caja" class="motivo"></div>
+            </div>
+        </div>
 
         <!-- Pestana Mesa: donde se dejan las cajas, con que medidas se calcula y hasta donde llega el robot -->
         <main id="vista-mesa" class="cuadricula cuadricula-mesa" hidden>
@@ -232,6 +245,30 @@
             <nav id="param-nav" class="param-nav"></nav>
             <div id="param-contenido" class="param-contenido"></div>
         </main>
+
+        <!-- Codigo para pasar al modo tecnico: teclado numerico propio, sin depender del teclado del FlexPendant -->
+        <div id="pin" class="pin" hidden>
+            <div class="pin-caja" role="dialog" aria-labelledby="pin-titulo">
+                <h2 id="pin-titulo">Modo técnico</h2>
+                <p class="ayuda">Para la puesta en marcha y el mantenimiento. Introduce el código de 4 cifras.</p>
+                <div id="pin-puntos" class="pin-puntos"><span></span><span></span><span></span><span></span></div>
+                <div id="pin-aviso" class="pin-aviso"></div>
+                <div class="pin-teclas">
+                    <button type="button" class="tecla" data-d="1">1</button>
+                    <button type="button" class="tecla" data-d="2">2</button>
+                    <button type="button" class="tecla" data-d="3">3</button>
+                    <button type="button" class="tecla" data-d="4">4</button>
+                    <button type="button" class="tecla" data-d="5">5</button>
+                    <button type="button" class="tecla" data-d="6">6</button>
+                    <button type="button" class="tecla" data-d="7">7</button>
+                    <button type="button" class="tecla" data-d="8">8</button>
+                    <button type="button" class="tecla" data-d="9">9</button>
+                    <button id="pin-cancelar" class="tecla tecla-accion" type="button">Cancelar</button>
+                    <button type="button" class="tecla" data-d="0">0</button>
+                    <button id="pin-borrar" class="tecla tecla-accion" type="button">Borrar</button>
+                </div>
+            </div>
+        </div>
 
         <footer id="avisos" class="avisos"></footer>
         <div id="demo" class="demo" hidden></div>

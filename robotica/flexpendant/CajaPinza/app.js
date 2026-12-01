@@ -28,6 +28,13 @@
     let cola = Promise.resolve();
     let pintarPedido = false;
     let refrescando = false;
+    let perfil = 'operario';             // 'operario' (solo la Tanda) o 'tecnico' (todo); se pasa con el codigo, y al recargar vuelve a operario
+    let pinTecleado = '';                // digitos del codigo que se estan tecleando
+    let resumen = null;                  // resumen de la tanda en curso o de la ultima (L.nuevoResumen)
+    let inicioPendiente = null;          // ms en que se pulso INICIAR TANDA: hora de inicio de la tanda
+    let ultimoTituloPinza = null;        // para contar las incidencias de la pinza una sola vez
+    const DIR_TANDAS = '$HOME/tandas';
+    const FICHERO_HISTORIAL = DIR_TANDAS + '/historial.csv';
 
     // ---------------------------------------------------------------- utilidades
     function $(id) { return document.getElementById(id); }
@@ -242,8 +249,11 @@
         // una orden deja de bloquear su boton en cuanto RAPID cambia de fase
         ['iniciar', 'caja'].forEach(function (k) { if (bloqueo[k] !== null && bloqueo[k] !== estado.fase) { bloqueo[k] = null; } });
         const v = L.calcularVista(estado);
+        seguirTanda(v);
         pintarCabecera(v);
+        pintarPerfil();
         pintarMomento(v);
+        pintarResumen();
         pintarAjustes(v);
         pintarCaja(v);
         pintarMesa(v);
@@ -263,6 +273,126 @@
                 cont.appendChild(s);
             });
         });
+    }
+
+    // ---------------------------------------------------------------- modo tecnico, resumen e historial
+    function pintarPerfil() {
+        document.body.setAttribute('data-perfil', perfil);
+        document.body.setAttribute('data-modo', estado.modoSimulacion ? 'sim' : 'real');
+        $('banda-modo').hidden = estado.modoSimulacion;
+        $('marca-real').hidden = estado.modoSimulacion;
+        poner('btn-perfil', perfil === 'tecnico' ? 'Salir del modo técnico' : 'Modo técnico…');
+    }
+
+    // Sigue la tanda para el resumen: cuando empieza, cuando acaba y las incidencias de la pinza.
+    function seguirTanda(v) {
+        const fase = estado.fase;
+        const activa = fase >= L.FASES.A_SEGURA && fase <= L.FASES.VUELTA;
+        if (activa && (resumen === null || resumen.resultado !== null)) {
+            // tanda nueva; si la app se abrio con una tanda ya en marcha, no se sabe a que hora empezo
+            resumen = L.nuevoResumen(inicioPendiente, v.caja.total);
+            inicioPendiente = null;
+        }
+        if (resumen !== null && resumen.resultado === null) {
+            if (v.pinza.titulo !== ultimoTituloPinza) {
+                if (v.pinza.titulo === 'SIN CONFIRMACIÓN') { resumen = L.marcarIncidencia(resumen, 'sinConfirmacion'); }
+                if (v.pinza.titulo === 'SIN LECTURA') { resumen = L.marcarIncidencia(resumen, 'sinLectura'); }
+            }
+            if (fase === L.FASES.FIN) { cerrarTanda('terminada', ''); }
+            else if (fase === L.FASES.ERROR) { cerrarTanda('error', estado.mensaje); }
+            else if (fase === L.FASES.PARADO || fase === L.FASES.ESPERA_INICIAR) { cerrarTanda('abortada', 'RAPID volvió al principio'); }
+        }
+        ultimoTituloPinza = v.pinza.titulo;
+    }
+
+    // Cierra el resumen y lo anota en el historial del controlador.
+    function cerrarTanda(resultado, motivo) {
+        resumen = L.cerrarResumen(resumen, resultado, Date.now(), motivo);
+        const cerrado = resumen;
+        guardarHistorial(L.filaHistorial(cerrado, estado)).then(function (texto) {
+            if (resumen === cerrado) { resumen = Object.assign({}, cerrado, {guardado: texto}); pedirPintar(); }
+        });
+    }
+
+    // Anota la tanda en $HOME/tandas/historial.csv del controlador, una linea por tanda. Devuelve el texto para la pantalla.
+    async function guardarHistorial(fila) {
+        try {
+            try { await rws.FileSystem.getDirectory(DIR_TANDAS); } catch (err) { await rws.FileSystem.createDirectory(DIR_TANDAS); }
+            const fichero = rws.FileSystem.createFileObject(FICHERO_HISTORIAL);
+            let anterior = '';
+            if (await fichero.fileExists()) { anterior = (await (await rws.FileSystem.getFile(FICHERO_HISTORIAL)).getContents()) || ''; }
+            const base = anterior.trim() === '' ? L.CABECERA_HISTORIAL + '\n' : anterior.replace(/\s*$/, '\n');
+            fichero.setContents(base + fila + '\n');
+            await fichero.save(true);
+            return 'Anotada en ' + FICHERO_HISTORIAL + '.';
+        } catch (err) {
+            return 'No he podido anotarla en ' + FICHERO_HISTORIAL + ': ' + textoError(err);
+        }
+    }
+
+    // El resumen sustituye a los pasos cuando la tanda ha acabado (si se prepara la siguiente, se quita).
+    function pintarResumen() {
+        const v = L.vistaResumen(resumen, estado);
+        const mostrar = v.visible && estado.fase !== L.FASES.ESPERA_INICIAR;
+        const tarjeta = $('resumen-tanda');
+        tarjeta.hidden = !mostrar;
+        $('pasos').hidden = mostrar;
+        if (!mostrar) { return; }
+        tarjeta.className = 'resumen-tanda tono-' + v.tono;
+        poner('resumen-titulo', v.titulo);
+        reconstruir('resumen-datos', JSON.stringify(v.filas), function (dl) {
+            v.filas.forEach(function (f) {
+                const nombre = document.createElement('dt');
+                nombre.textContent = f.nombre;
+                const valor = document.createElement('dd');
+                valor.textContent = f.valor;
+                dl.appendChild(nombre);
+                dl.appendChild(valor);
+            });
+        });
+        poner('resumen-historial', resumen.guardado || 'Anotando la tanda en el historial…');
+    }
+
+    // ---------------------------------------------------------------- modo tecnico (codigo de cuatro cifras)
+    function alPulsarPerfil() {
+        if (perfil === 'tecnico') { perfil = 'operario'; mostrarPestana('tanda'); pintar(); return; }
+        cerrarPin();
+        $('pin').hidden = false;
+    }
+
+    function cerrarPin() {
+        pinTecleado = '';
+        $('pin').hidden = true;
+        $('pin-aviso').textContent = '';
+        pintarPin();
+    }
+
+    function pintarPin() {
+        const puntos = $('pin-puntos').querySelectorAll('span');
+        for (let i = 0; i < puntos.length; i++) { puntos[i].classList.toggle('lleno', i < pinTecleado.length); }
+    }
+
+    function pinTecla(digito) {
+        if (pinTecleado.length >= 4) { return; }
+        pinTecleado += digito;
+        $('pin-aviso').textContent = '';
+        pintarPin();
+        if (pinTecleado.length < 4) { return; }
+        if (L.codigoCorrecto(pinTecleado)) {
+            perfil = 'tecnico';
+            cerrarPin();
+            pintar();
+        } else {
+            pinTecleado = '';
+            $('pin-aviso').textContent = 'Código incorrecto.';
+            pintarPin();
+        }
+    }
+
+    function pinBorrar() {
+        pinTecleado = pinTecleado.slice(0, -1);
+        $('pin-aviso').textContent = '';
+        pintarPin();
     }
 
     function pintarMomento(v) {
@@ -475,6 +605,16 @@
         });
     }
 
+    // El boton ⓘ de cada seccion: para que sirve y que ajustes tiene. Los protegidos piden confirmacion al cambiarlos.
+    function explicarSeccion(sec) {
+        const P = FPComponents.Popup_A;
+        const ajustes = sec.items.filter(function (it) { return it.tipo !== 'lectura'; }).map(function (it) { return it.nombre; });
+        const lineas = [sec.ayuda, 'Ajustes: ' + ajustes.join(', ') + '.'];
+        const protegidos = sec.items.filter(function (it) { return it.protegido; }).map(function (it) { return it.nombre; });
+        if (protegidos.length > 0) { lineas.push('Piden confirmación al cambiarlos: ' + protegidos.join(', ') + '.'); }
+        P.message(sec.titulo, lineas, null, P.STYLE ? P.STYLE.INFORMATION : null);
+    }
+
     // Construye las secciones, los campos y los botones de modo a partir de L.PARAMETROS (los campos numericos los crea
     // crearCampo despues, sobre los div in-<clave>).
     function crearParametros() {
@@ -495,6 +635,13 @@
             tarjeta.hidden = indice !== 0;
             const titulo = document.createElement('h2');
             titulo.textContent = sec.titulo;
+            const info = document.createElement('button');
+            info.type = 'button';
+            info.className = 'boton-info';
+            info.textContent = 'ⓘ';
+            info.title = 'Para qué sirve esta sección';
+            info.addEventListener('click', function () { explicarSeccion(sec); });
+            titulo.appendChild(info);
             tarjeta.appendChild(titulo);
             const ayuda = document.createElement('p');
             ayuda.className = 'ayuda';
@@ -750,8 +897,9 @@
     }
 
     function pintarAvisos(v) {
-        reconstruir('avisos', v.avisos.map(function (a) { return a.nivel + a.texto; }).join('|'), function (cont) {
-            v.avisos.forEach(function (a) {
+        const visibles = v.avisos.filter(function (a) { return a.solo !== 'tecnico' || perfil === 'tecnico'; });
+        reconstruir('avisos', visibles.map(function (a) { return a.nivel + a.texto; }).join('|'), function (cont) {
+            visibles.forEach(function (a) {
                 const d = document.createElement('div');
                 d.className = 'aviso aviso-' + a.nivel;
                 d.textContent = a.texto;
@@ -769,7 +917,7 @@
         lineas.push('¿Empezar la tanda?');
         const P = FPComponents.Popup_A;
         P.confirm('Iniciar tanda', lineas, function (accion) {
-            if (accion === P.OK) { orden('hmiIniciar', 'iniciar'); }
+            if (accion === P.OK) { inicioPendiente = Date.now(); orden('hmiIniciar', 'iniciar'); }
         });
     }
 
@@ -800,6 +948,7 @@
                 estado.fase = L.FASES.PARADO;
                 estado.ejecucion = 'stopped';
                 estado.mensaje = 'Tanda abortada desde la app';
+                if (resumen !== null && resumen.resultado === null) { cerrarTanda('abortada', 'parada desde la app'); }
                 return escribir('hmiIniciar', false)
                     .then(function () { return escribir('hmiCajaEnPosicion', false); })
                     .then(function () { return escribir('hmiFase', L.FASES.PARADO); })
@@ -843,6 +992,8 @@
     }
 
     function mostrarPestana(nombre) {
+        if (perfil !== 'tecnico') { nombre = 'tanda'; }   // el operario solo ve la Tanda
+        $('barra-acciones').hidden = nombre !== 'tanda';
         $('vista-tanda').hidden = nombre !== 'tanda';
         $('vista-mesa').hidden = nombre !== 'mesa';
         $('vista-parametros').hidden = nombre !== 'parametros';
@@ -963,6 +1114,12 @@
         $('tab-tanda').addEventListener('click', function () { mostrarPestana('tanda'); });
         $('tab-mesa').addEventListener('click', function () { mostrarPestana('mesa'); });
         $('tab-parametros').addEventListener('click', function () { mostrarPestana('parametros'); refrescarFicheros(); });
+        $('btn-perfil').addEventListener('click', alPulsarPerfil);
+        document.querySelectorAll('#pin .tecla[data-d]').forEach(function (boton) {
+            boton.addEventListener('click', function () { pinTecla(boton.getAttribute('data-d')); });
+        });
+        $('pin-borrar').addEventListener('click', pinBorrar);
+        $('pin-cancelar').addEventListener('click', cerrarPin);
 
         if (window.RWS_SIMULADO) { window.CajaPinzaPrueba = {ui: ui, estado: estado}; }   // solo en las pruebas
 

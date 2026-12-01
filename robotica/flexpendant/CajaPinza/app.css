@@ -1,5 +1,7 @@
 /* App CajaPinza. Tema claro como el de la practica de HMI; pensada para la pantalla del FlexPendant
-   (1280 x 800) y tambien para una ventana de escritorio. Botones de al menos 48 px (se pulsan con el dedo). */
+   (1280 x 800) y tambien para una ventana de escritorio. Botones de al menos 48 px (se pulsan con el dedo).
+   Colores con significado: verde = bien, ambar = esperando, rojo = parada o error, azul = algo en marcha,
+   gris = en reposo. Ambar tambien marca el modo Real (cabecera y ajustes). */
 
 :root {
     --fondo: #f1f3f5;
@@ -15,13 +17,16 @@
     --aviso-fondo: #fff3df;
     --error: #c0392b;
     --error-fondo: #fdecea;
-    --espera: #1b6ec2;
-    --espera-fondo: #e7f1fb;
-    --activo: #5a3fa0;
-    --activo-fondo: #efeafa;
+    --espera: #b26a00;
+    --espera-fondo: #fff3df;
+    --activo: #1b6ec2;
+    --activo-fondo: #e7f1fb;
+    --neutro: #4f6275;
+    --neutro-fondo: #f1f4f7;
     --parado: #6b7785;
     --parado-fondo: #eceff2;
-    --real: #c0392b;
+    --real: #f0a202;
+    --real-texto: #1f2933;
 }
 
 * { box-sizing: border-box; }
@@ -53,6 +58,17 @@ html, body {
     flex-wrap: wrap;
 }
 .barra-titulo { font-size: 20px; font-weight: 600; }
+.marca-real {
+    margin-left: 12px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: var(--real-texto);
+    color: var(--real);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+}
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {
     border-radius: 14px;
@@ -64,7 +80,11 @@ html, body {
 .chip b { font-weight: 600; margin-right: 6px; opacity: 0.8; }
 .chip.tono-ok { background: #1e8e4e; border-color: #1e8e4e; }
 .chip.tono-aviso { background: #b26a00; border-color: #b26a00; }
-.chip.tono-real { background: #c0392b; border-color: #c0392b; }
+.chip.tono-real { background: var(--real); border-color: var(--real); color: var(--real-texto); font-weight: 600; }
+
+/* Modo Real: la cabecera entera en ambar y los chips claros con texto oscuro */
+body[data-modo="real"] .barra { background: var(--real); color: var(--real-texto); }
+body[data-modo="real"] .chip { background: rgba(255, 255, 255, 0.5); border-color: rgba(31, 41, 51, 0.35); color: var(--real-texto); }
 
 /* ---- Cuadricula ---- */
 .cuadricula {
@@ -78,6 +98,13 @@ html, body {
 @media (max-width: 1000px) {
     .cuadricula { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Operario: sin la columna de orientacion (es de tecnico), la Tanda en dos columnas */
+body[data-perfil="operario"] #vista-tanda { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (max-width: 1000px) {
+    body[data-perfil="operario"] #vista-tanda { grid-template-columns: minmax(0, 1fr); }
+}
+body[data-perfil="operario"] .solo-tecnico { display: none !important; }
 
 .tarjeta {
     background: var(--tarjeta);
@@ -118,6 +145,7 @@ html, body {
 .pinza-led { display: inline-flex; align-items: center; gap: 8px; }
 .pinza-detalle { margin-top: 6px; color: var(--suave); font-size: 14px; }
 .pinza-resumen { margin-top: 2px; color: var(--suave); font-size: 13px; }
+.pinza.tono-neutro { border-left-color: var(--neutro); background: var(--neutro-fondo); }
 .pinza.tono-espera { border-left-color: var(--espera); background: var(--espera-fondo); }
 .pinza.tono-activo { border-left-color: var(--activo); background: var(--activo-fondo); }
 .pinza.tono-ok { border-left-color: var(--ok); background: var(--ok-fondo); }
@@ -128,33 +156,55 @@ html, body {
 .progreso-barra { height: 100%; width: 0; background: var(--acento); transition: width 0.4s; }
 .caja-texto { font-weight: 600; margin-bottom: 8px; }
 
-.pasos { list-style: none; margin: 0 0 12px; padding: 0; column-count: 2; column-gap: 12px; }
+/* Pasos de la caja: numerados; el paso en curso en azul y los hechos con una marca verde */
+.pasos { list-style: none; margin: 12px 0 12px; padding: 0; counter-reset: paso; column-count: 2; column-gap: 12px; }
 .pasos li {
+    counter-increment: paso;
     break-inside: avoid;
-    margin-bottom: 4px;
-    font-size: 14px;
-    padding: 4px 8px 4px 28px;
+    margin-bottom: 6px;
+    font-size: 15px;
+    padding: 6px 8px 6px 40px;
     border-radius: 6px;
     position: relative;
     color: var(--suave);
 }
 .pasos li::before {
-    content: "";
+    content: counter(paso);
     position: absolute;
     left: 8px;
     top: 50%;
-    width: 12px;
-    height: 12px;
-    margin-top: -6px;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
     border-radius: 50%;
     border: 2px solid #b8c1cb;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    color: var(--suave);
 }
 .pasos li.hecho { color: var(--texto); }
-.pasos li.hecho::before { background: var(--ok); border-color: var(--ok); }
+.pasos li.hecho::before { content: "✓"; background: var(--ok); border-color: var(--ok); color: #fff; }
 .pasos li.actual { background: var(--activo-fondo); color: var(--activo); font-weight: 600; }
-.pasos li.actual::before { border-color: var(--activo); background: var(--activo); }
+.pasos li.actual::before { background: var(--activo); border-color: var(--activo); color: #fff; }
 
-.acciones { display: grid; grid-template-columns: 1fr; gap: 10px; }
+/* Acciones de la tanda: fijas al pie de la pantalla, siempre a la vista */
+.barra-acciones {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--tarjeta);
+    border-top: 1px solid var(--linea);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+}
+.barra-acciones .accion { min-width: 0; }
+.barra-acciones .motivo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.accion { min-width: 0; }
 /* Button_A de ABB es un div de 40 px de alto: aqui se hace mas grande para pulsarlo con el dedo. */
 .boton-grande { min-height: 64px; }
 .boton-grande > div {
@@ -164,9 +214,31 @@ html, body {
     border-radius: 32px;
     cursor: pointer;
 }
+.barra-acciones .boton-grande { min-height: 56px; }
+.barra-acciones .boton-grande > div { height: 56px; font-size: 18px; }
 .motivo { font-size: 13px; color: var(--suave); margin-top: 4px; min-height: 1.2em; }
 
+/* Resumen de la tanda (aparece al acabar) */
+.resumen-tanda { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--linea); }
+.resumen-tanda .resumen-titulo { margin: 0 0 8px; font-size: 18px; }
+.resumen-tanda.tono-ok .resumen-titulo { color: var(--ok); }
+.resumen-tanda.tono-aviso .resumen-titulo { color: var(--aviso); }
+.resumen-tanda.tono-error .resumen-titulo { color: var(--error); }
+.resumen-datos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 14px; margin: 0; font-size: 15px; }
+.resumen-datos dt { color: var(--suave); }
+.resumen-datos dd { margin: 0; font-weight: 600; }
+
 /* ---- Ajustes ---- */
+.banda-modo {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--real);
+    color: var(--real-texto);
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
 .fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
 .fila-switch { justify-content: flex-start; margin-top: 16px; }
 .etiqueta { font-weight: 600; color: #3c4b5a; }
@@ -186,13 +258,13 @@ html, body {
     cursor: pointer;
 }
 .chip-boton:active, .segmento:active, .giro-opcion:active { background: #e8eef4; }
-.chip-boton:disabled, .segmento:disabled, .giro-opcion:disabled { opacity: 0.45; cursor: default; }
+.chip-boton:disabled, .segmento:disabled, .giro-opcion:disabled { opacity: 0.55; cursor: default; }
 .segmentos { display: flex; }
 .segmento { border-radius: 0; margin-left: -1px; min-width: 112px; }
 .segmento:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
 .segmento:last-child { border-radius: 0 8px 8px 0; }
 .segmento.activo { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 600; }
-.segmento.activo.real { background: var(--real); border-color: var(--real); }
+.segmento.activo.real { background: var(--real); border-color: var(--real); color: var(--real-texto); }
 
 .rejilla-giros { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 6px 0 4px; }
 .giro-opcion { padding: 0; font-size: 15px; }
@@ -247,12 +319,16 @@ html, body {
 .demo button { min-height: 36px; padding: 0 12px; border: 1px solid var(--linea); background: #fff; border-radius: 6px; cursor: pointer; }
 
 /* ---- Pestanas ---- */
-.pestanas { display: flex; gap: 4px; padding: 8px 12px 0; }
+.pestanas { display: flex; gap: 4px; padding: 8px 12px 0; align-items: flex-end; }
 .pestana {
     min-height: 44px; padding: 0 22px; border: 1px solid var(--linea); border-bottom: none; background: #e6ebf0;
     border-radius: 8px 8px 0 0; font-size: 16px; color: var(--suave); cursor: pointer;
 }
 .pestana.activa { background: var(--tarjeta); color: var(--texto); font-weight: 600; }
+.pestana-perfil {
+    margin-left: auto; min-height: 44px; padding: 0 18px; border: 1px solid var(--acento); border-radius: 8px;
+    background: #fff; color: var(--acento); font-size: 15px; font-weight: 600; cursor: pointer;
+}
 
 /* ---- Mesa de deposito ---- */
 .cuadricula-mesa { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
@@ -301,12 +377,18 @@ html, body {
 .param-contenido { min-width: 0; }
 .param-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px 18px; margin-top: 10px; }
 .param-item { display: flex; flex-direction: column; gap: 4px; }
-.param-item.inactivo { opacity: 0.55; }
+.param-item.inactivo { opacity: 0.8; }
+.param-item.inactivo .param-ayuda { color: #55616d; }
 .param-nombre { font-size: 15px; font-weight: 600; }
 .param-nombre .candado { font-weight: 400; font-size: 12px; color: var(--aviso); margin-left: 6px; }
 .param-ayuda { font-size: 13px; color: var(--suave); }
 .param-nota { font-size: 13px; color: var(--aviso); min-height: 1em; }
 .param-lectura { font-size: 20px; font-weight: 600; }
+/* el ⓘ de cada seccion: un circulo que se pulsa con el dedo */
+.boton-info {
+    width: 40px; height: 40px; margin-left: 10px; border: 1px solid var(--acento); border-radius: 50%;
+    background: #fff; color: var(--acento); font-size: 19px; font-weight: 700; cursor: pointer; vertical-align: middle;
+}
 
 .param-herramientas { grid-column: 1 / -1; }
 .param-fichero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
@@ -317,3 +399,16 @@ html, body {
 .param-estado { margin-top: 8px; font-size: 14px; min-height: 1.2em; }
 .param-estado.ok { color: var(--ok); }
 .param-estado.error { color: var(--error); }
+
+/* ---- Codigo del modo tecnico (teclado numerico propio) ---- */
+.pin { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 28, 38, 0.55); }
+.pin-caja { width: min(360px, 100%); padding: 18px 20px; border-radius: 12px; background: var(--tarjeta); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
+.pin-caja h2 { margin: 0 0 6px; font-size: 20px; }
+.pin-puntos { display: flex; justify-content: center; gap: 14px; margin: 14px 0 6px; }
+.pin-puntos span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--acento); }
+.pin-puntos span.lleno { background: var(--acento); }
+.pin-aviso { min-height: 1.3em; text-align: center; font-size: 14px; color: var(--error); font-weight: 600; }
+.pin-teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.tecla { min-height: 64px; border: 1px solid var(--linea); border-radius: 10px; background: #fff; color: var(--texto); font-size: 26px; cursor: pointer; }
+.tecla:active { background: #e8eef4; }
+.tecla-accion { font-size: 16px; color: var(--suave); }

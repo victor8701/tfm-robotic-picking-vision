@@ -127,6 +127,10 @@
         puente: {x: [-600, 800], y: [-600, 800], z: [0, 800]}
     });
 
+    // Codigo de cuatro cifras para pasar a la vista de tecnico. No es seguridad: evita toques por error en la pantalla
+    // del operario. La proteccion del robot esta en RAPID y en el FlexPendant. Cambiarlo antes de usar la celda.
+    const CODIGO_TECNICO = '4826';
+
     // ---- Ventana Parametros: ajustes de puesta en marcha (PERS de MOD_CajaPinza.mod; el PC los pide a RAPID con los
     // mensajes recogida, agarre y celda). nombre, unidad y margenes que acepta la app. tipo: 'num' (por defecto), 'modo'
     // (opciones), 'lectura' (solo se muestra). solo: 'real' = no cuenta en simulacion. depende: {clave, valor, texto} = solo
@@ -516,7 +520,7 @@
             estado = 'cerrada'; titulo = 'CERRADA'; tono = 'ok';
             detalle = 'Orden de cerrar enviada y confirmada por PinzaCerrada.';
         } else if (!orden && !conf) {
-            estado = 'abierta'; titulo = 'ABIERTA'; tono = 'activo';
+            estado = 'abierta'; titulo = 'ABIERTA'; tono = 'neutro';
             detalle = 'Sin orden de cerrar.';
         } else {
             const colgada = ahora - p.cambio > Math.max(e.tMaxPinza, 0.5) * 1000;   // RAPID espera tMaxPinza s
@@ -1026,7 +1030,8 @@
             avisos.push({nivel: 'error', texto: 'No se puede leer RAPID. Mira que el programa esté cargado y el módulo sea el actual.'});
         }
         if (e.faltan.length > 0) {
-            avisos.push({nivel: 'error', texto: 'No encuentro en RAPID: ' + e.faltan.join(', ') + '. Carga el MOD_CajaPinza actual en T_ROB1 y T_COM.'});
+            avisos.push({nivel: 'error', texto: 'El programa de RAPID no es el de esta app: avisa a técnico para cargar el MOD_CajaPinza actual en T_ROB1 y T_COM.'});
+            avisos.push({nivel: 'info', solo: 'tecnico', texto: 'Variables que no encuentro en RAPID: ' + e.faltan.join(', ') + '.'});
         }
         if (e.rws && !e.usarHmi) {
             avisos.push({nivel: 'aviso', texto: 'usarHmi = FALSE en RAPID: el programa no espera a la app; esta pantalla solo muestra el estado.'});
@@ -1104,6 +1109,94 @@
         };
     }
 
+    // ---- Modo tecnico ----
+    function codigoCorrecto(texto) { return String(texto) === CODIGO_TECNICO; }
+
+    // ---- Resumen de la tanda ----
+    // r = {inicio, fin, cajasIni, resultado, sinConfirmacion, sinLectura, motivo, guardado}; inicio y fin en ms, o null si no se sabe.
+    function nuevoResumen(inicio, cajas) {
+        return {inicio: inicio === undefined ? null : inicio, fin: null, cajasIni: cajas, resultado: null,
+            sinConfirmacion: 0, sinLectura: 0, motivo: '', guardado: null};
+    }
+
+    // Una incidencia en la tanda en curso: 'sinConfirmacion' (la pinza no confirma) o 'sinLectura'. Devuelve un resumen nuevo.
+    function marcarIncidencia(r, tipo) {
+        const copia = Object.assign({}, r);
+        if (tipo === 'sinConfirmacion') { copia.sinConfirmacion += 1; }
+        if (tipo === 'sinLectura') { copia.sinLectura += 1; }
+        return copia;
+    }
+
+    // Cierra la tanda con resultado 'terminada', 'abortada' o 'error'. motivo: por que, en texto corto.
+    function cerrarResumen(r, resultado, ahora, motivo) {
+        return Object.assign({}, r, {resultado: resultado, fin: ahora, motivo: motivo || ''});
+    }
+
+    // m:ss, o un guion si no se sabe.
+    function formatoDuracion(ms) {
+        if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) { return '—'; }
+        const s = Math.round(ms / 1000);
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    // 1 vez, 2 veces...
+    function vecesTexto(n) { return n + (n === 1 ? ' vez' : ' veces'); }
+
+    // Lo que se ve del resumen. Solo aparece cuando la tanda ya ha acabado (terminada, abortada o con error).
+    function vistaResumen(r, e) {
+        if (!r || r.resultado === null) { return {visible: false}; }
+        const pedidas = r.cajasIni;
+        const colocadas = Math.min(Math.max(e.cajaNum, 0), pedidas);
+        const sinColocar = pedidas - colocadas;
+        const duracion = r.inicio === null || r.fin === null ? null : r.fin - r.inicio;
+        const medio = duracion === null || colocadas === 0 ? null : duracion / colocadas;
+        const incidencias = [];
+        if (r.sinConfirmacion > 0) { incidencias.push('pinza sin confirmar ' + vecesTexto(r.sinConfirmacion)); }
+        if (r.sinLectura > 0) { incidencias.push('sin lectura de la pinza ' + vecesTexto(r.sinLectura)); }
+        const resultado = {terminada: 'Terminada', abortada: 'Abortada', error: 'Parada por error'}[r.resultado];
+        const tono = {terminada: 'ok', abortada: 'aviso', error: 'error'}[r.resultado];
+        return {
+            visible: true, titulo: 'Resumen de la tanda', tono: tono,
+            filas: [
+                {nombre: 'Resultado', valor: resultado},
+                {nombre: 'Cajas colocadas', valor: colocadas + ' de ' + pedidas},
+                {nombre: 'Sin colocar', valor: sinColocar === 0 ? 'ninguna' : sinColocar + (r.motivo ? ' · ' + r.motivo : '')},
+                {nombre: 'Duración', valor: formatoDuracion(duracion)},
+                {nombre: 'Tiempo medio por caja', valor: formatoDuracion(medio)},
+                {nombre: 'Pinza', valor: 'cerrada ' + vecesTexto(e.pinza.cerrar) + ' · abierta ' + vecesTexto(e.pinza.abrir)},
+                {nombre: 'Incidencias', valor: incidencias.length === 0 ? 'ninguna' : incidencias.join(' · ')}
+            ]
+        };
+    }
+
+    // ---- Historial de tandas: una linea por tanda, con ';' como los parametros; segundos enteros ----
+    const CABECERA_HISTORIAL = 'fecha;modo;pedidas;colocadas;resultado;duracion_s;tiempo_medio_s;pinza_cerrar;pinza_abrir;sin_confirmacion;sin_lectura;motivo';
+
+    function csvFila(valores) {
+        return valores.map(function (v) {
+            const t = v === null || v === undefined ? '' : String(v);
+            return /[;"\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+        }).join(';');
+    }
+
+    function fechaLocal(ms) {
+        const d = new Date(ms);
+        const p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' '
+            + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    }
+
+    // La linea del historial de una tanda ya cerrada (r) con el estado e de ese momento.
+    function filaHistorial(r, e) {
+        const colocadas = Math.min(Math.max(e.cajaNum, 0), r.cajasIni);
+        const duracion = r.inicio === null || r.fin === null ? null : r.fin - r.inicio;
+        const medio = duracion === null || colocadas === 0 ? null : duracion / colocadas;
+        const seg = function (ms) { return ms === null ? '' : Math.round(ms / 1000); };
+        return csvFila([fechaLocal(r.fin === null ? Date.now() : r.fin), e.modoSimulacion ? 'simulacion' : 'real',
+            r.cajasIni, colocadas, r.resultado, seg(duracion), seg(medio), e.pinza.cerrar, e.pinza.abrir,
+            r.sinConfirmacion, r.sinLectura, r.motivo]);
+    }
+
     return {
         TAREA: TAREA, MODULO: MODULO, MAX_CAJAS: MAX_CAJAS, N_GIROS: N_GIROS, GIRO_MIN: GIRO_MIN,
         GIRO_PASO: GIRO_PASO, SIN_GIRO: SIN_GIRO, SEMILLA_MOD: SEMILLA_MOD,
@@ -1121,6 +1214,10 @@
         PARAMETROS: PARAMETROS, CAMPOS_PARAMETROS: CAMPOS_PARAMETROS, textoConfirmacion: textoConfirmacion,
         limitesDeEstado: limitesDeEstado, alturaAgarre: alturaAgarre,
         AJUSTES: AJUSTES, valoresPorDefecto: valoresPorDefecto, cambiosHacia: cambiosHacia, aCsv: aCsv, desdeCsv: desdeCsv,
-        nombreFicheroValido: nombreFicheroValido, carpetasDe: carpetasDe, opcionesCarpeta: opcionesCarpeta
+        nombreFicheroValido: nombreFicheroValido, carpetasDe: carpetasDe, opcionesCarpeta: opcionesCarpeta,
+        CODIGO_TECNICO: CODIGO_TECNICO, codigoCorrecto: codigoCorrecto, CABECERA_HISTORIAL: CABECERA_HISTORIAL,
+        nuevoResumen: nuevoResumen, marcarIncidencia: marcarIncidencia, cerrarResumen: cerrarResumen,
+        formatoDuracion: formatoDuracion, vistaResumen: vistaResumen, csvFila: csvFila, fechaLocal: fechaLocal,
+        filaHistorial: filaHistorial
     };
 }));

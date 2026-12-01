@@ -83,10 +83,19 @@ async function abrir(opciones, simExistente) {
             assert.ok(b, 'no hay boton ' + texto + ' en el popup');
             b.parentElement.click();
         },
+        tecla: (digito) => w.document.querySelector('#pin .tecla[data-d="' + digito + '"]').click(),
+        // pasa al modo tecnico tecleando el codigo (la app lo pide con su teclado numerico)
+        entrarTecnico: async () => {
+            w.document.getElementById('btn-perfil').click();
+            for (const d of L.CODIGO_TECNICO) { app.tecla(d); }
+            await hasta(() => w.document.body.getAttribute('data-perfil') === 'tecnico', 'modo tecnico');
+        },
         cerrar: (conservarRapid) => { if (!conservarRapid) { sim.stop(); } w.close(); }
     };
     // espera a que la app haya terminado de abrir las variables de RAPID
     await hasta(() => w.document.body.getAttribute('data-rws') !== null, 'conexion de la app con RAPID');
+    // por defecto las pruebas trabajan en modo tecnico (ven todas las pestanas); operario: true = la vista del operario
+    if (!(opciones && opciones.operario)) { await app.entrarTecnico(); }
     return app;
 }
 
@@ -292,10 +301,81 @@ test('si RAPID rechaza la escritura (mastership) sale un error con el motivo', a
     } finally { app.cerrar(); }
 });
 
-test('un modulo antiguo, sin las PERS hmi*, se nota en pantalla', async () => {
-    const app = await abrir({sin: ['hmiFase', 'hmiMensaje']});
+test('un modulo antiguo, sin las PERS hmi*, se nota en pantalla: el operario ve que no es el programa de la app; el tecnico, las variables', async () => {
+    const app = await abrir({sin: ['hmiFase', 'hmiMensaje'], operario: true});
     try {
-        assert.match(app.texto('avisos'), /No encuentro en RAPID: hmiFase, hmiMensaje/);
+        assert.match(app.texto('avisos'), /no es el de esta app/);
+        assert.doesNotMatch(app.texto('avisos'), /hmiFase/);
+        await app.entrarTecnico();
+        assert.match(app.texto('avisos'), /Variables que no encuentro en RAPID: hmiFase, hmiMensaje/);
+    } finally { app.cerrar(); }
+});
+
+test('el operario solo ve la Tanda; el modo tecnico pide el codigo de cuatro cifras y se puede volver', async () => {
+    const app = await abrir({operario: true});
+    try {
+        assert.equal(app.w.document.body.getAttribute('data-perfil'), 'operario');
+        app.pulsar('tab-mesa');
+        app.pulsar('tab-parametros');
+        assert.equal(app.$('vista-mesa').hidden, true);
+        assert.equal(app.$('vista-parametros').hidden, true);
+        assert.equal(app.$('vista-tanda').hidden, false);
+        app.pulsar('btn-perfil');
+        assert.equal(app.$('pin').hidden, false);
+        app.tecla('1'); app.tecla('1'); app.tecla('1'); app.tecla('1');
+        assert.equal(app.texto('pin-aviso'), 'Código incorrecto.');
+        assert.equal(app.w.document.body.getAttribute('data-perfil'), 'operario');
+        await app.entrarTecnico();
+        assert.equal(app.$('pin').hidden, true);
+        app.pulsar('tab-mesa');
+        assert.equal(app.$('vista-mesa').hidden, false);
+        app.pulsar('btn-perfil');                                   // salir del modo tecnico
+        assert.equal(app.w.document.body.getAttribute('data-perfil'), 'operario');
+        assert.equal(app.$('vista-mesa').hidden, true);
+    } finally { app.cerrar(); }
+});
+
+test('el modo Real se ve: cabecera y ajustes en ambar con el texto MODO REAL; en simulacion no aparece', async () => {
+    const app = await abrir({operario: true});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        assert.equal(app.w.document.body.getAttribute('data-modo'), 'sim');
+        assert.equal(app.$('banda-modo').hidden, true);
+        assert.equal(app.$('marca-real').hidden, true);
+        app.pulsar('modo-real');
+        await hasta(() => app.sim.valor('modoSimulacion') === 'FALSE', 'modo real escrito en RAPID');
+        assert.equal(app.w.document.body.getAttribute('data-modo'), 'real');
+        assert.equal(app.$('banda-modo').hidden, false);
+        assert.match(app.texto('banda-modo'), /^MODO REAL/);
+        assert.equal(app.$('marca-real').hidden, false);
+    } finally { app.cerrar(); }
+});
+
+test('al terminar la tanda sale el resumen y la linea queda en $HOME/tandas/historial.csv', async () => {
+    const app = await abrir({operario: true});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        assert.equal(app.$('resumen-tanda').hidden, true);            // ninguna tanda acabada todavia
+        app.pulsarFp('btn-iniciar');
+        await hasta(() => app.popup().length > 0, 'popup de confirmacion');
+        app.pulsarPopup('OK');
+        await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'esperando el boton');
+        app.pulsarFp('btn-caja');
+        await hasta(() => app.texto('banner-titulo') === 'Tanda terminada', 'fin de la tanda', 8000);
+        await hasta(() => app.$('resumen-tanda').hidden === false, 'resumen visible');
+        assert.equal(app.texto('resumen-titulo'), 'Resumen de la tanda');
+        assert.equal(app.$('pasos').hidden, true);                    // el resumen sustituye a los pasos
+        assert.match(app.texto('resumen-datos'), /ResultadoTerminada/);
+        assert.match(app.texto('resumen-datos'), /Cajas colocadas1 de 1/);
+        assert.match(app.texto('resumen-datos'), /Pinza/);
+        await hasta(() => /Anotada en/.test(app.texto('resumen-historial')), 'historial anotado');
+        const lineas = app.sim.ficheros['$HOME/tandas/historial.csv'].trim().split('\n');
+        assert.equal(lineas[0], L.CABECERA_HISTORIAL);
+        assert.equal(lineas.length, 2);
+        assert.match(lineas[1], /;simulacion;1;1;terminada;/);
+        assert.deepEqual(app.errores, []);
     } finally { app.cerrar(); }
 });
 
@@ -433,6 +513,9 @@ test('ABORTAR: confirma, para RAPID, vuelve al principio y deja la app como al a
         assert.equal(app.fpHabilitado('btn-abortar'), false);            // programa parado
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        // tres cajas: la tanda sigue en marcha mientras se pulsa ABORTAR (con una sola acabaria antes de tiempo)
+        app.pulsar('c-mas'); app.pulsar('c-mas');
+        await hasta(() => app.sim.valor('nCajas') === '3', 'tres cajas');
         app.pulsarFp('btn-iniciar');
         await hasta(() => app.popup().length > 0, 'popup');
         app.pulsarPopup('OK');
@@ -446,7 +529,8 @@ test('ABORTAR: confirma, para RAPID, vuelve al principio y deja la app como al a
         assert.match(app.popup().join(' '), /paro de emergencia del FlexPendant/);
         app.pulsarPopup('Cancel');
         await dormir(80);
-        assert.equal(app.sim.ejecucion(), 'running');                    // cancelar no hace nada
+        // cancelar no hace nada: el aviso de «abortada» no aparece (con una caja la tanda puede acabar sola en esos 80 ms)
+        assert.doesNotMatch(app.texto('avisos'), /Tanda abortada desde la app/);
 
         app.pulsarFp('btn-abortar');
         await hasta(() => app.popup().length > 0, 'confirmacion otra vez');

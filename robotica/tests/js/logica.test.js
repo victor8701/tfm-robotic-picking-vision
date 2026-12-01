@@ -481,7 +481,7 @@ test('cada modo tiene sus ajustes por defecto: simulacion = azar y cajas distint
 // ---------------------------------------------------------------- tarjeta Pinza
 test('la pinza se ve abierta, cerrada, cerrando o abriendo segun la orden y su confirmacion', () => {
     const con = (orden, conf, cambios) => L.vistaPinza(estado(Object.assign({senales: {sensor: false, cinta: false, pinzaCerrar: orden, pinzaCerrada: conf}}, cambios)), 1000);
-    assert.deepEqual([con(false, false).titulo, con(false, false).tono], ['ABIERTA', 'activo']);
+    assert.deepEqual([con(false, false).titulo, con(false, false).tono], ['ABIERTA', 'neutro']);
     assert.deepEqual([con(true, true).titulo, con(true, true).tono], ['CERRADA', 'ok']);
     assert.deepEqual([con(true, false).titulo, con(true, false).tono], ['CERRANDO…', 'espera']);
     assert.deepEqual([con(false, true).titulo, con(false, true).tono], ['ABRIENDO…', 'espera']);
@@ -773,4 +773,67 @@ test('la carpeta de fotos es texto: no entra en los ajustes del CSV ni en los va
     // las PERS de la camara estan en la tabla de variables: la carpeta la escribe la app; la lista y lo que dice el PC, no
     assert.equal(L.VARIABLES.camaraCarpeta.escribe, true);
     for (const c of ['camaraLista1', 'camaraLista2', 'camaraLista3', 'camaraFotos', 'camaraEstado']) { assert.ok(!L.VARIABLES[c].escribe, c); }
+});
+
+test('el codigo del modo tecnico tiene cuatro cifras y solo ese valor abre la vista de tecnico', () => {
+    assert.match(L.CODIGO_TECNICO, /^\d{4}$/);
+    assert.equal(L.codigoCorrecto(L.CODIGO_TECNICO), true);
+    assert.equal(L.codigoCorrecto('0000'), false);
+    assert.equal(L.codigoCorrecto(''), false);
+});
+
+test('el resumen de la tanda solo aparece al acabarla y cuenta cajas, tiempos, pinza e incidencias', () => {
+    let r = L.nuevoResumen(1000, 5);
+    assert.equal(L.vistaResumen(r, estado({ cajaNum: 2 })).visible, false);
+    r = L.marcarIncidencia(L.marcarIncidencia(r, 'sinConfirmacion'), 'sinConfirmacion');
+    r = L.marcarIncidencia(r, 'sinLectura');
+    r = L.cerrarResumen(r, 'terminada', 1000 + 125000, '');
+    const pinza = {cerrar: 5, abrir: 5, ultima: 'abrir', caja: 5, tUltima: 0, cambio: 0};
+    const v = L.vistaResumen(r, estado({ cajaNum: 5, pinza: pinza }));
+    const fila = (nombre) => v.filas.find((f) => f.nombre === nombre).valor;
+    assert.equal(v.visible, true);
+    assert.equal(v.titulo, 'Resumen de la tanda');
+    assert.equal(v.tono, 'ok');
+    assert.equal(fila('Resultado'), 'Terminada');
+    assert.equal(fila('Cajas colocadas'), '5 de 5');
+    assert.equal(fila('Sin colocar'), 'ninguna');
+    assert.equal(fila('Duración'), '2:05');
+    assert.equal(fila('Tiempo medio por caja'), '0:25');
+    assert.equal(fila('Pinza'), 'cerrada 5 veces · abierta 5 veces');
+    assert.equal(fila('Incidencias'), 'pinza sin confirmar 2 veces · sin lectura de la pinza 1 vez');
+});
+
+test('una tanda abortada o parada por error dice por que quedo a medias; sin hora de inicio la duracion es un guion', () => {
+    const a = L.cerrarResumen(L.nuevoResumen(null, 4), 'abortada', 5000, 'parada desde la app');
+    const va = L.vistaResumen(a, estado({ cajaNum: 1 }));
+    const fila = (nombre) => va.filas.find((f) => f.nombre === nombre).valor;
+    assert.equal(va.titulo, 'Resumen de la tanda');
+    assert.equal(va.tono, 'aviso');
+    assert.equal(fila('Resultado'), 'Abortada');
+    assert.equal(fila('Cajas colocadas'), '1 de 4');
+    assert.equal(fila('Sin colocar'), '3 · parada desde la app');
+    assert.equal(fila('Duración'), '—');
+    const b = L.cerrarResumen(L.nuevoResumen(0, 2), 'error', 3000, 'Parada por fallo');
+    const vb = L.vistaResumen(b, estado({ cajaNum: 0 }));
+    assert.equal(vb.tono, 'error');
+    assert.equal(vb.filas.find((f) => f.nombre === 'Duración').valor, '0:03');
+    assert.equal(vb.filas.find((f) => f.nombre === 'Tiempo medio por caja').valor, '—');
+});
+
+test('el historial: una linea por tanda, con ; como separador, comillas si hace falta y segundos enteros', () => {
+    const inicio = Date.UTC(2026, 11, 1, 10, 0, 0);
+    const r = L.cerrarResumen(L.nuevoResumen(inicio, 3), 'terminada', inicio + 100000, '');
+    const pinza = {cerrar: 3, abrir: 3, ultima: null, caja: 0, tUltima: 0, cambio: 0};
+    const celdas = L.filaHistorial(r, estado({ cajaNum: 3, modoSimulacion: false, pinza: pinza })).split(';');
+    assert.equal(celdas.length, L.CABECERA_HISTORIAL.split(';').length);
+    assert.equal(celdas.slice(1).join(';'), 'real;3;3;terminada;100;33;3;3;0;0;');
+    assert.equal(L.csvFila(['a;b', 'c"d', 'x\ny']), '"a;b";"c""d";"x\ny"');
+});
+
+test('los avisos de PERS que faltan: al operario le basta con saber que no es el programa de la app; los nombres, solo al tecnico', () => {
+    const v = L.calcularVista(estado({ faltan: ['hmiFase', 'hmiMensaje'] }));
+    const alOperario = v.avisos.filter((a) => a.solo !== 'tecnico');
+    assert.ok(alOperario.some((a) => a.nivel === 'error' && /no es el de esta app/.test(a.texto)));
+    assert.equal(alOperario.some((a) => /hmiFase/.test(a.texto)), false);
+    assert.ok(v.avisos.some((a) => a.solo === 'tecnico' && /hmiFase, hmiMensaje/.test(a.texto)));
 });
