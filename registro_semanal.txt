@@ -1,8 +1,6 @@
 [1/144] bycalitos · x byCaLiTosYT → urbano ES
   15 posts propios, 3 con foto; la última foto es de hace 7 días
-Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
-  calculando embeddings de 1 imágenes (tendencia)...
-   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [2/144] Shoda Monkas · x shodamonkas → urbano ES
   19 posts propios, 5 con foto; la última foto es de hace 46 días
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
@@ -14,12 +12,11 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
    ✖ www.laprovincia.es: HTTPError
    ✖ www.telecinco.es: HTTPError
    ✖ www.eldia.es: HTTPError
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/PIL/Image.py:1136: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
-  warnings.warn(
    ✖ www.eldia.es: HTTPError
    ✖ www.laprovincia.es: HTTPError
-  calculando embeddings de 17 imágenes (tendencia)...
-   17 fotos bajadas → 8 nuevas con persona y ropa (8 sin persona, 1 repetidas)
+Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
+  calculando embeddings de 3 imágenes (tendencia)...
+   3 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 1 repetidas)
 [5/144] Morad · noticias "Morad" rapero → urbano ES
    ✖ www.elperiodico.com: HTTPError
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
@@ -42,23 +39,20 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
 [13/144] SoyUnaPringada · noticias "Soy una pringada" → geek ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [14/144] Travis Scott · x trvisXX → urbano US
-  20 posts propios, 4 con foto; la última foto es de hace 13 días
+  20 posts propios, 4 con foto; la última foto es de hace 14 días
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [15/144] Playboi Carti · x playboicarti → urbano US
   0 posts propios, 0 con foto
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [16/144] Kid Cudi · x kidcudi → urbano US
-  9 posts propios, 1 con foto; la última foto es de hace 2 días
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 2 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+  8 posts propios, 0 con foto
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [17/144] Travis Scott · noticias "Travis Scott" outfit → urbano US
    ✖ www.mensjournal.com: HTTPError
-  calculando embeddings de 1 imágenes (tendencia)...
-   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [18/144] Playboi Carti · noticias "Playboi Carti" outfit → urbano US
    ✖ sports.ndtv.com: HTTPError
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [19/144] Kid Cudi · noticias "Kid Cudi" outfit → urbano US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [20/144] A$AP Rocky · noticias "ASAP Rocky" outfit → urbano US
@@ -66,13 +60,11 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
 [21/144] r/streetwear · reddit streetwear → urbano US
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [22/144] Painthisice · x Painthisice → geek US
-  4 posts propios, 1 con foto; la última foto es de hace 51 días
-   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   ✖ ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos
 [23/144] TechwearClub · x TechwearClub → geek US
   20 posts propios, 19 con foto; la última foto es de hace 2011 días
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [24/144] r/techwearclothing · reddit techwearclothing → geek US
-  límite de Reddit (429): espero 30s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [25/144] Lil Peep · x Lilpeep → geek US
   19 posts propios, 2 con foto; la última foto es de hace 444 días
@@ -83,8 +75,8 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [28/144] Reina Letizia · noticias "reina Letizia" look → old_money ES
    ✖ www.soycarmin.com: HTTPError
-  calculando embeddings de 61 imágenes (tendencia)...
-   61 fotos bajadas → 33 nuevas con persona y ropa (13 sin persona, 15 repetidas)
+  calculando embeddings de 25 imágenes (tendencia)...
+   25 fotos bajadas → 8 nuevas con persona y ropa (0 sin persona, 17 repetidas)
 [29/144] prensa: "lujo silencioso" moda · noticias "lujo silencioso" moda → old_money ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [30/144] Jacob Elordi · noticias "Jacob Elordi" style → old_money US
@@ -92,18 +84,17 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [31/144] dieworkwear · x dieworkwear → old_money US
   18 posts propios, 7 con foto; la última foto es de hace 1 días
-  calculando embeddings de 48 imágenes (tendencia)...
-   48 fotos bajadas → 42 nuevas con persona y ropa (4 sin persona, 2 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [32/144] Gwyneth Paltrow · noticias "Gwyneth Paltrow" style → old_money US
-   ✖ www.travelandleisure.com: HTTPError
-   ✖ www.instyle.com: HTTPError
-  calculando embeddings de 13 imágenes (tendencia)...
-   13 fotos bajadas → 5 nuevas con persona y ropa (7 sin persona, 1 repetidas)
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/PIL/Image.py:1136: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+  calculando embeddings de 12 imágenes (tendencia)...
+   12 fotos bajadas → 9 nuevas con persona y ropa (2 sin persona, 1 repetidas)
 [33/144] prensa: "quiet luxury" fashion · noticias "quiet luxury" fashion → old_money US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [34/144] Tamara Falcó · noticias "Tamara Falcó" look → clasico ES
-  calculando embeddings de 22 imágenes (tendencia)...
-   22 fotos bajadas → 11 nuevas con persona y ropa (6 sin persona, 5 repetidas)
+  calculando embeddings de 4 imágenes (tendencia)...
+   4 fotos bajadas → 4 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [35/144] prensa: "Barbour" chaqueta moda · noticias "Barbour" chaqueta moda → clasico ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [36/144] envido6 · x envido6 → clasico ES
@@ -117,11 +108,10 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
   límite de Reddit (429): espero 30s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [40/144] RalphLauren · x RalphLauren → clasico US
-  20 posts propios, 12 con foto; la última foto es de hace 1 días
-  calculando embeddings de 15 imágenes (tendencia)...
-   15 fotos bajadas → 13 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+  20 posts propios, 12 con foto; la última foto es de hace 2 días
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [41/144] HackettLondon · x HackettLondon → clasico US
-  20 posts propios, 17 con foto; la última foto es de hace 4 días
+  20 posts propios, 17 con foto; la última foto es de hace 0 días
   calculando embeddings de 3 imágenes (tendencia)...
    3 fotos bajadas → 3 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [42/144] prensa: "Barbour" jacket style · noticias "Barbour" jacket style → clasico US
@@ -131,48 +121,44 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
 [44/144] Ralph Lauren · noticias "Ralph Lauren" style → clasico US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [45/144] Georgina Rodríguez · noticias "Georgina Rodríguez" look → lujo ES
-  calculando embeddings de 56 imágenes (tendencia)...
-   56 fotos bajadas → 32 nuevas con persona y ropa (10 sin persona, 14 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [46/144] r/LouisVuitton · reddit LouisVuitton → lujo US
+  límite de Reddit (429): espero 30s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [47/144] r/IndianFashionAddicts · reddit IndianFashionAddicts → lujo US
   límite de Reddit (429): espero 30s
+  límite de Reddit (429): espero 60s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [48/144] Cardi B · noticias "Cardi B" outfit → lujo US
-  calculando embeddings de 10 imágenes (tendencia)...
-   10 fotos bajadas → 9 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  calculando embeddings de 3 imágenes (tendencia)...
+   3 fotos bajadas → 0 nuevas con persona y ropa (3 sin persona, 0 repetidas)
 [49/144] DSQUARED2 · x DSQUARED2 → lujo US
   20 posts propios, 18 con foto; la última foto es de hace 3 días
-  calculando embeddings de 19 imágenes (tendencia)...
-   19 fotos bajadas → 8 nuevas con persona y ropa (11 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [50/144] r/Gucci · reddit Gucci → lujo US
-  límite de Reddit (429): espero 30s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [51/144] Balmain · x Balmain → lujo US
-  20 posts propios, 13 con foto; la última foto es de hace 5 días
-  calculando embeddings de 1 imágenes (tendencia)...
-   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+  21 posts propios, 13 con foto; la última foto es de hace 5 días
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [52/144] DolceGabbana · x DolceGabbana → lujo US
   18 posts propios, 16 con foto; la última foto es de hace 2 días
-  calculando embeddings de 20 imágenes (tendencia)...
-   20 fotos bajadas → 13 nuevas con persona y ropa (7 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [53/144] Dior · x Dior → lujo US
-  18 posts propios, 8 con foto; la última foto es de hace 0 días
-  calculando embeddings de 20 imágenes (tendencia)...
-   20 fotos bajadas → 19 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  19 posts propios, 10 con foto; la última foto es de hace 0 días
+  calculando embeddings de 9 imágenes (tendencia)...
+   9 fotos bajadas → 9 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [54/144] gucci · x gucci → lujo US
-  20 posts propios, 19 con foto; la última foto es de hace 1 días
-  calculando embeddings de 33 imágenes (tendencia)...
-   33 fotos bajadas → 30 nuevas con persona y ropa (2 sin persona, 1 repetidas)
+  20 posts propios, 19 con foto; la última foto es de hace 0 días
+  calculando embeddings de 2 imágenes (tendencia)...
+   2 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 1 repetidas)
 [55/144] Versace · x Versace → lujo US
-  20 posts propios, 15 con foto; la última foto es de hace 2 días
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 7 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  20 posts propios, 16 con foto; la última foto es de hace 0 días
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
 [56/144] Philipp Plein · noticias "Philipp Plein" style → lujo US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [57/144] prensa: estilo boho chic moda · noticias estilo boho chic moda → bohemio ES
-  calculando embeddings de 7 imágenes (tendencia)...
-   7 fotos bajadas → 7 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [58/144] prensa: moda hippie chic · noticias moda hippie chic → bohemio ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [59/144] r/cottagecore · reddit cottagecore → bohemio US
@@ -181,273 +167,224 @@ Cargando CLIP (ViT-B-32, pesos openai)... (primera vez tarda por la descarga)
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [61/144] r/bohemian · reddit bohemian → bohemio US
   límite de Reddit (429): espero 30s
+  límite de Reddit (429): espero 60s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [62/144] Sienna Miller · noticias "Sienna Miller" boho style → bohemio US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [63/144] r/LookeAR · reddit LookeAR → convencional ES
-  límite de Reddit (429): espero 30s
-  límite de Reddit (429): espero 60s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [64/144] prensa: looks básicos tendencia moda · noticias looks básicos tendencia moda → convencional ES
-  calculando embeddings de 50 imágenes (tendencia)...
-   50 fotos bajadas → 18 nuevas con persona y ropa (11 sin persona, 21 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [65/144] prensa: "normcore" moda · noticias "normcore" moda → convencional ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [66/144] r/OUTFITS · reddit OUTFITS → convencional US
-   ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
-[67/144] r/reddeadfashion · reddit reddeadfashion → convencional US
   límite de Reddit (429): espero 30s
   límite de Reddit (429): espero 60s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
+[67/144] r/reddeadfashion · reddit reddeadfashion → convencional US
+  límite de Reddit (429): espero 30s
+   ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [68/144] r/EverydayOutfitStyle · reddit EverydayOutfitStyle → convencional US
   límite de Reddit (429): espero 30s
+  límite de Reddit (429): espero 60s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [69/144] prensa: "normcore" outfit · noticias "normcore" outfit → convencional US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [70/144] r/femalefashionadvice · reddit femalefashionadvice → convencional US
-  límite de Reddit (429): espero 30s
-  límite de Reddit (429): espero 60s
    ✖ ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)
 [71/144] prensa: everyday outfit trends · noticias everyday outfit trends → convencional US
    ✖ www.caledonianrecord.com: HTTPError
-  calculando embeddings de 6 imágenes (tendencia)...
-   6 fotos bajadas → 5 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  calculando embeddings de 25 imágenes (tendencia)...
+   25 fotos bajadas → 22 nuevas con persona y ropa (2 sin persona, 1 repetidas)
 [72/144] prensa: "basics" fashion trend outfit · noticias "basics" fashion trend outfit → convencional US
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 4 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [73/144] prensa: streetwear España tendencia · noticias streetwear España tendencia → urbano ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [74/144] abercrombie · instagram abercrombie → convencional US
    Instagram · Meta (token de persona, página «Tendencias Moda»): publicaciones de 66 de las 71 cuentas
    Instagram · Windsor: publicaciones de 0 de las 5 cuentas que faltaban
    Instagram: hay publicaciones de 66 de las 71 cuentas de las fuentes
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 7 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  calculando embeddings de 3 imágenes (tendencia)...
+   3 fotos bajadas → 0 nuevas con persona y ropa (3 sin persona, 0 repetidas)
 [75/144] britishcountryheritage · instagram britishcountryheritage → old_money US
-  calculando embeddings de 7 imágenes (tendencia)...
-   7 fotos bajadas → 4 nuevas con persona y ropa (3 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [76/144] gucci · instagram gucci → lujo US
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 4 nuevas con persona y ropa (1 sin persona, 3 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
 [77/144] hottopic · instagram hottopic → geek US
   calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 5 nuevas con persona y ropa (3 sin persona, 0 repetidas)
+   8 fotos bajadas → 4 nuevas con persona y ropa (4 sin persona, 0 repetidas)
 [78/144] killstar · instagram killstar → geek US
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 7 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  calculando embeddings de 3 imágenes (tendencia)...
+   3 fotos bajadas → 3 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [79/144] loewe · instagram loewe → lujo ES
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 2 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [80/144] massimodutti · instagram massimodutti → clasico ES
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 4 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [81/144] ralphlauren · instagram ralphlauren → clasico US
   calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 3 nuevas con persona y ropa (4 sin persona, 1 repetidas)
+   8 fotos bajadas → 3 nuevas con persona y ropa (5 sin persona, 0 repetidas)
 [82/144] stussy · instagram stussy → urbano US
-  calculando embeddings de 1 imágenes (tendencia)...
-   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [83/144] thehippieshake · instagram thehippieshake → bohemio US
-  calculando embeddings de 6 imágenes (tendencia)...
-   6 fotos bajadas → 6 nuevas con persona y ropa (0 sin persona, 0 repetidas)
-[84/144] zara · instagram zara → convencional ES
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 7 nuevas con persona y ropa (1 sin persona, 0 repetidas)
-[85/144] adrianoromanini_ · instagram adrianoromanini_ → old_money US
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 7 nuevas con persona y ropa (1 sin persona, 0 repetidas)
-[86/144] allen_issy · instagram allen_issy → bohemio US
-  calculando embeddings de 5 imágenes (tendencia)...
-   5 fotos bajadas → 4 nuevas con persona y ropa (1 sin persona, 0 repetidas)
-[87/144] anaboyer · instagram anaboyer → clasico ES
   calculando embeddings de 1 imágenes (tendencia)...
    1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+[84/144] zara · instagram zara → convencional ES
+  calculando embeddings de 4 imágenes (tendencia)...
+   4 fotos bajadas → 4 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+[85/144] adrianoromanini_ · instagram adrianoromanini_ → old_money US
+  calculando embeddings de 4 imágenes (tendencia)...
+   4 fotos bajadas → 3 nuevas con persona y ropa (0 sin persona, 1 repetidas)
+[86/144] allen_issy · instagram allen_issy → bohemio US
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+[87/144] anaboyer · instagram anaboyer → clasico ES
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [88/144] asaprocky · instagram asaprocky → urbano US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [89/144] balenciaga · instagram balenciaga → lujo US
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+[90/144] blackcraftcult · instagram blackcraftcult → geek US
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+[91/144] boxlunchgifts · instagram boxlunchgifts → geek US
   calculando embeddings de 1 imágenes (tendencia)...
    1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
-[90/144] blackcraftcult · instagram blackcraftcult → geek US
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 2 nuevas con persona y ropa (6 sin persona, 0 repetidas)
-[91/144] boxlunchgifts · instagram boxlunchgifts → geek US
-  calculando embeddings de 6 imágenes (tendencia)...
-   6 fotos bajadas → 2 nuevas con persona y ropa (4 sin persona, 0 repetidas)
 [92/144] brooksbrothers · instagram brooksbrothers → clasico US
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 1 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
 [93/144] budrys.jr · instagram budrys.jr → old_money US
   calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 8 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   8 fotos bajadas → 5 nuevas con persona y ropa (3 sin persona, 0 repetidas)
 [94/144] bycalitos · instagram bycalitos → urbano ES
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [95/144] carlotagrandeb · instagram carlotagrandeb → convencional ES
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [96/144] conniemcleann · instagram conniemcleann → bohemio US
-  calculando embeddings de 3 imágenes (tendencia)...
-   3 fotos bajadas → 3 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [97/144] cortefiel_official · instagram cortefiel_official → clasico ES
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 3 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [98/144] cyber_techwear · instagram cyber_techwear → geek US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [99/144] desigual · instagram desigual → bohemio ES
-  calculando embeddings de 3 imágenes (tendencia)...
-   3 fotos bajadas → 3 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [100/144] devonbroughton · instagram devonbroughton → old_money US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [101/144] dollskill · instagram dollskill → geek US
-  calculando embeddings de 7 imágenes (tendencia)...
-   7 fotos bajadas → 6 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [102/144] emquedabe · instagram emquedabe → convencional ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [103/144] fabric_ofthe_universe · instagram fabric_ofthe_universe → geek US
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [104/144] florianmacek · instagram florianmacek → old_money US
   calculando embeddings de 1 imágenes (tendencia)...
    1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [105/144] georginagio · instagram georginagio → lujo ES
-  calculando embeddings de 7 imágenes (tendencia)...
-   7 fotos bajadas → 3 nuevas con persona y ropa (4 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [106/144] hackettlondon · instagram hackettlondon → clasico US
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 4 nuevas con persona y ropa (1 sin persona, 3 repetidas)
+  calculando embeddings de 2 imágenes (tendencia)...
+   2 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 1 repetidas)
 [107/144] irmastyle · instagram irmastyle → convencional ES
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+[108/144] joshuacoppen · instagram joshuacoppen → old_money US
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+[109/144] keanuwohl · instagram keanuwohl → old_money US
   calculando embeddings de 1 imágenes (tendencia)...
    1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
-[108/144] joshuacoppen · instagram joshuacoppen → old_money US
-  calculando embeddings de 5 imágenes (tendencia)...
-   5 fotos bajadas → 5 nuevas con persona y ropa (0 sin persona, 0 repetidas)
-[109/144] keanuwohl · instagram keanuwohl → old_money US
-  calculando embeddings de 7 imágenes (tendencia)...
-   7 fotos bajadas → 2 nuevas con persona y ropa (5 sin persona, 0 repetidas)
 [110/144] kidcudi · instagram kidcudi → urbano US
-  calculando embeddings de 6 imágenes (tendencia)...
-   6 fotos bajadas → 1 nuevas con persona y ropa (4 sin persona, 1 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
 [111/144] lasmolinas · instagram lasmolinas → convencional ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [112/144] lillieemariie · instagram lillieemariie → bohemio US
   calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 6 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+   8 fotos bajadas → 5 nuevas con persona y ropa (3 sin persona, 0 repetidas)
 [113/144] lilpeep · instagram lilpeep → geek US
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [114/144] mararuizj · instagram mararuizj → convencional ES
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [115/144] marinamcerezo · instagram marinamcerezo → convencional ES
-  calculando embeddings de 5 imágenes (tendencia)...
-   5 fotos bajadas → 5 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [116/144] melissamacchiavello · instagram melissamacchiavello → convencional ES
-  calculando embeddings de 5 imágenes (tendencia)...
-   5 fotos bajadas → 4 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [117/144] moritz_hau · instagram moritz_hau → old_money US
-  calculando embeddings de 5 imágenes (tendencia)...
-   5 fotos bajadas → 3 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [118/144] nayarjc · instagram nayarjc → convencional ES
-  calculando embeddings de 3 imágenes (tendencia)...
-   3 fotos bajadas → 3 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [119/144] nudeproject · instagram nudeproject → urbano ES
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 1 nuevas con persona y ropa (3 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [120/144] oliverbrynnum · instagram oliverbrynnum → old_money US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [121/144] oxfordandchino · instagram oxfordandchino → clasico US
-  calculando embeddings de 7 imágenes (tendencia)...
-   7 fotos bajadas → 7 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [122/144] pedrodelhierro_official · instagram pedrodelhierro_official → clasico ES
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 7 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [123/144] playboicarti · instagram playboicarti → urbano US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [124/144] pleatsandpatina · instagram pleatsandpatina → clasico US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [125/144] raquelcanas · instagram raquelcanas → convencional ES
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 5 nuevas con persona y ropa (3 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [126/144] rebecamomeg · instagram rebecamomeg → clasico ES
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 5 nuevas con persona y ropa (3 sin persona, 0 repetidas)
-[127/144] reformedprep · instagram reformedprep → clasico US
   calculando embeddings de 1 imágenes (tendencia)...
    1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+[127/144] reformedprep · instagram reformedprep → clasico US
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [128/144] rojuu · instagram rojuu → geek ES
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [129/144] scalperscompany · instagram scalperscompany → clasico ES
-  calculando embeddings de 6 imágenes (tendencia)...
-   6 fotos bajadas → 4 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
 [130/144] shodamonkas · instagram shodamonkas → urbano ES
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [131/144] sophieseddonvintage · instagram sophieseddonvintage → bohemio US
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [132/144] tamara_falco · instagram tamara_falco → clasico ES
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 0 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [133/144] theoccasionalprep · instagram theoccasionalprep → clasico US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [134/144] therake · instagram therake → clasico US
-  calculando embeddings de 2 imágenes (tendencia)...
-   2 fotos bajadas → 2 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
 [135/144] tim.conlin · instagram tim.conlin → clasico US
-  calculando embeddings de 6 imágenes (tendencia)...
-   6 fotos bajadas → 5 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [136/144] travisscott · instagram travisscott → urbano US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [137/144] vickymartinberrocal · instagram vickymartinberrocal → convencional ES
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 3 nuevas con persona y ropa (5 sin persona, 0 repetidas)
+  calculando embeddings de 4 imágenes (tendencia)...
+   4 fotos bajadas → 1 nuevas con persona y ropa (3 sin persona, 0 repetidas)
 [138/144] yugen.techwear · instagram yugen.techwear → geek US
    0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [139/144] coldculture · instagram coldculture → urbano ES
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 4 nuevas con persona y ropa (0 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [140/144] scuffers.co · instagram scuffers.co → urbano ES
-  calculando embeddings de 3 imágenes (tendencia)...
-   3 fotos bajadas → 1 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [141/144] twojeys · instagram twojeys → urbano ES
-  calculando embeddings de 4 imágenes (tendencia)...
-   4 fotos bajadas → 2 nuevas con persona y ropa (2 sin persona, 0 repetidas)
+   0 fotos bajadas → 0 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [142/144] lucasbojanich · instagram lucasbojanich → old_money ES
-  calculando embeddings de 8 imágenes (tendencia)...
-   8 fotos bajadas → 4 nuevas con persona y ropa (4 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 0 nuevas con persona y ropa (1 sin persona, 0 repetidas)
 [143/144] carlomaranon · instagram carlomaranon → convencional ES
-  calculando embeddings de 5 imágenes (tendencia)...
-   5 fotos bajadas → 2 nuevas con persona y ropa (3 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 [144/144] sofiahamela · instagram sofiahamela → clasico ES
-  calculando embeddings de 5 imágenes (tendencia)...
-   5 fotos bajadas → 4 nuevas con persona y ropa (1 sin persona, 0 repetidas)
+  calculando embeddings de 1 imágenes (tendencia)...
+   1 fotos bajadas → 1 nuevas con persona y ropa (0 sin persona, 0 repetidas)
 
-Fotos útiles acumuladas: 5825 (8211 vistas en total)
-474 fotos por analizar (tope de 120 min; las que no den tiempo siguen pendientes para la próxima vez)
-  lote 1/24: 20 fotos en 393 s
-  lote 2/24: 20 fotos en 374 s
-  lote 3/24: 20 fotos en 481 s
-  lote 4/24: 20 fotos en 552 s
-  lote 5/24: 20 fotos en 412 s
-  lote 6/24: 20 fotos en 391 s
-  lote 7/24: 20 fotos en 434 s
-  lote 8/24: 20 fotos en 458 s
-  lote 9/24: 20 fotos en 465 s
-  lote 10/24: 20 fotos en 546 s
-  lote 11/24: 20 fotos en 407 s
-  lote 12/24: 20 fotos en 496 s
-  lote 13/24: 20 fotos en 454 s
-  lote 14/24: 20 fotos en 445 s
-  lote 15/24: 20 fotos en 570 s
-  lote 16/24: 20 fotos en 557 s
-Tope de 120 min alcanzado: 154 fotos quedan pendientes para la próxima vez.
-575 prendas visibles de 312 fotos sin etiquetar con el modelo grande
-Paquete de 46 MB: se sube a un dataset PRIVADO de Kaggle (tfm-semanal-prendas-20261207-1429) y se borra al terminar. Kernels: 1.
-Lanzado en Kaggle: tfm-semanal-vlm-prendas-1 (unos 28 minutos)
-  tfm-semanal-vlm-prendas-1: QUEUED
+Fotos útiles acumuladas: 5921 (8367 vistas en total)
+96 fotos por analizar (tope de 120 min; las que no den tiempo siguen pendientes para la próxima vez)
+  lote 1/5: 20 fotos en 426 s
+  lote 2/5: 20 fotos en 379 s
+  lote 3/5: 20 fotos en 553 s
+  lote 4/5: 20 fotos en 462 s
+  lote 5/5: 16 fotos en 374 s
+759 prendas visibles de 405 fotos sin etiquetar con el modelo grande
+Paquete de 58 MB: se sube a un dataset PRIVADO de Kaggle (tfm-semanal-prendas-20261207-1828) y se borra al terminar. Kernels: 2.
 Dataset borrado de Kaggle.
 
-⚠ El modelo grande de Kaggle falló (TimeoutError: el kernel tfm-semanal-vlm-prendas-1 no terminó en 144.0 minutos). Sigo sin él; se reintenta la próxima vez.
+⚠ El modelo grande de Kaggle falló (RuntimeError: error al subir el kernel: Maximum batch GPU session count of 2 reached. []). Sigo sin él; se reintenta la próxima vez.
 
 bohemio · Biblioteca · muestra: 38 fotos (38 con prenda visible)  fuentes: {'Biblioteca': 38}
    Pantalón                      11 fotos  29% (entre 17% y 45%) confianza baja
@@ -463,18 +400,18 @@ bohemio · Biblioteca · muestra: 38 fotos (38 con prenda visible)  fuentes: {'B
    Short                          2 fotos  pocos datos
    Jersey                         2 fotos  pocos datos
 
-bohemio · ES · OI 2026/27: 79 fotos (76 con prenda visible)  fuentes: {'prensa: estilo boho chic moda': 47, 'desigual': 32}
-   Vestido                       19 fotos  37% (entre 22% y 55%) confianza baja
-   Sandalias                     11 fotos  18% (entre 8% y 36%) confianza baja
-   Chaqueta                       9 fotos  11% (entre 4% y 28%) confianza baja
-   Camisa                        10 fotos  11% (entre 4% y 27%) confianza baja
-   Camiseta de tirantes           5 fotos  9% (entre 3% y 25%) confianza baja
-   Falda                         13 fotos  9% (entre 3% y 24%) confianza baja
+bohemio · ES · OI 2026/27: 80 fotos (77 con prenda visible)  fuentes: {'prensa: estilo boho chic moda': 47, 'desigual': 33}
+   Vestido                       19 fotos  36% (entre 21% y 54%) confianza baja
+   Sandalias                     11 fotos  18% (entre 8% y 35%) confianza baja
+   Falda                         14 fotos  12% (entre 5% y 28%) confianza baja
+   Chaqueta                       9 fotos  11% (entre 4% y 27%) confianza baja
+   Camisa                        10 fotos  11% (entre 4% y 26%) confianza baja
+   Camiseta de tirantes           5 fotos  9% (entre 3% y 24%) confianza baja
    Short                          3 fotos  pocos datos
-   Pantalón                      16 fotos  8% (entre 2% y 23%) confianza baja
-   Camiseta manga larga          10 fotos  5% (entre 1% y 20%) confianza baja
+   Pantalón                      16 fotos  7% (entre 2% y 22%) confianza baja
+   Jersey                         3 fotos  pocos datos
+   Camiseta manga larga          10 fotos  5% (entre 1% y 19%) confianza baja
    Plumas                         2 fotos  pocos datos
-   Jersey                         2 fotos  pocos datos
    Botas                          7 fotos  3% (entre 0% y 16%) confianza baja
 
 bohemio · ES · PV 2026: 17 fotos (17 con prenda visible)  fuentes: {'prensa: estilo boho chic moda': 10, 'prensa: moda hippie chic': 7}
@@ -491,19 +428,19 @@ bohemio · ES · PV 2026: 17 fotos (17 con prenda visible)  fuentes: {'prensa: e
    Jersey                         1 fotos  pocos datos
    Botas                          1 fotos  pocos datos
 
-bohemio · US · OI 2026/27: 198 fotos (187 con prenda visible)  fuentes: {'thehippieshake': 68, 'Sienna Miller': 33, 'r/cottagecore': 23, 'lillieemariie': 22, 'allen_issy': 21, 'conniemcleann': 17, 'sophieseddonvintage': 9, 'r/bohemian': 4, 'prensa: "boho chic" fashion': 1}
-   Vestido                       59 fotos  38% (entre 28% y 51%) confianza baja
-   Botas                         48 fotos  24% (entre 15% y 36%) confianza baja
-   Pantalón                      38 fotos  20% (entre 12% y 32%) confianza baja
-   Camisa                        17 fotos  15% (entre 8% y 26%) confianza baja
-   Falda                         34 fotos  14% (entre 8% y 25%) confianza baja
-   Chaqueta                      22 fotos  9% (entre 4% y 18%) confianza baja
-   Jersey                        21 fotos  8% (entre 3% y 17%) confianza baja
-   Camiseta de tirantes          10 fotos  7% (entre 3% y 16%) confianza baja
+bohemio · US · OI 2026/27: 204 fotos (193 con prenda visible)  fuentes: {'thehippieshake': 69, 'Sienna Miller': 33, 'lillieemariie': 27, 'r/cottagecore': 23, 'allen_issy': 21, 'conniemcleann': 17, 'sophieseddonvintage': 9, 'r/bohemian': 4, 'prensa: "boho chic" fashion': 1}
+   Vestido                       64 fotos  44% (entre 33% y 56%) confianza baja
+   Botas                         48 fotos  21% (entre 13% y 32%) confianza baja
+   Pantalón                      38 fotos  18% (entre 11% y 29%) confianza baja
+   Camisa                        18 fotos  14% (entre 8% y 25%) confianza baja
+   Falda                         34 fotos  13% (entre 7% y 23%) confianza baja
+   Chaqueta                      22 fotos  8% (entre 4% y 17%) confianza baja
+   Jersey                        21 fotos  7% (entre 3% y 16%) confianza baja
+   Camiseta de tirantes          10 fotos  7% (entre 3% y 15%) confianza baja
    Mono                           4 fotos  pocos datos
-   Zapatos de vestir             13 fotos  6% (entre 2% y 15%) confianza baja
-   Top                            7 fotos  6% (entre 2% y 14%) confianza baja
-   Zapatos planos de vestir       2 fotos  pocos datos
+   Camiseta manga larga           7 fotos  6% (entre 2% y 14%) confianza baja
+   Legging/Malla                  6 fotos  5% (entre 2% y 13%) confianza baja
+   Zapatos de vestir             13 fotos  5% (entre 2% y 13%) confianza baja
 
 clasico · Biblioteca · muestra: 72 fotos (71 con prenda visible)  fuentes: {'Biblioteca': 72}
    Pantalón                      35 fotos  49% (entre 38% y 61%) confianza media
@@ -519,19 +456,19 @@ clasico · Biblioteca · muestra: 72 fotos (71 con prenda visible)  fuentes: {'B
    Falda                          3 fotos  pocos datos
    Polo                           2 fotos  pocos datos
 
-clasico · ES · OI 2026/27: 290 fotos (281 con prenda visible)  fuentes: {'cortefiel_official': 49, 'Tamara Falcó': 48, 'prensa: "Barbour" chaqueta moda': 42, 'pedrodelhierro_official': 32, 'rebecamomeg': 30, 'massimodutti': 24, 'scalperscompany': 22, 'sofiahamela': 21, 'prensa: estilo cayetano moda': 9, 'tamara_falco': 7, 'envido6': 3, 'anaboyer': 3}
-   Pantalón                     116 fotos  36% (entre 28% y 45%) confianza baja
-   Chaqueta                      75 fotos  25% (entre 18% y 34%) confianza baja
-   Falda                         36 fotos  20% (entre 14% y 28%) confianza baja
-   Vestido                       28 fotos  15% (entre 10% y 22%) confianza baja
-   Camisa                        42 fotos  14% (entre 9% y 22%) confianza baja
-   Jersey                        34 fotos  13% (entre 8% y 21%) confianza baja
-   Abrigo                        32 fotos  13% (entre 8% y 20%) confianza baja
-   Zapatos de vestir             25 fotos  7% (entre 4% y 13%) confianza baja
-   Americana                     30 fotos  6% (entre 3% y 12%) confianza baja
-   Botas                         18 fotos  6% (entre 3% y 11%) confianza baja
-   Zapatos de tacón               9 fotos  5% (entre 2% y 10%) confianza baja
-   Camiseta manga larga           8 fotos  4% (entre 2% y 9%) confianza baja
+clasico · ES · OI 2026/27: 296 fotos (287 con prenda visible)  fuentes: {'Tamara Falcó': 52, 'cortefiel_official': 49, 'prensa: "Barbour" chaqueta moda': 42, 'pedrodelhierro_official': 32, 'rebecamomeg': 31, 'massimodutti': 24, 'scalperscompany': 22, 'sofiahamela': 22, 'prensa: estilo cayetano moda': 9, 'tamara_falco': 7, 'envido6': 3, 'anaboyer': 3}
+   Pantalón                     121 fotos  39% (entre 31% y 48%) confianza baja
+   Chaqueta                      76 fotos  24% (entre 18% y 33%) confianza baja
+   Falda                         36 fotos  18% (entre 12% y 26%) confianza baja
+   Jersey                        36 fotos  15% (entre 10% y 22%) confianza baja
+   Vestido                       28 fotos  14% (entre 9% y 21%) confianza baja
+   Abrigo                        33 fotos  14% (entre 9% y 21%) confianza baja
+   Camisa                        42 fotos  13% (entre 8% y 20%) confianza baja
+   Americana                     31 fotos  6% (entre 3% y 12%) confianza baja
+   Zapatos de vestir             25 fotos  6% (entre 3% y 12%) confianza baja
+   Botas                         18 fotos  5% (entre 2% y 10%) confianza baja
+   Plumas                         6 fotos  5% (entre 2% y 10%) confianza baja
+   Zapatos de tacón               9 fotos  4% (entre 2% y 10%) confianza baja
 
 clasico · ES · PV 2026: 7 fotos (6 con prenda visible)  fuentes: {'prensa: estilo cayetano moda': 5, 'Tamara Falcó': 2}
    Americana                      2 fotos  pocos datos
@@ -543,19 +480,19 @@ clasico · ES · PV 2026: 7 fotos (6 con prenda visible)  fuentes: {'prensa: est
    Chaleco sin mangas             1 fotos  pocos datos
    Sandalias                      1 fotos  pocos datos
 
-clasico · US · OI 2026/27: 447 fotos (425 con prenda visible)  fuentes: {'ralphlauren': 71, 'RalphLauren': 65, 'HackettLondon': 58, 'prensa: "Barbour" jacket style': 48, 'r/Barbour': 46, 'r/preppy': 36, 'tim.conlin': 26, 'prensa: "preppy" outfit trend': 22, 'oxfordandchino': 20, 'therake': 16, 'brooksbrothers': 13, 'hackettlondon': 10, 'Ralph Lauren': 8, 'reformedprep': 8}
-   Pantalón                     182 fotos  45% (entre 38% y 54%) confianza baja
-   Chaqueta                     156 fotos  34% (entre 26% y 42%) confianza baja
-   Jersey                        78 fotos  20% (entre 14% y 27%) confianza baja
-   Camisa                        48 fotos  16% (entre 11% y 23%) confianza baja
-   Americana                     62 fotos  12% (entre 7% y 18%) confianza baja
-   Abrigo                        24 fotos  6% (entre 3% y 12%) confianza baja
-   Short                          7 fotos  6% (entre 3% y 10%) confianza baja
-   Zapatos de vestir             32 fotos  5% (entre 3% y 10%) confianza baja
-   Polo                          11 fotos  5% (entre 3% y 10%) confianza baja
+clasico · US · OI 2026/27: 454 fotos (431 con prenda visible)  fuentes: {'ralphlauren': 74, 'RalphLauren': 65, 'HackettLondon': 61, 'prensa: "Barbour" jacket style': 48, 'r/Barbour': 46, 'r/preppy': 36, 'tim.conlin': 26, 'prensa: "preppy" outfit trend': 22, 'oxfordandchino': 20, 'therake': 16, 'brooksbrothers': 13, 'hackettlondon': 11, 'Ralph Lauren': 8, 'reformedprep': 8}
+   Pantalón                     185 fotos  46% (entre 38% y 54%) confianza baja
+   Chaqueta                     158 fotos  33% (entre 26% y 41%) confianza baja
+   Jersey                        78 fotos  18% (entre 13% y 25%) confianza baja
+   Camisa                        51 fotos  18% (entre 13% y 25%) confianza baja
+   Americana                     63 fotos  12% (entre 8% y 18%) confianza baja
+   Abrigo                        25 fotos  7% (entre 4% y 12%) confianza baja
+   Short                          7 fotos  5% (entre 3% y 10%) confianza baja
+   Polo                          11 fotos  5% (entre 2% y 10%) confianza baja
+   Zapatos de vestir             32 fotos  5% (entre 2% y 10%) confianza baja
    Zapatos planos de vestir       3 fotos  pocos datos
+   Vestido                       16 fotos  4% (entre 2% y 9%) confianza baja
    Falda                         11 fotos  4% (entre 2% y 8%) confianza baja
-   Vestido                       15 fotos  4% (entre 2% y 8%) confianza baja
 
 clasico · US · PV 2026: 3 fotos (3 con prenda visible)  fuentes: {'prensa: "preppy" outfit trend': 3}
    Pantalón                       2 fotos  pocos datos
@@ -577,33 +514,33 @@ convencional · Biblioteca · muestra: 60 fotos (60 con prenda visible)  fuentes
    Short                          4 fotos  pocos datos
    Camiseta de tirantes           4 fotos  pocos datos
 
-convencional · ES · OI 2026/27: 465 fotos (456 con prenda visible)  fuentes: {'prensa: looks básicos tendencia moda': 125, 'zara': 77, 'r/LookeAR': 56, 'raquelcanas': 28, 'melissamacchiavello': 24, 'carlotagrandeb': 22, 'marinamcerezo': 22, 'mararuizj': 21, 'vickymartinberrocal': 20, 'irmastyle': 17, 'carlomaranon': 16, 'nayarjc': 13, 'prensa: "normcore" moda': 12, 'emquedabe': 9, 'lasmolinas': 3}
-   Pantalón                     192 fotos  38% (entre 31% y 45%) confianza baja
-   Falda                         62 fotos  15% (entre 10% y 20%) confianza baja
-   Chaqueta                      73 fotos  14% (entre 10% y 20%) confianza baja
-   Vestido                       51 fotos  12% (entre 8% y 17%) confianza baja
-   Abrigo                        34 fotos  10% (entre 7% y 16%) confianza baja
+convencional · ES · OI 2026/27: 471 fotos (462 con prenda visible)  fuentes: {'prensa: looks básicos tendencia moda': 125, 'zara': 81, 'r/LookeAR': 56, 'raquelcanas': 28, 'melissamacchiavello': 24, 'carlotagrandeb': 22, 'marinamcerezo': 22, 'mararuizj': 21, 'vickymartinberrocal': 21, 'irmastyle': 17, 'carlomaranon': 17, 'nayarjc': 13, 'prensa: "normcore" moda': 12, 'emquedabe': 9, 'lasmolinas': 3}
+   Pantalón                     194 fotos  38% (entre 32% y 46%) confianza baja
+   Falda                         63 fotos  15% (entre 10% y 20%) confianza baja
+   Chaqueta                      73 fotos  14% (entre 10% y 19%) confianza baja
+   Vestido                       52 fotos  12% (entre 8% y 17%) confianza baja
+   Abrigo                        36 fotos  11% (entre 8% y 17%) confianza baja
+   Jersey                        45 fotos  10% (entre 7% y 16%) confianza baja
    Camisa                        57 fotos  10% (entre 6% y 15%) confianza baja
-   Jersey                        43 fotos  10% (entre 6% y 15%) confianza baja
    Botas                         35 fotos  9% (entre 6% y 14%) confianza baja
-   Americana                     44 fotos  9% (entre 6% y 14%) confianza baja
-   Zapatos de tacón              30 fotos  8% (entre 4% y 12%) confianza baja
-   Legging/Malla                 16 fotos  7% (entre 4% y 11%) confianza baja
-   Camiseta manga corta          22 fotos  7% (entre 4% y 11%) confianza baja
+   Americana                     44 fotos  8% (entre 5% y 13%) confianza baja
+   Zapatos de tacón              30 fotos  7% (entre 4% y 12%) confianza baja
+   Legging/Malla                 17 fotos  7% (entre 4% y 11%) confianza baja
+   Camiseta manga corta          22 fotos  6% (entre 4% y 11%) confianza baja
 
-convencional · US · OI 2026/27: 178 fotos (175 con prenda visible)  fuentes: {'abercrombie': 57, 'r/OUTFITS': 50, 'prensa: everyday outfit trends': 40, 'r/reddeadfashion': 25, 'prensa: "basics" fashion trend outfit': 4, 'prensa: "normcore" outfit': 1, 'r/femalefashionadvice': 1}
-   Pantalón                      68 fotos  44% (entre 29% y 61%) confianza baja
-   Jersey                        21 fotos  27% (entre 15% y 44%) confianza baja
-   Chaqueta                      27 fotos  19% (entre 9% y 35%) confianza baja
-   Botas                         22 fotos  9% (entre 3% y 24%) confianza baja
-   Sandalias                      7 fotos  9% (entre 3% y 24%) confianza baja
-   Abrigo                        11 fotos  9% (entre 3% y 23%) confianza baja
-   Vestido                       22 fotos  8% (entre 3% y 22%) confianza baja
-   Camisa                        16 fotos  8% (entre 3% y 22%) confianza baja
-   Zapatillas casual/lifestyle    4 fotos  pocos datos
-   Legging/Malla                  6 fotos  6% (entre 2% y 19%) confianza baja
-   Zapatos de vestir             18 fotos  5% (entre 1% y 18%) confianza baja
-   Falda                         24 fotos  5% (entre 1% y 18%) confianza baja
+convencional · US · OI 2026/27: 200 fotos (197 con prenda visible)  fuentes: {'prensa: everyday outfit trends': 62, 'abercrombie': 57, 'r/OUTFITS': 50, 'r/reddeadfashion': 25, 'prensa: "basics" fashion trend outfit': 4, 'prensa: "normcore" outfit': 1, 'r/femalefashionadvice': 1}
+   Pantalón                      76 fotos  41% (entre 29% y 54%) confianza baja
+   Chaqueta                      33 fotos  23% (entre 14% y 36%) confianza baja
+   Jersey                        22 fotos  16% (entre 8% y 28%) confianza baja
+   Zapatillas casual/lifestyle    9 fotos  15% (entre 8% y 26%) confianza baja
+   Camisa                        20 fotos  13% (entre 6% y 24%) confianza baja
+   Botas                         25 fotos  12% (entre 5% y 23%) confianza baja
+   Abrigo                        14 fotos  12% (entre 5% y 23%) confianza baja
+   Falda                         28 fotos  11% (entre 5% y 22%) confianza baja
+   Vestido                       25 fotos  11% (entre 5% y 22%) confianza baja
+   Camiseta manga larga           9 fotos  8% (entre 3% y 19%) confianza baja
+   Legging/Malla                  8 fotos  7% (entre 3% y 18%) confianza baja
+   Sandalias                      8 fotos  7% (entre 3% y 17%) confianza baja
 
 convencional · US · PV 2026: 15 fotos (14 con prenda visible)  fuentes: {'prensa: everyday outfit trends': 9, 'prensa: "basics" fashion trend outfit': 6}
    Chaqueta                       5 fotos  62% (entre 30% y 86%) confianza baja
@@ -655,19 +592,19 @@ geek · ES · PV 2026: 10 fotos (10 con prenda visible)  fuentes: {'Rojuu': 10}
    Polo                           1 fotos  pocos datos
    Americana                      1 fotos  pocos datos
 
-geek · US · OI 2026/27: 179 fotos (169 con prenda visible)  fuentes: {'killstar': 87, 'dollskill': 30, 'hottopic': 23, 'boxlunchgifts': 14, 'fabric_ofthe_universe': 10, 'blackcraftcult': 8, 'lilpeep': 5, 'cyber_techwear': 2}
-   Vestido                       45 fotos  22% (entre 14% y 32%) confianza baja
-   Pantalón                      34 fotos  16% (entre 10% y 26%) confianza baja
-   Falda                         27 fotos  14% (entre 8% y 23%) confianza baja
-   Legging/Malla                 12 fotos  12% (entre 6% y 20%) confianza baja
-   Sudadera                      17 fotos  11% (entre 6% y 20%) confianza baja
-   Camiseta manga larga          16 fotos  11% (entre 6% y 20%) confianza baja
-   Camiseta manga corta          14 fotos  11% (entre 6% y 20%) confianza baja
-   Short                         11 fotos  10% (entre 5% y 18%) confianza baja
-   Botas                         26 fotos  9% (entre 4% y 17%) confianza baja
-   Top                           10 fotos  8% (entre 4% y 17%) confianza baja
-   Chaleco sin mangas            10 fotos  8% (entre 4% y 16%) confianza baja
-   Jersey                         9 fotos  7% (entre 3% y 15%) confianza baja
+geek · US · OI 2026/27: 187 fotos (177 con prenda visible)  fuentes: {'killstar': 90, 'dollskill': 30, 'hottopic': 27, 'boxlunchgifts': 15, 'fabric_ofthe_universe': 10, 'blackcraftcult': 8, 'lilpeep': 5, 'cyber_techwear': 2}
+   Vestido                       49 fotos  24% (entre 16% y 34%) confianza baja
+   Falda                         30 fotos  17% (entre 10% y 26%) confianza baja
+   Pantalón                      34 fotos  15% (entre 9% y 24%) confianza baja
+   Camiseta manga corta          16 fotos  13% (entre 7% y 21%) confianza baja
+   Sudadera                      19 fotos  13% (entre 7% y 21%) confianza baja
+   Legging/Malla                 12 fotos  10% (entre 6% y 18%) confianza baja
+   Short                         12 fotos  10% (entre 5% y 18%) confianza baja
+   Camiseta manga larga          16 fotos  10% (entre 5% y 18%) confianza baja
+   Botas                         26 fotos  8% (entre 4% y 15%) confianza baja
+   Top                           10 fotos  8% (entre 4% y 15%) confianza baja
+   Chaleco sin mangas            10 fotos  7% (entre 3% y 14%) confianza baja
+   Chaqueta                      13 fotos  7% (entre 3% y 14%) confianza baja
 
 lujo · Biblioteca · muestra: 72 fotos (56 con prenda visible)  fuentes: {'Biblioteca': 72}
    Bolso                         24 fotos  43% (entre 31% y 56%) confianza media
@@ -685,7 +622,7 @@ lujo · Biblioteca · muestra: 72 fotos (56 con prenda visible)  fuentes: {'Bibl
 
 lujo · ES · OI 2026/27: 91 fotos (83 con prenda visible)  fuentes: {'Georgina Rodríguez': 46, 'loewe': 28, 'georginagio': 17}
    Pantalón                      17 fotos  25% (entre 12% y 43%) confianza baja
-   Abrigo                         7 fotos  20% (entre 9% y 37%) confianza baja
+   Abrigo                         7 fotos  20% (entre 9% y 38%) confianza baja
    Camisa                         6 fotos  15% (entre 6% y 32%) confianza baja
    Camiseta manga larga          15 fotos  12% (entre 4% y 29%) confianza baja
    Polo                           5 fotos  9% (entre 3% y 25%) confianza baja
@@ -709,19 +646,19 @@ lujo · ES · PV 2026: 18 fotos (18 con prenda visible)  fuentes: {'Georgina Rod
    Sandalias                      1 fotos  pocos datos
    Hoodie                         1 fotos  pocos datos
 
-lujo · US · OI 2026/27: 650 fotos (589 con prenda visible)  fuentes: {'gucci': 119, 'Dior': 87, 'Cardi B': 77, 'DolceGabbana': 65, 'DSQUARED2': 54, 'Balmain': 48, 'r/IndianFashionAddicts': 46, 'Versace': 42, 'r/Gucci': 41, 'r/LouisVuitton': 38, 'balenciaga': 22, 'Philipp Plein': 11}
-   Pantalón                     174 fotos  30% (entre 24% y 36%) confianza baja
-   Vestido                      111 fotos  19% (entre 14% y 25%) confianza baja
-   Americana                     77 fotos  15% (entre 11% y 21%) confianza baja
-   Chaqueta                      74 fotos  14% (entre 10% y 19%) confianza baja
-   Camisa                        54 fotos  8% (entre 6% y 13%) confianza baja
-   Chaleco sin mangas            20 fotos  6% (entre 4% y 10%) confianza baja
-   Zapatos planos de vestir      10 fotos  6% (entre 3% y 10%) confianza baja
-   Top                           18 fotos  6% (entre 3% y 10%) confianza baja
-   Camiseta de tirantes          33 fotos  5% (entre 3% y 9%) confianza baja
-   Zapatos de tacón              41 fotos  5% (entre 3% y 9%) confianza baja
-   Short                         24 fotos  5% (entre 3% y 8%) confianza baja
-   Abrigo                        26 fotos  5% (entre 2% y 8%) confianza baja
+lujo · US · OI 2026/27: 659 fotos (597 con prenda visible)  fuentes: {'gucci': 119, 'Dior': 96, 'Cardi B': 77, 'DolceGabbana': 65, 'DSQUARED2': 54, 'Balmain': 48, 'r/IndianFashionAddicts': 46, 'Versace': 42, 'r/Gucci': 41, 'r/LouisVuitton': 38, 'balenciaga': 22, 'Philipp Plein': 11}
+   Pantalón                     174 fotos  28% (entre 22% y 34%) confianza baja
+   Vestido                      112 fotos  18% (entre 14% y 24%) confianza baja
+   Americana                     77 fotos  14% (entre 10% y 20%) confianza baja
+   Chaqueta                      74 fotos  13% (entre 9% y 18%) confianza baja
+   Camisa                        54 fotos  8% (entre 5% y 12%) confianza baja
+   Falda                         33 fotos  7% (entre 4% y 11%) confianza baja
+   Zapatos de tacón              44 fotos  7% (entre 4% y 11%) confianza baja
+   Sandalias                     21 fotos  6% (entre 3% y 10%) confianza baja
+   Abrigo                        28 fotos  6% (entre 3% y 10%) confianza baja
+   Chaleco sin mangas            20 fotos  6% (entre 3% y 10%) confianza baja
+   Zapatos planos de vestir      10 fotos  5% (entre 3% y 9%) confianza baja
+   Top                           18 fotos  5% (entre 3% y 9%) confianza baja
 
 lujo · US · PV 2026: 18 fotos (17 con prenda visible)  fuentes: {'Cardi B': 18}
    Vestido                        8 fotos  61% (entre 34% y 82%) confianza baja
@@ -749,19 +686,19 @@ old_money · Biblioteca · muestra: 80 fotos (80 con prenda visible)  fuentes: {
    Short                          1 fotos  pocos datos
    Abrigo                         1 fotos  pocos datos
 
-old_money · ES · OI 2026/27: 151 fotos (148 con prenda visible)  fuentes: {'Reina Letizia': 94, 'prensa: "lujo silencioso" moda': 42, 'lucasbojanich': 15}
-   Pantalón                      46 fotos  25% (entre 16% y 38%) confianza baja
-   Short                          5 fotos  14% (entre 8% y 26%) confianza baja
-   Americana                     33 fotos  14% (entre 7% y 26%) confianza baja
-   Chaqueta                      21 fotos  13% (entre 7% y 25%) confianza baja
-   Vestido                       31 fotos  12% (entre 6% y 24%) confianza baja
-   Camisa                        14 fotos  11% (entre 5% y 22%) confianza baja
-   Zapatos de vestir             17 fotos  10% (entre 4% y 21%) confianza baja
-   Zapatillas deportivas          7 fotos  9% (entre 4% y 20%) confianza baja
-   Jersey                        12 fotos  9% (entre 4% y 20%) confianza baja
-   Camiseta manga larga           7 fotos  8% (entre 3% y 18%) confianza baja
-   Falda                          7 fotos  8% (entre 3% y 18%) confianza baja
-   Sudadera                       2 fotos  pocos datos
+old_money · ES · OI 2026/27: 159 fotos (155 con prenda visible)  fuentes: {'Reina Letizia': 102, 'prensa: "lujo silencioso" moda': 42, 'lucasbojanich': 15}
+   Pantalón                      48 fotos  26% (entre 16% y 38%) confianza baja
+   Chaqueta                      23 fotos  16% (entre 9% y 27%) confianza baja
+   Falda                         10 fotos  13% (entre 7% y 24%) confianza baja
+   Short                          5 fotos  12% (entre 6% y 23%) confianza baja
+   Americana                     33 fotos  12% (entre 6% y 22%) confianza baja
+   Abrigo                        10 fotos  11% (entre 5% y 22%) confianza baja
+   Vestido                       31 fotos  10% (entre 5% y 21%) confianza baja
+   Jersey                        13 fotos  10% (entre 5% y 20%) confianza baja
+   Camisa                        14 fotos  9% (entre 4% y 19%) confianza baja
+   Zapatos de vestir             17 fotos  8% (entre 4% y 18%) confianza baja
+   Zapatillas deportivas          7 fotos  8% (entre 3% y 17%) confianza baja
+   Camiseta manga larga           7 fotos  7% (entre 3% y 16%) confianza baja
 
 old_money · ES · PV 2026: 17 fotos (17 con prenda visible)  fuentes: {'Reina Letizia': 17}
    Vestido                       12 fotos  71% (entre 47% y 87%) confianza baja
@@ -774,19 +711,19 @@ old_money · ES · PV 2026: 17 fotos (17 con prenda visible)  fuentes: {'Reina L
    Falda                          1 fotos  pocos datos
    Camiseta manga larga           1 fotos  pocos datos
 
-old_money · US · OI 2026/27: 368 fotos (352 con prenda visible)  fuentes: {'dieworkwear': 87, 'adrianoromanini_': 41, 'britishcountryheritage': 39, 'Gwyneth Paltrow': 37, 'Jacob Elordi': 36, 'budrys.jr': 31, 'keanuwohl': 24, 'joshuacoppen': 23, 'oliverbrynnum': 18, 'florianmacek': 15, 'moritz_hau': 15, 'devonbroughton': 2}
-   Pantalón                     192 fotos  62% (entre 55% y 69%) confianza baja
-   Abrigo                        51 fotos  22% (entre 16% y 28%) confianza baja
-   Chaqueta                      71 fotos  18% (entre 13% y 25%) confianza baja
-   Camisa                        51 fotos  14% (entre 9% y 20%) confianza baja
-   Zapatos de vestir             38 fotos  10% (entre 6% y 16%) confianza baja
-   Zapatos planos de vestir      20 fotos  10% (entre 6% y 15%) confianza baja
-   Americana                     48 fotos  10% (entre 6% y 15%) confianza baja
-   Polo                          15 fotos  6% (entre 4% y 11%) confianza baja
-   Camiseta manga corta          21 fotos  6% (entre 3% y 10%) confianza baja
-   Plumas                         8 fotos  5% (entre 3% y 10%) confianza baja
-   Botas                         27 fotos  5% (entre 3% y 10%) confianza baja
-   Jersey                        21 fotos  5% (entre 3% y 10%) confianza baja
+old_money · US · OI 2026/27: 388 fotos (372 con prenda visible)  fuentes: {'dieworkwear': 87, 'Gwyneth Paltrow': 46, 'adrianoromanini_': 44, 'britishcountryheritage': 39, 'Jacob Elordi': 36, 'budrys.jr': 36, 'keanuwohl': 25, 'joshuacoppen': 23, 'oliverbrynnum': 18, 'florianmacek': 16, 'moritz_hau': 16, 'devonbroughton': 2}
+   Pantalón                     199 fotos  60% (entre 53% y 67%) confianza baja
+   Abrigo                        55 fotos  22% (entre 16% y 28%) confianza baja
+   Chaqueta                      74 fotos  19% (entre 14% y 25%) confianza baja
+   Camisa                        53 fotos  13% (entre 9% y 18%) confianza baja
+   Zapatos planos de vestir      21 fotos  9% (entre 6% y 14%) confianza baja
+   Zapatos de vestir             38 fotos  9% (entre 6% y 14%) confianza baja
+   Americana                     48 fotos  8% (entre 5% y 14%) confianza baja
+   Polo                          17 fotos  7% (entre 4% y 12%) confianza baja
+   Camiseta manga corta          22 fotos  5% (entre 3% y 10%) confianza baja
+   Plumas                         8 fotos  5% (entre 2% y 9%) confianza baja
+   Botas                         27 fotos  5% (entre 2% y 9%) confianza baja
+   Falda                         18 fotos  5% (entre 2% y 9%) confianza baja
 
 old_money · US · PV 2026: 12 fotos (11 con prenda visible)  fuentes: {'Gwyneth Paltrow': 12}
    Camisa                         3 fotos  pocos datos
@@ -811,19 +748,19 @@ urbano · Biblioteca · muestra: 40 fotos (39 con prenda visible)  fuentes: {'Bi
    Camiseta manga larga           2 fotos  pocos datos
    Americana                      2 fotos  pocos datos
 
-urbano · ES · OI 2026/27: 190 fotos (181 con prenda visible)  fuentes: {'Quevedo': 34, 'Morad': 32, 'coldculture': 31, 'scuffers.co': 26, 'nudeproject': 19, 'bycalitos': 16, 'twojeys': 13, 'prensa: streetwear España tendencia': 11, 'shodamonkas': 7, 'Beny Jr': 1}
-   Pantalón                      85 fotos  44% (entre 32% y 56%) confianza baja
-   Chaqueta                      41 fotos  23% (entre 14% y 35%) confianza baja
-   Camiseta manga corta          27 fotos  10% (entre 5% y 21%) confianza baja
-   Short                         13 fotos  10% (entre 4% y 20%) confianza baja
-   Sudadera                      10 fotos  9% (entre 4% y 18%) confianza baja
-   Camisa                        13 fotos  8% (entre 4% y 18%) confianza baja
-   Polo                           6 fotos  8% (entre 3% y 18%) confianza baja
-   Botas                         10 fotos  8% (entre 3% y 17%) confianza baja
+urbano · ES · OI 2026/27: 193 fotos (184 con prenda visible)  fuentes: {'Quevedo': 36, 'Morad': 32, 'coldculture': 31, 'scuffers.co': 26, 'nudeproject': 20, 'bycalitos': 16, 'twojeys': 13, 'prensa: streetwear España tendencia': 11, 'shodamonkas': 7, 'Beny Jr': 1}
+   Pantalón                      86 fotos  42% (entre 31% y 55%) confianza baja
+   Chaqueta                      41 fotos  21% (entre 13% y 33%) confianza baja
+   Polo                           8 fotos  12% (entre 6% y 23%) confianza baja
+   Camiseta manga corta          27 fotos  10% (entre 4% y 20%) confianza baja
+   Short                         13 fotos  9% (entre 4% y 19%) confianza baja
+   Sudadera                      10 fotos  8% (entre 4% y 18%) confianza baja
+   Zapatos planos de vestir       6 fotos  8% (entre 4% y 18%) confianza baja
+   Camisa                        13 fotos  8% (entre 3% y 17%) confianza baja
+   Botas                         10 fotos  7% (entre 3% y 16%) confianza baja
    Legging/Malla                  3 fotos  pocos datos
-   Zapatos planos de vestir       5 fotos  7% (entre 3% y 16%) confianza baja
+   Plumas                        12 fotos  6% (entre 2% y 15%) confianza baja
    Mono                           2 fotos  pocos datos
-   Jersey                        10 fotos  6% (entre 2% y 15%) confianza baja
 
 urbano · ES · PV 2026: 13 fotos (13 con prenda visible)  fuentes: {'Quevedo': 5, 'bycalitos': 4, 'prensa: streetwear España tendencia': 3, 'Israel B': 1}
    Polo                           3 fotos  pocos datos

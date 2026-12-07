@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-07T16:55:14+00:00",
+ "generado": "2026-12-07T18:28:28+00:00",
  "min_fotos": 5,
  "vida_media_dias": 10.0,
  "fiabilidad": {
@@ -1144,18 +1144,18 @@
    "estilo": "bohemio",
    "mercado": "ES",
    "temporada": "OI 2026/27",
-   "fotos": 79,
-   "fotos_con_prenda": 76,
-   "fotos_efectivas": 29.2,
+   "fotos": 80,
+   "fotos_con_prenda": 77,
+   "fotos_efectivas": 30.2,
    "prendas": [
     {
      "tipo": "Vestido",
      "familia": "Cuerpo entero",
      "fotos": 19,
-     "cuota": 0.373,
+     "cuota": 0.359,
      "ic": [
-      0.222,
-      0.553
+      0.213,
+      0.537
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1207,10 +1207,10 @@
      "tipo": "Sandalias",
      "familia": "Calzado",
      "fotos": 11,
-     "cuota": 0.183,
+     "cuota": 0.176,
      "ic": [
-      0.083,
-      0.357
+      0.08,
+      0.346
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1257,13 +1257,71 @@
      }
     },
     {
+     "tipo": "Falda",
+     "familia": "Abajo",
+     "fotos": 14,
+     "cuota": 0.124,
+     "ic": [
+      0.048,
+      0.285
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18393527566229684",
+       1
+      ],
+      [
+       "ig_18485320363118073",
+       0
+      ],
+      [
+       "pr_b22a67db6e",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 11,
+       "reparto": {
+        "liso": 8,
+        "otro": 2,
+        "gráfico / dibujo": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 11,
+       "reparto": {
+        "regular": 7,
+        "ajustada": 4
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 11,
+       "reparto": {
+        "algodón": 3,
+        "tul / encaje": 2,
+        "lino": 2,
+        "terciopelo": 1,
+        "punto": 1,
+        "no se distingue": 1,
+        "seda / satén": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Chaqueta",
      "familia": "Abrigo",
      "fotos": 9,
-     "cuota": 0.113,
+     "cuota": 0.109,
      "ic": [
-      0.041,
-      0.275
+      0.039,
+      0.267
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1317,10 +1375,10 @@
      "tipo": "Camisa",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.111,
+     "cuota": 0.107,
      "ic": [
-      0.04,
-      0.272
+      0.038,
+      0.264
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1374,10 +1432,10 @@
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 5,
-     "cuota": 0.093,
+     "cuota": 0.089,
      "ic": [
-      0.03,
-      0.249
+      0.029,
+      0.242
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1396,64 +1454,6 @@
       ]
      ],
      "atributos": {}
-    },
-    {
-     "tipo": "Falda",
-     "familia": "Abajo",
-     "fotos": 13,
-     "cuota": 0.089,
-     "ic": [
-      0.029,
-      0.245
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18485320363118073",
-       0
-      ],
-      [
-       "pr_b22a67db6e",
-       0
-      ],
-      [
-       "pr_6939160866",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 11,
-       "reparto": {
-        "liso": 8,
-        "otro": 2,
-        "gráfico / dibujo": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 11,
-       "reparto": {
-        "regular": 7,
-        "ajustada": 4
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 11,
-       "reparto": {
-        "algodón": 3,
-        "tul / encaje": 2,
-        "lino": 2,
-        "terciopelo": 1,
-        "punto": 1,
-        "no se distingue": 1,
-        "seda / satén": 1
-       },
-       "confianza": "baja"
-      }
-     }
     },
     {
      "tipo": "Short",
@@ -1483,10 +1483,10 @@
      "tipo": "Pantalón",
      "familia": "Abajo",
      "fotos": 16,
-     "cuota": 0.076,
+     "cuota": 0.073,
      "ic": [
-      0.022,
-      0.228
+      0.021,
+      0.221
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1541,13 +1541,37 @@
      }
     },
     {
+     "tipo": "Jersey",
+     "familia": "Arriba",
+     "fotos": 3,
+     "cuota": null,
+     "ic": null,
+     "confianza": null,
+     "pocos_datos": true,
+     "ejemplos": [
+      [
+       "ig_18485320363118073",
+       1
+      ],
+      [
+       "ig_18393527566229684",
+       0
+      ],
+      [
+       "pr_34d6a00927",
+       0
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Camiseta manga larga",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.052,
+     "cuota": 0.05,
      "ic": [
       0.012,
-      0.196
+      0.19
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1617,33 +1641,13 @@
      "atributos": {}
     },
     {
-     "tipo": "Jersey",
-     "familia": "Arriba",
-     "fotos": 2,
-     "cuota": null,
-     "ic": null,
-     "confianza": null,
-     "pocos_datos": true,
-     "ejemplos": [
-      [
-       "ig_18485320363118073",
-       1
-      ],
-      [
-       "pr_34d6a00927",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 7,
-     "cuota": 0.03,
+     "cuota": 0.029,
      "ic": [
       0.005,
-      0.165
+      0.16
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1746,10 +1750,10 @@
      "tipo": "Abrigo",
      "familia": "Abrigo",
      "fotos": 7,
-     "cuota": 0.027,
+     "cuota": 0.026,
      "ic": [
       0.004,
-      0.161
+      0.156
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -1926,66 +1930,12 @@
    ],
    "familias": [
     {
-     "familia": "Cuerpo entero",
-     "fotos": 19,
-     "cuota": 0.373,
-     "ic": [
-      0.222,
-      0.553
-     ],
-     "confianza": "media",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_1ed5b1bea1",
-       0
-      ],
-      [
-       "pr_d0d8c5f2cf",
-       0
-      ],
-      [
-       "pr_190d015d89",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 13,
-       "reparto": {
-        "otro": 7,
-        "liso": 5,
-        "texto / logo": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 13,
-       "reparto": {
-        "regular": 7,
-        "ajustada": 6
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 13,
-       "reparto": {
-        "algodón": 6,
-        "tul / encaje": 5,
-        "punto": 1,
-        "no se distingue": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "familia": "Arriba",
-     "fotos": 29,
-     "cuota": 0.343,
+     "fotos": 30,
+     "cuota": 0.368,
      "ic": [
-      0.199,
-      0.524
+      0.22,
+      0.546
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -2041,26 +1991,80 @@
      }
     },
     {
-     "familia": "Abajo",
-     "fotos": 32,
-     "cuota": 0.253,
+     "familia": "Cuerpo entero",
+     "fotos": 19,
+     "cuota": 0.359,
      "ic": [
-      0.13,
-      0.432
+      0.213,
+      0.537
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "pr_1ed5b1bea1",
+       0
+      ],
+      [
+       "pr_d0d8c5f2cf",
+       0
+      ],
+      [
+       "pr_190d015d89",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 13,
+       "reparto": {
+        "otro": 7,
+        "liso": 5,
+        "texto / logo": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 13,
+       "reparto": {
+        "regular": 7,
+        "ajustada": 6
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 13,
+       "reparto": {
+        "algodón": 6,
+        "tul / encaje": 5,
+        "punto": 1,
+        "no se distingue": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
+     "familia": "Abajo",
+     "fotos": 33,
+     "cuota": 0.281,
+     "ic": [
+      0.153,
+      0.459
+     ],
+     "confianza": "media",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18393527566229684",
+       1
+      ],
       [
        "ig_18485320363118073",
        0
       ],
       [
        "pr_fd75785311",
-       1
-      ],
-      [
-       "ig_18133208179869924",
        1
       ]
      ],
@@ -2107,10 +2111,10 @@
     {
      "familia": "Calzado",
      "fotos": 23,
-     "cuota": 0.236,
+     "cuota": 0.227,
      "ic": [
-      0.119,
-      0.415
+      0.114,
+      0.402
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -2162,10 +2166,10 @@
     {
      "familia": "Abrigo",
      "fotos": 21,
-     "cuota": 0.216,
+     "cuota": 0.208,
      "ic": [
-      0.105,
-      0.393
+      0.1,
+      0.381
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -2290,13 +2294,13 @@
     "azul": 12,
     "verde": 11,
     "rojo": 9,
-    "beige": 6,
-    "lavanda": 5
+    "gris": 7,
+    "beige": 6
    },
    "confianza_color": "baja",
    "fuentes": {
     "prensa: estilo boho chic moda": 47,
-    "desigual": 32
+    "desigual": 33
    }
   },
   {
@@ -2906,18 +2910,18 @@
    "estilo": "bohemio",
    "mercado": "US",
    "temporada": "OI 2026/27",
-   "fotos": 198,
-   "fotos_con_prenda": 187,
-   "fotos_efectivas": 64.4,
+   "fotos": 204,
+   "fotos_con_prenda": 193,
+   "fotos_efectivas": 68.6,
    "prendas": [
     {
      "tipo": "Vestido",
      "familia": "Cuerpo entero",
-     "fotos": 59,
-     "cuota": 0.385,
+     "fotos": 64,
+     "cuota": 0.444,
      "ic": [
-      0.276,
-      0.507
+      0.333,
+      0.562
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -2931,7 +2935,7 @@
        0
       ],
       [
-       "ig_18042776795895429",
+       "ig_18073583111787359",
        0
       ]
      ],
@@ -2973,10 +2977,10 @@
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 48,
-     "cuota": 0.241,
+     "cuota": 0.214,
      "ic": [
-      0.153,
-      0.358
+      0.134,
+      0.325
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3029,10 +3033,10 @@
      "tipo": "Pantalón",
      "familia": "Abajo",
      "fotos": 38,
-     "cuota": 0.205,
+     "cuota": 0.183,
      "ic": [
-      0.124,
-      0.319
+      0.109,
+      0.29
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3088,11 +3092,11 @@
     {
      "tipo": "Camisa",
      "familia": "Arriba",
-     "fotos": 17,
-     "cuota": 0.152,
+     "fotos": 18,
+     "cuota": 0.145,
      "ic": [
-      0.084,
-      0.259
+      0.08,
+      0.247
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3140,10 +3144,10 @@
      "tipo": "Falda",
      "familia": "Abajo",
      "fotos": 34,
-     "cuota": 0.145,
+     "cuota": 0.129,
      "ic": [
-      0.079,
-      0.251
+      0.069,
+      0.228
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3201,10 +3205,10 @@
      "tipo": "Chaqueta",
      "familia": "Abrigo",
      "fotos": 22,
-     "cuota": 0.09,
+     "cuota": 0.08,
      "ic": [
-      0.041,
-      0.184
+      0.036,
+      0.168
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3259,10 +3263,10 @@
      "tipo": "Jersey",
      "familia": "Arriba",
      "fotos": 21,
-     "cuota": 0.079,
+     "cuota": 0.07,
      "ic": [
-      0.034,
-      0.171
+      0.03,
+      0.156
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3312,10 +3316,10 @@
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.074,
+     "cuota": 0.066,
      "ic": [
-      0.032,
-      0.165
+      0.027,
+      0.151
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3389,13 +3393,93 @@
      "atributos": {}
     },
     {
+     "tipo": "Camiseta manga larga",
+     "familia": "Arriba",
+     "fotos": 7,
+     "cuota": 0.055,
+     "ic": [
+      0.021,
+      0.137
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18052888019818147",
+       0
+      ],
+      [
+       "ig_17965359324235101",
+       1
+      ],
+      [
+       "ig_17867800089693995",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 5,
+       "reparto": {
+        "liso": 3,
+        "otro": 1,
+        "gráfico / dibujo": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 5,
+       "reparto": {
+        "regular": 4,
+        "oversized / baggy": 1
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 5,
+       "reparto": {
+        "algodón": 4,
+        "terciopelo": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
+     "tipo": "Legging/Malla",
+     "familia": "Abajo",
+     "fotos": 6,
+     "cuota": 0.054,
+     "ic": [
+      0.02,
+      0.134
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18663813811044544",
+       1
+      ],
+      [
+       "ig_18118617548013042",
+       1
+      ],
+      [
+       "ig_18096027536692891",
+       1
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 13,
-     "cuota": 0.06,
+     "cuota": 0.053,
      "ic": [
-      0.023,
-      0.146
+      0.02,
+      0.134
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3444,10 +3528,10 @@
      "tipo": "Top",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.058,
+     "cuota": 0.052,
      "ic": [
-      0.022,
-      0.144
+      0.019,
+      0.132
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3488,40 +3572,13 @@
      "atributos": {}
     },
     {
-     "tipo": "Legging/Malla",
-     "familia": "Abajo",
-     "fotos": 5,
-     "cuota": 0.05,
-     "ic": [
-      0.018,
-      0.133
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18663813811044544",
-       1
-      ],
-      [
-       "ig_18118617548013042",
-       1
-      ],
-      [
-       "ig_18166893928435962",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Abrigo",
      "familia": "Abrigo",
      "fotos": 13,
-     "cuota": 0.034,
+     "cuota": 0.031,
      "ic": [
-      0.01,
-      0.111
+      0.009,
+      0.102
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3567,66 +3624,13 @@
      }
     },
     {
-     "tipo": "Camiseta manga larga",
-     "familia": "Arriba",
-     "fotos": 6,
-     "cuota": 0.034,
-     "ic": [
-      0.01,
-      0.11
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_17965359324235101",
-       1
-      ],
-      [
-       "ig_17867800089693995",
-       0
-      ],
-      [
-       "ig_18131111680868010",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 5,
-       "reparto": {
-        "liso": 3,
-        "otro": 1,
-        "gráfico / dibujo": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 5,
-       "reparto": {
-        "regular": 4,
-        "oversized / baggy": 1
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 5,
-       "reparto": {
-        "algodón": 4,
-        "terciopelo": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "tipo": "Americana",
      "familia": "Abrigo",
      "fotos": 10,
-     "cuota": 0.032,
+     "cuota": 0.028,
      "ic": [
-      0.009,
-      0.108
+      0.008,
+      0.099
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3702,10 +3706,10 @@
      "tipo": "Short",
      "familia": "Abajo",
      "fotos": 11,
-     "cuota": 0.016,
+     "cuota": 0.014,
      "ic": [
-      0.003,
-      0.083
+      0.002,
+      0.077
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3756,10 +3760,10 @@
      "tipo": "Sandalias",
      "familia": "Calzado",
      "fotos": 6,
-     "cuota": 0.016,
+     "cuota": 0.014,
      "ic": [
-      0.003,
-      0.083
+      0.002,
+      0.077
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3807,10 +3811,10 @@
      "tipo": "Chaleco sin mangas",
      "familia": "Arriba",
      "fotos": 5,
-     "cuota": 0.012,
+     "cuota": 0.011,
      "ic": [
       0.002,
-      0.077
+      0.072
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -3934,11 +3938,11 @@
    "familias": [
     {
      "familia": "Cuerpo entero",
-     "fotos": 63,
-     "cuota": 0.449,
+     "fotos": 68,
+     "cuota": 0.501,
      "ic": [
-      0.334,
-      0.57
+      0.386,
+      0.616
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -3952,7 +3956,7 @@
        0
       ],
       [
-       "ig_18392945545234064",
+       "ig_18073583111787359",
        0
       ]
      ],
@@ -3993,11 +3997,11 @@
     },
     {
      "familia": "Arriba",
-     "fotos": 69,
-     "cuota": 0.421,
+     "fotos": 71,
+     "cuota": 0.409,
      "ic": [
-      0.308,
-      0.543
+      0.3,
+      0.527
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -4054,11 +4058,11 @@
     },
     {
      "familia": "Abajo",
-     "fotos": 88,
-     "cuota": 0.416,
+     "fotos": 89,
+     "cuota": 0.379,
      "ic": [
-      0.304,
-      0.538
+      0.274,
+      0.498
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -4117,10 +4121,10 @@
     {
      "familia": "Calzado",
      "fotos": 75,
-     "cuota": 0.392,
+     "cuota": 0.348,
      "ic": [
-      0.282,
-      0.514
+      0.246,
+      0.466
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -4174,10 +4178,10 @@
     {
      "familia": "Abrigo",
      "fotos": 48,
-     "cuota": 0.177,
+     "cuota": 0.157,
      "ic": [
-      0.103,
-      0.287
+      0.09,
+      0.261
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -4295,21 +4299,21 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 155,
+    "negro": 157,
     "camel": 68,
-    "azul": 34,
-    "blanco": 28,
-    "verde": 22,
+    "azul": 36,
+    "blanco": 31,
+    "verde": 23,
     "gris": 21,
     "rojo": 17,
     "navy": 9
    },
    "confianza_color": "baja",
    "fuentes": {
-    "thehippieshake": 68,
+    "thehippieshake": 69,
     "Sienna Miller": 33,
+    "lillieemariie": 27,
     "r/cottagecore": 23,
-    "lillieemariie": 22,
     "allen_issy": 21,
     "conniemcleann": 17,
     "sophieseddonvintage": 9,
@@ -5244,18 +5248,18 @@
    "estilo": "clasico",
    "mercado": "ES",
    "temporada": "OI 2026/27",
-   "fotos": 290,
-   "fotos_con_prenda": 281,
-   "fotos_efectivas": 121.9,
+   "fotos": 296,
+   "fotos_con_prenda": 287,
+   "fotos_efectivas": 122.1,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
-     "fotos": 116,
-     "cuota": 0.365,
+     "fotos": 121,
+     "cuota": 0.391,
      "ic": [
-      0.285,
-      0.453
+      0.309,
+      0.479
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5265,12 +5269,12 @@
        1
       ],
       [
-       "ig_18118586699606905",
+       "pr_8ab4dc47d6",
        1
       ],
       [
-       "ig_17962335816289879",
-       2
+       "pr_f12eff31b1",
+       1
       ]
      ],
      "atributos": {
@@ -5316,11 +5320,11 @@
     {
      "tipo": "Chaqueta",
      "familia": "Abrigo",
-     "fotos": 75,
-     "cuota": 0.252,
+     "fotos": 76,
+     "cuota": 0.244,
      "ic": [
-      0.183,
-      0.336
+      0.176,
+      0.327
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5379,10 +5383,10 @@
      "tipo": "Falda",
      "familia": "Abajo",
      "fotos": 36,
-     "cuota": 0.195,
+     "cuota": 0.18,
      "ic": [
-      0.135,
-      0.275
+      0.122,
+      0.257
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5434,13 +5438,68 @@
      }
     },
     {
+     "tipo": "Jersey",
+     "familia": "Arriba",
+     "fotos": 36,
+     "cuota": 0.148,
+     "ic": [
+      0.096,
+      0.221
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_17962335816289879",
+       3
+      ],
+      [
+       "ig_18106731242048530",
+       0
+      ],
+      [
+       "ig_18115711202182860",
+       1
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 24,
+       "reparto": {
+        "liso": 13,
+        "otro": 5,
+        "cuadros": 2,
+        "rayas": 2,
+        "gráfico / dibujo": 2
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 24,
+       "reparto": {
+        "regular": 18,
+        "oversized / baggy": 5,
+        "ajustada": 1
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 24,
+       "reparto": {
+        "punto": 24
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Vestido",
      "familia": "Cuerpo entero",
      "fotos": 28,
-     "cuota": 0.149,
+     "cuota": 0.137,
      "ic": [
-      0.096,
-      0.222
+      0.087,
+      0.209
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5493,13 +5552,68 @@
      }
     },
     {
+     "tipo": "Abrigo",
+     "familia": "Abrigo",
+     "fotos": 33,
+     "cuota": 0.135,
+     "ic": [
+      0.086,
+      0.207
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18124299754950715",
+       0
+      ],
+      [
+       "pr_8ab4dc47d6",
+       0
+      ],
+      [
+       "ig_17962335816289879",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 12,
+       "reparto": {
+        "liso": 9,
+        "otro": 2,
+        "cuadros": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 12,
+       "reparto": {
+        "regular": 10,
+        "oversized / baggy": 2
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 12,
+       "reparto": {
+        "no se distingue": 5,
+        "algodón": 5,
+        "punto": 1,
+        "denim (vaquero)": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Camisa",
      "familia": "Arriba",
      "fotos": 42,
-     "cuota": 0.142,
+     "cuota": 0.131,
      "ic": [
-      0.091,
-      0.215
+      0.082,
+      0.202
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5551,112 +5665,59 @@
      }
     },
     {
-     "tipo": "Jersey",
-     "familia": "Arriba",
-     "fotos": 34,
-     "cuota": 0.134,
+     "tipo": "Americana",
+     "familia": "Abrigo",
+     "fotos": 31,
+     "cuota": 0.065,
      "ic": [
-      0.085,
-      0.206
+      0.033,
+      0.124
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_17962335816289879",
-       3
+       "pr_509e0d7bb9",
+       1
       ],
       [
-       "ig_18106731242048530",
+       "pr_80c32282ca",
        0
       ],
       [
-       "ig_18115711202182860",
+       "ig_18010389279008514",
        1
       ]
      ],
      "atributos": {
       "estampado": {
-       "n": 24,
+       "n": 36,
        "reparto": {
-        "liso": 13,
-        "otro": 5,
-        "cuadros": 2,
-        "rayas": 2,
-        "gráfico / dibujo": 2
+        "liso": 25,
+        "cuadros": 10,
+        "rayas": 1
        },
        "confianza": "media"
       },
       "forma": {
-       "n": 24,
+       "n": 36,
        "reparto": {
-        "regular": 18,
-        "oversized / baggy": 5,
-        "ajustada": 1
+        "regular": 30,
+        "ajustada": 6
        },
        "confianza": "media"
       },
       "tejido": {
-       "n": 24,
+       "n": 36,
        "reparto": {
-        "punto": 24
+        "no se distingue": 13,
+        "algodón": 12,
+        "seda / satén": 6,
+        "punto": 3,
+        "pana": 1,
+        "terciopelo": 1
        },
        "confianza": "media"
-      }
-     }
-    },
-    {
-     "tipo": "Abrigo",
-     "familia": "Abrigo",
-     "fotos": 32,
-     "cuota": 0.133,
-     "ic": [
-      0.084,
-      0.205
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18124299754950715",
-       0
-      ],
-      [
-       "pr_03a78a24c3",
-       0
-      ],
-      [
-       "ig_17962335816289879",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 12,
-       "reparto": {
-        "liso": 9,
-        "otro": 2,
-        "cuadros": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 12,
-       "reparto": {
-        "regular": 10,
-        "oversized / baggy": 2
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 12,
-       "reparto": {
-        "no se distingue": 5,
-        "algodón": 5,
-        "punto": 1,
-        "denim (vaquero)": 1
-       },
-       "confianza": "baja"
       }
      }
     },
@@ -5664,10 +5725,10 @@
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 25,
-     "cuota": 0.07,
+     "cuota": 0.064,
      "ic": [
-      0.036,
-      0.129
+      0.033,
+      0.122
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5713,70 +5774,13 @@
      }
     },
     {
-     "tipo": "Americana",
-     "familia": "Abrigo",
-     "fotos": 30,
-     "cuota": 0.058,
-     "ic": [
-      0.029,
-      0.115
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_80c32282ca",
-       0
-      ],
-      [
-       "ig_18010389279008514",
-       1
-      ],
-      [
-       "pr_674162491e",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 36,
-       "reparto": {
-        "liso": 25,
-        "cuadros": 10,
-        "rayas": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 36,
-       "reparto": {
-        "regular": 30,
-        "ajustada": 6
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 36,
-       "reparto": {
-        "no se distingue": 13,
-        "algodón": 12,
-        "seda / satén": 6,
-        "punto": 3,
-        "pana": 1,
-        "terciopelo": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 18,
-     "cuota": 0.055,
+     "cuota": 0.051,
      "ic": [
-      0.027,
-      0.111
+      0.024,
+      0.105
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5822,13 +5826,40 @@
      }
     },
     {
+     "tipo": "Plumas",
+     "familia": "Abrigo",
+     "fotos": 6,
+     "cuota": 0.046,
+     "ic": [
+      0.021,
+      0.099
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18058029503813795",
+       0
+      ],
+      [
+       "ig_18365510722302100",
+       0
+      ],
+      [
+       "ig_18147609844721122",
+       0
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Zapatos de tacón",
      "familia": "Calzado",
      "fotos": 9,
-     "cuota": 0.049,
+     "cuota": 0.045,
      "ic": [
-      0.022,
-      0.102
+      0.02,
+      0.097
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5872,13 +5903,40 @@
      }
     },
     {
+     "tipo": "Zapatos planos de vestir",
+     "familia": "Calzado",
+     "fotos": 10,
+     "cuota": 0.044,
+     "ic": [
+      0.02,
+      0.097
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_f12eff31b1",
+       2
+      ],
+      [
+       "ig_17899741743681362",
+       2
+      ],
+      [
+       "ig_18141504055651529",
+       2
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Camiseta manga larga",
      "familia": "Arriba",
      "fotos": 8,
-     "cuota": 0.037,
+     "cuota": 0.034,
      "ic": [
-      0.015,
-      0.086
+      0.013,
+      0.082
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5899,28 +5957,28 @@
      "atributos": {}
     },
     {
-     "tipo": "Zapatos planos de vestir",
-     "familia": "Calzado",
-     "fotos": 9,
-     "cuota": 0.036,
+     "tipo": "Short",
+     "familia": "Abajo",
+     "fotos": 6,
+     "cuota": 0.031,
      "ic": [
-      0.014,
-      0.085
+      0.012,
+      0.078
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_17899741743681362",
-       2
+       "ig_18058029503813795",
+       1
       ],
       [
-       "ig_18141504055651529",
-       2
+       "pr_31fc2e0be4",
+       1
       ],
       [
-       "ig_18109376762001145",
-       2
+       "pr_c0fe09d6ca",
+       1
       ]
      ],
      "atributos": {}
@@ -5929,10 +5987,10 @@
      "tipo": "Chaleco sin mangas",
      "familia": "Arriba",
      "fotos": 6,
-     "cuota": 0.033,
+     "cuota": 0.03,
      "ic": [
-      0.013,
-      0.082
+      0.011,
+      0.078
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -5956,10 +6014,10 @@
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 8,
-     "cuota": 0.023,
+     "cuota": 0.021,
      "ic": [
-      0.008,
-      0.068
+      0.007,
+      0.065
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -6011,10 +6069,10 @@
      "tipo": "Sandalias",
      "familia": "Calzado",
      "fotos": 5,
-     "cuota": 0.021,
+     "cuota": 0.02,
      "ic": [
-      0.007,
-      0.065
+      0.006,
+      0.063
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -6038,10 +6096,10 @@
      "tipo": "Camiseta manga corta",
      "familia": "Arriba",
      "fotos": 9,
-     "cuota": 0.021,
+     "cuota": 0.019,
      "ic": [
-      0.007,
-      0.065
+      0.006,
+      0.062
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -6109,37 +6167,13 @@
      "atributos": {}
     },
     {
-     "tipo": "Plumas",
-     "familia": "Abrigo",
-     "fotos": 4,
-     "cuota": null,
-     "ic": null,
-     "confianza": null,
-     "pocos_datos": true,
-     "ejemplos": [
-      [
-       "ig_18365510722302100",
-       0
-      ],
-      [
-       "ig_18023208491731665",
-       0
-      ],
-      [
-       "pr_89105d59b9",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Zapatillas deportivas",
      "familia": "Calzado",
      "fotos": 6,
-     "cuota": 0.014,
+     "cuota": 0.013,
      "ic": [
-      0.004,
-      0.054
+      0.003,
+      0.053
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -6203,33 +6237,6 @@
       ],
       [
        "ig_17954388471323264",
-       1
-      ]
-     ],
-     "atributos": {}
-    },
-    {
-     "tipo": "Short",
-     "familia": "Abajo",
-     "fotos": 5,
-     "cuota": 0.006,
-     "ic": [
-      0.001,
-      0.042
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_31fc2e0be4",
-       1
-      ],
-      [
-       "pr_c0fe09d6ca",
-       1
-      ],
-      [
-       "ig_18112238750145210",
        1
       ]
      ],
@@ -6351,11 +6358,11 @@
    "familias": [
     {
      "familia": "Abajo",
-     "fotos": 158,
-     "cuota": 0.568,
+     "fotos": 164,
+     "cuota": 0.602,
      "ic": [
-      0.479,
-      0.652
+      0.514,
+      0.685
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -6416,11 +6423,11 @@
     },
     {
      "familia": "Abrigo",
-     "fotos": 141,
-     "cuota": 0.459,
+     "fotos": 145,
+     "cuota": 0.478,
      "ic": [
-      0.373,
-      0.547
+      0.392,
+      0.566
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -6430,12 +6437,12 @@
        0
       ],
       [
-       "pr_e0d5f56251",
+       "ig_18058029503813795",
        0
       ],
       [
-       "pr_03a78a24c3",
-       0
+       "pr_509e0d7bb9",
+       1
       ]
      ],
      "atributos": {
@@ -6480,11 +6487,11 @@
     },
     {
      "familia": "Arriba",
-     "fotos": 113,
-     "cuota": 0.409,
+     "fotos": 115,
+     "cuota": 0.4,
      "ic": [
-      0.326,
-      0.497
+      0.318,
+      0.489
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -6545,11 +6552,11 @@
     },
     {
      "familia": "Calzado",
-     "fotos": 74,
-     "cuota": 0.262,
+     "fotos": 75,
+     "cuota": 0.253,
      "ic": [
-      0.192,
-      0.347
+      0.185,
+      0.337
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -6563,7 +6570,7 @@
        2
       ],
       [
-       "ig_18121328351000543",
+       "pr_f12eff31b1",
        2
       ]
      ],
@@ -6600,10 +6607,10 @@
     {
      "familia": "Cuerpo entero",
      "fotos": 31,
-     "cuota": 0.154,
+     "cuota": 0.142,
      "ic": [
-      0.101,
-      0.229
+      0.091,
+      0.215
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -6721,25 +6728,25 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 224,
-    "camel": 106,
-    "gris": 53,
-    "navy": 33,
+    "negro": 226,
+    "camel": 108,
+    "gris": 54,
+    "navy": 38,
+    "azul": 34,
     "blanco": 33,
-    "azul": 31,
-    "beige": 28,
+    "beige": 30,
     "rojo": 15
    },
    "confianza_color": "baja",
    "fuentes": {
+    "Tamara Falcó": 52,
     "cortefiel_official": 49,
-    "Tamara Falcó": 48,
     "prensa: \"Barbour\" chaqueta moda": 42,
     "pedrodelhierro_official": 32,
-    "rebecamomeg": 30,
+    "rebecamomeg": 31,
     "massimodutti": 24,
     "scalperscompany": 22,
-    "sofiahamela": 21,
+    "sofiahamela": 22,
     "prensa: estilo cayetano moda": 9,
     "tamara_falco": 7,
     "envido6": 3,
@@ -7040,28 +7047,28 @@
    "estilo": "clasico",
    "mercado": "US",
    "temporada": "OI 2026/27",
-   "fotos": 447,
-   "fotos_con_prenda": 425,
-   "fotos_efectivas": 144.9,
+   "fotos": 454,
+   "fotos_con_prenda": 431,
+   "fotos_efectivas": 148.3,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
-     "fotos": 182,
-     "cuota": 0.454,
+     "fotos": 185,
+     "cuota": 0.46,
      "ic": [
-      0.375,
-      0.536
+      0.382,
+      0.54
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_18038142464855169",
+       "ig_18157009528531912",
        1
       ],
       [
-       "ig_18157009528531912",
+       "ig_18038142464855169",
        1
       ],
       [
@@ -7110,11 +7117,11 @@
     {
      "tipo": "Chaqueta",
      "familia": "Abrigo",
-     "fotos": 156,
-     "cuota": 0.335,
+     "fotos": 158,
+     "cuota": 0.332,
      "ic": [
-      0.263,
-      0.415
+      0.261,
+      0.411
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7174,10 +7181,10 @@
      "tipo": "Jersey",
      "familia": "Arriba",
      "fotos": 78,
-     "cuota": 0.195,
+     "cuota": 0.184,
      "ic": [
-      0.139,
-      0.267
+      0.13,
+      0.254
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7230,25 +7237,25 @@
     {
      "tipo": "Camisa",
      "familia": "Arriba",
-     "fotos": 48,
-     "cuota": 0.158,
+     "fotos": 51,
+     "cuota": 0.181,
      "ic": [
-      0.108,
-      0.226
+      0.127,
+      0.25
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
+       "ig_18199298881397160",
+       0
+      ],
+      [
        "ig_18222303244353790",
        0
       ],
       [
-       "ig_18111569957218538",
-       1
-      ],
-      [
-       "ig_18111569957218538",
+       "tw_2129952563772444714_1",
        0
       ]
      ],
@@ -7289,11 +7296,11 @@
     {
      "tipo": "Americana",
      "familia": "Abrigo",
-     "fotos": 62,
-     "cuota": 0.117,
+     "fotos": 63,
+     "cuota": 0.118,
      "ic": [
-      0.074,
-      0.179
+      0.076,
+      0.18
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7307,8 +7314,8 @@
        0
       ],
       [
-       "ig_17947327173397058",
-       0
+       "tw_2129952563772444714_3",
+       1
       ]
      ],
      "atributos": {
@@ -7350,11 +7357,11 @@
     {
      "tipo": "Abrigo",
      "familia": "Abrigo",
-     "fotos": 24,
-     "cuota": 0.063,
+     "fotos": 25,
+     "cuota": 0.068,
      "ic": [
-      0.033,
-      0.115
+      0.037,
+      0.12
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7405,10 +7412,10 @@
      "tipo": "Short",
      "familia": "Abajo",
      "fotos": 7,
-     "cuota": 0.055,
+     "cuota": 0.052,
      "ic": [
-      0.028,
-      0.105
+      0.026,
+      0.1
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7429,65 +7436,13 @@
      "atributos": {}
     },
     {
-     "tipo": "Zapatos de vestir",
-     "familia": "Calzado",
-     "fotos": 32,
-     "cuota": 0.053,
-     "ic": [
-      0.027,
-      0.102
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_17885071095541785",
-       1
-      ],
-      [
-       "rd_1xw1ddc",
-       2
-      ],
-      [
-       "tw_2127417858724389074_1",
-       2
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 36,
-       "reparto": {
-        "liso": 35,
-        "gráfico / dibujo": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 36,
-       "reparto": {
-        "no aplica": 31,
-        "regular": 5
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 36,
-       "reparto": {
-        "cuero / vinilo": 35,
-        "punto": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Polo",
      "familia": "Arriba",
      "fotos": 11,
-     "cuota": 0.053,
+     "cuota": 0.05,
      "ic": [
-      0.027,
-      0.102
+      0.025,
+      0.098
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7533,6 +7488,58 @@
      }
     },
     {
+     "tipo": "Zapatos de vestir",
+     "familia": "Calzado",
+     "fotos": 32,
+     "cuota": 0.05,
+     "ic": [
+      0.025,
+      0.098
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_17885071095541785",
+       1
+      ],
+      [
+       "rd_1xw1ddc",
+       2
+      ],
+      [
+       "tw_2127417858724389074_1",
+       2
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 36,
+       "reparto": {
+        "liso": 35,
+        "gráfico / dibujo": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 36,
+       "reparto": {
+        "no aplica": 31,
+        "regular": 5
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 36,
+       "reparto": {
+        "cuero / vinilo": 35,
+        "punto": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Zapatos planos de vestir",
      "familia": "Calzado",
      "fotos": 3,
@@ -7557,13 +7564,67 @@
      "atributos": {}
     },
     {
+     "tipo": "Vestido",
+     "familia": "Cuerpo entero",
+     "fotos": 16,
+     "cuota": 0.043,
+     "ic": [
+      0.02,
+      0.089
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18118603262328192",
+       0
+      ],
+      [
+       "ig_18146323795611255",
+       0
+      ],
+      [
+       "ig_18067290392540058",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 11,
+       "reparto": {
+        "liso": 10,
+        "otro": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 11,
+       "reparto": {
+        "ajustada": 10,
+        "regular": 1
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 11,
+       "reparto": {
+        "seda / satén": 5,
+        "terciopelo": 3,
+        "punto": 2,
+        "técnico / impermeable": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Falda",
      "familia": "Abajo",
      "fotos": 11,
-     "cuota": 0.039,
+     "cuota": 0.037,
      "ic": [
-      0.018,
-      0.084
+      0.016,
+      0.081
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7612,54 +7673,53 @@
      }
     },
     {
-     "tipo": "Vestido",
-     "familia": "Cuerpo entero",
-     "fotos": 15,
-     "cuota": 0.037,
+     "tipo": "Plumas",
+     "familia": "Abrigo",
+     "fotos": 13,
+     "cuota": 0.036,
      "ic": [
       0.016,
-      0.081
+      0.079
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_18118603262328192",
+       "tw_2129011443773403318_3",
        0
       ],
       [
-       "ig_18067290392540058",
-       0
+       "ig_18115046945351088",
+       1
       ],
       [
-       "ig_18091900433285685",
+       "ig_18140361649651869",
        0
       ]
      ],
      "atributos": {
       "estampado": {
-       "n": 11,
+       "n": 12,
        "reparto": {
-        "liso": 10,
-        "otro": 1
+        "liso": 5,
+        "texto / logo": 3,
+        "camuflaje": 2,
+        "cuadros": 2
        },
        "confianza": "baja"
       },
       "forma": {
-       "n": 11,
+       "n": 12,
        "reparto": {
-        "ajustada": 10,
-        "regular": 1
+        "regular": 8,
+        "oversized / baggy": 4
        },
        "confianza": "baja"
       },
       "tejido": {
-       "n": 11,
+       "n": 12,
        "reparto": {
-        "seda / satén": 5,
-        "terciopelo": 3,
-        "punto": 2,
-        "técnico / impermeable": 1
+        "técnico / impermeable": 12
        },
        "confianza": "baja"
       }
@@ -7669,10 +7729,10 @@
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 24,
-     "cuota": 0.032,
+     "cuota": 0.03,
      "ic": [
-      0.013,
-      0.075
+      0.012,
+      0.072
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7718,66 +7778,13 @@
      }
     },
     {
-     "tipo": "Plumas",
-     "familia": "Abrigo",
-     "fotos": 12,
-     "cuota": 0.029,
-     "ic": [
-      0.012,
-      0.071
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "tw_2129011443773403318_3",
-       0
-      ],
-      [
-       "ig_18140361649651869",
-       0
-      ],
-      [
-       "tw_2123734832731525330_1",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 12,
-       "reparto": {
-        "liso": 5,
-        "texto / logo": 3,
-        "camuflaje": 2,
-        "cuadros": 2
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 12,
-       "reparto": {
-        "regular": 8,
-        "oversized / baggy": 4
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 12,
-       "reparto": {
-        "técnico / impermeable": 12
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "tipo": "Chaleco sin mangas",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.015,
+     "cuota": 0.014,
      "ic": [
       0.004,
-      0.051
+      0.049
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7830,10 +7837,10 @@
      "tipo": "Zapatillas deportivas",
      "familia": "Calzado",
      "fotos": 7,
-     "cuota": 0.015,
+     "cuota": 0.014,
      "ic": [
       0.004,
-      0.05
+      0.049
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -7931,10 +7938,10 @@
      "tipo": "Sudadera",
      "familia": "Arriba",
      "fotos": 6,
-     "cuota": 0.011,
+     "cuota": 0.01,
      "ic": [
-      0.003,
-      0.044
+      0.002,
+      0.043
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -8114,21 +8121,21 @@
    "familias": [
     {
      "familia": "Abajo",
-     "fotos": 202,
+     "fotos": 205,
      "cuota": 0.555,
      "ic": [
-      0.474,
-      0.634
+      0.475,
+      0.633
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_18038142464855169",
+       "ig_18157009528531912",
        1
       ],
       [
-       "ig_18157009528531912",
+       "ig_18038142464855169",
        1
       ],
       [
@@ -8176,11 +8183,11 @@
     },
     {
      "familia": "Abrigo",
-     "fotos": 252,
-     "cuota": 0.541,
+     "fotos": 256,
+     "cuota": 0.544,
      "ic": [
-      0.46,
-      0.62
+      0.464,
+      0.622
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -8242,11 +8249,11 @@
     },
     {
      "familia": "Arriba",
-     "fotos": 158,
-     "cuota": 0.45,
+     "fotos": 161,
+     "cuota": 0.456,
      "ic": [
-      0.371,
-      0.531
+      0.378,
+      0.536
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -8305,10 +8312,10 @@
     {
      "familia": "Calzado",
      "fotos": 69,
-     "cuota": 0.152,
+     "cuota": 0.144,
      "ic": [
-      0.103,
-      0.219
+      0.097,
+      0.21
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -8360,11 +8367,11 @@
     },
     {
      "familia": "Cuerpo entero",
-     "fotos": 18,
-     "cuota": 0.044,
+     "fotos": 19,
+     "cuota": 0.051,
      "ic": [
-      0.021,
-      0.091
+      0.025,
+      0.099
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -8374,11 +8381,11 @@
        0
       ],
       [
-       "ig_18067290392540058",
+       "ig_18146323795611255",
        0
       ],
       [
-       "ig_18091900433285685",
+       "ig_18067290392540058",
        0
       ]
      ],
@@ -8472,20 +8479,20 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 211,
-    "camel": 154,
+    "negro": 217,
+    "camel": 157,
     "gris": 88,
     "azul": 79,
     "navy": 73,
     "verde": 55,
     "blanco": 44,
-    "beige": 31
+    "beige": 34
    },
    "confianza_color": "baja",
    "fuentes": {
-    "ralphlauren": 71,
+    "ralphlauren": 74,
     "RalphLauren": 65,
-    "HackettLondon": 58,
+    "HackettLondon": 61,
     "prensa: \"Barbour\" jacket style": 48,
     "r/Barbour": 46,
     "r/preppy": 36,
@@ -8494,7 +8501,7 @@
     "oxfordandchino": 20,
     "therake": 16,
     "brooksbrothers": 13,
-    "hackettlondon": 10,
+    "hackettlondon": 11,
     "Ralph Lauren": 8,
     "reformedprep": 8
    }
@@ -9709,29 +9716,29 @@
    "estilo": "convencional",
    "mercado": "ES",
    "temporada": "OI 2026/27",
-   "fotos": 465,
-   "fotos_con_prenda": 456,
-   "fotos_efectivas": 187.8,
+   "fotos": 471,
+   "fotos_con_prenda": 462,
+   "fotos_efectivas": 192.1,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
-     "fotos": 192,
-     "cuota": 0.381,
+     "fotos": 194,
+     "cuota": 0.384,
      "ic": [
-      0.314,
-      0.452
+      0.318,
+      0.455
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_17923922169245952",
-       1
-      ],
-      [
        "ig_18123962621470635",
        0
+      ],
+      [
+       "ig_17923922169245952",
+       1
       ],
       [
        "ig_18419103310092537",
@@ -9781,11 +9788,11 @@
     {
      "tipo": "Falda",
      "familia": "Abajo",
-     "fotos": 62,
+     "fotos": 63,
      "cuota": 0.146,
      "ic": [
       0.103,
-      0.204
+      0.203
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -9846,10 +9853,10 @@
      "tipo": "Chaqueta",
      "familia": "Abrigo",
      "fotos": 73,
-     "cuota": 0.142,
+     "cuota": 0.137,
      "ic": [
-      0.099,
-      0.199
+      0.096,
+      0.193
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -9907,7 +9914,7 @@
     {
      "tipo": "Vestido",
      "familia": "Cuerpo entero",
-     "fotos": 51,
+     "fotos": 52,
      "cuota": 0.115,
      "ic": [
       0.077,
@@ -9965,11 +9972,11 @@
     {
      "tipo": "Abrigo",
      "familia": "Abrigo",
-     "fotos": 34,
-     "cuota": 0.105,
+     "fotos": 36,
+     "cuota": 0.114,
      "ic": [
-      0.069,
-      0.157
+      0.077,
+      0.167
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10019,13 +10026,70 @@
      }
     },
     {
+     "tipo": "Jersey",
+     "familia": "Arriba",
+     "fotos": 45,
+     "cuota": 0.105,
+     "ic": [
+      0.069,
+      0.156
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18127741235318027",
+       1
+      ],
+      [
+       "ig_18002530863018491",
+       0
+      ],
+      [
+       "ig_18113918708356906",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 38,
+       "reparto": {
+        "liso": 29,
+        "texto / logo": 2,
+        "otro": 2,
+        "gráfico / dibujo": 2,
+        "cuadros": 2,
+        "rayas": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 38,
+       "reparto": {
+        "regular": 26,
+        "oversized / baggy": 10,
+        "ajustada": 1,
+        "corta / cropped": 1
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 38,
+       "reparto": {
+        "punto": 38
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Camisa",
      "familia": "Arriba",
      "fotos": 57,
-     "cuota": 0.099,
+     "cuota": 0.096,
      "ic": [
-      0.064,
-      0.15
+      0.062,
+      0.146
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10080,70 +10144,13 @@
      }
     },
     {
-     "tipo": "Jersey",
-     "familia": "Arriba",
-     "fotos": 43,
-     "cuota": 0.099,
-     "ic": [
-      0.064,
-      0.15
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18127741235318027",
-       1
-      ],
-      [
-       "ig_18002530863018491",
-       0
-      ],
-      [
-       "ig_17986544423901063",
-       1
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 38,
-       "reparto": {
-        "liso": 29,
-        "texto / logo": 2,
-        "otro": 2,
-        "gráfico / dibujo": 2,
-        "cuadros": 2,
-        "rayas": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 38,
-       "reparto": {
-        "regular": 26,
-        "oversized / baggy": 10,
-        "ajustada": 1,
-        "corta / cropped": 1
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 38,
-       "reparto": {
-        "punto": 38
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 35,
-     "cuota": 0.091,
+     "cuota": 0.088,
      "ic": [
-      0.058,
-      0.141
+      0.056,
+      0.137
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10195,10 +10202,10 @@
      "tipo": "Americana",
      "familia": "Abrigo",
      "fotos": 44,
-     "cuota": 0.087,
+     "cuota": 0.084,
      "ic": [
-      0.055,
-      0.136
+      0.053,
+      0.132
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10252,10 +10259,10 @@
      "tipo": "Zapatos de tacón",
      "familia": "Calzado",
      "fotos": 30,
-     "cuota": 0.075,
+     "cuota": 0.073,
      "ic": [
-      0.045,
-      0.122
+      0.044,
+      0.118
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10304,11 +10311,11 @@
     {
      "tipo": "Legging/Malla",
      "familia": "Abajo",
-     "fotos": 16,
-     "cuota": 0.067,
+     "fotos": 17,
+     "cuota": 0.069,
      "ic": [
-      0.039,
-      0.112
+      0.041,
+      0.113
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10357,10 +10364,10 @@
      "tipo": "Camiseta manga corta",
      "familia": "Arriba",
      "fotos": 22,
-     "cuota": 0.067,
+     "cuota": 0.065,
      "ic": [
-      0.039,
-      0.112
+      0.038,
+      0.11
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10410,13 +10417,65 @@
      }
     },
     {
+     "tipo": "Sudadera",
+     "familia": "Arriba",
+     "fotos": 22,
+     "cuota": 0.063,
+     "ic": [
+      0.037,
+      0.107
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18123843379945157",
+       0
+      ],
+      [
+       "ig_17911055892601409",
+       0
+      ],
+      [
+       "ig_17978193807171664",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 15,
+       "reparto": {
+        "liso": 14,
+        "texto / logo": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 15,
+       "reparto": {
+        "regular": 12,
+        "oversized / baggy": 3
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 15,
+       "reparto": {
+        "algodón": 9,
+        "punto": 6
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Camiseta manga larga",
      "familia": "Arriba",
      "fotos": 23,
-     "cuota": 0.065,
+     "cuota": 0.063,
      "ic": [
-      0.038,
-      0.11
+      0.037,
+      0.107
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10465,65 +10524,13 @@
      }
     },
     {
-     "tipo": "Sudadera",
-     "familia": "Arriba",
-     "fotos": 21,
-     "cuota": 0.059,
-     "ic": [
-      0.033,
-      0.102
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18123843379945157",
-       0
-      ],
-      [
-       "ig_17911055892601409",
-       0
-      ],
-      [
-       "ig_17978193807171664",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 15,
-       "reparto": {
-        "liso": 14,
-        "texto / logo": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 15,
-       "reparto": {
-        "regular": 12,
-        "oversized / baggy": 3
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 15,
-       "reparto": {
-        "algodón": 9,
-        "punto": 6
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 31,
-     "cuota": 0.053,
+     "cuota": 0.051,
      "ic": [
-      0.029,
-      0.095
+      0.028,
+      0.092
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10577,10 +10584,10 @@
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 35,
-     "cuota": 0.052,
+     "cuota": 0.05,
      "ic": [
-      0.028,
-      0.094
+      0.027,
+      0.091
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10633,11 +10640,11 @@
     {
      "tipo": "Sandalias",
      "familia": "Calzado",
-     "fotos": 15,
-     "cuota": 0.04,
+     "fotos": 16,
+     "cuota": 0.043,
      "ic": [
-      0.02,
-      0.079
+      0.022,
+      0.082
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10687,13 +10694,40 @@
      }
     },
     {
+     "tipo": "Zapatos planos de vestir",
+     "familia": "Calzado",
+     "fotos": 12,
+     "cuota": 0.038,
+     "ic": [
+      0.019,
+      0.075
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18381779716213106",
+       2
+      ],
+      [
+       "ig_18146612236526327",
+       2
+      ],
+      [
+       "ig_18081946784719322",
+       2
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Top",
      "familia": "Arriba",
      "fotos": 17,
-     "cuota": 0.036,
+     "cuota": 0.034,
      "ic": [
-      0.017,
-      0.073
+      0.016,
+      0.071
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10743,11 +10777,11 @@
     {
      "tipo": "Short",
      "familia": "Abajo",
-     "fotos": 14,
-     "cuota": 0.031,
+     "fotos": 15,
+     "cuota": 0.034,
      "ic": [
-      0.014,
-      0.067
+      0.016,
+      0.071
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10798,40 +10832,13 @@
      }
     },
     {
-     "tipo": "Zapatos planos de vestir",
-     "familia": "Calzado",
-     "fotos": 11,
-     "cuota": 0.031,
-     "ic": [
-      0.014,
-      0.067
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18146612236526327",
-       2
-      ],
-      [
-       "ig_18081946784719322",
-       2
-      ],
-      [
-       "ig_18088565660319805",
-       1
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Mono",
      "familia": "Cuerpo entero",
      "fotos": 5,
-     "cuota": 0.019,
+     "cuota": 0.018,
      "ic": [
       0.007,
-      0.05
+      0.049
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10855,10 +10862,10 @@
      "tipo": "Chaleco sin mangas",
      "familia": "Arriba",
      "fotos": 8,
-     "cuota": 0.019,
+     "cuota": 0.018,
      "ic": [
       0.007,
-      0.05
+      0.049
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10910,7 +10917,7 @@
      "cuota": 0.013,
      "ic": [
       0.004,
-      0.042
+      0.04
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -10967,7 +10974,7 @@
      "cuota": 0.01,
      "ic": [
       0.003,
-      0.038
+      0.037
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -11018,7 +11025,7 @@
      "cuota": 0.006,
      "ic": [
       0.001,
-      0.031
+      0.03
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -11112,22 +11119,22 @@
    "familias": [
     {
      "familia": "Abajo",
-     "fotos": 283,
-     "cuota": 0.625,
+     "fotos": 288,
+     "cuota": 0.633,
      "ic": [
-      0.554,
-      0.691
+      0.563,
+      0.698
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_17923922169245952",
-       1
-      ],
-      [
        "ig_18123962621470635",
        0
+      ],
+      [
+       "ig_17923922169245952",
+       1
       ],
       [
        "ig_18448161721199836",
@@ -11180,11 +11187,11 @@
     },
     {
      "familia": "Arriba",
-     "fotos": 227,
-     "cuota": 0.508,
+     "fotos": 230,
+     "cuota": 0.507,
      "ic": [
       0.437,
-      0.579
+      0.577
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -11243,11 +11250,11 @@
     },
     {
      "familia": "Abrigo",
-     "fotos": 153,
-     "cuota": 0.333,
+     "fotos": 155,
+     "cuota": 0.335,
      "ic": [
-      0.269,
-      0.403
+      0.272,
+      0.404
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -11307,11 +11314,11 @@
     },
     {
      "familia": "Calzado",
-     "fotos": 153,
-     "cuota": 0.303,
+     "fotos": 155,
+     "cuota": 0.305,
      "ic": [
-      0.242,
-      0.373
+      0.245,
+      0.374
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -11371,11 +11378,11 @@
     },
     {
      "familia": "Cuerpo entero",
-     "fotos": 56,
-     "cuota": 0.134,
+     "fotos": 57,
+     "cuota": 0.133,
      "ic": [
       0.092,
-      0.19
+      0.188
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -11491,28 +11498,28 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 405,
+    "negro": 410,
     "camel": 107,
-    "azul": 94,
-    "blanco": 81,
-    "gris": 64,
-    "beige": 44,
+    "azul": 95,
+    "blanco": 82,
+    "gris": 65,
+    "beige": 45,
     "navy": 32,
-    "rojo": 28
+    "rojo": 31
    },
    "confianza_color": "baja",
    "fuentes": {
     "prensa: looks básicos tendencia moda": 125,
-    "zara": 77,
+    "zara": 81,
     "r/LookeAR": 56,
     "raquelcanas": 28,
     "melissamacchiavello": 24,
     "carlotagrandeb": 22,
     "marinamcerezo": 22,
     "mararuizj": 21,
-    "vickymartinberrocal": 20,
+    "vickymartinberrocal": 21,
     "irmastyle": 17,
-    "carlomaranon": 16,
+    "carlomaranon": 17,
     "nayarjc": 13,
     "prensa: \"normcore\" moda": 12,
     "emquedabe": 9,
@@ -11523,18 +11530,18 @@
    "estilo": "convencional",
    "mercado": "US",
    "temporada": "OI 2026/27",
-   "fotos": 178,
-   "fotos_con_prenda": 175,
-   "fotos_efectivas": 33.9,
+   "fotos": 200,
+   "fotos_con_prenda": 197,
+   "fotos_efectivas": 53.5,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
-     "fotos": 68,
-     "cuota": 0.445,
+     "fotos": 76,
+     "cuota": 0.407,
      "ic": [
-      0.292,
-      0.61
+      0.286,
+      0.541
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -11548,8 +11555,8 @@
        1
       ],
       [
-       "ig_18079003703787223",
-       1
+       "pr_ea4958ee26",
+       0
       ]
      ],
      "atributos": {
@@ -11588,13 +11595,71 @@
      }
     },
     {
+     "tipo": "Chaqueta",
+     "familia": "Abrigo",
+     "fotos": 33,
+     "cuota": 0.23,
+     "ic": [
+      0.138,
+      0.358
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18176224873462171",
+       2
+      ],
+      [
+       "ig_18176224873462171",
+       1
+      ],
+      [
+       "pr_7ac60e5ecf",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 24,
+       "reparto": {
+        "liso": 22,
+        "cuadros": 2
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 24,
+       "reparto": {
+        "regular": 16,
+        "oversized / baggy": 4,
+        "corta / cropped": 3,
+        "ajustada": 1
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 24,
+       "reparto": {
+        "cuero / vinilo": 11,
+        "algodón": 5,
+        "terciopelo": 3,
+        "pana": 2,
+        "felpa / polar": 2,
+        "no se distingue": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Jersey",
      "familia": "Arriba",
-     "fotos": 21,
-     "cuota": 0.271,
+     "fotos": 22,
+     "cuota": 0.16,
      "ic": [
-      0.151,
-      0.438
+      0.085,
+      0.28
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -11643,71 +11708,93 @@
      }
     },
     {
-     "tipo": "Chaqueta",
-     "familia": "Abrigo",
-     "fotos": 27,
-     "cuota": 0.19,
+     "tipo": "Zapatillas casual/lifestyle",
+     "familia": "Calzado",
+     "fotos": 9,
+     "cuota": 0.147,
      "ic": [
-      0.092,
-      0.351
+      0.076,
+      0.265
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_18176224873462171",
+       "pr_e918147b71",
        2
       ],
       [
-       "ig_18176224873462171",
-       1
+       "pr_ca934767a1",
+       2
       ],
       [
-       "pr_debff008dd",
+       "pr_e0c103ae8f",
+       2
+      ]
+     ],
+     "atributos": {}
+    },
+    {
+     "tipo": "Camisa",
+     "familia": "Arriba",
+     "fotos": 20,
+     "cuota": 0.13,
+     "ic": [
+      0.064,
+      0.245
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18006097712797460",
+       0
+      ],
+      [
+       "pr_1701bf6f31",
+       0
+      ],
+      [
+       "pr_f22dba6ef5",
        0
       ]
      ],
      "atributos": {
       "estampado": {
-       "n": 24,
+       "n": 13,
        "reparto": {
-        "liso": 22,
-        "cuadros": 2
+        "liso": 9,
+        "rayas": 3,
+        "gráfico / dibujo": 1
        },
-       "confianza": "media"
+       "confianza": "baja"
       },
       "forma": {
-       "n": 24,
+       "n": 13,
        "reparto": {
-        "regular": 16,
-        "oversized / baggy": 4,
-        "corta / cropped": 3,
+        "regular": 12,
         "ajustada": 1
        },
-       "confianza": "media"
+       "confianza": "baja"
       },
       "tejido": {
-       "n": 24,
+       "n": 13,
        "reparto": {
-        "cuero / vinilo": 11,
-        "algodón": 5,
-        "terciopelo": 3,
-        "pana": 2,
-        "felpa / polar": 2,
-        "no se distingue": 1
+        "algodón": 12,
+        "cuero / vinilo": 1
        },
-       "confianza": "media"
+       "confianza": "baja"
       }
      }
     },
     {
      "tipo": "Botas",
      "familia": "Calzado",
-     "fotos": 22,
-     "cuota": 0.094,
+     "fotos": 25,
+     "cuota": 0.115,
      "ic": [
-      0.033,
-      0.237
+      0.054,
+      0.227
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -11717,11 +11804,11 @@
        2
       ],
       [
-       "ig_18027613466945679",
-       0
+       "pr_1833e5d645",
+       2
       ],
       [
-       "ig_18019398908990511",
+       "pr_a977de9837",
        2
       ]
      ],
@@ -11756,54 +11843,27 @@
      }
     },
     {
-     "tipo": "Sandalias",
-     "familia": "Calzado",
-     "fotos": 7,
-     "cuota": 0.093,
-     "ic": [
-      0.033,
-      0.236
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_cd11a4927a",
-       0
-      ],
-      [
-       "pr_4aada81407",
-       0
-      ],
-      [
-       "ig_18122321785960023",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Abrigo",
      "familia": "Abrigo",
-     "fotos": 11,
-     "cuota": 0.088,
+     "fotos": 14,
+     "cuota": 0.115,
      "ic": [
-      0.031,
-      0.23
+      0.054,
+      0.227
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "pr_f27ccd0396",
+       0
+      ],
       [
        "ig_18136216681684688",
        0
       ],
       [
-       "ig_18019398908990511",
-       0
-      ],
-      [
-       "ig_17991087321106391",
+       "pr_ca934767a1",
        0
       ]
      ],
@@ -11839,27 +11899,87 @@
      }
     },
     {
-     "tipo": "Vestido",
-     "familia": "Cuerpo entero",
-     "fotos": 22,
-     "cuota": 0.08,
+     "tipo": "Falda",
+     "familia": "Abajo",
+     "fotos": 28,
+     "cuota": 0.113,
      "ic": [
-      0.026,
-      0.219
+      0.053,
+      0.225
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "pr_56d668fd38",
+       "pr_b3f499e459",
+       1
+      ],
+      [
+       "pr_ca934767a1",
+       1
+      ],
+      [
+       "pr_69654746fc",
+       1
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 26,
+       "reparto": {
+        "liso": 17,
+        "cuadros": 5,
+        "otro": 4
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 26,
+       "reparto": {
+        "regular": 17,
+        "ajustada": 8,
+        "no aplica": 1
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 26,
+       "reparto": {
+        "algodón": 9,
+        "terciopelo": 5,
+        "punto": 5,
+        "seda / satén": 3,
+        "cuero / vinilo": 1,
+        "no se distingue": 1,
+        "denim (vaquero)": 1,
+        "tul / encaje": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
+     "tipo": "Vestido",
+     "familia": "Cuerpo entero",
+     "fotos": 25,
+     "cuota": 0.107,
+     "ic": [
+      0.049,
+      0.218
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_a44e3248f6",
        0
       ],
       [
-       "pr_79fc53c2bd",
+       "pr_69654746fc",
        0
       ],
       [
-       "rd_1xwpshd",
+       "pr_72b6c8cfac",
        0
       ]
      ],
@@ -11896,105 +12016,80 @@
      }
     },
     {
-     "tipo": "Camisa",
+     "tipo": "Camiseta manga larga",
      "familia": "Arriba",
-     "fotos": 16,
-     "cuota": 0.079,
+     "fotos": 9,
+     "cuota": 0.081,
      "ic": [
-      0.026,
-      0.219
+      0.033,
+      0.186
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_18006097712797460",
+       "pr_1833e5d645",
        0
       ],
       [
-       "pr_5708969818",
-       0
+       "pr_e643365bb5",
+       1
       ],
       [
-       "ig_18090498695701896",
+       "pr_b3f499e459",
        0
       ]
      ],
      "atributos": {
       "estampado": {
-       "n": 13,
+       "n": 5,
        "reparto": {
-        "liso": 9,
-        "rayas": 3,
-        "gráfico / dibujo": 1
+        "liso": 5
        },
        "confianza": "baja"
       },
       "forma": {
-       "n": 13,
+       "n": 5,
        "reparto": {
-        "regular": 12,
-        "ajustada": 1
+        "ajustada": 3,
+        "oversized / baggy": 1,
+        "regular": 1
        },
        "confianza": "baja"
       },
       "tejido": {
-       "n": 13,
+       "n": 5,
        "reparto": {
-        "algodón": 12,
-        "cuero / vinilo": 1
+        "punto": 4,
+        "algodón": 1
        },
        "confianza": "baja"
       }
      }
     },
     {
-     "tipo": "Zapatillas casual/lifestyle",
-     "familia": "Calzado",
-     "fotos": 4,
-     "cuota": null,
-     "ic": null,
-     "confianza": null,
-     "pocos_datos": true,
-     "ejemplos": [
-      [
-       "ig_18136216681684688",
-       2
-      ],
-      [
-       "ig_18109377647279900",
-       2
-      ],
-      [
-       "pr_2a3831521b",
-       1
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Legging/Malla",
      "familia": "Abajo",
-     "fotos": 6,
-     "cuota": 0.057,
+     "fotos": 8,
+     "cuota": 0.074,
      "ic": [
-      0.015,
-      0.189
+      0.029,
+      0.176
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
+       "pr_afd7effbc9",
+       0
+      ],
+      [
+       "pr_0a736576fa",
+       1
+      ],
+      [
        "ig_18006097712797460",
        1
-      ],
-      [
-       "ig_18128387351480901",
-       1
-      ],
-      [
-       "rd_1xkm5gc",
-       0
       ]
      ],
      "atributos": {
@@ -12024,13 +12119,249 @@
      }
     },
     {
+     "tipo": "Sandalias",
+     "familia": "Calzado",
+     "fotos": 8,
+     "cuota": 0.069,
+     "ic": [
+      0.026,
+      0.17
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_cd11a4927a",
+       0
+      ],
+      [
+       "pr_69654746fc",
+       2
+      ],
+      [
+       "pr_4aada81407",
+       0
+      ]
+     ],
+     "atributos": {}
+    },
+    {
+     "tipo": "Short",
+     "familia": "Abajo",
+     "fotos": 13,
+     "cuota": 0.055,
+     "ic": [
+      0.019,
+      0.151
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_1701bf6f31",
+       1
+      ],
+      [
+       "pr_44b62491b3",
+       1
+      ],
+      [
+       "ig_18122630551754189",
+       2
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 11,
+       "reparto": {
+        "liso": 10,
+        "gráfico / dibujo": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 11,
+       "reparto": {
+        "ajustada": 5,
+        "regular": 5,
+        "corta / cropped": 1
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 11,
+       "reparto": {
+        "algodón": 5,
+        "denim (vaquero)": 4,
+        "punto": 2
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
+     "tipo": "Top",
+     "familia": "Arriba",
+     "fotos": 22,
+     "cuota": 0.055,
+     "ic": [
+      0.019,
+      0.151
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_219714c9d3",
+       1
+      ],
+      [
+       "pr_e0c103ae8f",
+       1
+      ],
+      [
+       "rd_1xn0o9i",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 21,
+       "reparto": {
+        "liso": 13,
+        "otro": 4,
+        "cuadros": 3,
+        "texto / logo": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 21,
+       "reparto": {
+        "corta / cropped": 21
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 21,
+       "reparto": {
+        "algodón": 11,
+        "punto": 5,
+        "tul / encaje": 3,
+        "seda / satén": 2
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
+     "tipo": "Zapatos planos de vestir",
+     "familia": "Calzado",
+     "fotos": 2,
+     "cuota": null,
+     "ic": null,
+     "confianza": null,
+     "pocos_datos": true,
+     "ejemplos": [
+      [
+       "pr_ea4958ee26",
+       2
+      ],
+      [
+       "pr_afd7effbc9",
+       2
+      ]
+     ],
+     "atributos": {}
+    },
+    {
+     "tipo": "Plumas",
+     "familia": "Abrigo",
+     "fotos": 6,
+     "cuota": 0.041,
+     "ic": [
+      0.012,
+      0.131
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_4c999ffe0c",
+       0
+      ],
+      [
+       "pr_afd7effbc9",
+       1
+      ],
+      [
+       "ig_18203730991376667",
+       0
+      ]
+     ],
+     "atributos": {}
+    },
+    {
+     "tipo": "Zapatillas deportivas",
+     "familia": "Calzado",
+     "fotos": 7,
+     "cuota": 0.029,
+     "ic": [
+      0.007,
+      0.114
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_9ae65e207a",
+       2
+      ],
+      [
+       "pr_9340ced654",
+       0
+      ],
+      [
+       "pr_a6602285b4",
+       5
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 6,
+       "reparto": {
+        "liso": 4,
+        "texto / logo": 2
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 6,
+       "reparto": {
+        "regular": 4,
+        "no aplica": 2
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 6,
+       "reparto": {
+        "algodón": 4,
+        "punto": 1,
+        "seda / satén": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 18,
-     "cuota": 0.047,
+     "cuota": 0.024,
      "ic": [
-      0.011,
-      0.175
+      0.005,
+      0.106
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -12077,73 +12408,13 @@
      }
     },
     {
-     "tipo": "Falda",
-     "familia": "Abajo",
-     "fotos": 24,
-     "cuota": 0.047,
-     "ic": [
-      0.011,
-      0.175
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_f45ba067b1",
-       0
-      ],
-      [
-       "pr_9340ced654",
-       1
-      ],
-      [
-       "ig_18122321785960023",
-       1
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 26,
-       "reparto": {
-        "liso": 17,
-        "cuadros": 5,
-        "otro": 4
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 26,
-       "reparto": {
-        "regular": 17,
-        "ajustada": 8,
-        "no aplica": 1
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 26,
-       "reparto": {
-        "algodón": 9,
-        "terciopelo": 5,
-        "punto": 5,
-        "seda / satén": 3,
-        "cuero / vinilo": 1,
-        "no se distingue": 1,
-        "denim (vaquero)": 1,
-        "tul / encaje": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Sudadera",
      "familia": "Arriba",
      "fotos": 6,
-     "cuota": 0.039,
+     "cuota": 0.02,
      "ic": [
-      0.008,
-      0.163
+      0.004,
+      0.1
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -12164,201 +12435,13 @@
      "atributos": {}
     },
     {
-     "tipo": "Plumas",
-     "familia": "Abrigo",
-     "fotos": 5,
-     "cuota": 0.037,
-     "ic": [
-      0.007,
-      0.16
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_4c999ffe0c",
-       0
-      ],
-      [
-       "ig_18203730991376667",
-       0
-      ],
-      [
-       "pr_b614f073e6",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
-     "tipo": "Camiseta manga larga",
-     "familia": "Arriba",
-     "fotos": 6,
-     "cuota": 0.028,
-     "ic": [
-      0.005,
-      0.148
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_7a4c697fff",
-       0
-      ],
-      [
-       "rd_1xn0o9i",
-       1
-      ],
-      [
-       "ig_17993443488080851",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 5,
-       "reparto": {
-        "liso": 5
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 5,
-       "reparto": {
-        "ajustada": 3,
-        "oversized / baggy": 1,
-        "regular": 1
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 5,
-       "reparto": {
-        "punto": 4,
-        "algodón": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
-     "tipo": "Short",
-     "familia": "Abajo",
-     "fotos": 11,
-     "cuota": 0.021,
-     "ic": [
-      0.003,
-      0.136
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18122630551754189",
-       2
-      ],
-      [
-       "rd_1xn0o9i",
-       2
-      ],
-      [
-       "rd_1xdhj3h",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 11,
-       "reparto": {
-        "liso": 10,
-        "gráfico / dibujo": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 11,
-       "reparto": {
-        "ajustada": 5,
-        "regular": 5,
-        "corta / cropped": 1
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 11,
-       "reparto": {
-        "algodón": 5,
-        "denim (vaquero)": 4,
-        "punto": 2
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
-     "tipo": "Top",
-     "familia": "Arriba",
-     "fotos": 20,
-     "cuota": 0.02,
-     "ic": [
-      0.003,
-      0.135
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "rd_1xn0o9i",
-       0
-      ],
-      [
-       "rd_1xsofkj",
-       1
-      ],
-      [
-       "pr_a6602285b4",
-       4
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 21,
-       "reparto": {
-        "liso": 13,
-        "otro": 4,
-        "cuadros": 3,
-        "texto / logo": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 21,
-       "reparto": {
-        "corta / cropped": 21
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 21,
-       "reparto": {
-        "algodón": 11,
-        "punto": 5,
-        "tul / encaje": 3,
-        "seda / satén": 2
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Zapatos de tacón",
      "familia": "Calzado",
      "fotos": 9,
-     "cuota": 0.015,
+     "cuota": 0.008,
      "ic": [
-      0.002,
-      0.128
+      0.001,
+      0.081
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -12408,10 +12491,10 @@
      "tipo": "Camiseta manga corta",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.014,
+     "cuota": 0.007,
      "ic": [
       0.001,
-      0.126
+      0.08
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -12458,66 +12541,13 @@
      }
     },
     {
-     "tipo": "Zapatillas deportivas",
-     "familia": "Calzado",
-     "fotos": 6,
-     "cuota": 0.012,
-     "ic": [
-      0.001,
-      0.123
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_9340ced654",
-       0
-      ],
-      [
-       "pr_a6602285b4",
-       5
-      ],
-      [
-       "rd_1xkf1ie",
-       2
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 6,
-       "reparto": {
-        "liso": 4,
-        "texto / logo": 2
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 6,
-       "reparto": {
-        "regular": 4,
-        "no aplica": 2
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 6,
-       "reparto": {
-        "algodón": 4,
-        "punto": 1,
-        "seda / satén": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "tipo": "Americana",
      "familia": "Abrigo",
      "fotos": 5,
-     "cuota": 0.01,
+     "cuota": 0.005,
      "ic": [
-      0.001,
-      0.119
+      0.0,
+      0.076
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -12588,10 +12618,10 @@
      "tipo": "Chaleco sin mangas",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.007,
+     "cuota": 0.003,
      "ic": [
       0.0,
-      0.113
+      0.073
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -12664,10 +12694,10 @@
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.003,
+     "cuota": 0.002,
      "ic": [
       0.0,
-      0.107
+      0.07
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -12742,11 +12772,11 @@
    "familias": [
     {
      "familia": "Abajo",
-     "fotos": 107,
-     "cuota": 0.568,
+     "fotos": 123,
+     "cuota": 0.648,
      "ic": [
-      0.403,
-      0.719
+      0.514,
+      0.762
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -12760,8 +12790,8 @@
        1
       ],
       [
-       "ig_18079003703787223",
-       1
+       "pr_ea4958ee26",
+       0
       ]
      ],
      "atributos": {
@@ -12809,11 +12839,11 @@
     },
     {
      "familia": "Arriba",
-     "fotos": 92,
-     "cuota": 0.457,
+     "fotos": 102,
+     "cuota": 0.455,
      "ic": [
-      0.303,
-      0.621
+      0.329,
+      0.587
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -12871,16 +12901,78 @@
      }
     },
     {
-     "familia": "Abrigo",
-     "fotos": 48,
-     "cuota": 0.325,
+     "familia": "Calzado",
+     "fotos": 75,
+     "cuota": 0.433,
      "ic": [
-      0.193,
-      0.494
+      0.309,
+      0.566
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "pr_cd11a4927a",
+       0
+      ],
+      [
+       "pr_69654746fc",
+       2
+      ],
+      [
+       "pr_e918147b71",
+       2
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 68,
+       "reparto": {
+        "liso": 65,
+        "texto / logo": 2,
+        "otro": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 68,
+       "reparto": {
+        "no aplica": 44,
+        "regular": 20,
+        "ajustada": 4
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 68,
+       "reparto": {
+        "cuero / vinilo": 34,
+        "terciopelo": 17,
+        "algodón": 6,
+        "seda / satén": 6,
+        "punto": 3,
+        "no se distingue": 1,
+        "felpa / polar": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
+     "familia": "Abrigo",
+     "fotos": 57,
+     "cuota": 0.369,
+     "ic": [
+      0.252,
+      0.503
+     ],
+     "confianza": "media",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_f27ccd0396",
+       0
+      ],
       [
        "ig_18176224873462171",
        2
@@ -12888,10 +12980,6 @@
       [
        "ig_18176224873462171",
        1
-      ],
-      [
-       "pr_4c999ffe0c",
-       0
       ]
      ],
      "atributos": {
@@ -12931,84 +13019,26 @@
      }
     },
     {
-     "familia": "Calzado",
-     "fotos": 63,
-     "cuota": 0.319,
-     "ic": [
-      0.187,
-      0.487
-     ],
-     "confianza": "media",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_cd11a4927a",
-       0
-      ],
-      [
-       "ig_18030510782944505",
-       2
-      ],
-      [
-       "pr_4aada81407",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 68,
-       "reparto": {
-        "liso": 65,
-        "texto / logo": 2,
-        "otro": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 68,
-       "reparto": {
-        "no aplica": 44,
-        "regular": 20,
-        "ajustada": 4
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 68,
-       "reparto": {
-        "cuero / vinilo": 34,
-        "terciopelo": 17,
-        "algodón": 6,
-        "seda / satén": 6,
-        "punto": 3,
-        "no se distingue": 1,
-        "felpa / polar": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "familia": "Cuerpo entero",
-     "fotos": 24,
-     "cuota": 0.087,
+     "fotos": 27,
+     "cuota": 0.111,
      "ic": [
-      0.03,
-      0.228
+      0.052,
+      0.222
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "pr_56d668fd38",
+       "pr_a44e3248f6",
        0
       ],
       [
-       "pr_79fc53c2bd",
+       "pr_69654746fc",
        0
       ],
       [
-       "ig_18118412606017488",
+       "pr_72b6c8cfac",
        0
       ]
      ],
@@ -13090,20 +13120,20 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 121,
-    "camel": 55,
-    "blanco": 47,
-    "gris": 38,
-    "azul": 37,
-    "beige": 22,
-    "rojo": 20,
+    "negro": 135,
+    "camel": 58,
+    "blanco": 56,
+    "azul": 48,
+    "gris": 42,
+    "beige": 26,
+    "rojo": 23,
     "navy": 13
    },
    "confianza_color": "baja",
    "fuentes": {
+    "prensa: everyday outfit trends": 62,
     "abercrombie": 57,
     "r/OUTFITS": 50,
-    "prensa: everyday outfit trends": 40,
     "r/reddeadfashion": 25,
     "prensa: \"basics\" fashion trend outfit": 4,
     "prensa: \"normcore\" outfit": 1,
@@ -15241,32 +15271,32 @@
    "estilo": "geek",
    "mercado": "US",
    "temporada": "OI 2026/27",
-   "fotos": 179,
-   "fotos_con_prenda": 169,
-   "fotos_efectivas": 81.0,
+   "fotos": 187,
+   "fotos_con_prenda": 177,
+   "fotos_efectivas": 88.1,
    "prendas": [
     {
      "tipo": "Vestido",
      "familia": "Cuerpo entero",
-     "fotos": 45,
-     "cuota": 0.222,
+     "fotos": 49,
+     "cuota": 0.242,
      "ic": [
-      0.145,
-      0.324
+      0.164,
+      0.341
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "ig_17959164300292383",
+       0
+      ],
       [
        "ig_18047795891830094",
        0
       ],
       [
        "ig_18120765125042021",
-       0
-      ],
-      [
-       "ig_17941590270128340",
        0
       ]
      ],
@@ -15305,13 +15335,70 @@
      }
     },
     {
+     "tipo": "Falda",
+     "familia": "Abajo",
+     "fotos": 30,
+     "cuota": 0.169,
+     "ic": [
+      0.105,
+      0.261
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18136288003702288",
+       2
+      ],
+      [
+       "ig_18136288003702288",
+       0
+      ],
+      [
+       "ig_18137931934666203",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 16,
+       "reparto": {
+        "liso": 9,
+        "cuadros": 3,
+        "gráfico / dibujo": 2,
+        "otro": 2
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 16,
+       "reparto": {
+        "regular": 13,
+        "corta / cropped": 2,
+        "oversized / baggy": 1
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 16,
+       "reparto": {
+        "algodón": 10,
+        "terciopelo": 2,
+        "punto": 2,
+        "denim (vaquero)": 2
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Pantalón",
      "familia": "Abajo",
      "fotos": 34,
-     "cuota": 0.163,
+     "cuota": 0.146,
      "ic": [
-      0.098,
-      0.259
+      0.087,
+      0.235
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15363,97 +15450,66 @@
      }
     },
     {
-     "tipo": "Falda",
-     "familia": "Abajo",
-     "fotos": 27,
-     "cuota": 0.138,
+     "tipo": "Camiseta manga corta",
+     "familia": "Arriba",
+     "fotos": 16,
+     "cuota": 0.128,
      "ic": [
-      0.079,
-      0.229
+      0.073,
+      0.213
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_18136288003702288",
-       2
-      ],
-      [
-       "ig_18136288003702288",
+       "ig_18113316997899123",
        0
       ],
       [
-       "ig_18128907343905155",
-       1
+       "ig_18216112822366322",
+       0
+      ],
+      [
+       "ig_18111470207255341",
+       0
       ]
      ],
      "atributos": {
       "estampado": {
-       "n": 16,
+       "n": 13,
        "reparto": {
-        "liso": 9,
-        "cuadros": 3,
-        "gráfico / dibujo": 2,
-        "otro": 2
+        "gráfico / dibujo": 10,
+        "liso": 3
        },
-       "confianza": "media"
+       "confianza": "baja"
       },
       "forma": {
-       "n": 16,
+       "n": 13,
        "reparto": {
-        "regular": 13,
-        "corta / cropped": 2,
-        "oversized / baggy": 1
+        "regular": 11,
+        "oversized / baggy": 1,
+        "corta / cropped": 1
        },
-       "confianza": "media"
+       "confianza": "baja"
       },
       "tejido": {
-       "n": 16,
+       "n": 13,
        "reparto": {
-        "algodón": 10,
-        "terciopelo": 2,
-        "punto": 2,
-        "denim (vaquero)": 2
+        "algodón": 12,
+        "terciopelo": 1
        },
-       "confianza": "media"
+       "confianza": "baja"
       }
      }
     },
     {
-     "tipo": "Legging/Malla",
-     "familia": "Abajo",
-     "fotos": 12,
-     "cuota": 0.116,
-     "ic": [
-      0.063,
-      0.203
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18130462426911070",
-       1
-      ],
-      [
-       "ig_18582787525076804",
-       0
-      ],
-      [
-       "ig_18395325322226160",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Sudadera",
      "familia": "Arriba",
-     "fotos": 17,
-     "cuota": 0.113,
+     "fotos": 19,
+     "cuota": 0.126,
      "ic": [
-      0.061,
-      0.2
+      0.072,
+      0.211
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15499,13 +15555,67 @@
      }
     },
     {
+     "tipo": "Legging/Malla",
+     "familia": "Abajo",
+     "fotos": 12,
+     "cuota": 0.104,
+     "ic": [
+      0.056,
+      0.185
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18130462426911070",
+       1
+      ],
+      [
+       "ig_18582787525076804",
+       0
+      ],
+      [
+       "ig_18395325322226160",
+       0
+      ]
+     ],
+     "atributos": {}
+    },
+    {
+     "tipo": "Short",
+     "familia": "Abajo",
+     "fotos": 12,
+     "cuota": 0.102,
+     "ic": [
+      0.054,
+      0.183
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18122661271769509",
+       1
+      ],
+      [
+       "ig_18001634361102587",
+       2
+      ],
+      [
+       "ig_18184647886447646",
+       1
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Camiseta manga larga",
      "familia": "Arriba",
      "fotos": 16,
-     "cuota": 0.112,
+     "cuota": 0.1,
      "ic": [
-      0.06,
-      0.199
+      0.053,
+      0.181
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15553,93 +15663,13 @@
      }
     },
     {
-     "tipo": "Camiseta manga corta",
-     "familia": "Arriba",
-     "fotos": 14,
-     "cuota": 0.109,
-     "ic": [
-      0.058,
-      0.195
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18113316997899123",
-       0
-      ],
-      [
-       "ig_18107951318350555",
-       0
-      ],
-      [
-       "ig_18128907343905155",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 13,
-       "reparto": {
-        "gráfico / dibujo": 10,
-        "liso": 3
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 13,
-       "reparto": {
-        "regular": 11,
-        "oversized / baggy": 1,
-        "corta / cropped": 1
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 13,
-       "reparto": {
-        "algodón": 12,
-        "terciopelo": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
-     "tipo": "Short",
-     "familia": "Abajo",
-     "fotos": 11,
-     "cuota": 0.101,
-     "ic": [
-      0.052,
-      0.185
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18122661271769509",
-       1
-      ],
-      [
-       "ig_18001634361102587",
-       2
-      ],
-      [
-       "ig_18337252117263513",
-       1
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 26,
-     "cuota": 0.088,
+     "cuota": 0.079,
      "ic": [
-      0.043,
-      0.169
+      0.038,
+      0.154
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15688,10 +15718,10 @@
      "tipo": "Top",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.085,
+     "cuota": 0.076,
      "ic": [
-      0.041,
-      0.166
+      0.037,
+      0.151
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15715,10 +15745,10 @@
      "tipo": "Chaleco sin mangas",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.078,
+     "cuota": 0.07,
      "ic": [
-      0.037,
-      0.158
+      0.033,
+      0.143
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15739,13 +15769,67 @@
      "atributos": {}
     },
     {
+     "tipo": "Chaqueta",
+     "familia": "Abrigo",
+     "fotos": 13,
+     "cuota": 0.068,
+     "ic": [
+      0.032,
+      0.141
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18123555025953728",
+       1
+      ],
+      [
+       "ig_18111470207255341",
+       2
+      ],
+      [
+       "ig_17969826378217125",
+       1
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 9,
+       "reparto": {
+        "texto / logo": 6,
+        "gráfico / dibujo": 3
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 9,
+       "reparto": {
+        "oversized / baggy": 6,
+        "regular": 3
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 9,
+       "reparto": {
+        "técnico / impermeable": 4,
+        "algodón": 3,
+        "cuero / vinilo": 1,
+        "denim (vaquero)": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Jersey",
      "familia": "Arriba",
      "fotos": 9,
-     "cuota": 0.074,
+     "cuota": 0.066,
      "ic": [
-      0.034,
-      0.152
+      0.03,
+      0.138
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15793,13 +15877,67 @@
      }
     },
     {
-     "tipo": "Zapatos de tacón",
-     "familia": "Calzado",
+     "tipo": "Camiseta de tirantes",
+     "familia": "Arriba",
      "fotos": 10,
      "cuota": 0.058,
      "ic": [
-      0.024,
-      0.131
+      0.025,
+      0.127
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18137931934666203",
+       1
+      ],
+      [
+       "ig_18001634361102587",
+       1
+      ],
+      [
+       "ig_18019942844959489",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 9,
+       "reparto": {
+        "liso": 6,
+        "gráfico / dibujo": 2,
+        "cuadros": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 9,
+       "reparto": {
+        "ajustada": 4,
+        "regular": 4,
+        "corta / cropped": 1
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 9,
+       "reparto": {
+        "algodón": 8,
+        "terciopelo": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
+     "tipo": "Zapatos de tacón",
+     "familia": "Calzado",
+     "fotos": 10,
+     "cuota": 0.052,
+     "ic": [
+      0.021,
+      0.119
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15843,13 +15981,65 @@
      }
     },
     {
-     "tipo": "Zapatillas deportivas",
-     "familia": "Calzado",
+     "tipo": "Camisa",
+     "familia": "Arriba",
      "fotos": 7,
      "cuota": 0.051,
      "ic": [
-      0.02,
-      0.122
+      0.021,
+      0.119
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_17959164300292383",
+       1
+      ],
+      [
+       "ig_18121908724960035",
+       0
+      ],
+      [
+       "ig_18047795891830094",
+       3
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 6,
+       "reparto": {
+        "liso": 6
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 6,
+       "reparto": {
+        "regular": 4,
+        "ajustada": 1,
+        "corta / cropped": 1
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 6,
+       "reparto": {
+        "algodón": 5,
+        "terciopelo": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
+     "tipo": "Zapatillas deportivas",
+     "familia": "Calzado",
+     "fotos": 7,
+     "cuota": 0.046,
+     "ic": [
+      0.018,
+      0.111
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -15897,173 +16087,13 @@
      }
     },
     {
-     "tipo": "Chaqueta",
-     "familia": "Abrigo",
-     "fotos": 11,
-     "cuota": 0.05,
-     "ic": [
-      0.02,
-      0.121
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_17969826378217125",
-       1
-      ],
-      [
-       "ig_18458240182134737",
-       0
-      ],
-      [
-       "ig_18155373889533212",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 9,
-       "reparto": {
-        "texto / logo": 6,
-        "gráfico / dibujo": 3
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 9,
-       "reparto": {
-        "oversized / baggy": 6,
-        "regular": 3
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 9,
-       "reparto": {
-        "técnico / impermeable": 4,
-        "algodón": 3,
-        "cuero / vinilo": 1,
-        "denim (vaquero)": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
-     "tipo": "Camiseta de tirantes",
-     "familia": "Arriba",
-     "fotos": 9,
-     "cuota": 0.043,
-     "ic": [
-      0.016,
-      0.112
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18001634361102587",
-       1
-      ],
-      [
-       "ig_18019942844959489",
-       0
-      ],
-      [
-       "ig_18385850977233483",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 9,
-       "reparto": {
-        "liso": 6,
-        "gráfico / dibujo": 2,
-        "cuadros": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 9,
-       "reparto": {
-        "ajustada": 4,
-        "regular": 4,
-        "corta / cropped": 1
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 9,
-       "reparto": {
-        "algodón": 8,
-        "terciopelo": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
-     "tipo": "Camisa",
-     "familia": "Arriba",
-     "fotos": 6,
-     "cuota": 0.043,
-     "ic": [
-      0.016,
-      0.111
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18121908724960035",
-       0
-      ],
-      [
-       "ig_18047795891830094",
-       3
-      ],
-      [
-       "ig_18047795891830094",
-       1
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 6,
-       "reparto": {
-        "liso": 6
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 6,
-       "reparto": {
-        "regular": 4,
-        "ajustada": 1,
-        "corta / cropped": 1
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 6,
-       "reparto": {
-        "algodón": 5,
-        "terciopelo": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "tipo": "Hoodie",
      "familia": "Arriba",
      "fotos": 11,
-     "cuota": 0.04,
+     "cuota": 0.036,
      "ic": [
-      0.014,
-      0.108
+      0.013,
+      0.098
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -16116,10 +16146,10 @@
      "tipo": "Plumas",
      "familia": "Abrigo",
      "fotos": 5,
-     "cuota": 0.04,
+     "cuota": 0.036,
      "ic": [
-      0.014,
-      0.107
+      0.012,
+      0.098
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -16167,10 +16197,10 @@
      "tipo": "Abrigo",
      "familia": "Abrigo",
      "fotos": 6,
-     "cuota": 0.029,
+     "cuota": 0.026,
      "ic": [
-      0.009,
-      0.092
+      0.008,
+      0.084
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -16310,11 +16340,11 @@
    "familias": [
     {
      "familia": "Arriba",
-     "fotos": 93,
-     "cuota": 0.625,
+     "fotos": 98,
+     "cuota": 0.634,
      "ic": [
-      0.516,
-      0.722
+      0.53,
+      0.727
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -16373,11 +16403,11 @@
     },
     {
      "familia": "Abajo",
-     "fotos": 84,
-     "cuota": 0.517,
+     "fotos": 88,
+     "cuota": 0.521,
      "ic": [
-      0.41,
-      0.623
+      0.418,
+      0.622
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -16434,12 +16464,70 @@
      }
     },
     {
+     "familia": "Cuerpo entero",
+     "fotos": 52,
+     "cuota": 0.266,
+     "ic": [
+      0.185,
+      0.367
+     ],
+     "confianza": "media",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_17959164300292383",
+       0
+      ],
+      [
+       "ig_18121867141954114",
+       1
+      ],
+      [
+       "ig_18047795891830094",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 28,
+       "reparto": {
+        "liso": 21,
+        "gráfico / dibujo": 5,
+        "otro": 2
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 28,
+       "reparto": {
+        "ajustada": 20,
+        "regular": 8
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 28,
+       "reparto": {
+        "terciopelo": 8,
+        "seda / satén": 5,
+        "tul / encaje": 5,
+        "algodón": 3,
+        "cuero / vinilo": 2,
+        "no se distingue": 2,
+        "técnico / impermeable": 2,
+        "punto": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "familia": "Calzado",
      "fotos": 51,
-     "cuota": 0.264,
+     "cuota": 0.237,
      "ic": [
-      0.18,
-      0.369
+      0.16,
+      0.335
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -16489,70 +16577,12 @@
      }
     },
     {
-     "familia": "Cuerpo entero",
-     "fotos": 48,
-     "cuota": 0.249,
-     "ic": [
-      0.168,
-      0.353
-     ],
-     "confianza": "media",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18121867141954114",
-       1
-      ],
-      [
-       "ig_18047795891830094",
-       0
-      ],
-      [
-       "ig_18120765125042021",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 28,
-       "reparto": {
-        "liso": 21,
-        "gráfico / dibujo": 5,
-        "otro": 2
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 28,
-       "reparto": {
-        "ajustada": 20,
-        "regular": 8
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 28,
-       "reparto": {
-        "terciopelo": 8,
-        "seda / satén": 5,
-        "tul / encaje": 5,
-        "algodón": 3,
-        "cuero / vinilo": 2,
-        "no se distingue": 2,
-        "técnico / impermeable": 2,
-        "punto": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "familia": "Abrigo",
-     "fotos": 23,
-     "cuota": 0.119,
+     "fotos": 25,
+     "cuota": 0.13,
      "ic": [
-      0.065,
-      0.207
+      0.075,
+      0.216
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -16664,21 +16694,21 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 265,
-    "blanco": 17,
-    "rojo": 16,
-    "azul": 13,
-    "gris": 11,
+    "negro": 272,
+    "rojo": 19,
+    "blanco": 18,
+    "azul": 14,
+    "gris": 12,
     "camel": 6,
-    "rosa": 4,
-    "navy": 3
+    "navy": 4,
+    "rosa": 4
    },
    "confianza_color": "baja",
    "fuentes": {
-    "killstar": 87,
+    "killstar": 90,
     "dollskill": 30,
-    "hottopic": 23,
-    "boxlunchgifts": 14,
+    "hottopic": 27,
+    "boxlunchgifts": 15,
     "fabric_ofthe_universe": 10,
     "blackcraftcult": 8,
     "lilpeep": 5,
@@ -17536,7 +17566,7 @@
    "temporada": "OI 2026/27",
    "fotos": 91,
    "fotos_con_prenda": 83,
-   "fotos_efectivas": 28.2,
+   "fotos_efectivas": 28.1,
    "prendas": [
     {
      "tipo": "Pantalón",
@@ -17596,10 +17626,10 @@
      "tipo": "Abrigo",
      "familia": "Abrigo",
      "fotos": 7,
-     "cuota": 0.195,
+     "cuota": 0.197,
      "ic": [
-      0.09,
-      0.374
+      0.091,
+      0.376
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -18036,7 +18066,7 @@
      "tipo": "Falda",
      "familia": "Abajo",
      "fotos": 10,
-     "cuota": 0.045,
+     "cuota": 0.044,
      "ic": [
       0.009,
       0.189
@@ -18361,10 +18391,10 @@
     {
      "familia": "Arriba",
      "fotos": 45,
-     "cuota": 0.57,
+     "cuota": 0.569,
      "ic": [
-      0.389,
-      0.733
+      0.388,
+      0.732
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -18477,10 +18507,10 @@
     {
      "familia": "Abrigo",
      "fotos": 26,
-     "cuota": 0.281,
+     "cuota": 0.282,
      "ic": [
-      0.149,
-      0.465
+      0.15,
+      0.467
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -19283,18 +19313,18 @@
    "estilo": "lujo",
    "mercado": "US",
    "temporada": "OI 2026/27",
-   "fotos": 650,
-   "fotos_con_prenda": 589,
-   "fotos_efectivas": 218.4,
+   "fotos": 659,
+   "fotos_con_prenda": 597,
+   "fotos_efectivas": 220.4,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
      "fotos": 174,
-     "cuota": 0.296,
+     "cuota": 0.277,
      "ic": [
-      0.239,
-      0.359
+      0.222,
+      0.34
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19356,25 +19386,25 @@
     {
      "tipo": "Vestido",
      "familia": "Cuerpo entero",
-     "fotos": 111,
-     "cuota": 0.19,
+     "fotos": 112,
+     "cuota": 0.185,
      "ic": [
-      0.144,
-      0.247
+      0.14,
+      0.242
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "tw_2129927327060742648_1",
+       0
+      ],
       [
        "tw_2128897120480510459_1",
        1
       ],
       [
        "tw_2128420285460402563_1",
-       0
-      ],
-      [
-       "pr_040fff2f9c",
        0
       ]
      ],
@@ -19420,10 +19450,10 @@
      "tipo": "Americana",
      "familia": "Abrigo",
      "fotos": 77,
-     "cuota": 0.154,
+     "cuota": 0.145,
      "ic": [
-      0.112,
-      0.208
+      0.104,
+      0.197
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19481,10 +19511,10 @@
      "tipo": "Chaqueta",
      "familia": "Abrigo",
      "fotos": 74,
-     "cuota": 0.135,
+     "cuota": 0.126,
      "ic": [
-      0.096,
-      0.186
+      0.089,
+      0.176
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19545,10 +19575,10 @@
      "tipo": "Camisa",
      "familia": "Arriba",
      "fotos": 54,
-     "cuota": 0.085,
+     "cuota": 0.08,
      "ic": [
-      0.055,
-      0.129
+      0.051,
+      0.123
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19603,13 +19633,240 @@
      }
     },
     {
+     "tipo": "Falda",
+     "familia": "Abajo",
+     "fotos": 33,
+     "cuota": 0.072,
+     "ic": [
+      0.045,
+      0.114
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "tw_2129984295104327930_3",
+       0
+      ],
+      [
+       "tw_2129973100578042141_3",
+       0
+      ],
+      [
+       "tw_2129973100578042141_1",
+       1
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 21,
+       "reparto": {
+        "liso": 14,
+        "otro": 5,
+        "texto / logo": 1,
+        "cuadros": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 21,
+       "reparto": {
+        "regular": 11,
+        "ajustada": 9,
+        "corta / cropped": 1
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 21,
+       "reparto": {
+        "algodón": 6,
+        "seda / satén": 5,
+        "no se distingue": 4,
+        "terciopelo": 2,
+        "punto": 2,
+        "cuero / vinilo": 2
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
+     "tipo": "Zapatos de tacón",
+     "familia": "Calzado",
+     "fotos": 44,
+     "cuota": 0.068,
+     "ic": [
+      0.041,
+      0.109
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "tw_2129984295104327930_3",
+       1
+      ],
+      [
+       "tw_2128844446812803317_2",
+       1
+      ],
+      [
+       "tw_2129973100578042141_2",
+       1
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 39,
+       "reparto": {
+        "liso": 30,
+        "otro": 4,
+        "texto / logo": 3,
+        "gráfico / dibujo": 2
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 39,
+       "reparto": {
+        "no aplica": 39
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 39,
+       "reparto": {
+        "cuero / vinilo": 27,
+        "seda / satén": 7,
+        "no se distingue": 2,
+        "terciopelo": 2,
+        "denim (vaquero)": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
+     "tipo": "Sandalias",
+     "familia": "Calzado",
+     "fotos": 21,
+     "cuota": 0.058,
+     "ic": [
+      0.034,
+      0.097
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "tw_2129927327060742648_3",
+       0
+      ],
+      [
+       "tw_2129927327060742648_1",
+       1
+      ],
+      [
+       "tw_2129973100578042141_1",
+       2
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 16,
+       "reparto": {
+        "liso": 13,
+        "otro": 2,
+        "texto / logo": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 16,
+       "reparto": {
+        "no aplica": 16
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 16,
+       "reparto": {
+        "seda / satén": 7,
+        "cuero / vinilo": 4,
+        "no se distingue": 3,
+        "algodón": 1,
+        "felpa / polar": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
+     "tipo": "Abrigo",
+     "familia": "Abrigo",
+     "fotos": 28,
+     "cuota": 0.058,
+     "ic": [
+      0.034,
+      0.097
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "tw_2129973100578042141_1",
+       0
+      ],
+      [
+       "tw_2128897120480510459_1",
+       0
+      ],
+      [
+       "tw_2129614360075198506_1",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 25,
+       "reparto": {
+        "liso": 24,
+        "otro": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 25,
+       "reparto": {
+        "regular": 14,
+        "oversized / baggy": 11
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 25,
+       "reparto": {
+        "no se distingue": 10,
+        "algodón": 5,
+        "seda / satén": 3,
+        "terciopelo": 2,
+        "técnico / impermeable": 2,
+        "felpa / polar": 2,
+        "cuero / vinilo": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Chaleco sin mangas",
      "familia": "Arriba",
      "fotos": 20,
-     "cuota": 0.06,
+     "cuota": 0.056,
      "ic": [
-      0.035,
-      0.1
+      0.033,
+      0.095
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19668,10 +19925,10 @@
      "tipo": "Zapatos planos de vestir",
      "familia": "Calzado",
      "fotos": 10,
-     "cuota": 0.058,
+     "cuota": 0.054,
      "ic": [
-      0.034,
-      0.097
+      0.031,
+      0.093
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19695,10 +19952,10 @@
      "tipo": "Top",
      "familia": "Arriba",
      "fotos": 18,
-     "cuota": 0.056,
+     "cuota": 0.053,
      "ic": [
-      0.033,
-      0.095
+      0.03,
+      0.091
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19751,10 +20008,10 @@
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 33,
-     "cuota": 0.054,
+     "cuota": 0.05,
      "ic": [
-      0.031,
-      0.092
+      0.028,
+      0.088
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19807,69 +20064,13 @@
      }
     },
     {
-     "tipo": "Zapatos de tacón",
-     "familia": "Calzado",
-     "fotos": 41,
-     "cuota": 0.049,
-     "ic": [
-      0.028,
-      0.087
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "tw_2128844446812803317_2",
-       1
-      ],
-      [
-       "pr_f44abfa503",
-       1
-      ],
-      [
-       "tw_2127130475575533781_3",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 39,
-       "reparto": {
-        "liso": 30,
-        "otro": 4,
-        "texto / logo": 3,
-        "gráfico / dibujo": 2
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 39,
-       "reparto": {
-        "no aplica": 39
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 39,
-       "reparto": {
-        "cuero / vinilo": 27,
-        "seda / satén": 7,
-        "no se distingue": 2,
-        "terciopelo": 2,
-        "denim (vaquero)": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Short",
      "familia": "Abajo",
      "fotos": 24,
-     "cuota": 0.048,
+     "cuota": 0.045,
      "ic": [
-      0.027,
-      0.085
+      0.025,
+      0.081
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -19924,70 +20125,13 @@
      }
     },
     {
-     "tipo": "Abrigo",
-     "familia": "Abrigo",
-     "fotos": 26,
-     "cuota": 0.046,
-     "ic": [
-      0.025,
-      0.083
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "tw_2128897120480510459_1",
-       0
-      ],
-      [
-       "tw_2129614360075198506_1",
-       0
-      ],
-      [
-       "tw_2129606916762714315_1",
-       1
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 25,
-       "reparto": {
-        "liso": 24,
-        "otro": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 25,
-       "reparto": {
-        "regular": 14,
-        "oversized / baggy": 11
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 25,
-       "reparto": {
-        "no se distingue": 10,
-        "algodón": 5,
-        "seda / satén": 3,
-        "terciopelo": 2,
-        "técnico / impermeable": 2,
-        "felpa / polar": 2,
-        "cuero / vinilo": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 39,
-     "cuota": 0.044,
+     "cuota": 0.041,
      "ic": [
-      0.023,
-      0.079
+      0.022,
+      0.076
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20034,127 +20178,13 @@
      }
     },
     {
-     "tipo": "Sandalias",
-     "familia": "Calzado",
-     "fotos": 18,
-     "cuota": 0.039,
-     "ic": [
-      0.02,
-      0.074
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "tw_2128173684518977841_1",
-       2
-      ],
-      [
-       "tw_2128217640590078292_2",
-       1
-      ],
-      [
-       "tw_2127448339633307835_1",
-       2
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 16,
-       "reparto": {
-        "liso": 13,
-        "otro": 2,
-        "texto / logo": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 16,
-       "reparto": {
-        "no aplica": 16
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 16,
-       "reparto": {
-        "seda / satén": 7,
-        "cuero / vinilo": 4,
-        "no se distingue": 3,
-        "algodón": 1,
-        "felpa / polar": 1
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
-     "tipo": "Falda",
-     "familia": "Abajo",
-     "fotos": 28,
-     "cuota": 0.038,
-     "ic": [
-      0.02,
-      0.073
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "tw_2129606916762714315_1",
-       2
-      ],
-      [
-       "tw_2126360403861004470_1",
-       0
-      ],
-      [
-       "ig_18126432232897351",
-       2
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 21,
-       "reparto": {
-        "liso": 14,
-        "otro": 5,
-        "texto / logo": 1,
-        "cuadros": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 21,
-       "reparto": {
-        "regular": 11,
-        "ajustada": 9,
-        "corta / cropped": 1
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 21,
-       "reparto": {
-        "algodón": 6,
-        "seda / satén": 5,
-        "no se distingue": 4,
-        "terciopelo": 2,
-        "punto": 2,
-        "cuero / vinilo": 2
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Jersey",
      "familia": "Arriba",
      "fotos": 24,
-     "cuota": 0.038,
+     "cuota": 0.036,
      "ic": [
-      0.02,
-      0.072
+      0.018,
+      0.069
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20204,13 +20234,67 @@
      }
     },
     {
+     "tipo": "Plumas",
+     "familia": "Abrigo",
+     "fotos": 20,
+     "cuota": 0.035,
+     "ic": [
+      0.017,
+      0.068
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_17922231744464017",
+       0
+      ],
+      [
+       "tw_2129569048912699641_1",
+       1
+      ],
+      [
+       "tw_2129569048912699641_1",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 19,
+       "reparto": {
+        "liso": 13,
+        "rayas": 2,
+        "texto / logo": 2,
+        "gráfico / dibujo": 1,
+        "otro": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 19,
+       "reparto": {
+        "oversized / baggy": 14,
+        "regular": 5
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 19,
+       "reparto": {
+        "técnico / impermeable": 19
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
      "tipo": "Bolso",
      "familia": "Accesorio",
      "fotos": 50,
-     "cuota": 0.036,
+     "cuota": 0.034,
      "ic": [
-      0.018,
-      0.07
+      0.017,
+      0.067
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20267,10 +20351,10 @@
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 34,
-     "cuota": 0.034,
+     "cuota": 0.031,
      "ic": [
-      0.017,
-      0.067
+      0.015,
+      0.064
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20320,67 +20404,40 @@
      }
     },
     {
-     "tipo": "Plumas",
-     "familia": "Abrigo",
-     "fotos": 20,
-     "cuota": 0.032,
+     "tipo": "Mono",
+     "familia": "Cuerpo entero",
+     "fotos": 7,
+     "cuota": 0.03,
      "ic": [
-      0.015,
-      0.064
+      0.014,
+      0.061
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_17922231744464017",
+       "tw_2129984295104327930_1",
        0
       ],
       [
-       "tw_2129569048912699641_1",
+       "tw_2129214207065297391_1",
+       0
+      ],
+      [
+       "tw_2128782429435670982_1",
        1
-      ],
-      [
-       "tw_2129569048912699641_1",
-       0
       ]
      ],
-     "atributos": {
-      "estampado": {
-       "n": 19,
-       "reparto": {
-        "liso": 13,
-        "rayas": 2,
-        "texto / logo": 2,
-        "gráfico / dibujo": 1,
-        "otro": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 19,
-       "reparto": {
-        "oversized / baggy": 14,
-        "regular": 5
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 19,
-       "reparto": {
-        "técnico / impermeable": 19
-       },
-       "confianza": "media"
-      }
-     }
+     "atributos": {}
     },
     {
      "tipo": "Legging/Malla",
      "familia": "Abajo",
      "fotos": 14,
-     "cuota": 0.031,
+     "cuota": 0.029,
      "ic": [
-      0.015,
-      0.064
+      0.014,
+      0.061
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20432,10 +20489,10 @@
      "tipo": "Camiseta manga larga",
      "familia": "Arriba",
      "fotos": 22,
-     "cuota": 0.03,
+     "cuota": 0.028,
      "ic": [
-      0.014,
-      0.061
+      0.013,
+      0.059
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20489,10 +20546,10 @@
      "tipo": "Camiseta manga corta",
      "familia": "Arriba",
      "fotos": 14,
-     "cuota": 0.027,
+     "cuota": 0.026,
      "ic": [
-      0.013,
-      0.058
+      0.012,
+      0.056
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20539,40 +20596,13 @@
      }
     },
     {
-     "tipo": "Mono",
-     "familia": "Cuerpo entero",
-     "fotos": 6,
-     "cuota": 0.024,
-     "ic": [
-      0.011,
-      0.054
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "tw_2129214207065297391_1",
-       0
-      ],
-      [
-       "tw_2128782429435670982_1",
-       1
-      ],
-      [
-       "tw_2129606916762714315_1",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Sudadera",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.024,
+     "cuota": 0.022,
      "ic": [
-      0.01,
-      0.054
+      0.009,
+      0.051
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20618,10 +20648,10 @@
      "tipo": "Zapatillas deportivas",
      "familia": "Calzado",
      "fotos": 28,
-     "cuota": 0.024,
+     "cuota": 0.022,
      "ic": [
-      0.01,
-      0.053
+      0.009,
+      0.051
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20675,10 +20705,10 @@
      "tipo": "Polo",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.019,
+     "cuota": 0.018,
      "ic": [
-      0.008,
-      0.047
+      0.007,
+      0.046
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -20790,11 +20820,11 @@
    "familias": [
     {
      "familia": "Abajo",
-     "fotos": 238,
-     "cuota": 0.41,
+     "fotos": 243,
+     "cuota": 0.421,
      "ic": [
-      0.347,
-      0.477
+      0.358,
+      0.487
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -20808,7 +20838,7 @@
        1
       ],
       [
-       "tw_2129606916762714315_2",
+       "tw_2129984295104327930_3",
        0
       ]
      ],
@@ -20857,10 +20887,10 @@
     {
      "familia": "Arriba",
      "fotos": 198,
-     "cuota": 0.39,
+     "cuota": 0.366,
      "ic": [
-      0.328,
-      0.456
+      0.305,
+      0.431
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -20923,26 +20953,26 @@
     },
     {
      "familia": "Abrigo",
-     "fotos": 193,
-     "cuota": 0.365,
+     "fotos": 195,
+     "cuota": 0.361,
      "ic": [
-      0.304,
-      0.43
+      0.301,
+      0.427
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "pr_660b7769d4",
-       0
-      ],
-      [
        "ig_17922231744464017",
        0
       ],
       [
-       "ig_17941736361127225",
-       1
+       "tw_2129973100578042141_1",
+       0
+      ],
+      [
+       "pr_660b7769d4",
+       0
       ]
      ],
      "atributos": {
@@ -20987,11 +21017,11 @@
     },
     {
      "familia": "Calzado",
-     "fotos": 171,
-     "cuota": 0.252,
+     "fotos": 177,
+     "cuota": 0.28,
      "ic": [
-      0.199,
-      0.314
+      0.225,
+      0.343
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -21001,11 +21031,11 @@
        2
       ],
       [
-       "tw_2129614360075198506_1",
-       2
+       "tw_2129927327060742648_3",
+       0
       ],
       [
-       "tw_2129282156648431826_4",
+       "tw_2129927327060742648_1",
        1
       ]
      ],
@@ -21050,26 +21080,26 @@
     },
     {
      "familia": "Cuerpo entero",
-     "fotos": 116,
-     "cuota": 0.212,
+     "fotos": 118,
+     "cuota": 0.213,
      "ic": [
-      0.163,
-      0.271
+      0.164,
+      0.272
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "tw_2129214207065297391_1",
+       "tw_2129927327060742648_1",
        0
       ],
       [
-       "tw_2128782429435670982_1",
-       1
+       "tw_2129984295104327930_1",
+       0
       ],
       [
-       "tw_2128897120480510459_1",
-       1
+       "tw_2129214207065297391_1",
+       0
       ]
      ],
      "atributos": {
@@ -21113,10 +21143,10 @@
     {
      "familia": "Accesorio",
      "fotos": 52,
-     "cuota": 0.038,
+     "cuota": 0.035,
      "ic": [
-      0.019,
-      0.072
+      0.018,
+      0.069
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -21214,19 +21244,19 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 570,
+    "negro": 577,
     "blanco": 105,
     "azul": 92,
-    "gris": 60,
-    "rojo": 50,
-    "camel": 45,
+    "gris": 62,
+    "rojo": 52,
+    "camel": 47,
     "navy": 38,
-    "rosa": 28
+    "rosa": 29
    },
    "confianza_color": "baja",
    "fuentes": {
     "gucci": 119,
-    "Dior": 87,
+    "Dior": 96,
     "Cardi B": 77,
     "DolceGabbana": 65,
     "DSQUARED2": 54,
@@ -22484,33 +22514,33 @@
    "estilo": "old_money",
    "mercado": "ES",
    "temporada": "OI 2026/27",
-   "fotos": 151,
-   "fotos_con_prenda": 148,
-   "fotos_efectivas": 54.3,
+   "fotos": 159,
+   "fotos_con_prenda": 155,
+   "fotos_efectivas": 60.4,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
-     "fotos": 46,
-     "cuota": 0.254,
+     "fotos": 48,
+     "cuota": 0.259,
      "ic": [
-      0.157,
-      0.383
+      0.165,
+      0.381
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
+       "pr_b65a6d0d67",
+       0
+      ],
+      [
+       "pr_e84d06ae5f",
+       1
+      ],
+      [
        "pr_926d507346",
        1
-      ],
-      [
-       "pr_a38ebb9505",
-       1
-      ],
-      [
-       "pr_f3fd24e8f8",
-       0
       ]
      ],
      "atributos": {
@@ -22551,13 +22581,127 @@
      }
     },
     {
+     "tipo": "Chaqueta",
+     "familia": "Abrigo",
+     "fotos": 23,
+     "cuota": 0.157,
+     "ic": [
+      0.086,
+      0.268
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_f3fd24e8f8",
+       1
+      ],
+      [
+       "pr_705090ae2a",
+       0
+      ],
+      [
+       "pr_546bee8ad5",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 23,
+       "reparto": {
+        "liso": 18,
+        "otro": 4,
+        "texto / logo": 1
+       },
+       "confianza": "media"
+      },
+      "forma": {
+       "n": 23,
+       "reparto": {
+        "regular": 15,
+        "corta / cropped": 4,
+        "oversized / baggy": 4
+       },
+       "confianza": "media"
+      },
+      "tejido": {
+       "n": 23,
+       "reparto": {
+        "algodón": 6,
+        "técnico / impermeable": 5,
+        "cuero / vinilo": 5,
+        "punto": 2,
+        "felpa / polar": 2,
+        "no se distingue": 2,
+        "seda / satén": 1
+       },
+       "confianza": "media"
+      }
+     }
+    },
+    {
+     "tipo": "Falda",
+     "familia": "Abajo",
+     "fotos": 10,
+     "cuota": 0.129,
+     "ic": [
+      0.066,
+      0.236
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_bbd938e9f0",
+       0
+      ],
+      [
+       "pr_705090ae2a",
+       1
+      ],
+      [
+       "pr_a996e2061b",
+       1
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 6,
+       "reparto": {
+        "liso": 6
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 6,
+       "reparto": {
+        "regular": 3,
+        "ajustada": 2,
+        "oversized / baggy": 1
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 6,
+       "reparto": {
+        "seda / satén": 2,
+        "punto": 1,
+        "técnico / impermeable": 1,
+        "tul / encaje": 1,
+        "no se distingue": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Short",
      "familia": "Abajo",
      "fotos": 5,
-     "cuota": 0.145,
+     "cuota": 0.123,
      "ic": [
-      0.075,
-      0.262
+      0.062,
+      0.229
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -22581,10 +22725,10 @@
      "tipo": "Americana",
      "familia": "Abrigo",
      "fotos": 33,
-     "cuota": 0.141,
+     "cuota": 0.119,
      "ic": [
-      0.072,
-      0.257
+      0.06,
+      0.224
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -22635,72 +22779,40 @@
      }
     },
     {
-     "tipo": "Chaqueta",
+     "tipo": "Abrigo",
      "familia": "Abrigo",
-     "fotos": 21,
-     "cuota": 0.133,
+     "fotos": 10,
+     "cuota": 0.112,
      "ic": [
-      0.067,
-      0.248
+      0.054,
+      0.215
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "pr_f3fd24e8f8",
+       "pr_e84d06ae5f",
+       0
+      ],
+      [
+       "pr_a38ebb9505",
+       0
+      ],
+      [
+       "pr_b65a6d0d67",
        1
-      ],
-      [
-       "pr_546bee8ad5",
-       0
-      ],
-      [
-       "pr_8ea9c42a84",
-       0
       ]
      ],
-     "atributos": {
-      "estampado": {
-       "n": 23,
-       "reparto": {
-        "liso": 18,
-        "otro": 4,
-        "texto / logo": 1
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 23,
-       "reparto": {
-        "regular": 15,
-        "corta / cropped": 4,
-        "oversized / baggy": 4
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 23,
-       "reparto": {
-        "algodón": 6,
-        "técnico / impermeable": 5,
-        "cuero / vinilo": 5,
-        "punto": 2,
-        "felpa / polar": 2,
-        "no se distingue": 2,
-        "seda / satén": 1
-       },
-       "confianza": "media"
-      }
-     }
+     "atributos": {}
     },
     {
      "tipo": "Vestido",
      "familia": "Cuerpo entero",
      "fotos": 31,
-     "cuota": 0.123,
+     "cuota": 0.105,
      "ic": [
-      0.06,
-      0.236
+      0.05,
+      0.207
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -22751,13 +22863,65 @@
      }
     },
     {
+     "tipo": "Jersey",
+     "familia": "Arriba",
+     "fotos": 13,
+     "cuota": 0.098,
+     "ic": [
+      0.046,
+      0.199
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_a996e2061b",
+       0
+      ],
+      [
+       "pr_cf3bb223a4",
+       0
+      ],
+      [
+       "pr_926d507346",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 11,
+       "reparto": {
+        "liso": 8,
+        "texto / logo": 2,
+        "gráfico / dibujo": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 11,
+       "reparto": {
+        "regular": 8,
+        "oversized / baggy": 3
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 11,
+       "reparto": {
+        "punto": 11
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Camisa",
      "familia": "Arriba",
      "fotos": 14,
-     "cuota": 0.107,
+     "cuota": 0.09,
      "ic": [
-      0.049,
-      0.216
+      0.041,
+      0.189
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -22806,10 +22970,10 @@
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 17,
-     "cuota": 0.1,
+     "cuota": 0.084,
      "ic": [
-      0.045,
-      0.207
+      0.037,
+      0.182
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -22856,10 +23020,10 @@
      "tipo": "Zapatillas deportivas",
      "familia": "Calzado",
      "fotos": 7,
-     "cuota": 0.092,
+     "cuota": 0.078,
      "ic": [
-      0.04,
-      0.198
+      0.033,
+      0.174
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -22905,65 +23069,13 @@
      }
     },
     {
-     "tipo": "Jersey",
-     "familia": "Arriba",
-     "fotos": 12,
-     "cuota": 0.09,
-     "ic": [
-      0.039,
-      0.196
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_cf3bb223a4",
-       0
-      ],
-      [
-       "pr_926d507346",
-       0
-      ],
-      [
-       "pr_bbd938e9f0",
-       1
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 11,
-       "reparto": {
-        "liso": 8,
-        "texto / logo": 2,
-        "gráfico / dibujo": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 11,
-       "reparto": {
-        "regular": 8,
-        "oversized / baggy": 3
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 11,
-       "reparto": {
-        "punto": 11
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "tipo": "Camiseta manga larga",
      "familia": "Arriba",
      "fotos": 7,
-     "cuota": 0.079,
+     "cuota": 0.067,
      "ic": [
-      0.032,
-      0.181
+      0.026,
+      0.159
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -23010,59 +23122,28 @@
      }
     },
     {
-     "tipo": "Falda",
-     "familia": "Abajo",
-     "fotos": 7,
-     "cuota": 0.075,
-     "ic": [
-      0.03,
-      0.177
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
+     "tipo": "Chaleco sin mangas",
+     "familia": "Arriba",
+     "fotos": 3,
+     "cuota": null,
+     "ic": null,
+     "confianza": null,
+     "pocos_datos": true,
      "ejemplos": [
       [
-       "pr_bbd938e9f0",
+       "ig_18119603267027779",
        0
       ],
       [
-       "pr_c0813be592",
+       "pr_3614988cfa",
+       0
+      ],
+      [
+       "pr_0d77317358",
        1
-      ],
-      [
-       "pr_5f785c8e80",
-       0
       ]
      ],
-     "atributos": {
-      "estampado": {
-       "n": 6,
-       "reparto": {
-        "liso": 6
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 6,
-       "reparto": {
-        "regular": 3,
-        "ajustada": 2,
-        "oversized / baggy": 1
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 6,
-       "reparto": {
-        "seda / satén": 2,
-        "punto": 1,
-        "técnico / impermeable": 1,
-        "tul / encaje": 1,
-        "no se distingue": 1
-       },
-       "confianza": "baja"
-      }
-     }
+     "atributos": {}
     },
     {
      "tipo": "Sudadera",
@@ -23085,48 +23166,25 @@
      "atributos": {}
     },
     {
-     "tipo": "Abrigo",
-     "familia": "Abrigo",
-     "fotos": 7,
-     "cuota": 0.055,
-     "ic": [
-      0.019,
-      0.15
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_a38ebb9505",
-       0
-      ],
-      [
-       "pr_c0813be592",
-       0
-      ],
-      [
-       "ig_17865358770692238",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
-     "tipo": "Chaleco sin mangas",
-     "familia": "Arriba",
-     "fotos": 2,
+     "tipo": "Mono",
+     "familia": "Cuerpo entero",
+     "fotos": 4,
      "cuota": null,
      "ic": null,
      "confianza": null,
      "pocos_datos": true,
      "ejemplos": [
       [
-       "ig_18119603267027779",
+       "ig_18004314843043476",
        0
       ],
       [
-       "pr_0d77317358",
-       1
+       "pr_9828c01723",
+       0
+      ],
+      [
+       "pr_f42a7fe4dc",
+       0
       ]
      ],
      "atributos": {}
@@ -23135,10 +23193,10 @@
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 5,
-     "cuota": 0.031,
+     "cuota": 0.026,
      "ic": [
-      0.008,
-      0.116
+      0.006,
+      0.103
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -23184,37 +23242,13 @@
      }
     },
     {
-     "tipo": "Mono",
-     "familia": "Cuerpo entero",
-     "fotos": 3,
-     "cuota": null,
-     "ic": null,
-     "confianza": null,
-     "pocos_datos": true,
-     "ejemplos": [
-      [
-       "ig_18004314843043476",
-       0
-      ],
-      [
-       "pr_f42a7fe4dc",
-       0
-      ],
-      [
-       "ig_18028722413879236",
-       1
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Zapatos de tacón",
      "familia": "Calzado",
      "fotos": 12,
-     "cuota": 0.029,
+     "cuota": 0.024,
      "ic": [
-      0.007,
-      0.113
+      0.006,
+      0.1
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -23265,10 +23299,10 @@
      "tipo": "Bolso",
      "familia": "Accesorio",
      "fotos": 6,
-     "cuota": 0.027,
+     "cuota": 0.023,
      "ic": [
-      0.006,
-      0.111
+      0.005,
+      0.098
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -23442,11 +23476,11 @@
    "familias": [
     {
      "familia": "Abajo",
-     "fotos": 60,
-     "cuota": 0.488,
+     "fotos": 65,
+     "cuota": 0.523,
      "ic": [
-      0.36,
-      0.617
+      0.399,
+      0.643
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -23460,7 +23494,7 @@
        0
       ],
       [
-       "ig_18059138903810526",
+       "pr_b65a6d0d67",
        0
       ]
      ],
@@ -23506,11 +23540,11 @@
     },
     {
      "familia": "Arriba",
-     "fotos": 48,
-     "cuota": 0.447,
+     "fotos": 50,
+     "cuota": 0.423,
      "ic": [
-      0.323,
-      0.578
+      0.306,
+      0.548
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -23524,7 +23558,7 @@
        1
       ],
       [
-       "pr_c82724d318",
+       "pr_a996e2061b",
        0
       ]
      ],
@@ -23564,15 +23598,19 @@
     },
     {
      "familia": "Abrigo",
-     "fotos": 61,
-     "cuota": 0.329,
+     "fotos": 66,
+     "cuota": 0.387,
      "ic": [
-      0.219,
-      0.461
+      0.275,
+      0.513
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "pr_e84d06ae5f",
+       0
+      ],
       [
        "pr_15efb00dd3",
        0
@@ -23580,10 +23618,6 @@
       [
        "pr_a38ebb9505",
        0
-      ],
-      [
-       "pr_f3fd24e8f8",
-       1
       ]
      ],
      "atributos": {
@@ -23626,10 +23660,10 @@
     {
      "familia": "Calzado",
      "fotos": 42,
-     "cuota": 0.254,
+     "cuota": 0.215,
      "ic": [
-      0.157,
-      0.383
+      0.13,
+      0.334
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -23680,11 +23714,11 @@
     },
     {
      "familia": "Cuerpo entero",
-     "fotos": 34,
-     "cuota": 0.153,
+     "fotos": 35,
+     "cuota": 0.152,
      "ic": [
-      0.081,
-      0.271
+      0.082,
+      0.263
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -23698,7 +23732,7 @@
        0
       ],
       [
-       "pr_a3523d8e6c",
+       "pr_9828c01723",
        0
       ]
      ],
@@ -23738,10 +23772,10 @@
     {
      "familia": "Accesorio",
      "fotos": 6,
-     "cuota": 0.027,
+     "cuota": 0.023,
      "ic": [
-      0.006,
-      0.111
+      0.005,
+      0.098
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -23829,18 +23863,18 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 120,
-    "gris": 33,
+    "negro": 124,
+    "gris": 37,
     "camel": 27,
     "navy": 22,
+    "blanco": 22,
     "azul": 21,
-    "blanco": 20,
     "verde": 10,
-    "rojo": 7
+    "rojo": 8
    },
    "confianza_color": "baja",
    "fuentes": {
-    "Reina Letizia": 94,
+    "Reina Letizia": 102,
     "prensa: \"lujo silencioso\" moda": 42,
     "lucasbojanich": 15
    }
@@ -24295,18 +24329,18 @@
    "estilo": "old_money",
    "mercado": "US",
    "temporada": "OI 2026/27",
-   "fotos": 368,
-   "fotos_con_prenda": 352,
-   "fotos_efectivas": 166.2,
+   "fotos": 388,
+   "fotos_con_prenda": 372,
+   "fotos_efectivas": 179.6,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
-     "fotos": 192,
-     "cuota": 0.623,
+     "fotos": 199,
+     "cuota": 0.599,
      "ic": [
-      0.547,
-      0.693
+      0.526,
+      0.668
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24362,10 +24396,10 @@
     {
      "tipo": "Abrigo",
      "familia": "Abrigo",
-     "fotos": 51,
-     "cuota": 0.215,
+     "fotos": 55,
+     "cuota": 0.217,
      "ic": [
-      0.159,
+      0.163,
       0.283
      ],
      "confianza": "baja",
@@ -24417,25 +24451,25 @@
     {
      "tipo": "Chaqueta",
      "familia": "Abrigo",
-     "fotos": 71,
-     "cuota": 0.184,
+     "fotos": 74,
+     "cuota": 0.186,
      "ic": [
-      0.133,
-      0.25
+      0.136,
+      0.249
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "ig_18403238884164662",
+       0
+      ],
       [
        "ig_17945700252403594",
        0
       ],
       [
        "ig_18122351617770765",
-       0
-      ],
-      [
-       "ig_18112191059081388",
        0
       ]
      ],
@@ -24479,11 +24513,11 @@
     {
      "tipo": "Camisa",
      "familia": "Arriba",
-     "fotos": 51,
-     "cuota": 0.135,
+     "fotos": 53,
+     "cuota": 0.128,
      "ic": [
-      0.091,
-      0.195
+      0.087,
+      0.185
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24531,13 +24565,40 @@
      }
     },
     {
+     "tipo": "Zapatos planos de vestir",
+     "familia": "Calzado",
+     "fotos": 21,
+     "cuota": 0.092,
+     "ic": [
+      0.058,
+      0.143
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18080516327728547",
+       2
+      ],
+      [
+       "ig_18102361145433658",
+       2
+      ],
+      [
+       "ig_18039350750894775",
+       2
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 38,
-     "cuota": 0.103,
+     "cuota": 0.09,
      "ic": [
-      0.065,
-      0.158
+      0.056,
+      0.141
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24581,40 +24642,13 @@
      }
     },
     {
-     "tipo": "Zapatos planos de vestir",
-     "familia": "Calzado",
-     "fotos": 20,
-     "cuota": 0.098,
-     "ic": [
-      0.062,
-      0.153
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18080516327728547",
-       2
-      ],
-      [
-       "ig_18102361145433658",
-       2
-      ],
-      [
-       "ig_18039350750894775",
-       2
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Americana",
      "familia": "Abrigo",
      "fotos": 48,
-     "cuota": 0.097,
+     "cuota": 0.085,
      "ic": [
-      0.06,
-      0.151
+      0.052,
+      0.135
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24668,11 +24702,11 @@
     {
      "tipo": "Polo",
      "familia": "Arriba",
-     "fotos": 15,
-     "cuota": 0.064,
+     "fotos": 17,
+     "cuota": 0.073,
      "ic": [
-      0.036,
-      0.112
+      0.043,
+      0.12
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24682,12 +24716,12 @@
        0
       ],
       [
-       "ig_18121092773043598",
+       "ig_18061229114574161",
        0
       ],
       [
-       "ig_18110265752005852",
-       1
+       "ig_18121092773043598",
+       0
       ]
      ],
      "atributos": {
@@ -24720,11 +24754,11 @@
     {
      "tipo": "Camiseta manga corta",
      "familia": "Arriba",
-     "fotos": 21,
-     "cuota": 0.055,
+     "fotos": 22,
+     "cuota": 0.053,
      "ic": [
-      0.03,
-      0.101
+      0.029,
+      0.097
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24738,8 +24772,8 @@
        0
       ],
       [
-       "ig_17919990471540122",
-       1
+       "ig_18132344431879609",
+       0
       ]
      ],
      "atributos": {
@@ -24773,10 +24807,10 @@
      "tipo": "Plumas",
      "familia": "Abrigo",
      "fotos": 8,
-     "cuota": 0.054,
+     "cuota": 0.048,
      "ic": [
-      0.029,
-      0.1
+      0.025,
+      0.089
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24800,10 +24834,10 @@
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 27,
-     "cuota": 0.054,
+     "cuota": 0.047,
      "ic": [
-      0.029,
-      0.099
+      0.025,
+      0.089
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24853,13 +24887,71 @@
      }
     },
     {
+     "tipo": "Falda",
+     "familia": "Abajo",
+     "fotos": 18,
+     "cuota": 0.047,
+     "ic": [
+      0.025,
+      0.089
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18125167256051550",
+       1
+      ],
+      [
+       "pr_c829e4953a",
+       1
+      ],
+      [
+       "pr_ff962c9d64",
+       0
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 13,
+       "reparto": {
+        "liso": 11,
+        "texto / logo": 1,
+        "otro": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 13,
+       "reparto": {
+        "regular": 8,
+        "ajustada": 5
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 13,
+       "reparto": {
+        "denim (vaquero)": 5,
+        "algodón": 3,
+        "técnico / impermeable": 1,
+        "seda / satén": 1,
+        "punto": 1,
+        "terciopelo": 1,
+        "tul / encaje": 1
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
      "tipo": "Jersey",
      "familia": "Arriba",
      "fotos": 21,
-     "cuota": 0.05,
+     "cuota": 0.044,
      "ic": [
-      0.026,
-      0.095
+      0.022,
+      0.085
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -24905,75 +24997,21 @@
      }
     },
     {
-     "tipo": "Falda",
-     "familia": "Abajo",
-     "fotos": 16,
-     "cuota": 0.044,
-     "ic": [
-      0.022,
-      0.086
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18125167256051550",
-       1
-      ],
-      [
-       "pr_f8bc059b49",
-       1
-      ],
-      [
-       "pr_15bc1c4da9",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 13,
-       "reparto": {
-        "liso": 11,
-        "texto / logo": 1,
-        "otro": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 13,
-       "reparto": {
-        "regular": 8,
-        "ajustada": 5
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 13,
-       "reparto": {
-        "denim (vaquero)": 5,
-        "algodón": 3,
-        "técnico / impermeable": 1,
-        "seda / satén": 1,
-        "punto": 1,
-        "terciopelo": 1,
-        "tul / encaje": 1
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "tipo": "Short",
      "familia": "Abajo",
-     "fotos": 16,
+     "fotos": 17,
      "cuota": 0.039,
      "ic": [
       0.019,
-      0.08
+      0.079
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
+      [
+       "ig_18132344431879609",
+       1
+      ],
       [
        "ig_17918785560470858",
        1
@@ -24981,10 +25019,6 @@
       [
        "ig_18062225426559888",
        0
-      ],
-      [
-       "pr_7be3cd9a72",
-       1
       ]
      ],
      "atributos": {
@@ -25017,13 +25051,69 @@
      }
     },
     {
-     "tipo": "Camiseta manga larga",
-     "familia": "Arriba",
-     "fotos": 9,
+     "tipo": "Vestido",
+     "familia": "Cuerpo entero",
+     "fotos": 16,
      "cuota": 0.035,
      "ic": [
-      0.016,
-      0.075
+      0.017,
+      0.074
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_9e6037192a",
+       0
+      ],
+      [
+       "pr_011ae3b815",
+       1
+      ],
+      [
+       "ig_18101691038234983",
+       1
+      ]
+     ],
+     "atributos": {
+      "estampado": {
+       "n": 14,
+       "reparto": {
+        "liso": 7,
+        "otro": 5,
+        "gráfico / dibujo": 1,
+        "texto / logo": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 14,
+       "reparto": {
+        "ajustada": 12,
+        "regular": 2
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 14,
+       "reparto": {
+        "seda / satén": 6,
+        "punto": 3,
+        "algodón": 3,
+        "tul / encaje": 2
+       },
+       "confianza": "baja"
+      }
+     }
+    },
+    {
+     "tipo": "Camiseta manga larga",
+     "familia": "Arriba",
+     "fotos": 10,
+     "cuota": 0.035,
+     "ic": [
+      0.017,
+      0.073
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -25068,69 +25158,119 @@
      }
     },
     {
-     "tipo": "Vestido",
+     "tipo": "Mono",
      "familia": "Cuerpo entero",
-     "fotos": 14,
-     "cuota": 0.027,
+     "fotos": 7,
+     "cuota": 0.026,
      "ic": [
       0.011,
-      0.065
+      0.061
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "pr_9e6037192a",
-       0
-      ],
-      [
-       "pr_011ae3b815",
+       "ig_18019060880973887",
        1
       ],
       [
-       "pr_3ac8f17480",
+       "ig_17919990471540122",
+       0
+      ],
+      [
+       "pr_9fce9fd1fc",
+       0
+      ]
+     ],
+     "atributos": {}
+    },
+    {
+     "tipo": "Chaleco sin mangas",
+     "familia": "Arriba",
+     "fotos": 17,
+     "cuota": 0.026,
+     "ic": [
+      0.011,
+      0.061
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_c829e4953a",
+       0
+      ],
+      [
+       "ig_18054786644818530",
+       0
+      ],
+      [
+       "ig_18164922460492561",
        0
       ]
      ],
      "atributos": {
       "estampado": {
-       "n": 14,
+       "n": 16,
        "reparto": {
-        "liso": 7,
-        "otro": 5,
-        "gráfico / dibujo": 1,
-        "texto / logo": 1
+        "cuadros": 11,
+        "liso": 5
        },
-       "confianza": "baja"
+       "confianza": "media"
       },
       "forma": {
-       "n": 14,
+       "n": 16,
        "reparto": {
-        "ajustada": 12,
-        "regular": 2
+        "regular": 16
        },
-       "confianza": "baja"
+       "confianza": "media"
       },
       "tejido": {
-       "n": 14,
+       "n": 16,
        "reparto": {
-        "seda / satén": 6,
+        "felpa / polar": 11,
         "punto": 3,
-        "algodón": 3,
-        "tul / encaje": 2
+        "algodón": 2
        },
-       "confianza": "baja"
+       "confianza": "media"
       }
      }
+    },
+    {
+     "tipo": "Zapatos de tacón",
+     "familia": "Calzado",
+     "fotos": 6,
+     "cuota": 0.025,
+     "ic": [
+      0.01,
+      0.06
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18294037585288200",
+       2
+      ],
+      [
+       "pr_b1e2178af9",
+       1
+      ],
+      [
+       "pr_9fce9fd1fc",
+       1
+      ]
+     ],
+     "atributos": {}
     },
     {
      "tipo": "Zapatillas casual/lifestyle",
      "familia": "Calzado",
      "fotos": 12,
-     "cuota": 0.027,
+     "cuota": 0.024,
      "ic": [
-      0.011,
-      0.064
+      0.01,
+      0.058
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -25173,65 +25313,13 @@
      }
     },
     {
-     "tipo": "Chaleco sin mangas",
-     "familia": "Arriba",
-     "fotos": 16,
-     "cuota": 0.025,
-     "ic": [
-      0.01,
-      0.061
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18054786644818530",
-       0
-      ],
-      [
-       "ig_18164922460492561",
-       0
-      ],
-      [
-       "ig_18164922460492561",
-       1
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 16,
-       "reparto": {
-        "cuadros": 11,
-        "liso": 5
-       },
-       "confianza": "media"
-      },
-      "forma": {
-       "n": 16,
-       "reparto": {
-        "regular": 16
-       },
-       "confianza": "media"
-      },
-      "tejido": {
-       "n": 16,
-       "reparto": {
-        "felpa / polar": 11,
-        "punto": 3,
-        "algodón": 2
-       },
-       "confianza": "media"
-      }
-     }
-    },
-    {
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 14,
-     "cuota": 0.025,
+     "cuota": 0.022,
      "ic": [
-      0.01,
-      0.061
+      0.008,
+      0.055
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -25281,10 +25369,10 @@
      "tipo": "Sudadera",
      "familia": "Arriba",
      "fotos": 8,
-     "cuota": 0.024,
+     "cuota": 0.021,
      "ic": [
-      0.009,
-      0.06
+      0.008,
+      0.054
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -25308,10 +25396,10 @@
      "tipo": "Zapatillas deportivas",
      "familia": "Calzado",
      "fotos": 5,
-     "cuota": 0.014,
+     "cuota": 0.012,
      "ic": [
       0.004,
-      0.046
+      0.041
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -25332,32 +25420,8 @@
      "atributos": {}
     },
     {
-     "tipo": "Mono",
-     "familia": "Cuerpo entero",
-     "fotos": 4,
-     "cuota": null,
-     "ic": null,
-     "confianza": null,
-     "pocos_datos": true,
-     "ejemplos": [
-      [
-       "ig_17919990471540122",
-       0
-      ],
-      [
-       "ig_18019060880973887",
-       1
-      ],
-      [
-       "ig_17937609138413207",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
-     "tipo": "Zapatos de tacón",
-     "familia": "Calzado",
+     "tipo": "Top",
+     "familia": "Arriba",
      "fotos": 3,
      "cuota": null,
      "ic": null,
@@ -25365,29 +25429,9 @@
      "pocos_datos": true,
      "ejemplos": [
       [
-       "ig_18294037585288200",
-       2
+       "pr_fc4579cc9b",
+       0
       ],
-      [
-       "pr_eeb17fb80b",
-       1
-      ],
-      [
-       "pr_6fdd933e0c",
-       3
-      ]
-     ],
-     "atributos": {}
-    },
-    {
-     "tipo": "Top",
-     "familia": "Arriba",
-     "fotos": 2,
-     "cuota": null,
-     "ic": null,
-     "confianza": null,
-     "pocos_datos": true,
-     "ejemplos": [
       [
        "pr_7be3cd9a72",
        0
@@ -25395,10 +25439,6 @@
       [
        "pr_d84d64a0d5",
        1
-      ],
-      [
-       "pr_d84d64a0d5",
-       0
       ]
      ],
      "atributos": {}
@@ -25467,11 +25507,11 @@
    "familias": [
     {
      "familia": "Abajo",
-     "fotos": 226,
-     "cuota": 0.707,
+     "fotos": 236,
+     "cuota": 0.687,
      "ic": [
-      0.634,
-      0.771
+      0.616,
+      0.75
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -25531,11 +25571,11 @@
     },
     {
      "familia": "Abrigo",
-     "fotos": 177,
-     "cuota": 0.55,
+     "fotos": 184,
+     "cuota": 0.535,
      "ic": [
-      0.474,
-      0.624
+      0.462,
+      0.606
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -25594,11 +25634,11 @@
     },
     {
      "familia": "Arriba",
-     "fotos": 155,
-     "cuota": 0.415,
+     "fotos": 163,
+     "cuota": 0.409,
      "ic": [
-      0.343,
-      0.491
+      0.34,
+      0.482
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -25657,11 +25697,11 @@
     },
     {
      "familia": "Calzado",
-     "fotos": 106,
-     "cuota": 0.31,
+     "fotos": 110,
+     "cuota": 0.292,
      "ic": [
-      0.245,
-      0.384
+      0.231,
+      0.363
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -25713,11 +25753,11 @@
     },
     {
      "familia": "Cuerpo entero",
-     "fotos": 18,
-     "cuota": 0.04,
+     "fotos": 23,
+     "cuota": 0.062,
      "ic": [
-      0.019,
-      0.082
+      0.035,
+      0.107
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -25731,8 +25771,8 @@
        1
       ],
       [
-       "ig_17919990471540122",
-       0
+       "ig_18101691038234983",
+       1
       ]
      ],
      "atributos": {
@@ -25812,28 +25852,28 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 365,
-    "camel": 90,
-    "gris": 86,
-    "blanco": 50,
-    "azul": 39,
-    "verde": 30,
-    "beige": 25,
-    "rojo": 21
+    "negro": 380,
+    "camel": 93,
+    "gris": 92,
+    "blanco": 52,
+    "azul": 40,
+    "verde": 31,
+    "beige": 26,
+    "navy": 24
    },
    "confianza_color": "baja",
    "fuentes": {
     "dieworkwear": 87,
-    "adrianoromanini_": 41,
+    "Gwyneth Paltrow": 46,
+    "adrianoromanini_": 44,
     "britishcountryheritage": 39,
-    "Gwyneth Paltrow": 37,
     "Jacob Elordi": 36,
-    "budrys.jr": 31,
-    "keanuwohl": 24,
+    "budrys.jr": 36,
+    "keanuwohl": 25,
     "joshuacoppen": 23,
     "oliverbrynnum": 18,
-    "florianmacek": 15,
-    "moritz_hau": 15,
+    "florianmacek": 16,
+    "moritz_hau": 16,
     "devonbroughton": 2
    }
   },
@@ -26977,18 +27017,18 @@
    "estilo": "urbano",
    "mercado": "ES",
    "temporada": "OI 2026/27",
-   "fotos": 190,
-   "fotos_con_prenda": 181,
-   "fotos_efectivas": 59.7,
+   "fotos": 193,
+   "fotos_con_prenda": 184,
+   "fotos_efectivas": 61.9,
    "prendas": [
     {
      "tipo": "Pantalón",
      "familia": "Abajo",
-     "fotos": 85,
-     "cuota": 0.437,
+     "fotos": 86,
+     "cuota": 0.423,
      "ic": [
-      0.318,
-      0.562
+      0.308,
+      0.547
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27045,10 +27085,10 @@
      "tipo": "Chaqueta",
      "familia": "Abrigo",
      "fotos": 41,
-     "cuota": 0.227,
+     "cuota": 0.212,
      "ic": [
-      0.139,
-      0.348
+      0.129,
+      0.329
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27104,13 +27144,40 @@
      }
     },
     {
+     "tipo": "Polo",
+     "familia": "Arriba",
+     "fotos": 8,
+     "cuota": 0.125,
+     "ic": [
+      0.064,
+      0.23
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "pr_8bb096f549",
+       0
+      ],
+      [
+       "pr_e248e33374",
+       0
+      ],
+      [
+       "pr_1fcb33c391",
+       0
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Camiseta manga corta",
      "familia": "Arriba",
      "fotos": 27,
-     "cuota": 0.104,
+     "cuota": 0.097,
      "ic": [
-      0.049,
-      0.207
+      0.045,
+      0.196
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27158,10 +27225,10 @@
      "tipo": "Short",
      "familia": "Abajo",
      "fotos": 13,
-     "cuota": 0.098,
+     "cuota": 0.091,
      "ic": [
-      0.045,
-      0.199
+      0.042,
+      0.189
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27214,10 +27281,10 @@
      "tipo": "Sudadera",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.087,
+     "cuota": 0.081,
      "ic": [
-      0.038,
-      0.185
+      0.035,
+      0.176
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27261,13 +27328,40 @@
      }
     },
     {
+     "tipo": "Zapatos planos de vestir",
+     "familia": "Calzado",
+     "fotos": 6,
+     "cuota": 0.08,
+     "ic": [
+      0.035,
+      0.175
+     ],
+     "confianza": "baja",
+     "pocos_datos": false,
+     "ejemplos": [
+      [
+       "ig_18116018846232095",
+       2
+      ],
+      [
+       "ig_17998530617847003",
+       2
+      ],
+      [
+       "ig_18119055719105754",
+       2
+      ]
+     ],
+     "atributos": {}
+    },
+    {
      "tipo": "Camisa",
      "familia": "Arriba",
      "fotos": 13,
-     "cuota": 0.082,
+     "cuota": 0.076,
      "ic": [
-      0.035,
-      0.179
+      0.032,
+      0.17
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27315,40 +27409,13 @@
      }
     },
     {
-     "tipo": "Polo",
-     "familia": "Arriba",
-     "fotos": 6,
-     "cuota": 0.079,
-     "ic": [
-      0.034,
-      0.176
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "pr_1fcb33c391",
-       0
-      ],
-      [
-       "tw_2124305430365323327_1",
-       0
-      ],
-      [
-       "pr_343ffdb3aa",
-       0
-      ]
-     ],
-     "atributos": {}
-    },
-    {
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 10,
-     "cuota": 0.075,
+     "cuota": 0.07,
      "ic": [
-      0.031,
-      0.17
+      0.028,
+      0.161
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27422,31 +27489,56 @@
      "atributos": {}
     },
     {
-     "tipo": "Zapatos planos de vestir",
-     "familia": "Calzado",
-     "fotos": 5,
-     "cuota": 0.068,
+     "tipo": "Plumas",
+     "familia": "Abrigo",
+     "fotos": 12,
+     "cuota": 0.063,
      "ic": [
-      0.027,
-      0.162
+      0.024,
+      0.152
      ],
      "confianza": "baja",
      "pocos_datos": false,
      "ejemplos": [
       [
-       "ig_18116018846232095",
-       2
+       "ig_18119055719105754",
+       0
       ],
       [
-       "ig_17998530617847003",
-       2
+       "ig_18090531047308501",
+       0
       ],
       [
-       "ig_18148370749596216",
-       1
+       "ig_18118772117599039",
+       0
       ]
      ],
-     "atributos": {}
+     "atributos": {
+      "estampado": {
+       "n": 8,
+       "reparto": {
+        "liso": 6,
+        "texto / logo": 1,
+        "camuflaje": 1
+       },
+       "confianza": "baja"
+      },
+      "forma": {
+       "n": 8,
+       "reparto": {
+        "regular": 4,
+        "oversized / baggy": 4
+       },
+       "confianza": "baja"
+      },
+      "tejido": {
+       "n": 8,
+       "reparto": {
+        "técnico / impermeable": 8
+       },
+       "confianza": "baja"
+      }
+     }
     },
     {
      "tipo": "Mono",
@@ -27472,10 +27564,10 @@
      "tipo": "Jersey",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.056,
+     "cuota": 0.053,
      "ic": [
-      0.02,
-      0.146
+      0.019,
+      0.139
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27548,10 +27640,10 @@
      "tipo": "Hoodie",
      "familia": "Arriba",
      "fotos": 14,
-     "cuota": 0.051,
+     "cuota": 0.048,
      "ic": [
-      0.018,
-      0.139
+      0.016,
+      0.132
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27599,65 +27691,13 @@
      }
     },
     {
-     "tipo": "Plumas",
-     "familia": "Abrigo",
-     "fotos": 11,
-     "cuota": 0.05,
-     "ic": [
-      0.017,
-      0.137
-     ],
-     "confianza": "baja",
-     "pocos_datos": false,
-     "ejemplos": [
-      [
-       "ig_18090531047308501",
-       0
-      ],
-      [
-       "ig_18118772117599039",
-       0
-      ],
-      [
-       "ig_18131483410865590",
-       0
-      ]
-     ],
-     "atributos": {
-      "estampado": {
-       "n": 8,
-       "reparto": {
-        "liso": 6,
-        "texto / logo": 1,
-        "camuflaje": 1
-       },
-       "confianza": "baja"
-      },
-      "forma": {
-       "n": 8,
-       "reparto": {
-        "regular": 4,
-        "oversized / baggy": 4
-       },
-       "confianza": "baja"
-      },
-      "tejido": {
-       "n": 8,
-       "reparto": {
-        "técnico / impermeable": 8
-       },
-       "confianza": "baja"
-      }
-     }
-    },
-    {
      "tipo": "Camiseta manga larga",
      "familia": "Arriba",
      "fotos": 9,
-     "cuota": 0.041,
+     "cuota": 0.038,
      "ic": [
-      0.012,
-      0.124
+      0.011,
+      0.118
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27705,10 +27745,10 @@
      "tipo": "Top",
      "familia": "Arriba",
      "fotos": 10,
-     "cuota": 0.041,
+     "cuota": 0.038,
      "ic": [
-      0.012,
-      0.124
+      0.011,
+      0.118
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27758,10 +27798,10 @@
      "tipo": "Camiseta de tirantes",
      "familia": "Arriba",
      "fotos": 6,
-     "cuota": 0.036,
+     "cuota": 0.033,
      "ic": [
-      0.01,
-      0.117
+      0.009,
+      0.112
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27812,10 +27852,10 @@
      "tipo": "Zapatos de vestir",
      "familia": "Calzado",
      "fotos": 13,
-     "cuota": 0.03,
+     "cuota": 0.028,
      "ic": [
-      0.008,
-      0.109
+      0.007,
+      0.104
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27862,10 +27902,10 @@
      "tipo": "Americana",
      "familia": "Abrigo",
      "fotos": 8,
-     "cuota": 0.03,
+     "cuota": 0.028,
      "ic": [
-      0.008,
-      0.108
+      0.007,
+      0.103
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -27953,10 +27993,10 @@
      "tipo": "Zapatillas deportivas",
      "familia": "Calzado",
      "fotos": 8,
-     "cuota": 0.014,
+     "cuota": 0.013,
      "ic": [
       0.002,
-      0.085
+      0.082
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -28093,25 +28133,25 @@
    "familias": [
     {
      "familia": "Arriba",
-     "fotos": 106,
-     "cuota": 0.63,
+     "fotos": 108,
+     "cuota": 0.638,
      "ic": [
-      0.503,
-      0.741
+      0.514,
+      0.746
      ],
      "confianza": "media",
      "pocos_datos": false,
      "ejemplos": [
       [
+       "pr_8bb096f549",
+       0
+      ],
+      [
+       "pr_e248e33374",
+       0
+      ],
+      [
        "ig_18100032437442163",
-       1
-      ],
-      [
-       "ig_18503622958107061",
-       1
-      ],
-      [
-       "ig_18116018846232095",
        1
       ]
      ],
@@ -28152,11 +28192,11 @@
     },
     {
      "familia": "Abajo",
-     "fotos": 102,
-     "cuota": 0.619,
+     "fotos": 103,
+     "cuota": 0.594,
      "ic": [
-      0.492,
-      0.732
+      0.47,
+      0.707
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -28213,11 +28253,11 @@
     },
     {
      "familia": "Abrigo",
-     "fotos": 59,
-     "cuota": 0.301,
+     "fotos": 60,
+     "cuota": 0.297,
      "ic": [
-      0.2,
-      0.426
+      0.198,
+      0.42
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -28227,11 +28267,11 @@
        1
       ],
       [
-       "ig_18090531047308501",
+       "ig_18119055719105754",
        0
       ],
       [
-       "ig_18119977907115709",
+       "ig_18090531047308501",
        0
       ]
      ],
@@ -28276,11 +28316,11 @@
     },
     {
      "familia": "Calzado",
-     "fotos": 42,
-     "cuota": 0.215,
+     "fotos": 43,
+     "cuota": 0.217,
      "ic": [
-      0.13,
-      0.335
+      0.133,
+      0.334
      ],
      "confianza": "media",
      "pocos_datos": false,
@@ -28414,22 +28454,22 @@
    },
    "etiquetadas_con_modelo_grande": false,
    "colores": {
-    "negro": 140,
+    "negro": 143,
     "gris": 51,
     "azul": 45,
-    "blanco": 33,
-    "camel": 23,
+    "blanco": 34,
+    "camel": 24,
     "rojo": 19,
     "verde": 12,
     "rosa": 9
    },
    "confianza_color": "baja",
    "fuentes": {
-    "Quevedo": 34,
+    "Quevedo": 36,
     "Morad": 32,
     "coldculture": 31,
     "scuffers.co": 26,
-    "nudeproject": 19,
+    "nudeproject": 20,
     "bycalitos": 16,
     "twojeys": 13,
     "prensa: streetwear España tendencia": 11,
@@ -28976,7 +29016,7 @@
      "cuota": 0.176,
      "ic": [
       0.076,
-      0.358
+      0.357
      ],
      "confianza": "baja",
      "pocos_datos": false,
@@ -29032,7 +29072,7 @@
      "tipo": "Botas",
      "familia": "Calzado",
      "fotos": 9,
-     "cuota": 0.144,
+     "cuota": 0.143,
      "ic": [
       0.056,
       0.32
