@@ -237,3 +237,31 @@ def test_ver_camara_con_la_pagina(servidor, capsys):
     with Movil(_url(servidor), lambda i: foto):
         assert ver_camara(["--url", _url(servidor), "--sin-ventana", "--segundos", "0.5"]) == 0
     assert "Cámara abierta" in capsys.readouterr().out
+
+
+def test_nuevas_1_da_la_siguiente_foto_y_nuevas_2_espera_a_dos(servidor):
+    resultado = []
+
+    def pedir(nuevas):
+        resultado.append(_pedir(_url(servidor) + f"/ultima?espera=5&nuevas={nuevas}")[0])
+
+    hilo = threading.Thread(target=pedir, args=(1,))
+    hilo.start()
+    time.sleep(0.2)
+    _pedir(_url(servidor) + "/foto", _gris(50))               # una sola foto basta con nuevas=1
+    hilo.join(3.0)
+    assert resultado == [200]
+    assert _pedir(_url(servidor) + "/ultima?espera=0.3&nuevas=2") == (204, b"")      # sin fotos nuevas, nada
+    assert _pedir(_url(servidor) + "/ultima?nuevas=mucho")[0] == 400
+
+
+def test_la_camara_del_movil_pide_el_numero_de_fotos_nuevas_que_se_le_ha_puesto(servidor):
+    with Movil(_url(servidor)):
+        cam = P.CamaraMovil(_url(servidor), intervalo_s=0.0)
+        peticiones = []
+        original = cam._pedir
+        cam._pedir = lambda recurso, plazo: (peticiones.append(recurso), original(recurso, plazo))[1]
+        cam.nuevas = 1
+        assert cam.siguiente() is not None
+        assert "nuevas=1" in peticiones[-1]
+        cam.cerrar()

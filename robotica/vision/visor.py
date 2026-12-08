@@ -22,6 +22,10 @@ ANCHO_MAX = 1000     # px: las imagenes mas anchas se reducen para la ventana
 ALTO_BANDA = 38      # px de la banda de texto de arriba
 MEDIDA_S = 3.0       # segundos que se queda el resultado de una caja antes de volver a la vista previa
 BLANCO, VERDE, ROJO, AMARILLO = (255, 255, 255), (0, 255, 0), (0, 0, 255), (0, 255, 255)
+NARANJA, CIAN = (0, 165, 255), (255, 200, 0)
+# Midiendo la caja que ha llegado (celda.medida): un color distinto en cada paso, para el contorno y la banda.
+ESTADOS_MEDIDA = {0: (BLANCO, "ESPERANDO VER LA CAJA ENTERA"), 1: (NARANJA, "VIENDO la caja (aun no guarda datos)"),
+                  2: (CIAN, "MIDIENDO: guardando datos"), 3: (VERDE, "MEDIDA FIJADA")}
 
 
 def _con_banda(img: np.ndarray, texto: str, color=BLANCO) -> np.ndarray:
@@ -104,6 +108,15 @@ class Visor:
             return _con_banda(_lienzo("sin camara"), "sin camara configurada", ROJO)
         if vista.fotograma is None:
             return _con_banda(_lienzo("no quedan fotos"), _donde(vista) + "  |  sin mas fotos", ROJO)
+        estado = getattr(vista, "estado", None)
+        if estado is not None:
+            color, texto = ESTADOS_MEDIDA[estado]
+            c = vista.medida
+            if estado == 2:
+                texto += f" ({vista.muestras})"
+            if c is not None and estado >= 1:
+                texto += f"  |  {c.largo:.0f}x{c.ancho:.0f}x{c.alto:.0f} mm, giro {c.giro_deg:.0f}"
+            return _con_banda(dibujar(vista.fotograma.bgr, vista.detecciones, vista.elegida, color), texto, color)
         img = dibujar(vista.fotograma.bgr, vista.detecciones, vista.elegida)
         extra = f"  |  {self.aviso}" if self.aviso else ""
         if vista.elegida is None:

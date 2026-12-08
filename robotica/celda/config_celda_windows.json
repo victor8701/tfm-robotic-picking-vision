@@ -3,10 +3,10 @@
   "modo_simulacion": true,
   "n_cajas": 1,
   "percepcion": {
-    "csv_caja": "C:/Users/Viktor/Documents/RobotStudio/Projects/TFM_3/Virtual Controllers/ControllerTFG_EGM/HOME/caja.csv"
+    "csv_caja": "C:/Users/Viktor/Documents/RobotStudio/Projects/Proyecto_1mayo_RS2023/Virtual Controllers/ControllerTFG_EGM/HOME/caja.csv"
   },
   "puente": {
-    "host": "172.25.240.1",
+    "host": "172.19.144.1",
     "puerto_control": 7001
   },
   "socket_rapid": {

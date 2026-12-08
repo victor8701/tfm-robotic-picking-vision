@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 
@@ -69,6 +69,13 @@ class FuenteCsv:
             raise IndexError(f"caja {i} fuera de caja.csv ({len(self._cajas)} cajas)")
         return self._cajas[i]
 
+    def medir(self, i: int, avisar=None) -> Caja:
+        """La caja i: en el CSV las medidas son exactas, no hay nada que promediar."""
+        caja = self.leer(i)
+        if avisar is not None:
+            avisar(3, 1, caja)
+        return caja
+
     def total(self) -> int:
         """Cajas de la tanda: las que RAPID ha escrito en caja.csv, una por linea. Asi el PC y RAPID no
         pueden discrepar en la cuenta (con n_cajas = 1 en el PC y nCajas = 5 en RAPID, RAPID hacia las
@@ -87,6 +94,9 @@ class Vista:
     origen: str                # «carpeta celda», «camara»...
     indice: int | None = None  # imagen actual de una carpeta (1..total), None si es una camara
     total: int | None = None
+    estado: int | None = None  # midiendo la caja que ha llegado: estado de celda.medida (None = vista previa)
+    muestras: int = 0          # medidas guardadas para la mediana
+    medida: Caja | None = None # lo que sale de ellas
 
 
 def _comprobar_resolucion(bgr, modelo) -> None:
@@ -125,6 +135,10 @@ class FuenteCamara:
         self.al_medir = None
         # Cuantas cajas identifica la vista previa en cada imagen (las mejores segun el criterio de elegir): normalmente 1; None = todas.
         self.max_cajas: int | None = None
+        self.medida = None                  # celda.medida.Parametros (camara.medida); None = los de por defecto
+        self._midiendo: tuple | None = None  # (Vista, hasta cuando se ensena) mientras se mide la caja que ha llegado
+        self._midiendo_activo = False        # medir() en marcha: el visor no pide imagenes (se las quedaria la medida)
+        self._ultima_vista = None
 
     @classmethod
     def desde_config(cls, cfg, proveedor=None) -> "FuenteCamara":
@@ -153,6 +167,9 @@ class FuenteCamara:
         fuente = cls(proveedor if proveedor is not None else abrir_proveedor(c.get("origen") or {}), modelo, cfg.z_cinta,
                      None if c.get("alto_mm") is None else float(c["alto_mm"]), params, fondo, cfg.centro_recogida, cfg.t_max_camara)
         fuente.max_cajas = int(c.get("cajas", 1)) if c.get("cajas") != "todas" else None   # la vista previa identifica 1 caja salvo que se pida otra cosa
+        if c.get("medida"):
+            from .medida import Parametros
+            fuente.medida = Parametros(**c["medida"])
         return fuente
 
     def configurar(self, cfg) -> None:
@@ -192,6 +209,83 @@ class FuenteCamara:
                                    + ("; la que ve esta cortada por el borde de la imagen" if recortada else ""))
             time.sleep(self.pausa_s)
 
+    def medir(self, i: int, avisar=None) -> Caja:
+        """La caja que ha llegado al final de la cinta, medida con imagenes tomadas desde ahora: espera a que este quieta y da la
+        mediana de varias (celda.medida). avisar(estado, muestras, caja o None) en cada imagen. Con una carpeta de fotos, una foto
+        es una caja. RuntimeError si en tiempo_max_s no se estabiliza o no se ve."""
+        from .medida import FIJADA, Medidor, Parametros
+        if self.proveedor is None or hasattr(self.proveedor, "ver"):
+            caja = self.leer(i)
+            if avisar is not None:
+                avisar(FIJADA, 1, caja)
+            return caja
+        from vision.deteccion import detectar_cajas, elegir
+        parametros = self.medida or Parametros()
+        # la ventana tiene que caber en la espera maxima (tMaxCamara) con margen para que la caja se pare
+        medidor = Medidor(replace(parametros, ventana_s=min(parametros.ventana_s, 0.5 * self.tiempo_max_s)))
+        camara = self.proveedor
+        intervalo = getattr(camara, "intervalo_s", None)
+        if intervalo is not None:
+            camara.intervalo_s = 0.0          # la camara por red: mientras se mide, fotos todo lo seguidas que lleguen
+        nuevas = getattr(camara, "nuevas", None)
+        vaciar = getattr(camara, "vaciar", None)
+        if vaciar is not None:
+            vaciar()                          # fuera las imagenes de antes de que llegara la caja
+        self._midiendo_activo = True
+        with self._cerrojo:
+            pass                              # espera a que acabe la imagen que el visor estuviera pidiendo: el tiempo cuenta desde aqui
+        limite = time.monotonic() + self.tiempo_max_s
+        vista_alguna, motivo = False, None
+        try:
+            while True:
+                with self._cerrojo:
+                    proveedor, modelo = self.proveedor, self.modelo
+                    fot = proveedor.siguiente()
+                ahora = time.monotonic()
+                if fot is None:
+                    motivo = getattr(proveedor, "motivo", None)
+                    if motivo is None:
+                        raise RuntimeError("la camara no tiene mas imagenes (carpeta agotada o camara cerrada)")
+                else:
+                    _comprobar_resolucion(fot.bgr, modelo)
+                    dets = detectar_cajas(fot.bgr, modelo, self.z_cinta, self.alto_mm, self.params, self.fondo, fot.profundidad)
+                    d = elegir([d for d in dets if not d.recortada], self.centro_nominal)
+                    vista_alguna = vista_alguna or d is not None
+                    if nuevas is not None:
+                        camara.nuevas = 1         # la primera ya es posterior al aviso: ahora basta con la siguiente que llegue
+                    estado = medidor.anadir(None if d is None else d.a_caja(), ahora)
+                    caja = medidor.caja()
+                    vista = Vista(fot, [d] if d is not None else dets[:1], d, self.origen(), None, None, estado, medidor.n, caja)
+                    self._midiendo = (vista, ahora + 3.0)
+                    if avisar is not None:
+                        avisar(estado, medidor.n, caja)
+                    if estado == FIJADA:
+                        self._avisar_medida(fot, dets, d, i)
+                        return caja
+                if ahora >= limite:
+                    if not vista_alguna:
+                        raise RuntimeError(f"la camara no ve ninguna caja entera en {self.tiempo_max_s:g} s (tMaxCamara)"
+                                           + (f": {motivo}" if motivo else ""))
+                    razon = (f"en {self.tiempo_max_s:g} s (tMaxCamara) llegaron {medidor.imagenes} imagenes y no se juntaron "
+                             f"{medidor.p.muestras} seguidas con la caja quieta; "
+                             + (f"lo ultimo que cambio: {medidor.ultimo_motivo}" if medidor.ultimo_motivo else
+                                "no es que se mueva: llegan muy despacio (¿conexion del movil?)"))
+                    if parametros.estricta or medidor.caja() is None:
+                        raise RuntimeError("medida inestable: " + razon)
+                    caja = medidor.caja()          # sin parar: se usa la mediana de lo que hay y se avisa
+                    print(f"Celda: medida sin estabilizar ({razon}). Uso la mediana de {medidor.n} medidas.")
+                    self._midiendo = (replace(self._midiendo[0], estado=3), time.monotonic() + 3.0)
+                    if avisar is not None:
+                        avisar(3, medidor.n, caja)
+                    return caja
+                time.sleep(self.pausa_s)
+        finally:
+            self._midiendo_activo = False
+            if intervalo is not None:
+                camara.intervalo_s = intervalo
+            if nuevas is not None:
+                camara.nuevas = nuevas
+
     def _avisar_medida(self, fot, dets, elegida, i: int) -> None:
         if self.al_medir is not None:
             try:
@@ -222,6 +316,16 @@ class FuenteCamara:
         camara, el ultimo fotograma). None si no hay proveedor. Se llama desde el hilo del visor."""
         if self.proveedor is None:
             return None
+        midiendo = self._midiendo
+        if self._midiendo_activo:             # midiendo: se ensena lo ultimo, sin pedir imagenes aparte (con el movil llegan una por segundo)
+            return midiendo[0] if midiendo is not None else self._ultima_vista
+        if midiendo is not None and time.monotonic() < midiendo[1]:
+            return midiendo[0]
+        vista = self._vista_previa_nueva()
+        self._ultima_vista = vista
+        return vista
+
+    def _vista_previa_nueva(self) -> "Vista | None":
         from vision.deteccion import detectar_cajas, elegir, ordenar
         with self._cerrojo:
             p, modelo = self.proveedor, self.modelo

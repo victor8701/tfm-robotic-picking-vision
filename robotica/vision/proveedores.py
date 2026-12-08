@@ -194,6 +194,12 @@ class CamaraOpenCV:
             self._visto = self._numero
             return Fotograma(self._ultimo.copy(), None, "camara")
 
+    def vaciar(self, n: int = 4) -> None:
+        """Tira las imagenes que ya estaban esperando en la camara USB (el video por URL ya da siempre la mas reciente)."""
+        if self._hilo is None:
+            for _ in range(n):
+                self._cap.grab()
+
     def cerrar(self) -> None:
         self._parar.set()
         if self._hilo is not None:
@@ -224,6 +230,7 @@ class CamaraMovil:
         self.indice = None
         self.espera_s = espera_s
         self.intervalo_s = intervalo_s
+        self.nuevas = 2          # fotos nuevas que espera el servidor por cada una que da (con 1, la siguiente que llegue: ver FuenteCamara.medir)
         self._ultima_peticion = -intervalo_s
         self.motivo: str | None = None
         self._ruta = partes.path.rstrip("/")
@@ -284,7 +291,7 @@ class CamaraMovil:
             time.sleep(resto)
         self._ultima_peticion = time.monotonic()
         try:
-            codigo, cuerpo = self._pedir(f"/ultima?espera={self.espera_s:g}", self.espera_s + 10.0)
+            codigo, cuerpo = self._pedir(f"/ultima?espera={self.espera_s:g}&nuevas={self.nuevas}", self.espera_s + 10.0)
         except (OSError, http.client.HTTPException) as e:
             self.motivo = f"sin conexión con el servidor de la cámara ({str(e) or type(e).__name__})."
             time.sleep(0.5)          # sin red no hay que reintentar en bucle cerrado

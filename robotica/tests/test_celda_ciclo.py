@@ -73,6 +73,8 @@ MESA_PRUEBA = "-100.0:100.0:500.0:500.0:150.0:20.0:1000:790"
 # Ajustes de puesta en marcha que "tiene" la app (los de la configuracion de prueba: recogida en (400, 0), z_cinta 300,
 # margen 150, TCP 147 y punto seguro (600, -6.5, 740)): recogida, agarre y celda
 AJUSTES_PRUEBA = {
+    "tanda": "tanda:0:0",
+    "reparto": "reparto:0.0:10.0:0.0:0.0",
     "recogida": "recogida:0:400.0:0.0:50.0:50.0:0.0:0.0:0.0:5.0",
     "agarre": "agarre:0:50.0:30.0:10.0:10.0:0.0:0.0:0.0",
     "celda": "celda:300.0:150.0:147.0:600.0:-6.5:740.0:100.0:0.0",
@@ -96,6 +98,9 @@ def _rapid_falso_camara(s, mensajes, errores, camara):
         if not datos:
             return
         orden = datos.decode("utf-8").strip()
+        if orden == "caja":
+            s.sendall(b"caja:no")            # la tanda aun no ha arrancado
+            continue
         mensajes.append(orden)
         if camara.get("mudo"):
             continue
@@ -118,51 +123,72 @@ def _rapid_falso_camara(s, mensajes, errores, camara):
 
 
 def _rapid_falso(puerto, puente, n_cajas, mensajes, errores, modo="sim", n_lote=None, sin_lote=False,
-                 mesa=MESA_PRUEBA, depositos=None, mudo_en=None, fallo_pinza_en=None, ajustes=None, camara=None):
-    """Cliente de socket que contesta como T_COM. n_lote y modo son lo que la app del FlexPendant dejo en
-    nCajas y modoSimulacion; mesa, la zona de deposito; sin_lote imita un modulo antiguo, que no contesta a lote,
-    mesa ni giro. depositos: se anota la pose del robot cuando llega 'abrir' (donde se suelta cada caja)."""
+                 mesa=MESA_PRUEBA, depositos=None, mudo_en=None, fallo_pinza_en=None, ajustes=None, camara=None, datos=None,
+                 sordo_a_caja=0, atrasadas=None):
+    """Cliente de socket que contesta como T_COM y hace de T_ROB1: dice que hay caja mientras le queden (n_cajas) y abre el EGM al
+    recibir «adelante». n_lote y modo son lo que la app del FlexPendant dejo en nCajas y modoSimulacion; mesa, la zona de
+    deposito; sin_lote imita un modulo antiguo, que no contesta a los mensajes nuevos. En `mensajes` quedan las ordenes de
+    control; las de «caja» (preguntar si ha llegado) no se anotan y las de datos para la app (medida, puesta, ocupacion) van a
+    `datos`. depositos: se anota la pose del robot cuando llega «abrir» (donde se suelta cada caja)."""
     s = socket.create_connection(("127.0.0.1", puerto), timeout=20)
     try:
         if camara is not None:
             _rapid_falso_camara(s, mensajes, errores, camara)
-        for _ in range(n_cajas):
-            puente.egm = True  # RAPID arranca la sesion EGM de la caja
-            while True:
-                orden = s.recv(256).decode("utf-8").strip()
-                mensajes.append(orden)
-                if mudo_en is not None and orden == mudo_en:
-                    continue   # RAPID abortado: no contesta
-                if fallo_pinza_en is not None and orden == fallo_pinza_en:
-                    s.sendall(b"fallo_pinza")   # PinzaCerrada no cambio a tiempo
-                    return
-                if orden == "cerrar":
-                    s.sendall(b"cerrada")
-                elif orden == "abrir":
-                    if depositos is not None:
-                        depositos.append((tuple(puente.real_t), tuple(puente.real_q)))
-                    s.sendall(b"abierta")
-                elif orden == "fin_caja":
-                    puente.egm = False  # EGMStop
-                    s.sendall(b"fin_ok")
-                    break
-                elif orden == "lote" and not sin_lote:
-                    s.sendall(f"lote:{n_lote if n_lote is not None else n_cajas}:{modo}".encode("utf-8"))
-                elif orden == "mesa" and not sin_lote:
-                    s.sendall(f"mesa:{mesa}".encode("utf-8"))
-                elif orden in AJUSTES_PRUEBA and not sin_lote:
-                    s.sendall((ajustes or AJUSTES_PRUEBA)[orden].encode("utf-8"))
-                elif orden.startswith("giro:") and not sin_lote:
-                    s.sendall(b"giro_ok")
-                elif sin_lote and (orden in ("lote", "mesa", "recogida", "agarre", "celda") or orden.startswith("giro:")):
-                    pass  # un modulo antiguo ignora lo que no conoce
-                else:
-                    errores.append(f"orden inesperada: {orden!r}")
-                    return
-        orden = s.recv(256).decode("utf-8").strip()
-        mensajes.append(orden)
-        if orden != "fin_programa":
-            errores.append(f"se esperaba fin_programa y llego {orden!r}")
+        hechas = 0
+        pendientes = {k: list(v) for k, v in (atrasadas or {}).items()}   # orden -> respuestas viejas que llegan antes de la buena
+        while True:
+            orden = s.recv(256).decode("utf-8").strip()
+            if sin_lote and orden:
+                mensajes.append(orden)      # un modulo antiguo ignora lo que no conoce
+                continue
+            for vieja in pendientes.pop(orden, []):   # T_COM recien arrancado contesta lo que se le quedo en cola
+                s.sendall(vieja.encode("utf-8"))
+                time.sleep(0.05)                      # y llega como mensaje aparte
+            if orden == "caja":
+                if sordo_a_caja > 0:       # T_COM recien reiniciado: las primeras preguntas caen en el socket viejo
+                    sordo_a_caja -= 1
+                    continue
+                s.sendall(f"caja:si:{hechas + 1}".encode("utf-8") if hechas < n_cajas else b"caja:no")
+                continue
+            if orden.split(":")[0] in ("medida", "puesta", "ocupacion"):
+                if datos is not None:
+                    datos.append(orden)
+                s.sendall(b"ok")
+                continue
+            mensajes.append(orden)
+            if mudo_en is not None and orden == mudo_en:
+                continue   # RAPID abortado: no contesta
+            if fallo_pinza_en is not None and orden == fallo_pinza_en:
+                s.sendall(b"fallo_pinza")   # PinzaCerrada no cambio a tiempo
+                return
+            if orden == "adelante":
+                puente.egm = True   # RAPID arranca la sesion EGM de la caja
+                s.sendall(b"ok")
+            elif orden == "llena" or orden.startswith("parar:"):
+                s.sendall(b"ok")
+            elif orden == "cerrar":
+                s.sendall(b"cerrada")
+            elif orden == "abrir":
+                if depositos is not None:
+                    depositos.append((tuple(puente.real_t), tuple(puente.real_q)))
+                s.sendall(b"abierta")
+            elif orden == "fin_caja":
+                puente.egm = False  # EGMStop
+                hechas += 1
+                s.sendall(b"fin_ok")
+            elif orden == "lote":
+                s.sendall(f"lote:{n_lote if n_lote is not None else n_cajas}:{modo}".encode("utf-8"))
+            elif orden == "mesa":
+                s.sendall(f"mesa:{mesa}".encode("utf-8"))
+            elif orden in AJUSTES_PRUEBA:
+                s.sendall((ajustes or AJUSTES_PRUEBA)[orden].encode("utf-8"))
+            elif orden.startswith("giro:"):
+                s.sendall(b"giro_ok")
+            elif orden in ("fin_programa", ""):
+                return
+            else:
+                errores.append(f"orden inesperada: {orden!r}")
+                return
     except Exception as e:  # noqa: BLE001 - el fallo se comprueba en el test
         errores.append(repr(e))
     finally:
@@ -206,8 +232,8 @@ def test_ciclo_completo_con_dos_cajas(tmp_path):
 
     assert errores == []
     # lote una vez, al empezar la tanda; giro de cada caja antes de moverse
-    assert mensajes == ["lote", "mesa", "recogida", "agarre", "celda", "giro:30.0", "cerrar", "abrir", "fin_caja",
-                        "giro:-60.0", "cerrar", "abrir", "fin_caja", "fin_programa"]
+    assert mensajes == ["lote", "tanda", "mesa", "reparto", "recogida", "agarre", "celda", "giro:30.0", "adelante", "cerrar", "abrir",
+                        "fin_caja", "giro:-60.0", "adelante", "cerrar", "abrir", "fin_caja", "fin_programa"]
     assert puente.objetivos
     # la pinza va con la brida: el primer objetivo es el TCP de seguridad sobre la recogida, 147 mm mas arriba
     assert puente.objetivos[0] == pytest.approx((400.0, 0.0, 600.0 + 147.0))
@@ -245,9 +271,10 @@ def test_el_numero_de_cajas_lo_marca_caja_csv_y_no_n_cajas_del_pc(tmp_path):
     hilo.join(timeout=10)
 
     assert errores == []
-    assert mensajes == ["lote", "mesa", "recogida", "agarre", "celda", "giro:-75.0", "cerrar", "abrir", "fin_caja",
-                        "giro:30.0", "cerrar", "abrir", "fin_caja",
-                        "giro:60.0", "cerrar", "abrir", "fin_caja", "fin_programa"]
+    assert mensajes == ["lote", "tanda", "mesa", "reparto", "recogida", "agarre", "celda", "giro:-75.0", "adelante", "cerrar", "abrir",
+                        "fin_caja",
+                        "giro:30.0", "adelante", "cerrar", "abrir", "fin_caja",
+                        "giro:60.0", "adelante", "cerrar", "abrir", "fin_caja", "fin_programa"]
 
 
 def test_sin_fuente_con_total_manda_n_cajas_de_la_configuracion():
@@ -308,9 +335,9 @@ def test_la_tanda_de_la_app_manda_en_real_aunque_el_pc_tenga_otro_n_cajas(tmp_pa
     cfg = _cfg(tmp_path, puente, modo_simulacion=False, n_cajas=1)
     mensajes, errores, excepcion = _ejecutar(cfg, puente, FuenteSinTotal(), 3, modo="real", n_lote=3)
     assert excepcion is None and errores == []
-    assert mensajes == ["lote", "mesa", "recogida", "agarre", "celda", "giro:0.0", "cerrar", "abrir", "fin_caja",
-                        "giro:15.0", "cerrar", "abrir", "fin_caja",
-                        "giro:30.0", "cerrar", "abrir", "fin_caja", "fin_programa"]
+    assert mensajes == ["lote", "tanda", "mesa", "reparto", "recogida", "agarre", "celda",
+                        "giro:0.0", "adelante", "cerrar", "abrir", "fin_caja", "giro:15.0", "adelante", "cerrar", "abrir", "fin_caja",
+                        "giro:30.0", "adelante", "cerrar", "abrir", "fin_caja", "fin_programa"]
 
 
 def test_el_pc_se_niega_si_su_modo_no_es_el_de_rapid(tmp_path):
@@ -339,18 +366,20 @@ def test_el_pc_se_niega_si_caja_csv_no_es_de_la_tanda_de_rapid(tmp_path):
     assert "caja.csv" in str(excepcion) and "3" in str(excepcion)
 
 
-def test_un_rapid_antiguo_sin_lote_da_un_error_claro_y_no_cuelga_al_pc(tmp_path, monkeypatch):
+def test_un_rapid_antiguo_da_un_error_claro_y_no_cuelga_al_pc(tmp_path, monkeypatch):
     csv = tmp_path / "caja.csv"
     csv.write_text("200.0;200.0;200.0;0.0\n", encoding="utf-8")
     monkeypatch.setattr(Celda, "ESPERA_PREGUNTA_S", 0.3)
+    monkeypatch.setattr(Celda, "ESPERA_CAJA_S", 0.2)
+    monkeypatch.setattr(Celda, "ESPERA_ARRANQUE_S", 0.7)
     puente = PuenteFalso()
     cfg = _cfg(tmp_path, puente)
     _, _, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv), 1, sin_lote=True)
     assert isinstance(excepcion, RuntimeError)
-    assert "MOD_CajaPinza" in str(excepcion) and "lote" in str(excepcion)
+    assert "MOD_CajaPinza" in str(excepcion) and "'caja'" in str(excepcion) and "T_COM" in str(excepcion)
 
 
-def test_cajas_de_medidas_distintas_se_dejan_ordenadas_alineadas_y_sin_solaparse(tmp_path):
+def test_cajas_de_medidas_distintas_se_dejan_alineadas_sin_solaparse_y_con_sitio_para_las_mordazas(tmp_path):
     from celda.planificacion import orientacion_pinza
     from nucleo.geometria import a_matriz
 
@@ -360,16 +389,26 @@ def test_cajas_de_medidas_distintas_se_dejan_ordenadas_alineadas_y_sin_solaparse
     puente = PuenteFalso()
     cfg = _cfg(tmp_path, puente)
     depositos: list = []
-    _, errores, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv), 4, depositos=depositos)
+    datos: list = []
+    _, errores, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv), 4, depositos=depositos, datos=datos)
     assert excepcion is None and errores == [] and len(depositos) == 4
-    alineada = a_matriz(orientacion_pinza(0.0, "y"))
     rects = []
     for (t, q), (largo, ancho, _alto, _giro) in zip(depositos, medidas):
-        assert np.allclose(a_matriz(np.array(q)), alineada, atol=0.05)          # todas sin girar, vinieran como vinieran
-        rects.append((t[0] - largo / 2, t[0] + largo / 2, t[1] - ancho / 2, t[1] + ancho / 2))
-    for i, (x1, x2, y1, y2) in enumerate(rects):
-        for (u1, u2, v1, v2) in rects[i + 1:]:
-            assert u1 >= x2 + 19.9 or x1 >= u2 + 19.9 or v1 >= y2 + 19.9 or y1 >= v2 + 19.9   # hueco de 20 mm
+        girada = np.allclose(a_matriz(np.array(q)), a_matriz(orientacion_pinza(-90.0, "y")), atol=0.05)
+        assert girada or np.allclose(a_matriz(np.array(q)), a_matriz(orientacion_pinza(0.0, "y")), atol=0.05)   # alineadas
+        du, dv = (ancho, largo) if girada else (largo, ancho)
+        nuevo = (t[0] - du / 2, t[0] + du / 2, t[1] - dv / 2, t[1] + dv / 2)
+        for x1, x2, y1, y2 in rects:                      # junta de 10 mm con las de antes
+            assert x1 >= nuevo[1] + 9.0 or nuevo[0] >= x2 + 9.0 or y1 >= nuevo[3] + 9.0 or nuevo[2] >= y2 + 9.0
+            # y las mordazas (20 mm por fuera de las caras largas de la nueva) no caen sobre ninguna
+            for a, b in ((-20.0, 0.0), (dv if not girada else du, (dv if not girada else du) + 20.0)):
+                m = ((nuevo[0], nuevo[1], nuevo[2] + a, nuevo[2] + b) if not girada
+                     else (nuevo[0] + a, nuevo[0] + b, nuevo[2], nuevo[3]))
+                assert not (m[0] < x2 - 1.0 and m[1] > x1 + 1.0 and m[2] < y2 - 1.0 and m[3] > y1 + 1.0)
+        rects.append(nuevo)
+    puestas = [d for d in datos if d.startswith("puesta:")]
+    assert [p.split(":")[1] for p in puestas] == ["1", "2", "3", "4"]       # la app se entera de cada una
+    assert [d.split(":")[1] for d in datos if d.startswith("ocupacion:")] == ["0", "1", "2", "3", "4"]
 
 
 def test_si_la_tanda_no_cabe_en_la_mesa_se_para_antes_de_mover_nada(tmp_path):
@@ -497,7 +536,7 @@ def test_recogida_con_camara_usa_su_punto_mas_la_correccion_y_corrige_el_giro(tm
 
 def test_con_camara_una_caja_fuera_de_la_zona_permitida_no_se_mueve(tmp_path):
     puente = PuenteFalso()
-    cfg = _cfg(tmp_path, puente, modo_simulacion=False)
+    cfg = _cfg(tmp_path, puente, modo_simulacion=False, recogida_estricta=True)
     ajustes = _ajustes(recogida="recogida:1:500.0:100.0:30.0:30.0:0.0:0.0:0.0:5.0")
     _, _, excepcion = _ejecutar(cfg, puente, _FuenteReal(centro=(560.0, 100.0)), 1, modo="real", ajustes=ajustes)
     assert isinstance(excepcion, RuntimeError)
@@ -558,7 +597,7 @@ def test_los_ajustes_de_rapid_llegan_a_la_configuracion_del_pc(tmp_path):
     errores: list[str] = []
     hilo = threading.Thread(target=_rapid_falso, args=(cfg.rapid_puerto, puente, 1, mensajes, errores),
                             kwargs={"ajustes": ajustes}, daemon=True)   # el falso sigue esperando ordenes; no importa
-    # solo el apreton de manos: lote, mesa y ajustes
+    # solo el apreton de manos: lote, tanda, mesa y ajustes
     celda = Celda(cfg, None, None, rapid)
     hilo.start()
     try:
@@ -627,16 +666,20 @@ class _ListaFotogramas:
         return self._f.pop(0) if self._f else None
 
 
-def _fuente_camara(cajas, repetir=1, tiempo_max_s=1.0):
+def _fuente_camara(cajas, repetir=8, tiempo_max_s=3.0):
+    from celda.medida import Parametros
     from celda.percepcion import FuenteCamara
     from vision.escena import camara_cenital, escena, profundidad
     from vision.proveedores import Fotograma
     cam = camara_cenital(tam=(960, 720), altura_mm=650.0, centro_xy=(700.0, 0.0), z_plano=220.0)
     foto = Fotograma(escena(cam, cajas, z_plano=220.0), profundidad(cam, cajas, z_plano=220.0), "x")
-    return FuenteCamara(_ListaFotogramas([foto] * repetir), cam, 220.0, params={"modo": "profundidad"}, tiempo_max_s=tiempo_max_s, pausa_s=0.01)
+    fuente = FuenteCamara(_ListaFotogramas([foto] * repetir), cam, 220.0, params={"modo": "profundidad"}, tiempo_max_s=tiempo_max_s,
+                          pausa_s=0.01)
+    fuente.medida = Parametros(ventana_s=0.0, muestras=3)
+    return fuente
 
 
-def _ajustes_camara(tol="50.0:50.0", t_max="1.0"):
+def _ajustes_camara(tol="50.0:50.0", t_max="3.0"):
     return _ajustes(recogida=f"recogida:1:700.0:0.0:{tol}:0.0:0.0:0.0:{t_max}", celda="celda:220.0:150.0:147.0:600.0:-6.5:740.0:100.0:0.0")
 
 
@@ -655,7 +698,7 @@ def test_en_real_con_camara_el_pc_va_a_donde_ve_la_caja_y_cuenta_el_giro_medido(
 def test_en_real_con_camara_una_caja_fuera_de_la_zona_permitida_no_se_mueve(tmp_path):
     from vision.escena import CajaSintetica
     puente = PuenteFalso()
-    cfg = _cfg(tmp_path, puente, modo_simulacion=False)
+    cfg = _cfg(tmp_path, puente, modo_simulacion=False, recogida_estricta=True)
     fuente = _fuente_camara([CajaSintetica(150.0, 100.0, 80.0, 0.0, (780.0, 0.0))])   # a 80 mm del punto de recogida
     _, _, excepcion = _ejecutar(cfg, puente, fuente, 1, modo="real", n_lote=1, ajustes=_ajustes_camara(tol="30.0:30.0"))
     assert isinstance(excepcion, RuntimeError) and "fuera de la zona permitida" in str(excepcion)
@@ -777,7 +820,7 @@ def test_con_la_calibracion_de_la_webcam_el_pc_va_a_donde_esta_la_caja_en_la_ima
     modelo = ModeloCamara.cargar(Path(__file__).resolve().parents[1] / "celda" / "camara_webcam.json")
     caja = CajaSintetica(220.0, 140.0, 120.0, 30.0, (745.0, 38.0))               # 45 mm a la derecha y 38 mm arriba del centro de la imagen
     foto = Fotograma(escena(modelo, [caja], z_plano=220.0), None, "webcam")
-    fuente = FuenteCamara(_ListaFotogramas([foto] * 50), modelo, 220.0, alto_mm=120.0, params={"modo": "color"}, tiempo_max_s=1.0, pausa_s=0.01)
+    fuente = FuenteCamara(_ListaFotogramas([foto] * 600), modelo, 220.0, alto_mm=120.0, params={"modo": "color"}, tiempo_max_s=1.0, pausa_s=0.01)
     puente = PuenteFalso()
     cfg = _cfg(tmp_path, puente, modo_simulacion=False)
     ajustes = _ajustes(recogida="recogida:1:700.0:0.0:150.0:150.0:0.0:0.0:0.0:1.0", celda="celda:220.0:150.0:147.0:600.0:-6.5:740.0:100.0:0.0")
@@ -787,9 +830,9 @@ def test_con_la_calibracion_de_la_webcam_el_pc_va_a_donde_esta_la_caja_en_la_ima
     assert float([m for m in mensajes if m.startswith("giro:")][0].split(":")[1]) == pytest.approx(30.0, abs=1.5)
     # con la zona permitida de 30 mm (la de Fija es 50), esa caja ya esta fuera: el PC se para y no se mueve
     puente2 = PuenteFalso()
-    cfg2 = _cfg(tmp_path, puente2, modo_simulacion=False)
+    cfg2 = _cfg(tmp_path, puente2, modo_simulacion=False, recogida_estricta=True)
     ajustes2 = _ajustes(recogida="recogida:1:700.0:0.0:30.0:30.0:0.0:0.0:0.0:1.0", celda="celda:220.0:150.0:147.0:600.0:-6.5:740.0:100.0:0.0")
-    fuente2 = FuenteCamara(_ListaFotogramas([foto] * 50), modelo, 220.0, alto_mm=120.0, params={"modo": "color"}, tiempo_max_s=1.0, pausa_s=0.01)
+    fuente2 = FuenteCamara(_ListaFotogramas([foto] * 600), modelo, 220.0, alto_mm=120.0, params={"modo": "color"}, tiempo_max_s=1.0, pausa_s=0.01)
     _, _, excepcion2 = _ejecutar(cfg2, puente2, fuente2, 1, modo="real", n_lote=1, ajustes=ajustes2)
     assert isinstance(excepcion2, RuntimeError) and "fuera de la zona permitida" in str(excepcion2)
     assert puente2.objetivos == []
@@ -857,3 +900,167 @@ def test_url_pone_la_camara_del_movil_y_se_excluye_con_indice(tmp_path, capsys):
     assert "--url necesita su valor" in capsys.readouterr().out
     main(["ciclo", "celda/config_celda_real_webcam.json", "--indice", "1", "--url", "http://x/video"])
     assert "uso: python -m celda.ciclo" in capsys.readouterr().out                      # las dos a la vez: no
+
+
+# ---------------------------------------------------------------- hasta llenar la mesa, y seguir llenandola
+def _csv_de(tmp_path, n, medida="150.0;100.0;100.0;20.0"):
+    csv = tmp_path / "caja.csv"
+    csv.write_text((medida + "\n") * n, encoding="utf-8")
+    return FuenteCsv(csv)
+
+
+def test_hasta_llenar_coloca_las_que_caben_dice_que_esta_llena_y_acaba_bien(tmp_path):
+    puente = PuenteFalso()
+    cfg = _cfg(tmp_path, puente, estado_mesa=str(tmp_path / "estado_mesa.json"))
+    depositos, datos = [], []
+    mensajes, errores, excepcion = _ejecutar(cfg, puente, _csv_de(tmp_path, 40), 40, n_lote=40, depositos=depositos, datos=datos,
+                                             ajustes=_ajustes(tanda="tanda:1:0"))
+    assert excepcion is None and errores == []
+    n = len(depositos)
+    assert 4 <= n < 40 and mensajes[-2:] == ["llena", "fin_programa"]
+    assert mensajes.count("adelante") == n                      # la que no cabe no llega a abrir el EGM
+    assert [d.split(":")[1] for d in datos if d.startswith("puesta:")] == [str(k) for k in range(1, n + 1)]
+    assert [d for d in datos if d.startswith("ocupacion:")][-1].startswith(f"ocupacion:{n}:")
+    assert len(json.loads((tmp_path / "estado_mesa.json").read_text())["puestas"]) == n
+
+
+@pytest.mark.parametrize("seguir, primera", [("1", "3"), ("0", "1")])
+def test_seguir_llenando_parte_de_lo_guardado_y_por_defecto_se_empieza_de_cero(tmp_path, seguir, primera):
+    estado = str(tmp_path / "estado_mesa.json")
+    puente = PuenteFalso()
+    _, errores, excepcion = _ejecutar(_cfg(tmp_path, puente, estado_mesa=estado), puente, _csv_de(tmp_path, 2), 2)
+    assert excepcion is None and errores == []
+    puente = PuenteFalso()
+    datos: list = []
+    _, errores, excepcion = _ejecutar(_cfg(tmp_path, puente, estado_mesa=estado), puente, _csv_de(tmp_path, 1), 1, datos=datos,
+                                      ajustes=_ajustes(tanda=f"tanda:0:{seguir}"))
+    assert excepcion is None and errores == []
+    puestas = [d.split(":")[1] for d in datos if d.startswith("puesta:")]
+    assert puestas[-1] == primera and len(puestas) == int(primera)            # al seguir, la app recibe tambien las de antes
+
+
+def test_seguir_llenando_otra_mesa_se_para_antes_de_mover_y_lo_dice_a_rapid(tmp_path):
+    estado = str(tmp_path / "estado_mesa.json")
+    puente = PuenteFalso()
+    _ejecutar(_cfg(tmp_path, puente, estado_mesa=estado), puente, _csv_de(tmp_path, 1), 1)
+    puente = PuenteFalso()
+    mensajes, _, excepcion = _ejecutar(_cfg(tmp_path, puente, estado_mesa=estado), puente, _csv_de(tmp_path, 1), 1,
+                                       ajustes=_ajustes(tanda="tanda:0:1"), mesa=MESA_PRUEBA.replace("-100.0:100.0", "-150.0:100.0"))
+    assert isinstance(excepcion, RuntimeError) and "la mesa ha cambiado" in str(excepcion)
+    assert mensajes[-2].startswith("parar:No puedo seguir llenando") and "adelante" not in mensajes
+    assert puente.objetivos == []
+
+
+def test_por_defecto_una_caja_fuera_de_la_zona_permitida_avisa_y_se_mueve_igualmente(tmp_path, capsys):
+    puente = PuenteFalso()
+    cfg = _cfg(tmp_path, puente, modo_simulacion=False)                      # recogida_estricta = False
+    ajustes = _ajustes(recogida="recogida:1:500.0:100.0:30.0:30.0:0.0:0.0:0.0:5.0")
+    _, errores, excepcion = _ejecutar(cfg, puente, _FuenteReal(centro=(560.0, 100.0)), 1, modo="real", ajustes=ajustes)
+    assert excepcion is None and errores == []
+    assert puente.objetivos[0] == pytest.approx((560.0, 100.0, 600.0 + 147.0))   # fue a donde la camara pone la caja
+    assert "fuera de la zona permitida" in capsys.readouterr().out
+
+
+def test_si_las_primeras_preguntas_caen_en_el_socket_viejo_de_t_com_el_pc_sigue_preguntando(tmp_path, monkeypatch, capsys):
+    # Reset y Play recrean el socket de T_COM: el PC, que ya habia arrancado, preguntaba una vez y se rendia (RAPID no contesta a 'caja')
+    monkeypatch.setattr(Celda, "ESPERA_CAJA_S", 0.2)
+    puente = PuenteFalso()
+    cfg = _cfg(tmp_path, puente)
+    mensajes, errores, excepcion = _ejecutar(cfg, puente, _csv_de(tmp_path, 1), 1, sordo_a_caja=4)
+    assert excepcion is None and errores == []
+    assert mensajes[0] == "lote" and mensajes[-2:] == ["fin_caja", "fin_programa"]       # y sigue sin desajustarse
+    assert "aun no contesta" in capsys.readouterr().out
+
+
+def test_una_respuesta_atrasada_de_otra_pregunta_se_tira_y_se_espera_la_buena(tmp_path, capsys):
+    # 8-dic: T_COM arrancaba despues de que el PC se rindiera, leia lo que se le habia quedado en cola y contestaba tarde, con respuestas
+    # de la ejecucion anterior: «RAPID respondio 'lote:2:real' a 'caja'». Ahora cada pregunta tira las respuestas que son de otra.
+    puente = PuenteFalso()
+    cfg = _cfg(tmp_path, puente)
+    atrasadas = {"caja": ["lote:7:real", "mesa:1:2:3:4:5:6:7:8"], "lote": ["caja:no", "agarre:0:0:0:0:0:0:0:0"]}
+    mensajes, errores, excepcion = _ejecutar(cfg, puente, _csv_de(tmp_path, 1), 1, atrasadas=atrasadas)
+    assert excepcion is None and errores == []
+    assert mensajes[0] == "lote" and mensajes[-2:] == ["fin_caja", "fin_programa"]
+    assert "tiro la respuesta atrasada" in capsys.readouterr().out
+
+
+class _RapidDeLista:
+    """Un canal con RAPID de mentira: a cada mensaje enviado le toca la siguiente respuesta de `por_envio` (None = no contesta), y
+    `en_cola` son respuestas que ya estaban esperando (de una ejecucion anterior)."""
+
+    def __init__(self, por_envio=(), en_cola=()):
+        self.por_envio = list(por_envio)
+        self.cola = list(en_cola)
+        self.enviados: list[str] = []
+
+    def enviar(self, mensaje):
+        self.enviados.append(mensaje)
+        respuesta = self.por_envio.pop(0) if self.por_envio else None
+        if respuesta is not None:
+            self.cola.append(respuesta)
+
+    def recibir(self, timeout_s=None):
+        if not self.cola:
+            raise TimeoutError("sin respuesta")
+        return self.cola.pop(0)
+
+
+def _celda_con(rapid):
+    return Celda(None, None, None, rapid)       # estas pruebas solo hablan con RAPID: no usan ni la configuracion ni el puente
+
+
+def test_una_respuesta_que_no_es_de_ninguna_pregunta_se_devuelve_para_decir_que_no_se_entiende():
+    celda = _celda_con(_RapidDeLista(en_cola=["que?"]))
+    assert celda._respuesta("lote", 1.0) == "que?"
+
+
+def test_una_respuesta_buena_pegada_a_otra_se_toma_si_empieza_por_lo_esperado():
+    celda = _celda_con(_RapidDeLista(en_cola=["caja:nocaja:no"]))
+    assert celda._respuesta("caja", 1.0).startswith("caja:no")
+
+
+def test_si_tras_tirar_las_atrasadas_la_buena_no_llega_es_un_tiempo_agotado():
+    celda = _celda_con(_RapidDeLista(en_cola=["caja:no", "agarre:1:2"]))
+    with pytest.raises(TimeoutError):
+        celda._respuesta("lote", 0.5)
+
+
+def test_un_si_viejo_no_vale_hasta_confirmarlo_con_otra_pregunta():
+    # T_COM contesta «si» (de cuando T_ROB1 aun tenia la caja) y a la pregunta de confirmacion «no»: no se mide, se sigue esperando
+    rapid = _RapidDeLista(["caja:si:1", "caja:no", "caja:si:1", "caja:si:1"])
+    celda = _celda_con(rapid)
+    celda._sincronizar_camara = lambda: None
+    celda.PAUSA_CAJA_S = 0.0
+    celda._esperar_caja()
+    assert rapid.enviados == ["caja"] * 4 and rapid.por_envio == []
+
+
+def test_el_pc_vacia_lo_que_haya_en_cola_al_empezar():
+    rapid = _RapidDeLista(en_cola=["lote:3:real", "caja:si:1"])
+    celda = _celda_con(rapid)
+    celda._vaciar_respuestas(0.01)
+    assert rapid.cola == []
+
+
+def test_si_tras_adelante_el_egm_no_arranca_el_pc_lo_dice_y_no_se_queda_esperando_para_siempre(monkeypatch):
+    from types import SimpleNamespace
+
+    class _PuenteQuieto:
+        def estado(self):
+            return {"estado": "esperando", "ciclos": 0}
+
+    monkeypatch.setattr(Celda, "ESPERA_EGM_S", 0.1)
+    celda = Celda(SimpleNamespace(periodo_s=0.001), None, _PuenteQuieto(), None)
+    with pytest.raises(RuntimeError, match="'adelante'.*EGM no ha arrancado.*T_ROB1"):
+        celda._esperar_arranque_egm()
+
+
+def test_el_pc_cuenta_cuanto_tarda_cada_fase_y_avisa_si_rapid_contesta_despacio(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(Celda, "AVISO_LENTA_S", 0.0)          # cualquier respuesta cuenta como lenta
+    puente = PuenteFalso()
+    cfg = _cfg(tmp_path, puente)
+    _, errores, excepcion = _ejecutar(cfg, puente, _csv_de(tmp_path, 1), 1)
+    assert excepcion is None and errores == []
+    salida = capsys.readouterr().out
+    assert "'adelante' dado a los" in salida and "ajustes" in salida and "medida" in salida and "reparto" in salida
+    assert salida.count("RAPID ha tardado") == 5               # solo avisa las cinco primeras

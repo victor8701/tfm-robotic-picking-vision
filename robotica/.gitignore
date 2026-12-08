@@ -11,3 +11,6 @@ registros/
 
 # Configuración local del puente: contiene IPs de la instalación, no versionar
 puente_egm/config.json
+
+# Lo que hay en la mesa (celda.memoria): lo escribe el PC en cada tanda
+celda/estado_mesa.json

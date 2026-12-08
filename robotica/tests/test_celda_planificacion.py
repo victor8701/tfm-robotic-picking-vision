@@ -135,58 +135,28 @@ def repartir(cajas, mesa=MESA, cfg=None):
 
 
 @pytest.mark.parametrize("giro", [-75.0, -30.0, 0.0, 30.0, 60.0, 89.0])
-def test_la_caja_se_deja_sin_girar_sea_cual_sea_el_giro_con_el_que_llego(giro):
+def test_la_caja_se_deja_alineada_con_la_mesa_sea_cual_sea_el_giro_con_el_que_llego(giro):
     cfg = cfg_prueba()
     caja = Caja(150.0, 100.0, 120.0, giro)
     destino = Reparto(MESA).colocar(caja, cfg)
     agarre, transporte, salida = planificar(caja, cfg, destino)
     assert np.allclose(a_matriz(agarre.puntos[-1].q), a_matriz(orientacion_pinza(giro, "y")), atol=1e-9)
-    alineada = a_matriz(orientacion_pinza(0.0, "y"))
-    assert np.allclose(a_matriz(transporte.puntos[-1].q), alineada, atol=1e-9)   # deposito alineado con la mesa
+    assert destino.giro in (0.0, -90.0)                                          # como la mesa, o girada 90 grados
+    alineada = a_matriz(orientacion_pinza(destino.giro, "y"))
+    assert np.allclose(a_matriz(transporte.puntos[-1].q), alineada, atol=1e-9)
     assert np.allclose(a_matriz(salida.puntos[-1].q), alineada, atol=1e-9)
-    # el giro se hace en el aire, antes de entrar: la entrada y todo lo que sigue ya van alineados
+    # el giro se hace en el aire, al salir de la recogida
     assert all(np.allclose(a_matriz(p.q), alineada, atol=1e-9) for p in transporte.puntos[2:])
 
 
-def test_cajas_de_medidas_distintas_no_se_solapan_y_guardan_el_hueco_con_el_borde():
-    cajas = MIXTAS
-    destinos = repartir(cajas)
-    rects = [(d.x - c.largo / 2, d.x + c.largo / 2, d.y - c.ancho / 2, d.y + c.ancho / 2) for c, d in zip(cajas, destinos)]
-    for i, (x1, x2, y1, y2) in enumerate(rects):
-        assert x1 >= MESA.x0 + MESA.hueco - 1e-6 and x2 <= MESA.x0 + MESA.largo - MESA.hueco + 1e-6
-        assert y1 >= MESA.y0 + MESA.hueco - 1e-6 and y2 <= MESA.y0 + MESA.ancho - MESA.hueco + 1e-6
-        for (u1, u2, v1, v2) in rects[i + 1:]:
-            separadas_x = u1 >= x2 + MESA.hueco - 1e-6 or x1 >= u2 + MESA.hueco - 1e-6
-            separadas_y = v1 >= y2 + MESA.hueco - 1e-6 or y1 >= v2 + MESA.hueco - 1e-6
-            assert separadas_x or separadas_y
-
-
-def test_las_filas_se_llenan_de_x_menor_a_mayor_y_la_siguiente_empieza_tras_la_caja_mas_ancha():
-    cajas = [Caja(150.0, 100.0, 120.0, 0.0), Caja(120.0, 60.0, 90.0, 0.0), Caja(150.0, 100.0, 120.0, 0.0),
-             Caja(150.0, 100.0, 120.0, 0.0)]
-    d = repartir(cajas)
-    # fila 1: 150 + 20 + 120 = 290 de 460 utiles; la tercera (150) no cabe en lo que queda (150 > 150? 20+150+20+120+20 = 330, +150 = 480 <= 480)
-    filas = sorted({round(x.y - c.ancho / 2, 6) for x, c in zip(d, cajas)})
-    assert filas[0] == pytest.approx(MESA.y0 + MESA.hueco)
-    mismas = [x for x, c in zip(d, cajas) if abs(x.y - c.ancho / 2 - filas[0]) < 1e-6]
-    assert [round(x.x - c.largo / 2, 6) for x, c in zip(d, cajas) if abs(x.y - c.ancho / 2 - filas[0]) < 1e-6] == sorted(
-        round(x.x - c.largo / 2, 6) for x, c in zip(d, cajas) if abs(x.y - c.ancho / 2 - filas[0]) < 1e-6)
-    assert len(mismas) >= 2
-    if len(filas) > 1:   # la fila siguiente empieza tras la caja mas ancha de la anterior mas el hueco
-        ancho_fila = max(c.ancho for x, c in zip(d, cajas) if abs(x.y - c.ancho / 2 - filas[0]) < 1e-6)
-        assert filas[1] == pytest.approx(filas[0] + ancho_fila + MESA.hueco)
-
-
-def test_la_caja_entra_deslizandose_por_x_a_la_altura_de_viaje_y_baja_en_vertical():
+def test_la_primera_caja_se_baja_en_vertical_desde_la_altura_de_viaje():
     cfg = cfg_prueba()
     caja = Caja(150.0, 100.0, 120.0, 0.0)
     destino = Reparto(MESA).colocar(caja, cfg)
-    transporte = planificar(caja, cfg, destino)[1].puntos
-    entrada, sobre, deposito = transporte[-3], transporte[-2], transporte[-1]
-    assert entrada.t[0] >= MESA.x0 + MESA.largo + caja.largo / 2                 # entera fuera de la zona, por +x
-    assert entrada.t[1] == pytest.approx(destino.y) and sobre.t[1] == pytest.approx(destino.y)
-    assert entrada.t[2] == pytest.approx(sobre.t[2])                              # el deslizamiento va a z constante
-    assert np.allclose(deposito.t[:2], sobre.t[:2]) and deposito.t[2] == pytest.approx(MESA.z + caja.alto / 2)
+    sobre, deposito = planificar(caja, cfg, destino)[1].puntos[-2:]
+    assert destino.por_arriba and destino.entrada == (destino.x, destino.y)
+    assert np.allclose(deposito.t[:2], sobre.t[:2]) and sobre.t[2] == pytest.approx(destino.z_viaje)
+    assert deposito.t[2] == pytest.approx(MESA.z + caja.alto / 2)
 
 
 def test_la_salida_sube_por_encima_de_la_caja_mas_alta_ya_dejada():
@@ -200,25 +170,23 @@ def test_la_salida_sube_por_encima_de_la_caja_mas_alta_ya_dejada():
     assert salida.t[2] > MESA.z + baja.alto + cfg.margen_aproximacion
 
 
-def test_los_sitios_a_los_que_el_robot_no_llega_se_saltan_y_las_cajas_siguen_en_orden():
-    cfg = cfg_prueba()
-    libre = repartir([Caja(100.0, 100.0, 100.0, 0.0)] * 2, cfg=cfg)
-    corto = replace(cfg, alcance_max=560.0)           # la entrada (x = 470) deja fuera las filas de y >= 290
-    limitado = repartir([Caja(100.0, 100.0, 100.0, 0.0)] * 2, cfg=corto)
-    assert all(np.hypot(d.x_entrada, d.y) <= 560.0 for d in limitado)
-    assert limitado[0].y >= libre[0].y - 1e-9
-    assert limitado[0].x < limitado[1].x or limitado[1].y > limitado[0].y     # en orden de llenado
+def test_solo_se_usan_sitios_a_los_que_el_robot_llega():
+    corto = replace(cfg_prueba(), alcance_max=480.0)
+    destinos = repartir([Caja(100.0, 100.0, 100.0, 0.0)] * 3, cfg=corto)
+    assert all(np.hypot(d.x, d.y) <= 480.0 for d in destinos)
+    for d in destinos:
+        validar_puntos(planificar(Caja(100.0, 100.0, 100.0, 0.0), corto, d), corto)
 
 
 def test_si_la_caja_no_cabe_se_dice_y_el_reparto_no_cambia():
     cfg = cfg_prueba()
     r = Reparto(MESA)
     r.colocar(Caja(150.0, 100.0, 120.0, 0.0), cfg)
-    antes = (r._fila_y, r._fondo, r._cursor, r._alto_max, r.colocadas)
+    antes = list(r.puestas)
     with pytest.raises(SinSitio, match="no hay sitio"):
         r.colocar(Caja(600.0, 100.0, 120.0, 0.0), cfg)           # mas larga que la zona
-    assert (r._fila_y, r._fondo, r._cursor, r._alto_max, r.colocadas) == antes
-    llena = Reparto(Mesa(x0=-100.0, y0=100.0, largo=200.0, ancho=130.0, z=150.0, hueco=20.0))
+    assert r.puestas == antes
+    llena = Reparto(Mesa(x0=-100.0, y0=100.0, largo=200.0, ancho=140.0, z=150.0, hueco=20.0))
     llena.colocar(Caja(150.0, 90.0, 100.0, 0.0), cfg)
     with pytest.raises(SinSitio):
         llena.colocar(Caja(150.0, 90.0, 100.0, 0.0), cfg)

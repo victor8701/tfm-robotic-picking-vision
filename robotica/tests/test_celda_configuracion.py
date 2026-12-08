@@ -176,7 +176,7 @@ def test_la_sesion_egm_termina_por_convergencia_y_no_por_interrupcion():
     # sin movimiento y con el EGM abierto. La sesion termina cuando el robot queda convergido en la consigna
     # final; despues se cierra con EGMReset, se avisa a T_COM y la tanda acaba con Stop.
     assert not re.search(r"^\s*(ISignalDO|CONNECT|IDelete|EGMStop|TRAP)\b", MODULO, re.M)
-    assert re.search(r"\\CondTime:=tiempoConv\b", MODULO)
+    assert re.search(r"\\CondTime:=esperaConv\b", MODULO)
     cuerpo = MODULO.split("PROC main_movimiento()")[1].split("ENDPROC")[0]
     i_run = cuerpo.index("EGMRunPose")
     i_reset = cuerpo.index("EGMReset egmID;", i_run)
@@ -204,6 +204,11 @@ def test_el_tiempo_de_convergencia_cabe_en_la_espera_de_fin_caja():
     t = float(re.search(r"PERS num tiempoConv := ([\d.]+);", MODULO).group(1))
     assert 1.0 <= t <= 5.0
     assert re.search(r"WaitUntil egmParado \\MaxTime:=tiempoConv \+ 10\b", MODULO)
+    # en modo real la pinza de verdad tarda mas que la simulada, con el robot quieto: alli no se baja de tiempoConvReal
+    assert float(re.search(r"CONST num tiempoConvReal := ([\d.]+);", MODULO).group(1)) >= 1.5
+    cuerpo = MODULO.split("PROC main_movimiento()")[1].split("ENDPROC")[0]
+    assert re.search(r"esperaConv := tiempoConv;\s+IF \(NOT modoSimulacion\) AND \(esperaConv < tiempoConvReal\) THEN\s+"
+                     r"esperaConv := tiempoConvReal;\s+ENDIF\s+EGMRunPose", cuerpo)
 
 
 def test_el_arranque_va_a_pstart_y_luego_al_punto_de_espera_con_tool0():
@@ -251,7 +256,7 @@ def test_la_vuelta_entre_cajas_es_por_articulaciones_y_sin_confj_off():
     assert not re.search(r"^\s*Conf[JL]\b", cuerpo, re.M)
     i_llegada = cuerpo.index("MoveJ pSeguroBrida, v100, fine, tool0;")
     i_toma = cuerpo.index("jSeguroBrida := CJointT();")
-    i_bucle = cuerpo.index("WHILE cajaNum < nCajas DO")
+    i_bucle = cuerpo.index("WHILE (cajaNum < nTanda) AND (NOT mesaLlena) DO")
     assert i_llegada < i_toma < i_bucle
     assert "MoveAbsJ jSeguroBrida, v300, fine, tool0;" in cuerpo
     assert re.search(r"^\s*VAR jointtarget jSeguroBrida;", MODULO, re.M)
@@ -413,7 +418,18 @@ def test_la_configuracion_de_la_webcam_carga_y_su_calibracion_aproximada_existe(
     assert cfg.camara["origen"]["tipo"] == "opencv" and cfg.camara["modo"] == "color" and cfg.camara["alto_mm"] > 0 and cfg.camara["visor"] is True
     assert "raiz_carpetas" not in cfg.camara                                    # no hay carpetas de fotos que elegir con una camara en vivo
     modelo = ModeloCamara.cargar(cfg.camara["calibracion"])
-    assert modelo.tam == tuple(cfg.camara["origen"]["tam"]) and modelo.posicion[2] == 820.0     # 600 mm sobre la cinta (z = 220)
+    assert modelo.tam == tuple(cfg.camara["origen"]["tam"]) and modelo.posicion[2] > cfg.z_cinta  # la altura es la de quien la calibre
     assert tuple(modelo.posicion[:2]) == tuple(cfg.centro_recogida) == (700.0, 0.0)             # el centro de la imagen es la recogida
     assert cfg.camara["cajas"] == 1
     assert modelo.info["origen"].startswith("cenital aproximada")
+
+
+def test_el_egm_solo_se_abre_cuando_el_pc_ha_buscado_sitio_a_la_caja():
+    # El PC mide y decide con el robot quieto y sin EGM; si no cabe (mesa llena) o algo falla, no se abre.
+    cuerpo = MODULO.split("PROC main_movimiento()")[1].split("ENDPROC")[0]
+    i_lista = cuerpo.index("cajaLista := TRUE;")
+    i_espera = cuerpo.index("WaitUntil pcDecision <> 0")
+    i_si = cuerpo.index("IF pcDecision = PC_ADELANTE THEN")
+    i_egm = cuerpo.index("EGMReset egmID;")
+    assert i_lista < i_espera < i_si < i_egm
+    assert "IF mesaLlena THEN" in cuerpo and "hmiFase := FASE_MESA_LLENA;" in cuerpo

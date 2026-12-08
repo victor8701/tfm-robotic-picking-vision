@@ -229,7 +229,7 @@ Para ver la pantalla sin controlador, abre `index.html?demo` en un navegador: us
 
 | Sección | Ajuste (PERS) | Uso | Por defecto |
 |---|---|---|---|
-| Recogida | `recogidaModo` | **Fija**: el centro de la caja es siempre (`recogidaX`, `recogidaY`). **Cámara**: el que mide la cámara en cada caja (más la corrección), dentro de la zona permitida. Solo en Real. | Fija |
+| Recogida | `recogidaModo` | **Fija**: el centro de la caja es siempre (`recogidaX`, `recogidaY`). **Cámara**: el que mide la cámara en cada caja (más la corrección); si cae fuera de la zona permitida, avisa y va igualmente. Solo en Real. | Fija |
 | Recogida | `recogidaX`, `recogidaY` | Centro de la caja, mm desde la base. Con cámara, punto nominal. En simulación solo cuenta X (el sensor de la cinta da Y). | 700, 0 |
 | Recogida | `recogidaTolX`, `recogidaTolY` | Con cámara: zona ± alrededor del nominal; fuera de ella el PC **no se mueve** y avisa. Protegido. | 50, 50 |
 | Recogida | `camaraOffsetX/Y/Giro` | Corrección fina de la calibración, se suma a lo que mide la cámara. | 0 |
@@ -242,7 +242,7 @@ Para ver la pantalla sin controlador, abre `index.html?demo` en un navegador: us
 | Pinza y agarre | `tcpZ`, `margenAproximacion` | Brida→punto de agarre (147 mm; protegido) y altura sobre la caja al acercarse y transportar. | 147, 65 |
 | Tiempos | `tAntesAgarrar`, `tAgarre`, `tSuelta` | Pausas: tras CAJA EN POSICIÓN antes de moverse, tras confirmar el cierre antes de subir, tras confirmar la apertura antes de irse. | 0 s |
 | Tiempos | `tMaxPinza`, `tMaxCaja`, `tMaxCamara` | Esperas máximas a `PinzaCerrada` (al cerrar y al abrir), a la caja (0 = sin límite) y a la cámara. | 3, 40, 5 s |
-| Tiempos | `tiempoConv` | Segundos quieto en la salida antes de cerrar el EGM (lo que más alarga el ciclo). | 2,5 s |
+| Tiempos | `tiempoConv` | Segundos quieto en la salida antes de cerrar el EGM. En modo real no baja de 1,5 s (la pinza de verdad tarda más). | 1 s |
 | Movimiento y seguridad | `velocidad` | Velocidad máxima del TCP que manda el PC, 5 a 100 mm/s (100 = el tope del puente, `paso_mm 0.4`). Empezar lento. Protegido. | 100 |
 | Movimiento y seguridad | `zMinima` | Suelo del TCP: el PC rechaza puntos por debajo (0 = el menor de `zCinta` y `mesaZ`). Protegido. | 0 |
 | Movimiento y seguridad | `seguroX/Y/Z` | Punto de espera (TCP) donde empieza cada sesión EGM; RAPID recalcula `pSeguro`, `pSeguroBrida` y `pStart` con ellos y con `tcpZ` al empezar. Protegido. | 600, −6,5, 543 |
@@ -498,18 +498,20 @@ El puente no interpreta lo del socket (pinza, ajustes): lo pasa tal cual entre R
 `T_ROB1`, por cada caja:
 1. Pulsa `CajaPosKK`: el `Positioner` KK pone la caja al inicio de la cinta con el giro KK.
 2. Activa `CintaMover`: la caja avanza hasta el sensor. `FinCinta_2.SensorOut` activa `CajaEnRecogida`. Si en 40 s no llega, RAPID para con un mensaje.
-3. Para la cinta, arranca la sesión EGM y espera. Desde aquí el PC lleva el robot por el puente.
-4. Al acabar la caja, el PC deja la pinza quieta en la salida y pide `fin_caja`: el robot queda convergido unos 2,5 s y el EGM se cierra solo. `T_ROB1` vuelve a la posición segura y pasa a la caja siguiente. Tras la última se detiene con `Stop` (sin él, en modo continuo empezaría otra tanda).
+3. Para la cinta y, con el EGM cerrado, espera a que el PC mida la caja y le busque sitio (`docs/reparto_y_llenado.md`). Si cabe, abre la sesión EGM: el PC coge la caja y va **directo** a su hueco, rodeando la zona de la base, sin frenar por el camino. Si no cabe, la tanda acaba con «Mesa llena».
+4. Al acabar la caja, el PC deja la pinza quieta en la salida y pide `fin_caja`: el robot queda convergido `tiempoConv` (1 s en simulación, 1,5 s como mínimo en real) y el EGM se cierra solo. `T_ROB1` vuelve a la posición segura y pasa a la caja siguiente. Tras la última se detiene con `Stop` (sin él, en modo continuo empezaría otra tanda).
 
 `T_COM` habla con el PC por socket:
 - `cerrar` → activa `PinzaCerrar`, espera `PinzaCerrada` = 1 (máximo 3 s; si no llega, contesta `fallo_pinza`) y contesta `cerrada`.
 - `abrir` → desactiva `PinzaCerrar`, espera `PinzaCerrada` = 0 (máximo 3 s; si no baja, `fallo_pinza`) y contesta `abierta`. El PC escribe en su consola `Pinza: cerrar -> cerrada (0.1 s)` y `Pinza: abrir -> abierta (0.1 s)`.
 - `abrir` → desactiva `PinzaCerrar` y contesta `abierta`.
-- `fin_caja` → espera a que `T_ROB1` cierre el EGM (el robot queda convergido en la salida 2,5 s) y contesta `fin_ok` (o `fallo_egm` si en 12,5 s no se cerró).
+- `fin_caja` → espera a que `T_ROB1` cierre el EGM (el robot queda convergido en la salida) y contesta `fin_ok` (o `fallo_egm` si en `tiempoConv` + 10 s no se cerró).
 - `lote` → contesta `lote:<nCajas>:<sim|real>`: el PC lo pregunta al empezar la primera caja y se niega a seguir si su modo o la cuenta de `caja.csv` no son los de RAPID (los ajusta la app).
 - `recogida`, `agarre` y `celda` → contestan los ajustes de la pestaña Parámetros (`recogida:<modo>:<x>:<y>:<tolX>:<tolY>:<offX>:<offY>:<offGiro>:<tMaxCamara>`, `agarre:<modo>:<porcentaje>:<hundimiento>:<minimo>:<solape>:<apertura>:<grosor>:<giroPinza>`, `celda:<zCinta>:<margenAprox>:<tcpZ>:<seguroX>:<seguroY>:<seguroZ>:<velocidad>:<zMinima>`); el PC los pide justo después de `mesa` y rechaza los incoherentes antes de mover nada.
 - `mesa` → contesta `mesa:<x0>:<y0>:<largo>:<ancho>:<z>:<hueco>:<egmMaxPos>:<alcanceMax>`: el PC reparte la tanda en la mesa (cajas de medidas distintas, en filas) y, si conoce todas las cajas (`caja.csv`), se niega a empezar antes de mover nada si alguna no cabe.
 - `giro:<grados>` → guarda en `hmiGiroPc` el giro que ha leído el PC y contesta `giro_ok`. La app lo pone junto al giro que colocó RAPID.
+- `caja` → `caja:si:<n>` si hay una caja al final de la cinta sin decidir, o `caja:no`. `tanda` → `tanda:<modoTanda>:<seguirLlenando>` (y `seguirLlenando` vuelve a FALSE). `reparto` → `reparto:<mesaGiro>:<mesaJunta>:<anchoDedo>:<radioBase>`.
+- `adelante`, `llena` → la decisión del PC sobre la caja. `medida:…`, `puesta:…`, `ocupacion:…` → datos para la app. `parar:<motivo>` → RAPID se para y enseña el motivo. Todos contestan `ok`.
 
 **Dónde recoge el robot.** Una caja girada toca el sensor antes que una recta, así que se para antes del centro de recogida teórico (hasta 41 mm para un cubo de 200 mm a 45°). El PC lo calcula en simulación (`centro_parada`, con `sensor_cinta_y` de `config_celda.json`) y lleva la pinza al centro real de la caja, como haría una cámara.
 
@@ -532,7 +534,7 @@ Las he escrito sin poder probarlas en RobotStudio. Si fallan, dime el mensaje ex
 1. **El sensor con la caja girada.** Es lo que más puede fallar: que el plano ancho detecte la caja o que algo más lo active. Si la caja pasa de largo, la cinta se para por el tiempo máximo (40 s) y RAPID avisa.
 2. **Sobrepaso del sensor.** La caja puede avanzar unos milímetros más allá del punto teórico antes de que RAPID pare la cinta. Se mide en la primera prueba (clic derecho sobre `CajaGrande` → Modify → Set Position) y, si importa, se corrige en `sensor_cinta_y`.
 3. **`TaskRunRob()`** (reparto entre tareas). Si Check Program lo rechaza, pon `main_movimiento` y `main_pinza` como «Main Entry» de cada tarea y borra el `main` del módulo.
-4. **Cerrar el EGM por convergencia** (`\CondTime:=tiempoConv`, ventana ±3 mm). Sustituye a la interrupción con `EGMStop`, que el 15-nov dejaba el EGM abierto. Si una parada con la pinza quieta dura más de `tiempoConv` (2,5 s), la sesión terminaría antes de tiempo: súbelo en el módulo.
+4. **Cerrar el EGM por convergencia** (`\CondTime:=tiempoConv`, ventana ±3 mm). Sustituye a la interrupción con `EGMStop`, que el 15-nov dejaba el EGM abierto. Si una parada con la pinza quieta dura más de `tiempoConv` (1 s en simulación; en real, 1,5 s como mínimo), la sesión terminaría antes de tiempo y RAPID para con «El PC no ha dirigido la caja»: súbelo en la app (Parámetros → Tiempos).
 5. **El agarre en simulación está forzado**: la caja se une a la herramienta aunque la pinza no la rodee. Compruébalo a ojo. Para que detecte de verdad hay que poner el `LineSensor` entre los dedos.
 6. **La pinza del 3D no se mueve.** El mecanismo `PincGripper_tool` de la estación no tiene articulaciones (`NumJoints = 0`): es un solo bloque de CAD, así que no hay dedos que se abran ni se cierren en pantalla aunque la orden llegue. Lo único que `PinzaCerrar` hace en la simulación es activar `VacuumPen_SComp`: al ponerla a 1, `Attacher` une `CajaGrande` a la herramienta y `LogicSRLatch` sube `PinzaCerrada`; al ponerla a 0, `Detacher` suelta la caja donde está y `PinzaCerrada` baja. Cómo comprobarlo, sin Play de más: en **Simulación → Señales** (o el I/O Simulator) mira `PinzaCerrar` y `PinzaCerrada` mientras corre la tanda, o en la app la tarjeta «Pinza»; la caja debe empezar a moverse con la herramienta al cerrar y quedarse en la mesa al abrir. Para ver los dedos moverse hay que partir el CAD en cuerpo y dos dedos y crear un mecanismo de herramienta con dos articulaciones lineales movidas por un `JointMover` que cuelgue de `PinzaCerrar`.
 7. **Apertura de la pinza.** Según mis notas del CAD, la apertura es de unos 40 mm y la caja del 3D mide 200 mm: en pantalla los dedos atravesarán la caja.
@@ -573,7 +575,7 @@ Las he escrito sin poder probarlas en RobotStudio. Si fallan, dime el mensaje ex
 | `calibracion.camara`: error con `--toca 0,0:600.0,-120.0` en PowerShell | Los valores con coma van entre comillas: `--toca "0,0:600.0,-120.0"` |
 | `calibracion.camara extrinsecos`: criterio «repetir» o aviso de tablero reflejado | Un punto tocado mal o un índice cruzado: mira `tablero_detectado.png` (índices de las esquinas) y repite el toque |
 | El PC se para: «la cámara no ve ninguna caja entera en N s (tMaxCamara)» | Caja fuera de la imagen, cortada por el borde o de otro color; el tiempo es el de la app (Parámetros → Tiempos) |
-| El PC se para: «fuera de la zona permitida … no me muevo» | La caja está más lejos del punto de recogida que la zona ±X ±Y de la app: acércala o amplía la zona |
+| La celda avisa «fuera de la zona permitida … Voy igualmente» | La caja está más lejos del punto de recogida que la zona ±X ±Y de la app. Va igualmente; si quieres que pare, pon `"recogida_estricta": true` en `celda` del JSON |
 | «falta la seccion 'camara' en config_celda.json» | La app está en Real y la configuración del PC no tiene sección `camara` (Paso 11) |
 | El PC dice «punto fuera del espacio del puente» | Se está usando `config.json` en vez de `config.celda.json` (el espacio llega a x = 800) |
 | Al empezar el EGM el robot va a un sitio inalcanzable (errores 50375 y 50366) y el PC se rompe | `semantica` del puente en `desplazamiento`: tiene que ser `absoluta` (la consola del puente debe decir `semantica=absoluta`) |

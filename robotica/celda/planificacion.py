@@ -4,11 +4,13 @@ Convencion: la herramienta mira hacia abajo cuando la orientacion es Q_BASE (igu
 RAPID). El giro de la caja (alrededor de z) gira la pinza; las mordazas cierran sobre el lado corto
 (perpendicular al hilo, que va por el lado largo).
 
-Deposito en la mesa: las cajas se dejan ordenadas en filas, todas sin girar (lado largo en x),
-sea cual sea el giro con el que llegaron: la pinza gira en el aire durante el transporte. Las cajas pueden
-medir distinto: se reparten en filas segun llegan (Reparto), desde la esquina de la mesa mas cercana al robot,
-y cada caja entra deslizandose por el lado +x sobre sitios aun vacios, asi no pasa por encima de las ya dejadas
-ni hace falta subir mas.
+Deposito en la mesa (Reparto): tipo tetris, en una capa, con las cajas alineadas con la mesa o giradas 90 grados,
+sea cual sea el giro con el que llegaron (la pinza gira en el aire durante el transporte). La mesa puede estar en
+cualquier sitio y girada. El transporte va directo (celda.recorrido), rodeando la zona de la base (radio_base), y la
+caja entra desde arriba, por encima de las ya dejadas; donde no se llega a esa altura, entra a baja altura en recta
+por un lado libre. Docs: docs/reparto_y_llenado.md.
+
+Puntos "de paso" (Tramo.de_paso): el PC no espera a que el robot llegue a ellos del todo antes de mandar el siguiente.
 """
 from __future__ import annotations
 
@@ -19,8 +21,9 @@ import numpy as np
 
 from nucleo.geometria import Pose, a_matriz, multiplicar, normalizar
 
-from .config import LIMITE_X_MM, LIMITE_Y_MM, LIMITE_Z_MM
+from .config import GIRO_PUENTE_RAD_S, LIMITE_X_MM, LIMITE_Y_MM, LIMITE_Z_MM, VELOCIDAD_PUENTE_MM_S
 from .percepcion import Caja
+from .recorrido import camino, cruza
 
 Q_BASE = np.array([0.0, 0.0, 1.0, 0.0])  # herramienta hacia abajo (w, x, y, z)
 
@@ -78,6 +81,7 @@ class Tramo:
     nombre: str
     puntos: tuple[Pose, ...]
     accion_final: str | None  # 'cerrar' | 'abrir' | 'fin_caja' | None
+    de_paso: frozenset[int] = frozenset()     # indices de los puntos por los que se pasa sin frenar
 
 
 def _pose(x: float, y: float, z: float, q: np.ndarray) -> Pose:
@@ -86,114 +90,290 @@ def _pose(x: float, y: float, z: float, q: np.ndarray) -> Pose:
 
 @dataclass(frozen=True)
 class Mesa:
-    """Zona de la mesa donde se depositan las cajas (mm, en la base del robot).
+    """Zona de la mesa donde se depositan las cajas (mm, en la base del robot). Puede estar en cualquier sitio y girada.
 
-    (x0, y0) es la esquina de x e y minimas; la zona se extiende largo en x y ancho en y. z es la
-    superficie. hueco separa las cajas entre si y del borde de la zona (tiene que ser mayor que el grosor de
-    las mordazas: la pinza entra entre dos cajas). Las pone la app del FlexPendant (PERS mesa* de RAPID)."""
+    (x0, y0) es una esquina; desde ella la zona se extiende `largo` en la direccion `giro` (grados, antihorario desde x) y `ancho`
+    en la perpendicular (con giro 0: largo en +x y ancho en +y). z es la superficie. (u, v) son las coordenadas sobre la mesa, a lo
+    largo y a lo ancho desde esa esquina. hueco: lo que necesitan las mordazas por fuera de las caras que agarran; junta:
+    separacion entre cajas, y con el borde, en el resto; ancho_dedo: lo ancha que es cada mordaza a lo largo de la cara (0 = toda
+    la cara). Las pone la app del FlexPendant (PERS mesa* y anchoDedo de RAPID)."""
     x0: float
     y0: float
     largo: float
     ancho: float
     z: float
     hueco: float
+    giro: float = 0.0
+    junta: float = 15.0
+    ancho_dedo: float = 0.0
+
+    def a_base(self, u, v):
+        """(x, y) en la base de un punto de la mesa. Vale con numeros y con matrices de numpy."""
+        c, s = math.cos(math.radians(self.giro)), math.sin(math.radians(self.giro))
+        return self.x0 + u * c - v * s, self.y0 + u * s + v * c
+
+    def de_base(self, x: float, y: float) -> tuple[float, float]:
+        c, s = math.cos(math.radians(self.giro)), math.sin(math.radians(self.giro))
+        dx, dy = x - self.x0, y - self.y0
+        return dx * c + dy * s, -dx * s + dy * c
+
+    def contorno(self, u1: float, u2: float, v1: float, v2: float) -> list[tuple[float, float]]:
+        """Un rectangulo de la mesa como poligono antihorario en la base."""
+        return [self.a_base(u, v) for u, v in ((u1, v1), (u2, v1), (u2, v2), (u1, v2))]
+
+
+@dataclass(frozen=True)
+class Puesta:
+    """Una caja dejada en la mesa: centro y lados en las coordenadas de la mesa (alineada con ella) y su alto."""
+    u: float
+    v: float
+    du: float
+    dv: float
+    alto: float
 
 
 @dataclass(frozen=True)
 class Destino:
-    """Donde se deja una caja: centro, superficie de la mesa, x por la que se entra deslizando y altura de la
-    caja mas alta ya dejada en la mesa (incluida esta), que fija hasta donde hay que subir al salir."""
+    """Donde se deja una caja y como se llega: centro (x, y) en la base, giro de su lado largo, altura a la que viaja la pinza,
+    camino en planta desde la recogida (sin ella) hasta `entrada`, desde donde va en recta, a la misma altura, hasta quedar sobre
+    el centro (entrada = centro si baja en vertical desde arriba) y la altura de la caja mas alta de la mesa (incluida esta)."""
     x: float
     y: float
     z_mesa: float
-    x_entrada: float
-    alto_libre: float = 0.0
+    giro: float
+    z_viaje: float
+    entrada: tuple[float, float]
+    camino: tuple[tuple[float, float], ...]
+    alto_libre: float
+    puesta: Puesta
+    por_arriba: bool = True
 
 
 class SinSitio(ValueError):
     """La caja no cabe en lo que queda de la zona de la mesa (o no queda nada a lo que el robot llegue)."""
 
 
-# Paso (mm) con el que se busca el primer sitio utilizable cuando el sitio ideal queda fuera de alcance.
-PASO_BUSQUEDA_MM = 10.0
+PASO_BUSQUEDA_MM = 10.0       # rejilla de posiciones que se prueban (ademas de las pegadas a las cajas ya dejadas)
+HOLGURA_MM = 10.0             # distancia minima en planta entre la caja que viaja y las dejadas (como mucho media junta)
+HOLGURA_ALTURA_MM = 30.0      # al entrar desde arriba, lo que pasa la base de la caja por encima de la mas alta
+ENTRADAS_MM = (150.0, 100.0, 60.0)   # al entrar de lado, lo que va en recta hasta quedar sobre el hueco (de mas a menos)
+INTENTOS_RUTA = 150           # sitios a los que se busca camino antes de darse por vencido
+CAJAS_PRUEBA = 24             # para elegir por que esquina se llena la mesa
+# La caja gira mientras sale de la recogida: recorre a lo sumo (angulo x velocidad / velocidad de giro) mm, mas el retraso.
+RETRASO_MM = 40.0
+
+
+def alcanzable_xy(cfg, x, y, z: float):
+    """Lo mismo que validar_puntos (menos el suelo) para muchos puntos del TCP a la vez, con la pinza hacia abajo."""
+    zb = z + cfg.largo_herramienta_mm
+    x0, y0, z0 = cfg.ventana_inicio
+    return ((x >= LIMITE_X_MM[0]) & (x <= LIMITE_X_MM[1]) & (y >= LIMITE_Y_MM[0]) & (y <= LIMITE_Y_MM[1])
+            & bool(LIMITE_Z_MM[0] <= zb <= LIMITE_Z_MM[1] and abs(z - z0) <= cfg.ventana_semiancho)
+            & (np.abs(x - x0) <= cfg.ventana_semiancho) & (np.abs(y - y0) <= cfg.ventana_semiancho)
+            & (np.sqrt((x - x0) ** 2 + (y - y0) ** 2 + (z - z0) ** 2) <= cfg.desviacion_egm_max - 1.0)
+            & (np.hypot(x, y) <= cfg.alcance_max))
 
 
 class Reparto:
-    """Reparte las cajas por la mesa segun llegan, con medidas distintas, en filas a lo largo de x.
+    """Coloca las cajas en la mesa segun llegan, tipo tetris, en una sola capa.
 
-    Cada fila va pegada a la anterior (mas lejos del robot, hacia +y) y se llena de x menor a mayor, es decir, de la
-    x mas lejana a la entrada hacia la mas cercana, dejando `hueco` entre cajas y con el borde de la zona. Una fila
-    mide lo que la caja mas ancha que lleva; cada caja va pegada al borde cercano de su fila. Si un sitio queda fuera
-    del espacio del puente, del limite del EGM o del alcance, se salta y se busca el primero utilizable. Una caja se
-    coloca antes de moverla (con sus medidas ya conocidas); si no cabe, SinSitio y el reparto no cambia."""
+    Cada caja, alineada con la mesa o girada 90 grados, va al sitio libre mas pegado a una esquina (la que mas cajas deja meter,
+    que se elige probando al llegar la primera), dejando `junta` con las demas y con el borde, y sitio (`hueco`) para las dos
+    mordazas. Solo valen sitios a los que el robot llega: entrando desde arriba, por encima de lo ya dejado, o, si a esa altura no
+    llega, a baja altura entrando en recta por un lado libre. Si no cabe, SinSitio y el reparto no cambia."""
 
     def __init__(self, mesa: Mesa):
         self.mesa = mesa
-        self._fila_y = mesa.y0 + mesa.hueco   # borde cercano de la fila en curso
-        self._fondo = 0.0                     # lo ancha (en y) que es ya la fila en curso
-        self._cursor = mesa.x0 + mesa.hueco   # donde empieza la siguiente caja de la fila
-        self._alto_max = 0.0
-        self.colocadas = 0
+        self.puestas: list[Puesta] = []
+        self._esquina: tuple[bool, bool, bool] | None = None      # (u al final, v al final, primero se llena a lo largo de u)
+
+    @property
+    def colocadas(self) -> int:
+        return len(self.puestas)
 
     def copia(self) -> "Reparto":
         otro = Reparto(self.mesa)
-        otro._fila_y, otro._fondo, otro._cursor = self._fila_y, self._fondo, self._cursor
-        otro._alto_max, otro.colocadas = self._alto_max, self.colocadas
+        otro.puestas, otro._esquina = list(self.puestas), self._esquina
         return otro
 
-    def colocar(self, caja: Caja, cfg) -> Destino:
+    def ocupacion(self) -> float:
+        """Tanto por ciento de la superficie de la mesa que tapan las cajas."""
+        return 100.0 * sum(p.du * p.dv for p in self.puestas) / (self.mesa.largo * self.mesa.ancho)
+
+    def descripcion(self, k: int) -> tuple[float, float, float, float, float, float]:
+        """La caja k (desde 0) para la app: x, y (centro, base), largo, ancho, alto y giro del lado largo."""
+        p = self.puestas[k]
+        x, y = self.mesa.a_base(p.u, p.v)
+        girada = p.dv > p.du
+        return x, y, max(p.du, p.dv), min(p.du, p.dv), p.alto, envolver_giro(self.mesa.giro + (90.0 if girada else 0.0))
+
+    # ------------------------------------------------------------ sitios libres
+    def _candidatos(self, caja: Caja, cfg, puestas: list[Puesta]):
+        """Los sitios en los que la caja cabe y a los que el robot llega: matrices u, v, du, dv (una fila por sitio)."""
         m = self.mesa
-        x_borde = m.x0 + m.largo - m.hueco
-        y_borde = m.y0 + m.ancho - m.hueco
-        entrada = m.x0 + m.largo + caja.largo / 2.0 + m.hueco   # la caja entera fuera de la zona, por +x
-        alto_libre = max(self._alto_max, caja.alto)
-        fila_y, fondo, cursor = self._fila_y, self._fondo, self._cursor
-        while fila_y + caja.ancho <= y_borde + 1e-6:
-            x = cursor
-            while x + caja.largo <= x_borde + 1e-6:
-                xc = x + caja.largo / 2.0
-                d = Destino(x=xc, y=fila_y + caja.ancho / 2.0, z_mesa=m.z, x_entrada=max(entrada, xc), alto_libre=alto_libre)
-                if _alcanzable(caja, cfg, d):
-                    self._fila_y, self._fondo = fila_y, max(fondo, caja.ancho)
-                    self._cursor = x + caja.largo + m.hueco
-                    self._alto_max = alto_libre
-                    self.colocadas += 1
-                    return d
-                x += PASO_BUSQUEDA_MM
-            if fondo > 0.0:
-                fila_y += fondo + m.hueco   # fila siguiente, pegada a la anterior
-                fondo = 0.0
-            else:
-                fila_y += PASO_BUSQUEDA_MM  # nada utilizable en esta fila: se prueba un poco mas lejos
-            cursor = m.x0 + m.hueco
+        salida = []
+        z_dep = m.z + altura_agarre(caja, cfg)
+        for girada in (False, True):
+            du, dv = (caja.ancho, caja.largo) if girada else (caja.largo, caja.ancho)
+            # las mordazas agarran por las caras largas: las de v sin girar, las de u girada
+            borde_u = max(m.junta, m.hueco) if girada else m.junta
+            borde_v = m.junta if girada else max(m.junta, m.hueco)
+            ejes = []
+            for lado, borde, total, eje in ((du, borde_u, m.largo, "u"), (dv, borde_v, m.ancho, "v")):
+                lo, hi = lado / 2.0 + borde, total - lado / 2.0 - borde
+                if hi < lo - 1e-6:
+                    ejes = None
+                    break
+                valores = [np.arange(lo, hi + 1e-6, PASO_BUSQUEDA_MM), np.array([hi])]
+                for p in puestas:                          # pegada o alineada con las ya dejadas
+                    c, d = (p.u, p.du) if eje == "u" else (p.v, p.dv)
+                    valores.append(np.array([c + d / 2 + s + lado / 2 for s in (m.junta, m.hueco)]
+                                            + [c - d / 2 - s - lado / 2 for s in (m.junta, m.hueco)]
+                                            + [c - d / 2 + lado / 2, c + d / 2 - lado / 2]))
+                todos = np.unique(np.round(np.concatenate(valores), 3))
+                ejes.append(todos[(todos >= lo - 1e-6) & (todos <= hi + 1e-6)])
+            if ejes is None:
+                continue
+            u, v = (a.ravel() for a in np.meshgrid(ejes[0], ejes[1]))
+            vale = alcanzable_xy(cfg, *m.a_base(u, v), z_dep)
+            largo_cara = dv if girada else du
+            dedo = min(m.ancho_dedo, largo_cara) if m.ancho_dedo > 0.0 else largo_cara
+            for p in puestas:
+                su = np.maximum(p.u - p.du / 2 - (u + du / 2), (u - du / 2) - (p.u + p.du / 2))     # separacion en u
+                sv = np.maximum(p.v - p.dv / 2 - (v + dv / 2), (v - dv / 2) - (p.v + p.dv / 2))
+                vale &= (su >= m.junta - 1e-6) | (sv >= m.junta - 1e-6)
+                a, b, ca, cb, pa, pda, pb, pdb = ((v, u, dv, du, p.v, p.dv, p.u, p.du) if girada
+                                                  else (u, v, du, dv, p.u, p.du, p.v, p.dv))
+                # a: a lo largo de la cara agarrada; b: hacia donde salen las mordazas
+                frente = (a - dedo / 2 < pa + pda / 2 - 1e-6) & (a + dedo / 2 > pa - pda / 2 + 1e-6)
+                antes = (b - cb / 2 - m.hueco < pb + pdb / 2 - 1e-6) & (b - cb / 2 > pb - pdb / 2 + 1e-6)
+                despues = (b + cb / 2 < pb + pdb / 2 - 1e-6) & (b + cb / 2 + m.hueco > pb - pdb / 2 + 1e-6)
+                vale &= ~(frente & (antes | despues))
+            n = int(vale.sum())
+            if n:
+                salida.append((u[vale], v[vale], np.full(n, du), np.full(n, dv)))
+        if not salida:
+            return None
+        return tuple(np.concatenate([s[i] for s in salida]) for i in range(4))
+
+    def _orden(self, c, esquina: tuple[bool, bool, bool]):
+        """Los candidatos del mas pegado a la esquina al menos."""
+        u, v, du, dv = c
+        au, av, primero_u = esquina
+        # hasta donde llega la caja medido desde la esquina por la que se llena (su borde mas alejado de ella)
+        eu = self.mesa.largo - (u - du / 2) if au else u + du / 2
+        ev = self.mesa.ancho - (v - dv / 2) if av else v + dv / 2
+        primero, segundo = (eu, ev) if primero_u else (ev, eu)
+        return np.lexsort((np.round(segundo, 1), np.round(primero, 1)))
+
+    def _elegir_esquina(self, caja: Caja, cfg, inicio) -> tuple[bool, bool, bool]:
+        """Prueba a llenar la mesa desde cada esquina (y a lo largo o a lo ancho) con cajas como esta: la que mas mete y, a
+        igualdad, la mas alejada de la recogida. Asi no depende de donde esten la mesa, la recogida o el robot."""
+        mejor = None
+        pu, pv = self.mesa.de_base(*inicio)
+        for au in (False, True):
+            for av in (False, True):
+                for primero_u in (False, True):
+                    puestas = list(self.puestas)
+                    for _ in range(CAJAS_PRUEBA):
+                        c = self._candidatos(caja, cfg, puestas)
+                        if c is None:
+                            break
+                        i = self._orden(c, (au, av, primero_u))[0]
+                        puestas.append(Puesta(float(c[0][i]), float(c[1][i]), float(c[2][i]), float(c[3][i]), caja.alto))
+                    lejos = math.hypot((self.mesa.largo if au else 0.0) - pu, (self.mesa.ancho if av else 0.0) - pv)
+                    nota = (len(puestas), lejos)
+                    if mejor is None or nota > mejor[0]:
+                        mejor = (nota, (au, av, primero_u))
+        return mejor[1]
+
+    def colocar(self, caja: Caja, cfg) -> Destino:
+        inicio = caja.centro if caja.centro is not None else cfg.centro_recogida
+        if self._esquina is None:
+            self._esquina = self._elegir_esquina(caja, cfg, inicio)
+        c = self._candidatos(caja, cfg, self.puestas)
+        if c is not None:
+            fallidos: list[tuple[float, float]] = []
+            for i in self._orden(c, self._esquina):
+                u, v, du, dv = (float(a[i]) for a in c)
+                if any(abs(u - a) < 35.0 and abs(v - b) < 35.0 for a, b in fallidos):
+                    continue                          # pegado a uno sin camino: se salta
+                destino = _ruta(caja, cfg, self.mesa, Puesta(u, v, du, dv, caja.alto), self.puestas, inicio)
+                if destino is not None:
+                    self.puestas.append(destino.puesta)
+                    return destino
+                fallidos.append((u, v))
+                if len(fallidos) >= INTENTOS_RUTA:
+                    break
+        m = self.mesa
         raise SinSitio(f"no hay sitio en la mesa para una caja de {caja.largo:g} x {caja.ancho:g} x {caja.alto:g} mm "
                        f"(llevan {self.colocadas} cajas; zona de {m.largo:g} x {m.ancho:g} mm, hueco {m.hueco:g} mm)")
 
 
-def _poses_destino(caja: Caja, cfg, d: Destino) -> dict:
-    """Puntos de un destino: entrada (deslizando desde +x), sobre el hueco, deposito y salida."""
-    q = orientacion_pinza(0.0, cfg.eje_pinzado, cfg.giro_pinza)   # caja alineada con la mesa, venga como venga
+def _ruta(caja: Caja, cfg, mesa: Mesa, puesta: Puesta, puestas: list[Puesta], inicio) -> Destino | None:
+    """Como llevar la caja a ese sitio: desde arriba, por encima de las dejadas; si no se puede, a baja altura por un lado libre.
+    None si no hay manera."""
     h = altura_agarre(caja, cfg)
-    z_deposito = d.z_mesa + h
-    z_viaje = max(cfg.z_cinta + caja.alto + cfg.margen_aproximacion, z_deposito + cfg.margen_aproximacion)
-    z_salida = max(cfg.z_seguro, d.z_mesa + max(caja.alto, d.alto_libre) + cfg.margen_aproximacion)
-    return {
-        "q": q, "z_viaje": z_viaje,
-        "entrada": _pose(d.x_entrada, d.y, z_viaje, q),
-        "sobre": _pose(d.x, d.y, z_viaje, q),
-        "deposito": _pose(d.x, d.y, z_deposito, q),
-        "salida": _pose(d.x, d.y, z_salida, q),
-    }
+    girada = puesta.dv > puesta.du + 1e-9
+    giro = envolver_giro(mesa.giro + (90.0 if girada else 0.0))
+    q = orientacion_pinza(giro, cfg.eje_pinzado, cfg.giro_pinza)
+    x, y = mesa.a_base(puesta.u, puesta.v)
+    x, y = float(x), float(y)
+    z_dep = mesa.z + h
+    z_bajo = max(cfg.z_cinta + caja.alto + cfg.margen_aproximacion, z_dep + cfg.margen_aproximacion)
+    mas_alta = max((p.alto for p in puestas), default=0.0)
+    alto_libre = max(mas_alta, caja.alto)
+    z_salida = max(cfg.z_seguro, mesa.z + alto_libre + cfg.margen_aproximacion)
+    z_arriba = max(z_bajo, mesa.z + mas_alta + HOLGURA_ALTURA_MM + h) if puestas else z_bajo
+    holgura = min(HOLGURA_MM, mesa.junta / 2.0)
+    girando_hasta = (math.radians(abs(envolver_giro(giro - caja.giro_deg))) * VELOCIDAD_PUENTE_MM_S / GIRO_PUENTE_RAD_S
+                     + RETRASO_MM)
 
+    def valido_a(z: float):
+        def valido(px: float, py: float) -> bool:
+            return bool(alcanzable_xy(cfg, px, py, z))
+        return valido
 
-def _alcanzable(caja: Caja, cfg, d: Destino) -> bool:
-    """El robot puede ir al destino: espacio del puente, limite del EGM y alcance en sus cuatro puntos."""
-    p = _poses_destino(caja, cfg, d)
-    try:
-        validar_puntos([Tramo("destino", (p["entrada"], p["sobre"], p["deposito"], p["salida"]), None)], cfg)
-    except ValueError:
-        return False
-    return True
+    def probar(z_viaje: float, entrada: tuple[float, float], obstaculos, esquinas, por_arriba: bool) -> Destino | None:
+        try:
+            validar_puntos([Tramo("destino", (_pose(*entrada, z_viaje, q), _pose(x, y, z_viaje, q), _pose(x, y, z_dep, q),
+                                              _pose(x, y, z_salida, q)), None)], cfg)
+        except ValueError:
+            return None
+        puntos = camino(inicio, entrada, cfg.radio_base, obstaculos, esquinas, valido_a(z_viaje))
+        if puntos is None:
+            return None
+        return Destino(x, y, mesa.z, giro, z_viaje, entrada, tuple(puntos[1:]), alto_libre, puesta, por_arriba)
+
+    arriba = probar(z_arriba, (x, y), [], [], True)
+    if arriba is not None:
+        return arriba
+    # de lado, a baja altura: las cajas cuya tapa queda por encima de la base de la que viaja son obstaculos
+    mia_u, mia_v = puesta.du / 2.0 + holgura, puesta.dv / 2.0 + holgura
+    obstaculos, esquinas = [], []
+    for p in puestas:
+        if z_bajo - h >= mesa.z + p.alto + holgura:
+            continue
+        mu, mv = mia_u, mia_v
+        r = mesa.contorno(p.u - p.du / 2 - mu, p.u + p.du / 2 + mu, p.v - p.dv / 2 - mv, p.v + p.dv / 2 + mv)
+        if min(math.dist(inicio, vertice) for vertice in r) < girando_hasta:      # aun girando: ocupa hasta su diagonal
+            mu = mv = math.hypot(caja.largo, caja.ancho) / 2.0 + holgura
+        obstaculos.append(mesa.contorno(p.u - p.du / 2 - mu, p.u + p.du / 2 + mu, p.v - p.dv / 2 - mv, p.v + p.dv / 2 + mv))
+        e = cfg.tolerancia_paso
+        esquinas.append(mesa.contorno(p.u - p.du / 2 - mu - e, p.u + p.du / 2 + mu + e, p.v - p.dv / 2 - mv - e,
+                                      p.v + p.dv / 2 + mv + e))
+    finales = [mesa.contorno(p.u - p.du / 2 - mia_u, p.u + p.du / 2 + mia_u, p.v - p.dv / 2 - mia_v, p.v + p.dv / 2 + mia_v)
+               for p in puestas if z_bajo - h < mesa.z + p.alto + holgura]
+    lados = [mesa.a_base(puesta.u + du * s, puesta.v + dv * s) + (s,)
+             for du, dv in ((1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)) for s in ENTRADAS_MM]
+    for px, py, _ in sorted(lados, key=lambda e: (-e[2], math.dist((e[0], e[1]), inicio))):
+        entrada = (float(px), float(py))
+        if any(cruza(entrada, (x, y), r) for r in finales):
+            continue
+        destino = probar(z_bajo, entrada, obstaculos, esquinas, False)
+        if destino is not None:
+            return destino
+    return None
 
 
 def planificar(caja: Caja, cfg, destino: Destino | None = None) -> list[Tramo]:
@@ -231,31 +411,32 @@ def planificar(caja: Caja, cfg, destino: Destino | None = None) -> list[Tramo]:
     ]
 
 
-def _planificar_en_mesa(caja, cfg, destino, centro, q, z_agarre, z_aprox) -> list[Tramo]:
+def _planificar_en_mesa(caja, cfg, d: Destino, centro, q, z_agarre, z_aprox) -> list[Tramo]:
     """Los tres tramos con el deposito en un sitio de la mesa (ver el principio del modulo).
 
-    Transporte: sube sobre la recogida, va a la via y a la entrada del hueco ya con la pinza girada para dejar la
-    caja alineada con la mesa, se desliza por -x hasta quedar sobre el hueco y baja. Todo el viaje va a la altura
-    de aproximacion (sin subir mas, que a mas altura el brazo no llega al fondo de la mesa). Salida: sube
-    en vertical hasta dejar la pinza por encima de las cajas ya dejadas y avisa del fin de la caja."""
+    Transporte: sube sobre la recogida, sigue el camino del destino ya con la pinza girada para dejar la caja como va en la mesa,
+    llega sobre el hueco y baja en vertical; sin frenar hasta quedar sobre el hueco. Salida: sube en vertical hasta dejar la pinza
+    por encima de las cajas ya dejadas y avisa del fin de la caja."""
     xc, yc = centro
-    p = _poses_destino(caja, cfg, destino)
-    camino = [_pose(xc, yc, z_aprox, q)]
-    if p["z_viaje"] > z_aprox:
-        camino.append(_pose(xc, yc, p["z_viaje"], q))
-    if cfg.via_transporte is not None:
-        camino.append(_pose(cfg.via_transporte[0], cfg.via_transporte[1], p["z_viaje"], p["q"]))
-    camino += [p["entrada"], p["sobre"], p["deposito"]]
-    unicos = [camino[0]]
-    for punto in camino[1:]:   # sin puntos repetidos (la entrada puede coincidir con el hueco)
+    q_mesa = orientacion_pinza(d.giro, cfg.eje_pinzado, cfg.giro_pinza)
+    h = altura_agarre(caja, cfg)
+    recorrido = [_pose(xc, yc, z_aprox, q)]
+    if d.z_viaje > z_aprox:
+        recorrido.append(_pose(xc, yc, d.z_viaje, q))
+    recorrido += [_pose(px, py, d.z_viaje, q_mesa) for px, py in d.camino]
+    recorrido += [_pose(d.x, d.y, d.z_viaje, q_mesa), _pose(d.x, d.y, d.z_mesa + h, q_mesa)]
+    unicos = [recorrido[0]]
+    for punto in recorrido[1:]:   # sin puntos repetidos (la entrada puede coincidir con el hueco)
         if not np.allclose(punto.t, unicos[-1].t, atol=1e-6):
             unicos.append(punto)
+    z_salida = max(cfg.z_seguro, d.z_mesa + max(caja.alto, d.alto_libre) + cfg.margen_aproximacion)
     return [
         Tramo("aproximacion",
               (_pose(xc, yc, cfg.z_seguro, q), _pose(xc, yc, z_aprox, q), _pose(xc, yc, z_agarre, q)),
-              "cerrar"),
-        Tramo("transporte", tuple(unicos), "abrir"),
-        Tramo("salida", (p["salida"],), "fin_caja"),
+              "cerrar", frozenset({0}) if cfg.z_seguro >= z_aprox else frozenset()),
+        # sin frenar hasta quedar sobre el hueco: ahi si (la bajada es vertical, entre las cajas vecinas)
+        Tramo("transporte", tuple(unicos), "abrir", frozenset(range(len(unicos) - 2))),
+        Tramo("salida", (_pose(d.x, d.y, z_salida, q_mesa),), "fin_caja"),
     ]
 
 

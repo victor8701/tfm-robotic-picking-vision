@@ -1,0 +1,54 @@
+{
+  "formato": "camara-celda-1",
+  "tam": [
+    1280,
+    720
+  ],
+  "K": [
+    [
+      417.40126959506784,
+      0.0,
+      640.0
+    ],
+    [
+      0.0,
+      417.40126959506784,
+      360.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "T_base_cam": {
+    "t": [
+      700.0,
+      0.0,
+      930.0
+    ],
+    "q": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "info": {
+    "origen": "cenital aproximada (vision.ver_camara)",
+    "altura_sobre_la_cinta_mm": 710.0,
+    "z_cinta_mm": 220.0,
+    "fov_horizontal_deg": 113.77606425902992,
+    "centro_de_la_imagen_en_la_base_mm": [
+      700.0,
+      0.0
+    ]
+  }
+}

@@ -53,6 +53,16 @@ class Config:
     # Punto intermedio (x, y mm, base) del transporte, a la altura de aproximacion. Evita pasar cerca
     # de la base, donde el brazo no puede seguir la trayectoria. None = recogida -> mesa directo.
     via_transporte: tuple[float, float] | None = None
+    # Recorrido directo a la mesa (celda.recorrido): radio (mm, en horizontal desde el eje de la base) que rodea el transporte.
+    # 0 = recorrido anterior, por via_transporte y el borde de la mesa.
+    radio_base: float = 300.0
+    # Puntos de paso: el PC manda el siguiente cuando la brida esta a esta distancia (mm), sin esperar a que llegue.
+    tolerancia_paso: float = 30.0
+    # Zona permitida de la recogida (recogidaTolX/Y de la app): False = si la camara pone la caja fuera, el PC avisa y va igualmente
+    # (RobotStudio y el puente ya protegen al robot); True = no se mueve.
+    recogida_estricta: bool = False
+    # Fichero donde se guarda lo que hay en la mesa (celda.memoria), para «seguir llenando». None = no se guarda.
+    estado_mesa: str | None = None
     # Limites que RAPID manda con el mensaje 'mesa' (PERS egmMaxPos y alcanceMax de MOD_CajaPinza.mod); estos
     # valores son los de RAPID por defecto. desviacion_egm_max: el controlador para el EGM si la referencia se
     # aleja mas de esto (\MaxPosDeviation) de la pose con la que empezo la sesion. alcance_max: radio maximo
@@ -135,6 +145,10 @@ def cargar(ruta) -> Config:
         largo_herramienta_mm=float(c["largo_herramienta_mm"]),
         via_transporte=None if c.get("via_transporte") is None
         else (float(c["via_transporte"][0]), float(c["via_transporte"][1])),
+        radio_base=float(c.get("radio_base", 300.0)),
+        tolerancia_paso=float(k.get("tolerancia_paso_mm", 30.0)),
+        estado_mesa=str(Path(ruta).resolve().parent / "estado_mesa.json"),
+        recogida_estricta=bool(c.get("recogida_estricta", False)),
         camara=_resolver_camara(d.get("camara"), Path(ruta).resolve().parent),
     )
     if cfg.n_cajas < 1:

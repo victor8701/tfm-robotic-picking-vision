@@ -25,6 +25,7 @@ MAX_BYTES = 3_000_000        # una foto de 1280x720 en JPEG pesa 0,1 o 0,2 MB
 ESPERA_MAX_S = 20.0
 PC_ACTIVO_S = 15.0           # si el PC ha pedido una foto hace menos de esto, el móvil envía todo lo rápido que puede
 FOTOS_NUEVAS = 2             # la primera que llega tras la petición pudo hacerse antes de ella; la segunda ya es seguro posterior
+                             # (?nuevas=1 vale cuando ya se ha pedido una antes y solo se quieren las siguientes, p. ej. al medir)
 CLAVE_VALIDA = re.compile(r"[!-~]{8,64}")       # letras sin tilde, números y signos; sin espacios
 NO_VALEN = set("/?#%\\'\"")                    # romperían la dirección, o las comillas al escribirla en el PC
 PAGINA = Path(__file__).with_name("pagina.html")
@@ -117,7 +118,12 @@ class Manejador(BaseHTTPRequestHandler):
             except ValueError:
                 self._responder(400, b"espera no es un numero")
                 return
-            foto = self.server.buzon.recoger(espera)
+            try:
+                nuevas = min(max(int(consulta.get("nuevas", [str(FOTOS_NUEVAS)])[0]), 1), 3)
+            except ValueError:
+                self._responder(400, b"nuevas no es un numero")
+                return
+            foto = self.server.buzon.recoger(espera, nuevas)
             if foto is None:
                 self._responder(204)
             else:

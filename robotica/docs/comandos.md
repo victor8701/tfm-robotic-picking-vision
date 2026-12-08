@@ -11,6 +11,7 @@ Copia y pega, de arriba abajo. Las explicaciones largas están en `manual_robots
 | Modo Real con el **móvil** como cámara | **1 → 2 → 5 → 8** |
 | Modo Real con la **webcam** | **1 → 2 → 6 → 8** |
 | Modo Real con **fotos** de ejemplo (sin cámara) | **1 → 2 → 7 → 8** |
+| Llenar la mesa hasta que no quepan más cajas | **11** |
 | Ver la app sin RobotStudio | **9** |
 | He reiniciado el PC y el puente falla | **0** |
 | Algo falla | **10** |
@@ -18,6 +19,8 @@ Copia y pega, de arriba abajo. Las explicaciones largas están en `manual_robots
 **Dónde se escribe cada comando:** **[Windows]** = PowerShell. **[Linux]** = terminal de Ubuntu (WSL2).
 
 **Orden siempre:** puente → PC → RobotStudio (Reset y Play) → app.
+
+**Un solo PC a la vez:** o `celda.ciclo` en Windows, o `ros2 launch`; nunca los dos (RAPID contestaría a uno lo que pregunta el otro). Con el móvil o la webcam, siempre Windows.
 
 ---
 
@@ -59,19 +62,20 @@ cd C:\Users\Viktor\source\repos\TFM_Windows\robotica\puente_egm\PuenteEgm\bin\Re
 .\PuenteEgm.exe "C:\Users\Viktor\Desktop\TFM_RAPID\config.celda.json"
 ```
 
-**Debe decir:** `semantica=absoluta`, `control TCP <la IP>:7001` (hoy `172.25.240.1`), `socket de RAPID TCP 127.0.0.1:5010` y `Puente en marcha`.
+**Debe decir:** `semantica=absoluta`, `control TCP <la IP>:7001` (la IP de WSL, que cambia al reiniciar el PC: apartado 0), `socket de RAPID TCP 127.0.0.1:5010` y `Puente en marcha`.
 
 ---
 
 ## 2. RobotStudio y la app (siempre)
 
-1. Abre el proyecto **TFM_3** (estación `Proyecto_1mayo`).
+1. Abre en **RobotStudio 2023** el proyecto **Proyecto_1mayo_RS2023** (no el antiguo TFM_3).
 2. Lanza el PC (apartado 3, 4, 5, 6 o 7).
-3. Espera unos 10 segundos. En RobotStudio: **Reset** y **Play** (una sola vez).
+3. Espera unos 10 segundos. En RobotStudio: **Reset** y **Play** (una sola vez). Comprueba que `T_ROB1` y `T_COM` están en marcha, no en `stopped`.
 4. Abre la app: pestaña **Controlador → FlexPendant** → menú de aplicaciones → **Celda de cajas**.
 
 - Si la app no aparece: **Controlador → Reiniciar → Reinicio normal**.
 - Solo si ha cambiado el módulo: carga `Desktop\TFM_RAPID\RAPID\MOD_CajaPinza.mod` en **`T_ROB1` y `T_COM`** (los ajustes vuelven a los de fábrica).
+- **Cada tanda hay que darle Reset y Play.** Cuando T_ROB1 acaba o se para (error, ABORTAR, mesa llena) no se reanuda sola. Se ve en el Event log: `Programa detenido`.
 
 ---
 
@@ -99,6 +103,8 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 ---
 
 ## 4. Simulación con ROS 2 · [Linux]
+
+Vale para simulación y para las fotos de ejemplo (apartado 7). **No** para el móvil ni la webcam: esos van con PowerShell (apartados 5 y 6), y con `ros2 launch` cerrado.
 
 Solo si ha cambiado algo de la carpeta `ros2/`, compila:
 
@@ -153,40 +159,53 @@ $py = "C:\Program Files\Python311\python.exe"
 $camara = 'https://celda-camara.onrender.com/c/TU-CLAVE'
 ```
 
+Cambia `TU-CLAVE` por la `CLAVE` de Render y déjala entre **comillas simples** (si lleva `$`, PowerShell la rompería con comillas dobles). La clave no se escribe en ningún fichero del repositorio.
+
 ### 5.3 Calibrar (solo si has movido el móvil)
 
-Caja **cerrada** en el centro de la imagen, sobre una superficie plana de otro color. Cambia los números por los tuyos (mm):
+Caja **cerrada** en el centro de la imagen, sobre una superficie plana de otro color. Cambia los números por los tuyos (mm; los de abajo son los de la caja actual):
 
 | Opción | Qué es |
 |---|---|
-| `--altura 800` | del móvil a la superficie donde se apoya la caja |
-| `--alto 120` | alto de la caja |
-| `--caja-real 310x210` | largo x ancho de la tapa |
-| `--color negro` | color de la caja (si es marrón, quítalo) |
+| `--altura 710` | del móvil a la superficie donde se apoya la caja |
+| `--alto 130` | alto de la caja |
+| `--caja-real 370x235` | largo x ancho de la tapa |
+| `--color negro` | solo si la caja es negra (si es marrón o roja, no lo pongas) |
 
 ```powershell
-& $py -m vision.ver_camara --url $camara --altura 800 --alto 120 --caja-real 310x210 --color negro --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
+& $py -m vision.ver_camara --url $camara --altura 710 --alto 130 --caja-real 370x235 --guardar-calibracion celda\camara_webcam_cajaroja.json --z 220 --centro 700,0
 ```
 
-**Debe decir:** `Calibrada con tu caja`. Cierra la ventana con `q`.
+**Debe decir:** `Calibrada con tu caja`. Cierra la ventana con `q`. El móvil guarda su calibración en `camara_webcam_cajaroja.json` (la que lee `config_celda_real_movil.json`); la webcam usa `camara_webcam.json`.
 
 ### 5.4 Comprobar
 
 ```powershell
-& $py -m vision.ver_camara --url $camara --calibracion celda\camara_webcam.json --z 220 --alto 120 --color negro
+& $py -m vision.ver_camara --url $camara --calibracion celda\camara_webcam_cajaroja.json --z 220 --alto 130
 ```
 
-Gira y mueve la caja: debe seguir marcando casi **310 x 210**. Cierra con `q`.
+Gira y mueve la caja: debe seguir marcando casi **370 x 235**. Cierra con `q`.
 
 ### 5.5 Lanzar la celda
 
-Antes, en `celda\config_celda_real_movil.json` pon `alto_mm` (alto de tu caja) y `color` (`negro` o `marron`). Con el puente en marcha:
+`celda\config_celda_real_movil.json` ya trae `alto_mm` 130, `color` marron y la calibración de 5.3: si cambias de caja, cambia ahí `alto_mm` y `color` (`negro` o `marron`). Con el puente en marcha:
 
 ```powershell
 & $py -m celda.ciclo celda\config_celda_real_movil.json --url $camara
 ```
 
-Sigue con **Reset**, **Play** y el apartado **8**.
+**Orden que no falla** (si no, RAPID contesta tarde, con respuestas de la ejecución anterior):
+1. **Un solo PC.** Cierra `ros2 launch` y cualquier otra ventana con `celda.ciclo`.
+2. En RobotStudio: **Reset** y **Play**. Comprueba que `T_ROB1` y `T_COM` salen en marcha, no en `stopped`.
+3. Lanza el comando de arriba (si RAPID aún no contesta, aguanta hasta 90 s y avisa).
+4. En la app, apartado **8**: **INICIAR** y, con la caja puesta, **CAJA EN POSICIÓN**. Desde ese botón el PC tiene 185 s para decidir (`tMaxCamara` + `tMaxPc`), así que lanza el PC antes.
+
+**Qué verás en el PC cuando llega la caja:**
+- La ventana de la cámara marca la caja en **naranja** (la ve pero se mueve), **azul** (quieta: guarda datos para la mediana) y **verde** (medida fijada). La app dice «Midiendo la caja».
+- Consola: `Celda: caja 1 de N (largo x ancho x alto mm, giro …) -> mesa (x, y)` y `'adelante' dado a los X s de dar RAPID la caja (ajustes …, medida …, reparto …)`. Ese X y sus fases son lo que le ha costado decidir. Después el robot se mueve.
+- `Celda: tiro la respuesta atrasada …` es normal tras un Reset: es lo que RAPID contestó tarde a una pregunta anterior.
+- `Celda: medida sin estabilizar …` : no ha podido juntar 3 medidas seguidas con la caja quieta en `tMaxCamara` y usa la mediana de las que tiene (fotos del móvil muy lentas o caja que se mueve).
+- `fuera de la zona permitida` ya no para el PC: solo avisa (RobotStudio y el puente protegen al robot). Para que pare, `celda.recogida_estricta: true` en el JSON.
 
 ---
 
@@ -224,9 +243,9 @@ Lanzar la celda (antes, en `celda\config_celda_real_webcam.json`: `alto_mm` y, s
 & $py -m celda.ciclo celda\config_celda_real_webcam.json --indice 1
 ```
 
-> El móvil y la webcam guardan la calibración en el **mismo fichero** (`camara_webcam.json`): al cambiar de uno a otro, **calibra otra vez**.
+> La webcam guarda su calibración en `camara_webcam.json`; el móvil, en `camara_webcam_cajaroja.json`. No se pisan.
 
-Sigue con **Reset**, **Play** y el apartado **8**.
+Sigue con **Reset**, **Play** y el apartado **8**. El orden y lo que verás en el PC son los de 5.5.
 
 ---
 
@@ -255,7 +274,9 @@ cd ~/ros2_ws && source /opt/ros/humble/setup.bash && source install/setup.bash &
 3. **Tanda**: modo **Real** y número de **Cajas**.
 4. **INICIAR TANDA**. Pon la caja **entera** delante de la cámara y pulsa **CAJA EN POSICIÓN**.
 
-El robot de RobotStudio va a donde la cámara ve la caja. En el 3D no aparece la caja: es normal.
+El PC mide la caja (la app dice **Midiendo la caja**), le busca sitio en la mesa y arranca el robot, que va a donde la cámara ve la caja. En el 3D no aparece la caja: es normal.
+
+La mesa (pestaña **Mesa de depósito**), la junta entre cajas y el hueco para las mordazas salen de la app, no del PC: si cambias la mesa de sitio en la estación, cámbialo ahí.
 
 ---
 
@@ -274,6 +295,7 @@ Start-Process msedge "file:///C:/Users/Viktor/Desktop/TFM_RAPID/WebApps/CajaPinz
 | Puente, celda o `ros2 launch` | `Ctrl+C` en su ventana |
 | Ventana de la cámara | `q` |
 | La tanda | **ABORTAR** en la app; después, relanzar el PC y **Play** |
+| T_ROB1 parado (`Programa detenido`) | **Reset** y **Play**; el PC, si sigue en marcha, espera |
 
 ---
 
@@ -284,6 +306,12 @@ Start-Process msedge "file:///C:/Users/Viktor/Desktop/TFM_RAPID/WebApps/CajaPinz
 | `timed out` / `aun no llego al puente EGM` | El puente no está en marcha (apartado 1), o ha cambiado la IP (apartado 0) |
 | `.\PuenteEgm.exe` no se reconoce | Estás en otra carpeta: usa el `cd` del apartado 1 |
 | `El PC no ha dirigido la caja N`, o la app en gris | Mira el error en la ventana del PC; **Reset** y **Play**, y relanza el PC |
+| App: `El PC no ha contestado a la caja N` | El PC tardó más de 185 s en decidir o estaba parado. Mira en su ventana el `'adelante' dado a los X s…` o el error; **Reset** y **Play** |
+| PC: `RAPID (T_COM) aun no contesta` / `RAPID no contesta a 'caja'` | `T_ROB1` o `T_COM` están en `stopped` (dales **Reset** y **Play**) o hay otro PC en marcha (`ros2 launch` u otra ventana): ciérralo |
+| PC: `RAPID respondio 'X' a 'Y'` con X de otra pregunta | Había otro PC conectado o un programa parado. Ya tira las respuestas atrasadas; si sale, cierra el otro PC y repite el apartado 5.5 |
+| PC: `el EGM no ha arrancado en 30 s` | `T_ROB1` ya se había parado y `adelante` llegó tarde: **Reset** y **Play** |
+| PC: `medida inestable` | Con `camara.medida.estricta: true`. Fotos del móvil muy lentas o caja que se mueve: quita `estricta` (por defecto usa la mediana) |
+| App: `Fase 13` / `Fase 12` «no conoce» | La copia de la app en `HOME\WebApps\CajaPinza` del controlador es anterior a esas fases (`MIDIENDO` y `MESA_LLENA` en `logica.js`). Cópiale el `logica.js` actual y recarga la app (o reinicia el controlador) |
 | `--url necesita su valor` / `expected one argument` | Ventana nueva: repite el apartado 5.2 |
 | `no reconoce ... CLAVE` | La dirección del PC y la del móvil no son iguales, o la clave no es la de Render |
 | `el móvil no está enviando fotos` | Página delante, cámara encendida, móvil en horizontal y pantalla encendida |
@@ -307,3 +335,14 @@ cd C:\Users\Viktor\source\repos\TFM_Windows\robotica\puente_egm\PuenteEgm
 ```powershell
 dotnet build -c Release
 ```
+
+---
+
+## 11. Llenar la mesa hasta que no quepan más · [Windows] · sin probar en RobotStudio
+
+El PC mide cada caja y la coloca en la mesa como un tetris. Cuando una no cabe, dice `llena`: la última se queda en la cinta y la tanda acaba con «Mesa llena: N cajas». Todo el detalle está en `reparto_y_llenado.md`.
+
+1. Con el programa parado, pon el dato `modoTanda` de `MOD_CajaPinza` a **1** (0 = número fijo de cajas). La app aún no tiene ese interruptor: es el `PERS num modoTanda` del módulo, en el editor RAPID de RobotStudio.
+2. `seguirLlenando`: por defecto cada tanda empieza con la mesa vacía. Con `TRUE` sigue con las cajas que ya había (las recuerda `celda\estado_mesa.json`; si la mesa ha cambiado de sitio o tamaño, empieza de cero).
+3. Lanza todo como en 5.5 y la app como en 8. Da **CAJA EN POSICIÓN** con cada caja hasta que salga «Mesa llena».
+4. La mesa y el reparto salen de datos del módulo que el PC lee en cada tanda: `mesaX0`, `mesaY0`, `mesaLargo`, `mesaAncho`, `mesaJunta`, `mesaHueco`, `mesaGiro`, `anchoDedo` y `radioBase` (la zona que rodea la base y que el robot rodea).

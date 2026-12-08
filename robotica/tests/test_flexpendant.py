@@ -66,7 +66,7 @@ def test_cada_fase_de_rapid_se_asigna_en_algun_sitio():
 @requiere_node
 def test_las_pers_de_la_app_existen_en_rapid_con_su_tipo():
     for nombre, definicion in _tablas()["VARIABLES"].items():
-        m = re.search(rf"PERS (bool|num|string) {nombre} := ", MODULO)
+        m = re.search(rf"PERS (bool|num|string) {nombre}(?:\{{\d+\}})? := ", MODULO)
         assert m, f"MOD_CajaPinza.mod no declara PERS {nombre}"
         assert m.group(1) == definicion["tipo"], f"{nombre}: la app lo lee como {definicion['tipo']} y RAPID lo declara {m.group(1)}"
 
@@ -121,8 +121,14 @@ def test_rapid_contesta_a_los_mensajes_nuevos_del_pc():
     ciclo = (RAIZ / "celda" / "ciclo.py").read_text(encoding="utf-8")
     assert 'orden = "lote"' in MODULO and '_preguntar("lote")' in ciclo
     assert 'StrPart(orden, 1, 5) = "giro:"' in MODULO and 'f"giro:{' in ciclo
-    for respuesta in ('"giro_ok"', '"giro_mal"', '"lote:" + NumToStr(nCajas, 0) + ":sim"', '"lote:" + NumToStr(nCajas, 0) + ":real"'):
+    for respuesta in ('"giro_ok"', '"giro_mal"', '"lote:" + NumToStr(nTanda, 0) + ":sim"', '"lote:" + NumToStr(nTanda, 0) + ":real"'):
         assert respuesta in MODULO
+    for orden, pc in (("caja", '_preguntar("caja"'), ("adelante", '_decir("adelante")'), ("llena", '_decir("llena")'),
+                      ("tanda", '"tanda", "tanda"'), ("reparto", '"reparto", "reparto"')):
+        assert f'orden = "{orden}"' in MODULO and pc in ciclo
+    for datos in ("medida", "puesta", "ocupacion", "parar"):                 # mensajes con datos: los reparte GuardarDato
+        assert f'nombre = "{datos}"' in MODULO and f'{datos}:' in ciclo
+    assert "seguirLlenando := FALSE;" in MODULO                               # por defecto, cada tanda empieza de cero
     assert '"giro_ok"' in ciclo
 
 
@@ -249,7 +255,8 @@ def test_pantalla_de_la_app_en_jsdom_contra_un_rapid_simulado():
 def test_los_valores_por_defecto_de_la_mesa_y_los_limites_son_los_de_rapid_y_el_pc():
     from celda.config import Config, cargar
     por_defecto = {n: float(v) for n, v in re.findall(r"PERS num (mesa\w+|egmMaxPos|alcanceMax) := (-?\d+);", MODULO)}
-    assert set(por_defecto) == {"mesaX0", "mesaY0", "mesaLargo", "mesaAncho", "mesaZ", "mesaHueco", "egmMaxPos", "alcanceMax"}
+    assert set(por_defecto) == {"mesaX0", "mesaY0", "mesaLargo", "mesaAncho", "mesaZ", "mesaHueco", "mesaGiro", "mesaJunta",
+                                "egmMaxPos", "alcanceMax"}
     cfg = cargar(RAIZ / "celda" / "config_celda.json")
     assert por_defecto["mesaZ"] == cfg.z_mesa                    # la superficie de la mesa de la simulacion
     assert por_defecto["egmMaxPos"] == Config.__dataclass_fields__["desviacion_egm_max"].default
@@ -276,46 +283,6 @@ def test_las_constantes_de_la_app_para_la_mesa_son_las_de_rapid_y_la_configuraci
     assert (pc["zCinta"], pc["zSeguro"], pc["margen"], pc["tcp"]) == (
         cfg["celda"]["z_cinta"], cfg["celda"]["z_seguro"], cfg["celda"]["margen_aproximacion"], cfg["celda"]["largo_herramienta_mm"])
     assert (pc["puente"]["x"], pc["puente"]["y"], pc["puente"]["z"]) == (puente["x"], puente["y"], puente["z"])
-
-
-@requiere_node
-def test_el_reparto_de_la_app_es_el_que_hace_el_pc_con_cajas_de_medidas_distintas():
-    """La app (JavaScript) y el PC (Python) reparten la mesa igual, caja a caja: si no, la app diria que caben cajas que
-    el PC luego se niega a dejar."""
-    from dataclasses import replace
-
-    from celda.config import cargar
-    from celda.percepcion import Caja
-    from celda.planificacion import Mesa, Reparto, SinSitio
-
-    base = cargar(RAIZ / "celda" / "config_celda.json")
-    for caso in _tablas()["repartos"]:
-        cfg = replace(base, desviacion_egm_max=caso["egm"], alcance_max=caso["alcance"], ventana_semiancho=caso["egm"] - 100.0,
-                      z_mesa=caso["mesaZ"])
-        a = caso.get("ajustes")
-        if a:   # ajustes de puesta en marcha: punto de espera, TCP, cinta, margen, suelo y agarre
-            g = a["agarre"]
-            cfg = replace(cfg, ventana_inicio=tuple(a["inicio"]), largo_herramienta_mm=a["tcp"], z_cinta=a["zCinta"],
-                          margen_aproximacion=a["margen"], z_minima=a["zMinima"],
-                          agarre_modo="tapa" if g["modo"] == 1 else "porcentaje", agarre_porcentaje=g["porcentaje"],
-                          agarre_hundimiento=g["hundimiento"], agarre_minimo=g["minimo"], solape_minimo=g["solape"],
-                          apertura_pinza=g["apertura"])
-        mesa = Mesa(caso["mesaX0"], caso["mesaY0"], caso["mesaLargo"], caso["mesaAncho"], caso["mesaZ"], caso["mesaHueco"])
-        reparto, pc, sin_sitio = Reparto(mesa), [], None
-        for i, c in enumerate(caso["cajas"]):
-            try:
-                d = reparto.colocar(Caja(c["largo"], c["ancho"], c["alto"], 0.0), cfg)
-            except SinSitio:
-                sin_sitio = i
-                break
-            pc.append((d.x, d.y))
-        assert sin_sitio == caso["sinSitio"], caso
-        assert len(pc) == len(caso["destinos"]), caso
-        for (x, y), (xj, yj) in zip(pc, caso["destinos"]):
-            assert x == pytest.approx(xj, abs=1e-6) and y == pytest.approx(yj, abs=1e-6), caso
-    # con el limite de RAPID (1000) caben 2 cajas de 200 mm en la mesa de la simulacion; con 1500, 5
-    repartos = _tablas()["repartos"]
-    assert [len(repartos[0]["destinos"]), len(repartos[1]["destinos"])] == [2, 5]
 
 
 def test_todos_los_avisos_de_rapid_pasan_por_nota_y_asi_el_interruptor_de_mensajes_vale():

@@ -79,8 +79,10 @@ MODULE MOD_CajaPinza
     ! Segundos seguidos dentro de la ventana para cerrar la sesion. Tiene que ser mayor que cualquier
     ! parada con la pinza quieta en mitad de la caja (cerrar y abrir la pinza: en simulacion menos de
     ! 0,5 s); si una parada dura mas, la sesion terminaria antes de tiempo. T_COM espera tiempoConv + 10 s.
-    ! La ajusta la app (ventana Parametros, Tiempos).
-    PERS num tiempoConv := 2.5;
+    ! La ajusta la app (ventana Parametros, Tiempos). En modo real no baja de tiempoConvReal, porque la pinza
+    ! de verdad tarda mas en cerrar y abrir que la simulada.
+    PERS num tiempoConv := 1;
+    CONST num tiempoConvReal := 1.5;
 
     ! ---- Compartidas por T_ROB1 y T_COM ----
     PERS num cajaNum := 0;
@@ -209,6 +211,82 @@ MODULE MOD_CajaPinza
     PERS num seguroY := -6.5;
     PERS num seguroZ := 543;
 
+    ! ---- Modo de tanda y reparto de la mesa (las escribe la app antes de INICIAR) ----
+    ! modoTanda: 0 = nCajas cajas; 1 = hasta llenar la mesa (se colocan segun llegan hasta que una no quepa).
+    ! seguirLlenando: TRUE = la mesa conserva las cajas de antes (el PC las tiene guardadas); vuelve a FALSE
+    ! al empezar cada tanda, asi por defecto se empieza de cero. mesaGiro: grados de la mesa (su largo desde x,
+    ! antihorario). mesaJunta: separacion entre cajas. anchoDedo: ancho de cada mordaza (0 = toda la cara;
+    ! el sitio por fuera de las caras agarradas es mesaHueco). radioBase: zona de la base que se rodea.
+    PERS num modoTanda := 0;
+    PERS bool seguirLlenando := FALSE;
+    PERS num mesaGiro := 0;
+    PERS num mesaJunta := 15;
+    PERS num anchoDedo := 0;
+    PERS num radioBase := 300;
+    ! ---- Lo que el PC cuenta de la caja que ha llegado y de la mesa (las lee la app) ----
+    ! medidaEstado: 0 nada, 1 la ve, 2 guardando datos (para la mediana), 3 medida fijada.
+    PERS num medidaEstado := 0;
+    PERS num medidaMuestras := 0;
+    PERS num medidaLargo := 0;
+    PERS num medidaAncho := 0;
+    PERS num medidaAlto := 0;
+    PERS num medidaGiro := 0;
+    PERS num medidaX := 0;
+    PERS num medidaY := 0;
+    PERS num cajasPuestas := 0;
+    PERS num ocupacionMesa := 0;
+    PERS bool mesaLlena := FALSE;
+    ! Las cajas de la mesa, de 1 a cajasPuestas: centro (base), lados, alto y giro del lado largo.
+    PERS num puestaX{100} := [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    PERS num puestaY{100} := [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    PERS num puestaLargo{100} := [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    PERS num puestaAncho{100} := [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    PERS num puestaAlto{100} := [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    PERS num puestaGiro{100} := [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+    ! ---- Entre T_ROB1 y T_COM: la caja que ha llegado ----
+    PERS bool cajaLista := FALSE;
+    PERS num pcDecision := 0;
+    PERS num nTanda := 1;
+    CONST num PC_ADELANTE := 1;
+    CONST num PC_LLENA := 2;
+    CONST num PC_PARAR := 3;
+    CONST num TANDA_LLENAR := 1;
+    ! Lo que se espera al PC, ademas de tMaxCamara, antes de darlo por perdido. Cuenta desde que T_ROB1 da la caja por lista
+    ! (cajaLista) hasta que llega "adelante": en ese tiempo el PC lee los ajustes, mide la caja con la camara y le busca sitio.
+    ! 60 s se quedaron cortos el 8-dic con el movil por internet.
+    CONST num tMaxPc := 180;
+
     CONST num sinGiro := 999;
     ! Momentos de la celda. La app (logica.js) lleva la misma tabla: si se cambia aqui, cambiarla alli
     ! (hay una prueba que lo comprueba).
@@ -224,6 +302,8 @@ MODULE MOD_CajaPinza
     CONST num FASE_CERRANDO_EGM := 9;
     CONST num FASE_VUELTA := 10;
     CONST num FASE_FIN := 11;
+    CONST num FASE_MESA_LLENA := 12;
+    CONST num FASE_MIDIENDO := 13;
     CONST num FASE_ERROR := 99;
 
     ! ---- Posicion segura y herramienta ----
@@ -242,6 +322,8 @@ MODULE MOD_CajaPinza
 
     ! ---- Solo T_ROB1 ----
     VAR egmident egmID;
+    ! tiempoConv que se aplica en la sesion en curso (en modo real, al menos tiempoConvReal).
+    VAR num esperaConv;
     ! Articulaciones del robot en pSeguroBrida, tomadas tras la primera llegada: a ellas vuelve entre cajas.
     VAR jointtarget jSeguroBrida;
     VAR num indiceGiro{100};
@@ -269,6 +351,7 @@ MODULE MOD_CajaPinza
         VAR num anchoCaja;
         VAR num altoCaja;
         VAR num cambio;
+        VAR bool sinPc;
 
         hmiMensaje := "";
         hmiCaja := "";
@@ -292,13 +375,26 @@ MODULE MOD_CajaPinza
         IF nCajas > maxCajas THEN
             nCajas := maxCajas;
         ENDIF
+        ! Hasta llenar la mesa no hay numero de cajas: como mucho maxCajas (lo que cabe en las listas).
+        IF modoTanda = TANDA_LLENAR THEN
+            nTanda := maxCajas;
+        ELSE
+            nTanda := nCajas;
+        ENDIF
+        cajaLista := FALSE;
+        pcDecision := 0;
+        mesaLlena := FALSE;
+        cajasPuestas := 0;
+        ocupacionMesa := 0;
+        medidaEstado := 0;
+        medidaMuestras := 0;
 
         IF modoSimulacion THEN
             ! Generador lineal congruente: x := (1021 x + 11) mod 8192. Periodo completo y
             ! cuentas exactas en num. No se usa Rand porque no consta que exista en RW 7.12.
             semilla := semillaGiros;
             Open "HOME:/caja.csv", fichero \Write;
-            FOR i FROM 1 TO nCajas DO
+            FOR i FROM 1 TO nTanda DO
                 semilla := (semilla * 1021 + 11) MOD 8192;
                 IF indiceFijo >= 1 AND indiceFijo <= nGiros THEN
                     k := indiceFijo;
@@ -339,7 +435,7 @@ MODULE MOD_CajaPinza
         MoveJ pSeguroBrida, v100, fine, tool0;
         jSeguroBrida := CJointT();
 
-        WHILE cajaNum < nCajas DO
+        WHILE (cajaNum < nTanda) AND (NOT mesaLlena) DO
             hmiGiroPc := sinGiro;
             IF modoSimulacion THEN
                 ! Pone la caja al inicio de la cinta con el giro del CSV y mueve la cinta hasta
@@ -382,46 +478,164 @@ MODULE MOD_CajaPinza
                 WaitTime tAntesAgarrar;
             ENDIF
 
-            EGMReset egmID;
-            EGMGetId egmID;
-            EGMSetupUC ROB_1, egmID, "default", nombreUdp \Pose;
-            EGMActPose egmID, pose_cero, EGM_FRAME_BASE, pose_cero, EGM_FRAME_BASE
-                \x:=ventanaPos \y:=ventanaPos \z:=ventanaPos
-                \Rx:=ventanaRot \Ry:=ventanaRot \Rz:=ventanaRot
-                \LpFilter:=20, \SampleRate:=4, \MaxPosDeviation:=egmMaxPos, \MaxSpeedDeviation:=1000;
-
-            ! La sesion dura hasta que el robot queda convergido en la consigna del PC durante tiempoConv
-            ! segundos seguidos (ver ventanaPos). En marcha no lo esta (va retrasado), asi que solo ocurre
-            ! cuando el PC deja la pinza quieta en la salida y pide fin_caja. Despues se cierra con
-            ! EGMReset y se avisa a T_COM (egmParado).
-            egmParado := FALSE;
-            finCajaRecibido := FALSE;
-            hmiFase := FASE_EGM_ABIERTO;
-            EGMRunPose egmID, EGM_STOP_HOLD \x \y \z \Rx \Ry \Rz \CondTime:=tiempoConv \RampInTime:=0.05;
-            EGMReset egmID;
-            egmParado := TRUE;
-            Nota "EGM cerrado (caja " + NumToStr(cajaNum + 1, 0) + ")";
-            IF NOT finCajaRecibido THEN
-                ! El EGM termino solo (robot quieto tiempoConv s) sin que el PC pidiera fin_caja.
+            ! El PC mide la caja y le busca sitio con el robot quieto y el EGM cerrado.
+            pcDecision := 0;
+            medidaEstado := 0;
+            hmiFase := FASE_MIDIENDO;
+            cajaLista := TRUE;
+            WaitUntil pcDecision <> 0 \MaxTime:=tMaxCamara + tMaxPc \TimeFlag:=sinPc;
+            cajaLista := FALSE;
+            IF sinPc THEN
                 hmiFase := FASE_ERROR;
-                Aviso "El PC no ha dirigido la caja " + NumToStr(cajaNum + 1, 0) + ": paro. Revisa el PC.";
+                Aviso "El PC no ha contestado a la caja " + NumToStr(cajaNum + 1, 0) + ": paro. Revisa el PC.";
+                Stop;
+            ENDIF
+            IF pcDecision = PC_PARAR THEN
+                ! El motivo ya esta en hmiMensaje (lo pone T_COM).
+                hmiFase := FASE_ERROR;
+                Nota hmiMensaje;
                 Stop;
             ENDIF
 
-            ! Vuelta a pSeguroBrida entre cajas, por articulaciones a las que tenia al empezar: el brazo
-            ! recupera su configuracion. Con MoveJ y ConfJ Off el controlador elegia otra configuracion
-            ! del brazo y acababa con "Joint Out of Range" (15-nov). El PC ya ha subido la pinza por
-            ! encima de la caja, y el barrido articular pasa a mas de 48 mm sobre ella.
-            hmiFase := FASE_VUELTA;
-            MoveAbsJ jSeguroBrida, v300, fine, tool0;
-            cajaNum := cajaNum + 1;
+            IF pcDecision = PC_ADELANTE THEN
+                EGMReset egmID;
+                EGMGetId egmID;
+                EGMSetupUC ROB_1, egmID, "default", nombreUdp \Pose;
+                EGMActPose egmID, pose_cero, EGM_FRAME_BASE, pose_cero, EGM_FRAME_BASE
+                    \x:=ventanaPos \y:=ventanaPos \z:=ventanaPos
+                    \Rx:=ventanaRot \Ry:=ventanaRot \Rz:=ventanaRot
+                    \LpFilter:=20, \SampleRate:=4, \MaxPosDeviation:=egmMaxPos, \MaxSpeedDeviation:=1000;
+
+                ! La sesion dura hasta que el robot queda convergido en la consigna del PC durante tiempoConv
+                ! segundos seguidos (ver ventanaPos). En marcha no lo esta (va retrasado), asi que solo ocurre
+                ! cuando el PC deja la pinza quieta en la salida y pide fin_caja. Despues se cierra con
+                ! EGMReset y se avisa a T_COM (egmParado).
+                egmParado := FALSE;
+                finCajaRecibido := FALSE;
+                hmiFase := FASE_EGM_ABIERTO;
+                esperaConv := tiempoConv;
+                IF (NOT modoSimulacion) AND (esperaConv < tiempoConvReal) THEN
+                    esperaConv := tiempoConvReal;
+                ENDIF
+                EGMRunPose egmID, EGM_STOP_HOLD \x \y \z \Rx \Ry \Rz \CondTime:=esperaConv \RampInTime:=0.05;
+                EGMReset egmID;
+                egmParado := TRUE;
+                Nota "EGM cerrado (caja " + NumToStr(cajaNum + 1, 0) + ")";
+                IF NOT finCajaRecibido THEN
+                    ! El EGM termino solo (robot quieto tiempoConv s) sin que el PC pidiera fin_caja.
+                    hmiFase := FASE_ERROR;
+                    Aviso "El PC no ha dirigido la caja " + NumToStr(cajaNum + 1, 0) + ": paro. Revisa el PC.";
+                    Stop;
+                ENDIF
+
+                ! Vuelta a pSeguroBrida entre cajas, por articulaciones a las que tenia al empezar: el brazo
+                ! recupera su configuracion. Con MoveJ y ConfJ Off el controlador elegia otra configuracion
+                ! del brazo y acababa con "Joint Out of Range" (15-nov). El PC ya ha subido la pinza por
+                ! encima de la caja, y el barrido articular pasa a mas de 48 mm sobre ella.
+                hmiFase := FASE_VUELTA;
+                MoveAbsJ jSeguroBrida, v300, fine, tool0;
+                cajaNum := cajaNum + 1;
+            ENDIF
         ENDWHILE
         ! Fin de la tanda. Sin Stop, en modo continuo el programa arrancaria otra tanda de cajas.
-        hmiFase := FASE_FIN;
-        Aviso "Todas las cajas hechas. EGM cerrado.";
+        IF mesaLlena THEN
+            hmiFase := FASE_MESA_LLENA;
+            Aviso "Mesa llena: " + NumToStr(cajasPuestas, 0) + " cajas. La ultima se queda en la cinta.";
+        ELSE
+            hmiFase := FASE_FIN;
+            Aviso "Todas las cajas hechas. EGM cerrado.";
+        ENDIF
         MarcarFinTanda;
         Stop;
     ENDPROC
+
+    ! TRUE si el mensaje del PC es uno de los que solo traen datos: medida, puesta, ocupacion o parar.
+    FUNC bool EsDato(string texto)
+        VAR num dos;
+        VAR string nombre;
+
+        dos := StrFind(texto, 1, ":");
+        IF dos <= 1 OR dos > StrLen(texto) THEN
+            RETURN FALSE;
+        ENDIF
+        nombre := StrPart(texto, 1, dos - 1);
+        RETURN nombre = "medida" OR nombre = "puesta" OR nombre = "ocupacion" OR nombre = "parar";
+    ENDFUNC
+
+    ! medida:<estado>:<n>:<largo>:<ancho>:<alto>:<giro>:<x>:<y>   puesta:<k>:<x>:<y>:<largo>:<ancho>:<alto>:<giro>
+    ! ocupacion:<cajas>:<porcentaje>                               parar:<motivo>
+    PROC GuardarDato(string texto)
+        VAR num dos;
+        VAR string nombre;
+        VAR num k;
+
+        dos := StrFind(texto, 1, ":");
+        nombre := StrPart(texto, 1, dos - 1);
+        IF nombre = "medida" THEN
+            medidaEstado := Campo(texto, 1);
+            medidaMuestras := Campo(texto, 2);
+            medidaLargo := Campo(texto, 3);
+            medidaAncho := Campo(texto, 4);
+            medidaAlto := Campo(texto, 5);
+            medidaGiro := Campo(texto, 6);
+            medidaX := Campo(texto, 7);
+            medidaY := Campo(texto, 8);
+        ELSEIF nombre = "puesta" THEN
+            k := Campo(texto, 1);
+            IF k >= 1 AND k <= maxCajas THEN
+                puestaX{k} := Campo(texto, 2);
+                puestaY{k} := Campo(texto, 3);
+                puestaLargo{k} := Campo(texto, 4);
+                puestaAncho{k} := Campo(texto, 5);
+                puestaAlto{k} := Campo(texto, 6);
+                puestaGiro{k} := Campo(texto, 7);
+            ENDIF
+        ELSEIF nombre = "ocupacion" THEN
+            cajasPuestas := Campo(texto, 1);
+            ocupacionMesa := Campo(texto, 2);
+        ELSE
+            IF dos < StrLen(texto) THEN
+                hmiMensaje := StrPart(texto, dos + 1, StrLen(texto) - dos);
+            ENDIF
+            pcDecision := PC_PARAR;
+        ENDIF
+    ENDPROC
+
+    ! El campo numero k (desde 1) de un mensaje "nombre:v1:v2:..."; 0 si falta o no es un numero.
+    FUNC num Campo(string texto, num k)
+        VAR num ini := 1;
+        VAR num fin;
+        VAR num signo := 1;
+        VAR num valor := 0;
+        VAR string parte;
+
+        FOR i FROM 1 TO k DO
+            IF ini > StrLen(texto) THEN
+                RETURN 0;
+            ENDIF
+            ini := StrFind(texto, ini, ":") + 1;
+        ENDFOR
+        IF ini > StrLen(texto) THEN
+            RETURN 0;
+        ENDIF
+        fin := StrFind(texto, ini, ":");
+        IF fin <= ini THEN
+            RETURN 0;
+        ENDIF
+        parte := StrPart(texto, ini, fin - ini);
+        ! El signo, aparte (como en el giro).
+        IF StrPart(parte, 1, 1) = "-" THEN
+            IF StrLen(parte) < 2 THEN
+                RETURN 0;
+            ENDIF
+            signo := -1;
+            parte := StrPart(parte, 2, StrLen(parte) - 1);
+        ENDIF
+        IF StrToVal(parte, valor) THEN
+            RETURN signo * valor;
+        ENDIF
+        RETURN 0;
+    ENDFUNC
 
     ! Avisa al complemento de RobotStudio CajasVariables de que la tanda ha terminado: escribe HOME:/fin_tanda.txt (junto a
     ! caja.csv) y el complemento quita las cajas de la mesa. Solo en simulacion (en real no hay cajas en el 3D).
@@ -430,7 +644,7 @@ MODULE MOD_CajaPinza
 
         IF modoSimulacion THEN
             Open "HOME:/fin_tanda.txt", marca \Write;
-            Write marca, "fin de la tanda de " + NumToStr(nCajas, 0) + " cajas a las " + CTime();
+            Write marca, "fin de la tanda de " + NumToStr(cajaNum, 0) + " cajas a las " + CTime();
             Close marca;
         ENDIF
     ENDPROC
@@ -591,9 +805,9 @@ MODULE MOD_CajaPinza
             ELSEIF orden = "lote" THEN
                 ! El PC pregunta cuantas cajas tiene la tanda y en que modo esta RAPID: los pone la app.
                 IF modoSimulacion THEN
-                    SocketSend sock \Str:="lote:" + NumToStr(nCajas, 0) + ":sim";
+                    SocketSend sock \Str:="lote:" + NumToStr(nTanda, 0) + ":sim";
                 ELSE
-                    SocketSend sock \Str:="lote:" + NumToStr(nCajas, 0) + ":real";
+                    SocketSend sock \Str:="lote:" + NumToStr(nTanda, 0) + ":real";
                 ENDIF
             ELSEIF orden = "mesa" THEN
                 ! La zona de la mesa y los limites del robot, en una sola respuesta (maximo 80 caracteres).
@@ -628,6 +842,35 @@ MODULE MOD_CajaPinza
                 ELSE
                     SocketSend sock \Str:="camara:" + camaraCarpeta;
                 ENDIF
+            ELSEIF orden = "caja" THEN
+                ! El PC pregunta si ha llegado una caja y esta sin decidir.
+                IF cajaLista AND (pcDecision = 0) THEN
+                    SocketSend sock \Str:="caja:si:" + NumToStr(cajaNum + 1, 0);
+                ELSE
+                    SocketSend sock \Str:="caja:no";
+                ENDIF
+            ELSEIF orden = "tanda" THEN
+                IF seguirLlenando THEN
+                    SocketSend sock \Str:="tanda:" + NumToStr(modoTanda, 0) + ":1";
+                ELSE
+                    SocketSend sock \Str:="tanda:" + NumToStr(modoTanda, 0) + ":0";
+                ENDIF
+                ! Por defecto cada tanda empieza de cero: hay que pedirlo cada vez.
+                seguirLlenando := FALSE;
+            ELSEIF orden = "reparto" THEN
+                textoAjustes := "reparto:" + NumToStr(mesaGiro, 1) + ":" + NumToStr(mesaJunta, 1);
+                textoAjustes := textoAjustes + ":" + NumToStr(anchoDedo, 1) + ":" + NumToStr(radioBase, 1);
+                SocketSend sock \Str:=textoAjustes;
+            ELSEIF orden = "adelante" THEN
+                pcDecision := PC_ADELANTE;
+                SocketSend sock \Str:="ok";
+            ELSEIF orden = "llena" THEN
+                mesaLlena := TRUE;
+                pcDecision := PC_LLENA;
+                SocketSend sock \Str:="ok";
+            ELSEIF EsDato(orden) THEN
+                GuardarDato orden;
+                SocketSend sock \Str:="ok";
             ELSEIF StrLen(orden) > 5 THEN
                 ! giro:<grados>. El PC cuenta el giro de la caja que ha leido (en simulacion, del CSV).
                 ! El signo se trata aparte para no depender de como StrToVal lee los negativos.

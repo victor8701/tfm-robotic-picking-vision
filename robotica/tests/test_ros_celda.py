@@ -282,8 +282,8 @@ def test_nodo_celda_hace_el_ciclo_completo_por_topics(ros, tmp_path, via):
     rapid.join(5.0)
     assert nodo.terminado.is_set() and nodo.error is None, nodo.error
     assert errores == []
-    assert mensajes == ["lote", "mesa", "recogida", "agarre", "celda", "giro:30.0", "cerrar", "abrir", "fin_caja",
-                        "giro:-60.0", "cerrar", "abrir", "fin_caja", "fin_programa"]
+    assert mensajes == ["lote", "tanda", "mesa", "reparto", "recogida", "agarre", "celda", "giro:30.0", "adelante", "cerrar", "abrir",
+                        "fin_caja", "giro:-60.0", "adelante", "cerrar", "abrir", "fin_caja", "fin_programa"]
     # el robot (el puente falso) ha recibido objetivos por el topic: el primero, el punto seguro sobre la recogida (brida = TCP + 147)
     assert falso.objetivos and falso.objetivos[0] == pytest.approx((400.0, 0.0, 600.0 + 147.0), abs=1.0)
     eventos = [json.loads(m.data) for m in estados]
@@ -293,7 +293,8 @@ def test_nodo_celda_hace_el_ciclo_completo_por_topics(ros, tmp_path, via):
         ("cerrar", "cerrada"), ("abrir", "abierta"), ("cerrar", "cerrada"), ("abrir", "abierta")]
     assert cajas == []     # con caja.csv no hay posición de caja (solo medidas y giro): /celda/caja queda en silencio
     if via == "puente":    # todo lo de RAPID salió por /rapid/orden: la pinza, la mesa, los ajustes y el fin del programa
-        assert reles[0].ordenes[:2] == ["lote", "mesa"] and reles[0].ordenes[-1] == "fin_programa"
+        control = [o for o in reles[0].ordenes if o != "caja"]
+        assert reles[0].ordenes[0] == "caja" and control[:2] == ["lote", "tanda"] and control[-1] == "fin_programa"
         assert reles[0].ordenes.count("cerrar") == 2 and reles[0].ordenes.count("abrir") == 2
     for n in (nodo, falso, observador, *reles):
         n.destroy_node()

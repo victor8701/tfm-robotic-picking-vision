@@ -184,6 +184,26 @@ def ajustar_con_la_caja(fuente, real: tuple[float, float], altura: float, fotos:
     return fov, (largo, ancho)
 
 
+def probar_medida(fuente) -> None:
+    """Mide una caja como lo hace la celda al llegar la caja, contando cada imagen: para ver por que sale «medida inestable»."""
+    nombres = {0: "no la veo", 1: "la veo", 2: "guardando", 3: "FIJADA"}
+    inicio = time.monotonic()
+
+    def avisar(estado, n, caja):
+        resto = ""
+        if caja is not None and caja.centro is not None:
+            resto = (f"  {caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm, giro {caja.giro_deg:.1f}, centro "
+                     f"{caja.centro[0]:.0f}, {caja.centro[1]:.0f}")
+        print(f"  {time.monotonic() - inicio:4.1f} s  {nombres[estado]:10s} medidas guardadas: {n}{resto}")
+
+    try:
+        caja = fuente.medir(0, avisar)
+    except RuntimeError as e:
+        print(f"MEDIDA: {e}")
+        return
+    print(f"MEDIDA FIJADA en {time.monotonic() - inicio:.1f} s: {caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm, giro {caja.giro_deg:.1f}")
+
+
 def _caja_real(texto: str) -> tuple[float, float]:
     try:
         a, b = (float(v) for v in texto.lower().replace(",", ".").split("x"))
@@ -222,6 +242,8 @@ def main(argv=None, proveedor=None) -> int:
     ap.add_argument("--modo", choices=("color", "fondo"), default="color")
     ap.add_argument("--color", choices=("marron", "negro"), help="color de la caja con --modo color (marrón por defecto; negra: sobre una superficie clara)")
     ap.add_argument("--fondo", help="foto de la escena sin cajas (con --modo fondo)")
+    ap.add_argument("--medir", action="store_true",
+                    help="antes de abrir la ventana, mide la caja como hace la celda (quieta, varias imagenes) y cuenta cada imagen y el resultado")
     ap.add_argument("--cajas", type=int, default=1, help="cuántas cajas identifica a la vez (las mejores; 1 por defecto)")
     ap.add_argument("--centro", type=_centro, default=(700.0, 0.0), help="con --guardar-calibracion: el punto x,y de la base (mm) bajo el centro de la imagen")
     ap.add_argument("--calibracion", help="camara.json de la calibración de la celda")
@@ -296,6 +318,8 @@ def main(argv=None, proveedor=None) -> int:
         guardar_calibracion_aproximada(args.guardar_calibracion, (ancho, alto), args.altura, fov, args.z, args.centro)
         print(f"Guardada la cámara aproximada en {args.guardar_calibracion} (a {args.altura:g} mm sobre la cinta, a z = {args.z:g} mm; el centro de la imagen "
               f"es el punto {args.centro[0]:g},{args.centro[1]:g} del robot)")
+    if args.medir:
+        probar_medida(fuente)
     visor = Visor(fuente, hz=15.0, mostrar=not args.sin_ventana, aviso=aviso)
     print("Cámara abierta. " + ("SIN CALIBRAR: contorno, centro e hilo valen, los mm son aproximados. " if aviso == AVISO_SIN_CALIBRAR else "")
           + "Pulsa q o cierra la ventana para salir.")

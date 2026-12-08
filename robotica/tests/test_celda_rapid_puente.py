@@ -55,8 +55,8 @@ def test_ciclo_de_dos_cajas_con_rapid_a_traves_del_puente(tmp_path):
             movimiento.cerrar()
         tcom.join(timeout=10)
     assert errores == []
-    assert mensajes == ["lote", "mesa", "recogida", "agarre", "celda", "giro:30.0", "cerrar", "abrir", "fin_caja",
-                        "giro:-60.0", "cerrar", "abrir", "fin_caja", "fin_programa"]
+    assert mensajes == ["lote", "tanda", "mesa", "reparto", "recogida", "agarre", "celda", "giro:30.0", "adelante", "cerrar", "abrir",
+                        "fin_caja", "giro:-60.0", "adelante", "cerrar", "abrir", "fin_caja", "fin_programa"]
 
 
 def test_crear_rapid_elige_el_servidor_del_pc_o_el_del_puente(tmp_path):

@@ -1,28 +1,36 @@
 # Recorrido directo para dejar las cajas
 
-**Estado:** propuesta, sin implementar.
+**Estado:** hecho (mejoras 1 a 3), probado con el puente real y robot simulado. **Falta probarlo en RobotStudio.** La 4 no está hecha.
 
-## Problema
-Cada caja ocupa unos **31 s** de robot y **17–20 s son el traslado**: siempre pasa por dos puntos comunes y desliza la caja hasta 1 m por la mesa. Medido en RobotStudio el 1-dic-2026 (2 cajas).
+## Antes
+Cada caja pasaba por dos puntos comunes y se deslizaba hasta 1 m por la mesa: el traslado eran 17–20 s de unos 31 s (RobotStudio, 1-dic-2026).
 
-![Recorrido de hoy y propuesta, vistos desde arriba](img/recorrido_hoy_y_propuesta.png)
+![Recorrido de antes y nuevo, vistos desde arriba](img/recorrido_hoy_y_propuesta.png)
 
-## Propuesta
-Ir directo al hueco, rodeando solo la zona de la base, y entrar justo al lado.
+## Ahora
+Va directo al hueco, rodeando la zona de la base y las cajas ya dejadas, y entra justo al lado. Si no encuentra camino, va como antes.
 
 ![Recorrido nuevo](img/recorrido_nuevo.png)
 
-| Mejora | Ahorro por caja |
-|---|---|
-| 1. Recorrido directo | 5 s |
-| 2. No frenar en los puntos intermedios | 2 s |
-| 3. Espera final de 2,5 a 1 s (`tiempoConv`) | 1,5 s |
-| 4. Traslados a 250 mm/s (hoy 100) | 9 s |
+## Medido (las dos cajas del 1-dic, puente real y robot simulado)
 
-Con 1–3: de 31 a unos **23 s**. Con la 4: unos **14 s**. Son estimaciones sobre el registro del puente.
+| | Caja 1 | Caja 2 |
+|---|---|---|
+| Antes (en RobotStudio fueron 33,1 y 29,5 s) | 32,6 s | 30,6 s |
+| 1. Recorrido directo | 29,2 s | 27,8 s |
+| 2. Sin frenar en los puntos intermedios | 25,8 s | 23,4 s |
+| 3. Espera final de 1 s | **24,3 s** | **22,0 s** |
 
-## A tener en cuenta
-- No pasar sobre cajas ya dejadas: entrar siempre por el lado libre (en filas lejanas puede ahorrar menos).
-- Comprobar en RobotStudio las articulaciones al rodear la base a 30 cm.
-- La espera final debe ser mayor que lo que tarde la pinza real.
-- Más velocidad exige ampliar la desviación permitida del puente y validar la seguridad en el robot real.
+Alrededor de un **27 % menos**. En filas más alejadas de la mesa se ahorra menos.
+
+Pendiente: **4. Traslados a 250 mm/s** (hoy 100): unos 9 s más por caja. Exige ampliar la desviación permitida del puente y validar la seguridad en el robot real.
+
+## Ajustes
+- `celda.radio_base` en el JSON: zona de la base que se rodea (300 mm). Con `0`, recorrido de antes.
+- `control.tolerancia_paso_mm`: a qué distancia de un punto intermedio se pasa al siguiente (30 mm).
+- `tiempoConv` (app, Tiempos): 1 s en simulación y 1,5 s como mínimo en real.
+- Desde el reparto tipo tetris (`reparto_y_llenado.md`), la caja entra desde arriba y el radio de la base sale de la app (`radioBase`).
+
+## Comprobar en RobotStudio
+1. Recargar `MOD_CajaPinza.mod` en `T_ROB1` y `T_COM` (manual, paso 5) y pulsar **Valores por defecto** en la app.
+2. Una tanda completa mirando que las articulaciones no den error al rodear la base y que la caja no roce a las ya dejadas.

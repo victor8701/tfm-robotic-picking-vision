@@ -3,10 +3,10 @@
   "modo_simulacion": false,
   "n_cajas": 3,
   "percepcion": {
-    "csv_caja": "/mnt/c/Users/Viktor/Documents/RobotStudio/Projects/TFM_3/Virtual Controllers/ControllerTFG_EGM/HOME/caja.csv"
+    "csv_caja": "/mnt/c/Users/Viktor/Documents/RobotStudio/Projects/Proyecto_1mayo_RS2023/Virtual Controllers/ControllerTFG_EGM/HOME/caja.csv"
   },
   "puente": {
-    "host": "172.25.240.1",
+    "host": "172.19.144.1",
     "puerto_control": 7001
   },
   "socket_rapid": {
@@ -52,14 +52,14 @@
     "semiancho_mm": 1400.0
   },
   "camara": {
-    "calibracion": "camara_webcam.json",
+    "calibracion": "camara_webcam_cajaroja.json",
     "origen": {
       "tipo": "opencv",
       "indice": 0
     },
     "modo": "color",
-    "color": "negro",
-    "alto_mm": 120.0,
+    "color": "marron",
+    "alto_mm": 130.0,
     "visor": true,
     "cajas": 1
   }

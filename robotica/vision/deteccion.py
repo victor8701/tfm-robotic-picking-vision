@@ -270,13 +270,13 @@ def ordenar(detecciones: list[Deteccion], centro_nominal=None) -> list[Deteccion
     return sorted(detecciones, key=lambda d: (d.recortada, float(np.linalg.norm(np.asarray(d.centro) - n))))
 
 
-def dibujar(bgr: np.ndarray, detecciones: list[Deteccion], elegida: Deteccion | None = None) -> np.ndarray:
+def dibujar(bgr: np.ndarray, detecciones: list[Deteccion], elegida: Deteccion | None = None, color_elegida=None) -> np.ndarray:
     """Copia de la imagen con cada caja marcada, como la ve el programa: el contorno (amarillo la elegida, verde las demás, rojo si está
     cortada por el borde), el hilo de extremo a extremo por el centro, el centro (punto verde con sus coordenadas en mm, como en el trabajo
     de Robótica Industrial) y las medidas."""
     img = bgr.copy()
     for d in detecciones:
-        color = (0, 0, 255) if d.recortada else ((0, 255, 255) if d is elegida else (0, 220, 0))
+        color = (0, 0, 255) if d.recortada else ((color_elegida or (0, 255, 255)) if d is elegida else (0, 220, 0))
         pts = np.round(d.esquinas_px).astype(np.int32)
         cv2.polylines(img, [pts], True, color, 2, cv2.LINE_AA)
         a, b = (tuple(int(round(v)) for v in p) for p in extremos_hilo(d))

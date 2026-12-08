@@ -3,7 +3,7 @@
   "modo_simulacion": false,
   "n_cajas": 3,
   "percepcion": {
-    "csv_caja": "/mnt/c/Users/Viktor/Documents/RobotStudio/Projects/TFM_3/Virtual Controllers/ControllerTFG_EGM/HOME/caja.csv"
+    "csv_caja": "/mnt/c/Users/Viktor/Documents/RobotStudio/Projects/Proyecto_1mayo_RS2023/Virtual Controllers/ControllerTFG_EGM/HOME/caja.csv"
   },
   "puente": {
     "host": "127.0.0.1",
