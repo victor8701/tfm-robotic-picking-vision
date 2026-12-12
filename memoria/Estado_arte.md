@@ -1,10 +1,27 @@
 # Descripción Teórica del TFM
-## Sistema Robótico Bimanual de Clasificación de Prendas con Arquitectura de Modos de Operación
+## Sistema Robótico de Clasificación de Prendas con Arquitectura de Modos de Operación
 
 **Autor:** Víctor Martín Parra  
 **Máster:** Robótica y Automatización — UC3M (2025/2027)  
-**Fecha:** agosto 2026  
-**Versión:** 1.0 (documento vivo)
+**Fecha:** agosto 2026 (v1.0) · 12 de diciembre de 2026 (v1.1)  
+**Versión:** 1.1 (documento vivo). La v1.0 se conserva en `Estado_arte_v1_agosto2026.md`
+
+---
+
+## Registro de cambios
+
+### v1.1 · 12 de diciembre de 2026
+
+La versión anterior se conserva sin tocar en `Estado_arte_v1_agosto2026.md`. Cambios acordados con Víctor; lo marcado **[POR CONFIRMAR]** es lo que falta cerrar.
+
+- **Un brazo.** El alcance es un GoFa. El segundo brazo y la planificación bimanual pasan a trabajo futuro (§10.4 y §14.4).
+- **Plazo.** El proyecto, a falta de la memoria, queda cerrado el **1 de mayo de 2027**. El plan de §13 se ha rehecho para esa fecha.
+- **Cinco modos, todos al cierre.** Los cinco tienen que funcionar con el robot el 1 de mayo. La primera visita al laboratorio (15 de diciembre de 2026) cubre solo el Modo 1.
+- **Cajas.** Ya no es una caja grande con varias dentro: se parte de una caja dentro de otra, con una única prenda por caja. **[POR CONFIRMAR]** si queda alguna caja grande que haya que vaciar.
+- **Agarre por la cuerda.** Cada caja lleva una cuerda en el centro de la tapa y el robot cierra la pinza sobre ella (§10.5). Se coge por el centro, no por los extremos como en el diseño bimanual. La cuerda facilita el agarre de la pinza.
+- **Identificación de la prenda.** Sin cambios: catálogo con un SKU por prenda, y la cámara identifica la prenda dentro de la caja contra ese catálogo (CLIP). No estará para la visita 1.
+- **Hardware real.** El controlador es un OmniCore con una app web en el FlexPendant (no un IRC5 con ScreenMaker); la cámara cenital es una webcam USB; el PC de la celda es Windows con el puente EGM (§2.3 y §2.4).
+- **Condicionado.** Visual servoing con cámara en la mano, PLC Siemens y PCL siguen en el plan, pero Víctor no sabe si llegará a ellos. Se decide en abril; lo que no entre pasa a §14.4.
 
 ---
 
@@ -51,7 +68,7 @@ La elección de cobots (robots colaborativos) frente a robots industriales clás
 
 ### 1.3 Hipótesis central del TFM
 
-> **Un sistema robótico bimanual puede cerrar el bucle IT ↔ Middleware ↔ OT de forma completa: desde el análisis de tendencias de moda en redes sociales hasta la selección física de prendas en el almacén, usando modelos multimodales (CLIP) como puente semántico entre el lenguaje de la moda y la visión del robot.**
+> **Un sistema robótico (un brazo GoFa, ampliable a dos) puede cerrar el bucle IT ↔ Middleware ↔ OT de forma completa: desde el análisis de tendencias de moda en redes sociales hasta la selección física de prendas en el almacén, usando modelos multimodales (CLIP) como puente semántico entre el lenguaje de la moda y la visión del robot.**
 
 Esta hipótesis se valida mediante una arquitectura de cinco modos de operación progresivos, donde cada modo añade una capa de inteligencia sobre el anterior.
 
@@ -78,8 +95,8 @@ Esta hipótesis se valida mediante una arquitectura de cinco modos de operación
                                 │ Coordenadas de picking
 ┌───────────────────────────────▼──────────────────────────────────┐
 │                    OT  (Robots)                                   │
-│  2× ABB GoFa (CRB 15000)  +  Cámara overhead RGB-D              │
-│  2× Cámaras eye-in-hand   +  PLC Siemens (seguridad)            │
+│  1× ABB GoFa (CRB 15000)  +  Cámara cenital (webcam USB)        │
+│  Pinza + cuerda  ·  [condicionado: eye-in-hand, PLC Siemens]    │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -87,7 +104,7 @@ Esta hipótesis se valida mediante una arquitectura de cinco modos de operación
 
 | Modo | Nombre | Tecnología núcleo | Aportación |
 |---|---|---|---|
-| 1 | Vaciado geométrico | YOLO-obb + PCL | Singulación de cajas, depaletizado |
+| 1 | Vaciado geométrico | Visión clásica (color y contorno, webcam); YOLO-obb + PCL condicionado | Singulación de cajas, depaletizado |
 | 2 | Clasificación supervisada | YOLO (29 tipos) + Catalog matching | Identificación de tipo y SKU |
 | 3 | Reposición geográfica | ERP JSON + filtrado por mercado | Picking orientado a demanda regional |
 | 4 | Tendencias de mercado | LLM + CLIP + cosine similarity | Picking orientado a tendencias sociales |
@@ -97,20 +114,21 @@ Esta hipótesis se valida mediante una arquitectura de cinco modos de operación
 
 | Componente | Modelo | Rol |
 |---|---|---|
-| Robot brazo 1 | ABB CRB 15000 GoFa (6-DOF) | Picking izquierdo |
-| Robot brazo 2 | ABB CRB 15000 GoFa (6-DOF) | Picking derecho / asistencia bimanual |
-| Cámara overhead | RGB-D (tipo Intel RealSense o similar) | Detección de cajas y prendas |
-| Cámara eye-in-hand ×2 | RGB (montada en gripper) | Visual servoing para grasping preciso |
-| PLC | Siemens S7 (TIA Portal) | Máquina de estados, seguridad, conteo |
-| HMI | FlexPendant IRC5 (ABB) | Control de modos, tendencias, estado del operario |
+| Robot | ABB CRB 15000 GoFa (6-DOF, OmniCore, RobotWare 7.12) | Picking (único brazo del alcance actual) |
+| Robot brazo 2 | ABB CRB 15000 GoFa (6-DOF) | **Trabajo futuro:** picking derecho / asistencia bimanual |
+| Cámara cenital | Webcam USB en la visita 1 (15-dic-2026); RGB-D (tipo Intel RealSense) en el plan original **[POR CONFIRMAR]** | Detección de cajas y prendas |
+| Cámara eye-in-hand | RGB (montada en gripper) | Visual servoing para grasping preciso. **Condicionado** (se decide en abril) |
+| PLC | Siemens S7 (TIA Portal) | Máquina de estados, seguridad, conteo. **Condicionado** (hoy la seguridad la da el controlador del GoFa) |
+| HMI | FlexPendant del OmniCore: app web «Celda de cajas», servida por el propio controlador (RWS) | Control del ciclo, parámetros de la celda y estado del operario |
 | PC de procesamiento | GPU workstation (Linux) | Inferencia YOLO, CLIP, ROS 2 |
+| PC de la celda | Windows: puente EGM (C#) y ciclo en Python; WSL2 con ROS 2 como alternativa | Planificación, control EGM y coordinación con RAPID |
 
 ### 2.4 Software stack
 
 | Capa | Tecnología |
 |---|---|
 | Middleware | ROS 2 (Humble o Iron) |
-| Control robot | EGM (Externally Guided Motion, 250 Hz, C#) |
+| Control robot | EGM (Externally Guided Motion, 250 Hz): puente en C# (`PuenteEgm.exe`) y módulo RAPID `MOD_CajaPinza`; el PC planifica en Python |
 | Detección/clasificación | YOLOv8 / YOLOv11 (Python, PyTorch) |
 | Catalog matching | CLIP (OpenAI, ViT-B/32 o ViT-L/14) |
 | Nube de puntos | PCL (Point Cloud Library) |
@@ -118,7 +136,7 @@ Esta hipótesis se valida mediante una arquitectura de cinco modos de operación
 | Trend Intelligence | Ollama (Qwen2.5, local) + Claude (`claude -p`, plan Pro/Max) — ver 6.1 |
 | Orquestación autónoma | GitHub Actions (cron programado, sin intervención) — ver 6.6 |
 | App etiquetado | HTML + JS + Node.js/Express |
-| Dashboard HMI | FlexPendant IRC5 (ABB) con pantallas custom via ScreenMaker SDK |
+| Dashboard HMI | App web (HTML + JS, RWS) en el FlexPendant del OmniCore; ScreenMaker es de IRC5 y no se usa |
 
 ---
 
@@ -379,7 +397,7 @@ YOLO-obb (oriented bounding boxes) → detección de cajas con orientación
 Cálculo de pose 6D (posición XYZ + orientación) de cada caja
     │
     ▼
-Publicación en ROS 2 → planificador de picking bimanual
+Publicación en ROS 2 → planificador de picking
 ```
 
 **Salida**: lista de cajas con pose 6D y orden de extracción recomendado.
@@ -825,7 +843,7 @@ ROS 2 (Robot Operating System 2) actúa como el sistema nervioso del sistema. To
 | `erp_node` | Servidor de la base de datos de catálogo; responde a queries por SKU |
 | `trend_node` | Gestiona el índice de tendencias activas; calcula scores |
 | `planner_node` | Recibe pedido → genera lista de picking ordenada → publica goals |
-| `egm_node` | Traduce goals de picking en comandos EGM para los ABB GoFa |
+| `egm_node` | En la implementación es el puente EGM en C# (no es un nodo ROS 2); `nodo_celda` y `nodo_puente` hablan con él por TCP |
 | `hmi_node` | Interfaz con la pantalla HMI; gestiona comandos del operario |
 
 ### 10.2 Control de robot: EGM
@@ -837,7 +855,7 @@ EGM (Externally Guided Motion) es el protocolo de ABB para control de movimiento
 Planner → coordenadas 6D (XYZ + RPY) del picking goal
     │
     ▼
-EGM node (C# o Python) → envía consigna de posición vía UDP a IRC5
+EGM node (C# o Python) → envía consigna de posición vía UDP al OmniCore
     │
     ▼
 ABB GoFa ejecuta movimiento → feedback de posición actual a 250 Hz
@@ -847,6 +865,8 @@ Visual servoing node ajusta la consigna según la posición real de la prenda
 ```
 
 ### 10.3 Visual servoing (eye-in-hand)
+
+> **v1.1, condicionado.** Hoy hay una sola cámara fija y la pinza va a la posición medida, sin corrección en bucle cerrado. Se decide en abril si entra.
 
 Para el agarre preciso de la prenda, el gripper de cada robot lleva una cámara que permite ajustar la posición de agarre en tiempo real (Image-Based Visual Servoing, IBVS).
 
@@ -864,12 +884,25 @@ Error en imagen (píxeles) → controlador IBVS → corrección de velocidad del
 Convergencia → señal de "listo para agarrar" → cierre del gripper
 ```
 
-### 10.4 Planificación bimanual
+### 10.4 Planificación bimanual (trabajo futuro)
+
+> **v1.1.** Fuera del alcance: el sistema usa un solo GoFa. Se conserva como diseño de ampliación (§14.4).
 
 El picking bimanual permite procesar dos prendas en paralelo (un robot por brazo) cuando la configuración del pedido lo permite. El planificador asigna prendas a cada brazo según:
 - Proximidad física de las cajas en el almacén
 - Evitación de colisiones entre brazos
 - Balanceo de carga entre los dos GoFa
+
+---
+
+### 10.5 Agarre de la caja por la cuerda (v1.1)
+
+Cada caja lleva una cuerda en el centro de la tapa. La cuerda facilita el agarre de la pinza: una caja de cartón lisa obliga a apretar las paredes, y con una cuerda el punto de agarre es siempre el mismo.
+
+- **Qué mide la cámara:** el centro y el giro de la caja. El robot va al centro y cierra la pinza sobre la cuerda; se coge por el centro, no por los extremos como en el diseño bimanual.
+- **Altura de cierre:** `celda.cuerda_altura_mm` del PC (milímetros de la cuerda sobre la tapa; puede ser 0 o negativa). Con ella la aproximación baja en vertical por encima de la cuerda y la caja cuelga hasta la mesa. Se mide con la caja delante en el laboratorio.
+- **Implementación:** `altura_agarre` en `celda/planificacion.py`. Con cuerda no cuentan el solape con la pared ni la apertura de la pinza frente al ancho de la caja. Sin ella el agarre sigue siendo por paredes (modo porcentaje o tapa).
+- **Primera visita (15-dic-2026):** una caja real con cuerda, webcam USB y controlador real con EGM; el objetivo es detectarla, cogerla y dejarla en la mesa. Hoja de la visita: `robotica/docs/visita_1_cuerda.md`.
 
 ---
 
@@ -952,30 +985,25 @@ La predicción de tendencias de moda (fashion trend forecasting) es un área eme
 
 ### 13.1 Condiciones
 
-- **Período**: agosto 2026 — julio 2027
-- **Horas disponibles**: ~8 horas/semana (promedio) a partir de octubre 2026
-- **Fase teórica**: agosto — septiembre 2026 (redacción, estado del arte, definición de arquitectura)
-- **Fase de implementación**: octubre 2026 — junio 2027
-- **Defensa**: julio 2027
+- **Período:** agosto 2026 — julio 2027
+- **Horas disponibles:** ~8 horas/semana (promedio). Hasta el 1 de mayo quedan unas 19 semanas desde la visita 1, unas 155 h
+- **Fase teórica:** agosto — septiembre 2026
+- **Fase de implementación:** octubre 2026 — **1 de mayo de 2027** (cierre de todo el proyecto, a falta de la memoria)
+- **Memoria y defensa:** mayo — julio 2027 (fecha de defensa **[POR CONFIRMAR]**)
 
-### 13.2 Gantt mensual
+### 13.2 Gantt (propuesta v1.1, **[POR CONFIRMAR]**)
 
-| Mes | Semanas | Horas est. | Fase | Entregables / Hitos |
-|---|---|---|---|---|
-| Ago 2026 | 4 | Teórica | Teórica | Este documento · Estado del arte literatura |
-| Sep 2026 | 4 | Teórica | Teórica | Taxonomía definitiva · Diseño ERP JSON · Diseño app web |
-| Oct 2026 | 4 | ~32h | Infraestructura | ROS 2 setup · Bridge EGM · Conexión PLC Siemens |
-| Nov 2026 | 4 | ~32h | Modo 1 | YOLO-obb detección de cajas · PCL singulation funcional |
-| Dic 2026 | 4 | ~32h | Modo 2 + App | YOLO 29 tipos entrenado · App web etiquetado SKU v1 |
-| Ene 2027 | 4 | ~32h | Catalog matching | CLIP zero-shot baseline · Recall@K medido · Augmentation |
-| Feb 2027 | 4 | ~32h | Modo 3 | ERP JSON completo · Filtrado geográfico funcional |
-| Mar 2027 | 4 | ~32h | Trend pipeline | LLM agent · CLIP vectorización · HMI tendencias v1 |
-| Abr 2027 | 4 | ~32h | Modo 4 | Trend matching → picking · Demo Modo 4 funcional |
-| May 2027 | 4 | ~32h | Modo 5 + VS | Optimización M3+M4 · Visual servoing eye-in-hand |
-| Jun 2027 | 4 | ~32h | Evaluación | Tests E2E · Métricas completas · Análisis de resultados |
-| Jul 2027 | 4 | ~32h | Redacción | Memoria TFM final · Preparación defensa |
+| Periodo | Fase | Entregables / hitos |
+|---|---|---|
+| Oct — 14 dic 2026 | Infraestructura y celda en simulación | ROS 2 y puente EGM · celda de cajas en RobotStudio (medida de la caja, reparto en la mesa, app del FlexPendant) · pipeline de tendencias · demo del Modo 4 |
+| 15 — 31 dic 2026 | Visita 1 y estado | **Visita 1 (15-dic): Modo 1 mínimo** (webcam → caja con cuerda → mesa) · estado del arte v1.1 |
+| Ene 2027 | Modo 1 completo | Caja dentro de caja, una prenda por caja · calibración de la cámara · varias cajas seguidas · visita 2 |
+| Feb 2027 | Modo 2 y catálogo | Catálogo con un SKU por prenda · app de etiquetado · identificación con CLIP (Recall@K) |
+| Mar 2027 | Modos 3 y 4 en la celda | ERP JSON y filtrado geográfico · pedido por tendencia (panel de pedido) → lista de picking → celda |
+| Abr 2027 | Modo 5 y cierre | Multiobjetivo M3 + M4 · pruebas de extremo a extremo y métricas · decisión sobre lo condicionado (visual servoing, PLC, PCL) · **1 de mayo: código congelado** |
+| May — Jul 2027 | Memoria | Redacción y preparación de la defensa |
 
-**Total horas de implementación estimadas**: ~320h (10 meses × ~32h/mes)
+El plan de la v1.0 (YOLO en noviembre y diciembre, visual servoing en mayo, evaluación en junio) se ha comprimido: lo que no cabe antes del 1 de mayo es lo condicionado de §2.3.
 
 ### 13.3 Dependencias críticas
 
@@ -1012,6 +1040,9 @@ Infraestructura (ROS 2 + EGM)
 | `viral_clips` no cubre suficiente volumen de contenido de moda al ampliarlo a TikTok/X | Media | Medio | Complementar con búsqueda web (Tavily/DuckDuckGo) como fuente adicional |
 | GitHub Actions desactiva el cron tras 60 días sin commits (repos públicos) | Baja | Medio | Vigilar la pestaña Actions; commit trivial periódico si hay temporada sin tocar el repo |
 | Tiempo insuficiente para Modo 5 | Media | Medio | Modo 5 como extensión del Modo 4; priorizar Modos 1-4 |
+| Cierre el 1 de mayo con ~8 h/semana y los cinco modos | Alta | Alto | Lo condicionado (visual servoing, PLC, PCL) se decide en abril y lo que no entre pasa a trabajo futuro |
+| El controlador real no tiene la opción EGM (689-1) o la pinza real no se gobierna como la virtual | Media | Alto | Se comprueba en la visita 1 (15-dic); plan B sin EGM, con RAPID moviendo al punto que manda el PC |
+| La cámara no mide el centro de la caja con error menor de 10 mm | Media | Alto | Calibración con tablero en el laboratorio; comprobar con flexómetro en la visita 1 |
 
 ---
 
@@ -1032,6 +1063,11 @@ El Grupo de estilo de cada SKU lo asigna una persona a mano (marketing, ver 3.5)
 ### 14.3 Balance del catálogo entre Grupos de estilo
 
 El catálogo (grupo_estilo por SKU) es prácticamente estático una vez etiquetado, mientras que la tendencia detectada por el Modo 4 es dinámica. Si el catálogo queda desequilibrado entre los 6 Grupos de estilo de 3.4.1 (por ejemplo, mucha ropa "Casual" y poca "Fiesta/Noche", un riesgo real al comprar de segunda mano sin más criterio que el precio), una tendencia detectada en un grupo infrarrepresentado tendrá pocos candidatos reales entre los que el sistema pueda elegir. Para el alcance de este TFM se acepta esta limitación — el catálogo de 87-145 SKUs no pretende ser representativo de un inventario real de Inditex. En un despliegue de producción real, esto se resolvería con una estrategia activa de reposición de catálogo por Grupo de estilo (comprar/dar de alta deliberadamente donde el catálogo esté infrarrepresentado), que añadiría una capa de gestión de inventario fuera del alcance de este trabajo.
+
+### 14.4 Alcance condicionado y trabajo futuro del hardware (v1.1)
+
+- **Trabajo futuro:** segundo GoFa y planificación bimanual (§10.4). El diseño de la fase bimanual se conserva en `TFM_robotica_caja_bimanual.md`.
+- **Condicionado:** visual servoing con cámara en la mano (§10.3), PLC Siemens (§2.3) y nube de puntos con PCL (Modo 1). Siguen en el plan; se decide en abril según el tiempo y lo que no entre pasa aquí.
 
 ---
 
