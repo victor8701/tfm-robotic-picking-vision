@@ -14,6 +14,7 @@ Copia y pega, de arriba abajo. Las explicaciones largas están en `manual_robots
 | Llenar la mesa hasta que no quepan más cajas | **11** |
 | Ver la app sin RobotStudio | **9** |
 | He reiniciado el PC y el puente falla | **0** |
+| Estoy en el **laboratorio**, con el robot real (la IP del portátil es otra) | **0 bis** y `visita_1_cuerda.md` |
 | Algo falla | **10** |
 
 **Dónde se escribe cada comando:** **[Windows]** = PowerShell. **[Linux]** = terminal de Ubuntu (WSL2).
@@ -47,6 +48,42 @@ New-NetFirewallRule -DisplayName "PuenteEgm control desde WSL" -Direction Inboun
 ```
 
 **c.** Lanza el puente (apartado 1).
+
+---
+
+## 0 bis. En el laboratorio: la IP del portátil es la que ve el robot · [Windows]
+
+En el laboratorio el puente y `celda.ciclo` corren en Windows y el robot es otro equipo. La IP del portátil, vista desde el robot, tiene que estar en tres sitios: `ipPC` de `MOD_CajaPinza.mod`, la configuración del puente (`rapid.ip`) y el dispositivo UDP `EGMsensor` del controlador. **No uses el script de §0 en el laboratorio:** pone `ip_control` en la IP de WSL, y con el puente y el PC en Windows tiene que ser `127.0.0.1`.
+
+`scripts\configurar_lab.ps1` lo deja todo listo con una sola IP. Escribe copias en `salida_lab\` (no se sube a git) y **no toca los originales** de la simulación ni carga nada en el robot.
+
+**a.** Conecta el cable al controlador y mira qué adaptadores hay (sin parámetros los lista con su IPv4):
+
+```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1
+```
+
+**b.** Genera los ficheros. `-Controlador` es la IP del controlador (la que te den en el laboratorio; `192.168.125.1` en el puerto de servicio): busca el adaptador del portátil que está en su red y usa su IP. Si no hay ninguno, dice qué revisar (cable, IP fija sin poner); si hay varios, pregunta cuál. Si prefieres decirle la IP del portátil, añade `-Ip <IP>`.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Controlador 192.168.125.1
+```
+
+**c.** Las reglas del cortafuegos (entrada TCP 5010 y UDP 6511, solo desde el controlador) hacen falta una vez y se crean **como administrador**. Si no lo eres, el script lo avisa y sigue: repite el mismo comando en una PowerShell de administrador. Para borrarlas al terminar:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Quitar
+```
+
+**d.** Al final, el script imprime qué cargar en el robot y en qué orden. En resumen: (1) la configuración del dispositivo UDP, `salida_lab\SIO_EGMsensor.cfg` (RobotStudio, Controlador, Configuración, Comunicación, Cargar parámetros, reemplazando duplicados); (2) `salida_lab\MOD_CajaPinza.mod` en `T_ROB1` y `T_COM`; (3) **reiniciar el controlador**; (4) el puente con `salida_lab\config.celda.json`; (5) el PC con `celda\config_celda_lab.json`; (6) Reset, Play y la app.
+
+**Ensayar en casa con el controlador virtual por red:** `-Casa` usa la IP real del portátil en lugar de `127.0.0.1` para comprobar que T_COM y el EGM conectan por red. Carga los mismos ficheros en el controlador virtual (con el `.cfg` y reinicio). El éxito es ver `primer datagrama` en el puente y a RAPID conectado.
+
+**Volver a la simulación:** `-Local` deja todo en `127.0.0.1`. Carga ese `MOD_CajaPinza.mod` y ese `.cfg`, o los originales del repositorio.
 
 ---
 

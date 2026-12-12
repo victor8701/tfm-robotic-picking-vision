@@ -75,7 +75,7 @@ Anota todo en una tabla: PC, controlador 1, controlador 2 y WSL.
 | IP del PC del puente | En cada **UdpUc** del controlador: dirección remota | `<192.168.1.52>` | `ipconfig` en el PC (adaptador de la red del laboratorio) |
 | Puerto EGM del brazo 1 | UdpUc del OmniCore 1: puerto remoto. Y `puerto_egm` de la sesión `brazo1` | `6511` | Decisión nuestra (6511 del proyecto previo) |
 | Puerto EGM del brazo 2 | UdpUc del OmniCore 2: puerto remoto. Y `puerto_egm` de la sesión `brazo2` | `6512` | Decisión nuestra |
-| Nombre del dispositivo UdpUc | Controller → Configuration → Communication → UDP Unicast Device | `EGM` | 4.º argumento de `EGMSetupUC` en `rapid/MOD_EGM.mod` |
+| Nombre del dispositivo UdpUc | Controller → Configuration → Communication → UDP Unicast Device | `EGMsensor` | 4.º argumento de `EGMSetupUC`: `nombreUdp` de `rapid/MOD_CajaPinza.mod` (y `nombre_udp` de `rapid/MOD_EGM.mod`). Antes de la celda de cajas se llamaba `EGM` en la estación TFM_EGM |
 | Instancia de movimiento EGM | Controller → Configuration → Motion → External Motion Interface Data | `default` | 3.º argumento de `EGMSetupUC` en `rapid/MOD_EGM.mod` |
 | Nombre del robot en RAPID | En RAPID, `MOD_EGM.mod` (`ROB_1`) | `ROB_1` | Nombre del robot en el controlador; cambia si hay varios robots |
 | IP del servidor de control | `puente_egm/config.json` → `ip_control` | `127.0.0.1` o la IP de Windows vista desde WSL2 | `127.0.0.1` si ROS corre en el mismo Windows. Si ROS corre en WSL2, la IP del adaptador `vEthernet (WSL)` (mejor que `0.0.0.0`, que abre el control a toda la red) |
@@ -140,7 +140,7 @@ Y en el puente: `limites` y `espacio_mm` de cada sesión (ver `puente_egm/README
 
 1. En el PC: `ipconfig`. Anotar la IP de la red del laboratorio → `<192.168.1.52>`.
 2. En cada controlador: anotar su IP → `<IP_OMNICORE_1>`, `<IP_OMNICORE_2>`.
-3. En cada controlador: crear el UdpUc `EGM` con remoto `<192.168.1.52>` y puerto `6511` (brazo 1) o `6512` (brazo 2).
+3. En cada controlador: crear el UdpUc `EGMsensor` con remoto `<192.168.1.52>` y puerto `6511` (brazo 1) o `6512` (brazo 2). Con un brazo y el laboratorio, `scripts/configurar_lab.ps1` genera el `.cfg` listo para cargar (ver `docs/comandos.md`, §0 bis).
 4. Copiar `puente_egm/config.ejemplo.json` a `config.json`. Poner `ip_control` (`127.0.0.1` o `0.0.0.0`, §4) y dejar `127.0.0.1` en `null`.
 5. Arrancar el puente: `dotnet PuenteEgm.dll config.json` (ver `puente_egm/README.md`).
 6. Arrancar EGM en el controlador (`main`, en MOD_EGM).
