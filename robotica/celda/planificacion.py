@@ -158,7 +158,18 @@ class Destino:
 
 
 class SinSitio(ValueError):
-    """La caja no cabe en lo que queda de la zona de la mesa (o no queda nada a lo que el robot llegue)."""
+    """La caja no cabe en lo que queda de la zona de la mesa (o no queda nada a lo que el robot llegue).
+
+    causa: 'llena' (la mesa se ha llenado), 'tamano' (la caja no cabe ni en la mesa vacia), 'altura' (la altura de deposito queda fuera de lo
+    que admite el puente), 'alcance' (ningun punto de la mesa cumple los limites de alcance, del EGM o del espacio del puente) o 'camino'
+    (hay puntos a los que se llega, pero ninguno con camino libre). resumen: la causa en una frase corta y sin acentos (la app de RAPID solo
+    guarda los 70 primeros caracteres del motivo, asi que va lo primero); detalle: lo que hay que cambiar."""
+
+    def __init__(self, mensaje: str, causa: str = "llena", resumen: str = "", detalle: str = ""):
+        super().__init__(mensaje)
+        self.causa = causa
+        self.resumen = resumen or mensaje
+        self.detalle = detalle
 
 
 PASO_BUSQUEDA_MM = 10.0       # rejilla de posiciones que se prueban (ademas de las pegadas a las cajas ya dejadas)
@@ -220,7 +231,7 @@ class Reparto:
         """Los sitios en los que la caja cabe y a los que el robot llega: matrices u, v, du, dv (una fila por sitio)."""
         m = self.mesa
         salida = []
-        z_dep = m.z + altura_agarre(caja, cfg)
+        z_dep = m.z + altura_agarre(caja, cfg) + cfg.holgura_suelta
         for girada in (False, True):
             du, dv = (caja.ancho, caja.largo) if girada else (caja.largo, caja.ancho)
             # las mordazas agarran por las caras largas: las de v sin girar, las de u girada
@@ -314,8 +325,83 @@ class Reparto:
                 if len(fallidos) >= INTENTOS_RUTA:
                     break
         m = self.mesa
+        causa, resumen, detalle = self.diagnostico(caja, cfg)
         raise SinSitio(f"no hay sitio en la mesa para una caja de {caja.largo:g} x {caja.ancho:g} x {caja.alto:g} mm "
-                       f"(llevan {self.colocadas} cajas; zona de {m.largo:g} x {m.ancho:g} mm, hueco {m.hueco:g} mm)")
+                       f"(llevan {self.colocadas} cajas; zona de {m.largo:g} x {m.ancho:g} mm, hueco {m.hueco:g} mm): {resumen}. {detalle}",
+                       causa, resumen, detalle)
+
+    def diagnostico(self, caja: Caja, cfg) -> tuple[str, str, str]:
+        """Por que no hay sitio para esta caja: (causa, resumen, detalle) de SinSitio. Se mira la mesa VACIA: si la caja no cabe ni asi, o
+        no hay ningun punto al que el robot llegue, es la mesa (su tamano, su altura o su sitio) y no que este llena."""
+        m = self.mesa
+        h = altura_agarre(caja, cfg)
+        z_dep = m.z + h + cfg.holgura_suelta
+        # 1. tamano: con la junta del borde y el hueco de las mordazas, la caja tiene que caber en la zona en alguna orientacion
+        orientaciones, justo = [], None
+        for girada in (False, True):
+            du, dv = (caja.ancho, caja.largo) if girada else (caja.largo, caja.ancho)
+            borde_u = max(m.junta, m.hueco) if girada else m.junta
+            borde_v = m.junta if girada else max(m.junta, m.hueco)
+            nu, nv = du + 2 * borde_u, dv + 2 * borde_v
+            if nu <= m.largo + 1e-6 and nv <= m.ancho + 1e-6:
+                orientaciones.append((du, dv, borde_u, borde_v))
+            else:
+                falta = max(nu - m.largo, 0.0) + max(nv - m.ancho, 0.0)
+                if justo is None or falta < justo[0]:
+                    justo = (falta, nu, nv)
+        if not orientaciones:
+            _, nu, nv = justo
+            return ("tamano", f"La caja no cabe en la zona de la mesa ({m.largo:g} x {m.ancho:g} mm)",
+                    f"Con la junta ({m.junta:g} mm) y el hueco de las mordazas ({m.hueco:g} mm) necesita {nu:g} x {nv:g} mm. Agranda la "
+                    "zona (largo y ancho de la mesa) o reduce el hueco o la junta.")
+        # 2. alcance: los sitios de la mesa vacia a los que llega el robot (los mismos limites que usa el reparto)
+        xs, ys = [], []
+        for du, dv, borde_u, borde_v in orientaciones:
+            u = np.append(np.arange(du / 2 + borde_u, m.largo - du / 2 - borde_u + 1e-6, PASO_BUSQUEDA_MM), m.largo - du / 2 - borde_u)
+            v = np.append(np.arange(dv / 2 + borde_v, m.ancho - dv / 2 - borde_v + 1e-6, PASO_BUSQUEDA_MM), m.ancho - dv / 2 - borde_v)
+            x, y = m.a_base(*(a.ravel() for a in np.meshgrid(u, v)))
+            xs.append(x)
+            ys.append(y)
+        x, y = np.concatenate(xs), np.concatenate(ys)
+        x0, y0, z0 = cfg.ventana_inicio
+        # z del TCP que admite el robot: la brida dentro del espacio del puente, la ventana del EGM y el suelo del TCP; arriba, ademas, el
+        # TCP sube margenAproximacion sobre el punto de soltar para viajar (por eso la mesa no puede estar tan alta como el punto)
+        techo = min(LIMITE_Z_MM[1] - cfg.largo_herramienta_mm, z0 + cfg.ventana_semiancho) - cfg.margen_aproximacion
+        if not max(LIMITE_Z_MM[0] - cfg.largo_herramienta_mm, z0 - cfg.ventana_semiancho, suelo_tcp(cfg)) - 1e-6 <= z_dep <= techo + 1e-6:
+            extra = h + cfg.holgura_suelta
+            suelo = max(LIMITE_Z_MM[0] - cfg.largo_herramienta_mm, z0 - cfg.ventana_semiancho, cfg.z_minima)    # no depende de mesaZ
+            return ("altura", f"Altura de la mesa fuera de rango (el TCP iria a z = {z_dep:g} mm)",
+                    f"Con esta caja (agarre a {h:g} mm, holgura al soltar {cfg.holgura_suelta:g} mm) la superficie de la mesa (mesaZ, desde el "
+                    f"plano de la base) tiene que estar entre {suelo - extra:g} y {techo - extra:g} mm; ahora es {m.z:g} mm. Lo limitan el "
+                    f"espacio del puente (brida entre {LIMITE_Z_MM[0]:g} y {LIMITE_Z_MM[1]:g} mm), la ventana vertical del EGM "
+                    f"(+-{cfg.ventana_semiancho:g} mm sobre seguroZ = {z0:g}), el suelo del TCP y el margen de aproximacion.")
+        if not alcanzable_xy(cfg, x, y, z_dep).any():
+            radio = np.hypot(x, y)
+            lejos_egm = np.sqrt((x - x0) ** 2 + (y - y0) ** 2 + (z_dep - z0) ** 2)
+            reglas = (
+                (radio <= cfg.alcance_max,
+                 f"Mesa fuera de alcance: lo mas cercano, a {radio.min():.0f} mm de la base (max {cfg.alcance_max:g})",
+                 "Acerca la mesa a la base (su esquina x, y) o sube alcanceMax si el robot llega mas lejos."),
+                (lejos_egm <= cfg.desviacion_egm_max - 1.0,
+                 f"Mesa fuera del limite del EGM: a {lejos_egm.min():.0f} mm del punto de espera (max {cfg.desviacion_egm_max - 1.0:g})",
+                 "Acerca la mesa al punto de espera (seguroX, seguroY, seguroZ) o sube egmMaxPos."),
+                ((np.abs(x - x0) <= cfg.ventana_semiancho) & (np.abs(y - y0) <= cfg.ventana_semiancho),
+                 "Mesa fuera de la ventana del EGM alrededor del punto de espera",
+                 f"Acerca la mesa al punto de espera: a menos de {cfg.ventana_semiancho:g} mm en x e y."),
+                ((x >= LIMITE_X_MM[0]) & (x <= LIMITE_X_MM[1]) & (y >= LIMITE_Y_MM[0]) & (y <= LIMITE_Y_MM[1]),
+                 "Mesa fuera del espacio del puente",
+                 f"El puente solo admite x de {LIMITE_X_MM[0]:g} a {LIMITE_X_MM[1]:g} mm e y de {LIMITE_Y_MM[0]:g} a {LIMITE_Y_MM[1]:g} mm."))
+            for vale, resumen, detalle in reglas:
+                if not vale.any():
+                    return ("alcance", resumen, detalle)
+            return ("alcance", "Ningun punto de la mesa cumple a la vez todos los limites",
+                    "Cada limite se cumple en alguna parte de la mesa, pero no a la vez en el mismo sitio: acerca la mesa a la base y al punto de espera.")
+        # 3. hay sitios a los que se llega
+        if self.puestas:
+            return ("llena", "Mesa llena", f"Caben {self.colocadas} {'caja' if self.colocadas == 1 else 'cajas'} ({self.ocupacion():.0f} % de la superficie) y no cabe otra como esta.")
+        return ("camino", "Sin camino libre hasta ningun sitio alcanzable de la mesa",
+                f"Mira la zona que se rodea alrededor de la base (radio_base, {cfg.radio_base:g} mm) y si la mesa esta junto a ella; prueba a "
+                "mover la mesa.")
 
 
 def _ruta(caja: Caja, cfg, mesa: Mesa, puesta: Puesta, puestas: list[Puesta], inicio) -> Destino | None:
@@ -327,7 +413,7 @@ def _ruta(caja: Caja, cfg, mesa: Mesa, puesta: Puesta, puestas: list[Puesta], in
     q = orientacion_pinza(giro, cfg.eje_pinzado, cfg.giro_pinza)
     x, y = mesa.a_base(puesta.u, puesta.v)
     x, y = float(x), float(y)
-    z_dep = mesa.z + h
+    z_dep = mesa.z + h + cfg.holgura_suelta       # holgura_suelta: la caja se suelta unos mm por encima de la superficie
     z_bajo = max(cfg.z_cinta + max(caja.alto, h) + cfg.margen_aproximacion, z_dep + cfg.margen_aproximacion)
     mas_alta = max((p.alto for p in puestas), default=0.0)
     alto_libre = max(mas_alta, caja.alto)
@@ -400,7 +486,7 @@ def planificar(caja: Caja, cfg, destino: Destino | None = None) -> list[Tramo]:
     h = altura_agarre(caja, cfg)
     z_agarre = cfg.z_cinta + h
     z_aprox = cfg.z_cinta + max(caja.alto, h) + cfg.margen_aproximacion   # con cuerda, h puede quedar por encima de la tapa
-    z_deposito = cfg.z_mesa + h
+    z_deposito = cfg.z_mesa + h + cfg.holgura_suelta
     z_seg = cfg.z_seguro
     z_salida = max(z_seg, cfg.z_mesa + caja.alto + cfg.margen_aproximacion)
     if destino is not None:
@@ -432,7 +518,7 @@ def _planificar_en_mesa(caja, cfg, d: Destino, centro, q, z_agarre, z_aprox) -> 
     if d.z_viaje > z_aprox:
         recorrido.append(_pose(xc, yc, d.z_viaje, q))
     recorrido += [_pose(px, py, d.z_viaje, q_mesa) for px, py in d.camino]
-    recorrido += [_pose(d.x, d.y, d.z_viaje, q_mesa), _pose(d.x, d.y, d.z_mesa + h, q_mesa)]
+    recorrido += [_pose(d.x, d.y, d.z_viaje, q_mesa), _pose(d.x, d.y, d.z_mesa + h + cfg.holgura_suelta, q_mesa)]
     unicos = [recorrido[0]]
     for punto in recorrido[1:]:   # sin puntos repetidos (la entrada puede coincidir con el hueco)
         if not np.allclose(punto.t, unicos[-1].t, atol=1e-6):
@@ -459,6 +545,12 @@ def a_brida(punto: Pose, largo_herramienta_mm: float) -> Pose:
     return Pose(punto.t - eje, punto.q)
 
 
+def suelo_tcp(cfg) -> float:
+    """Suelo del TCP (mm): ningun punto legitimo baja de la menor de las dos superficies (el agarre y el deposito estan a h > 0 sobre ellas),
+    ni de zMinima. Con las dos superficies por debajo del plano de la base y zMinima = 0, el suelo es 0, no negativo."""
+    return max(cfg.z_minima, min(cfg.z_cinta, cfg.z_mesa))
+
+
 def validar_puntos(tramos: list[Tramo], cfg) -> None:
     """Comprueba los puntos antes de mover nada: espacio del puente y ventana EGM.
 
@@ -466,9 +558,8 @@ def validar_puntos(tramos: list[Tramo], cfg) -> None:
     pinza mira siempre hacia abajo y pSeguro tiene el mismo desfase, asi que las distancias coinciden.
     """
     x0, y0, z0 = cfg.ventana_inicio
-    # Suelo del TCP: ningun punto legitimo baja de la menor de las dos superficies (el agarre y el deposito estan a h > 0
-    # sobre ellas). Protege si una altura esta mal medida.
-    suelo = max(cfg.z_minima, min(cfg.z_cinta, cfg.z_mesa))
+    # Suelo del TCP (suelo_tcp): protege si una altura esta mal medida.
+    suelo = suelo_tcp(cfg)
     for tramo in tramos:
         for p in tramo.puntos:
             x, y, z = (float(v) for v in p.t)

@@ -26,8 +26,8 @@ from nucleo.geometria import angulo, error_pose, interpolar  # noqa: E402
 from robotica_bimanual.cliente_puente import ClientePuente  # noqa: E402
 from robotica_bimanual.convertir import pose_desde_estado_puente  # noqa: E402
 
-from .config import GIRO_PUENTE_RAD_S, VELOCIDAD_PUENTE_MM_S, Config, cargar  # noqa: E402
-from . import memoria
+from .config import GIRO_PUENTE_RAD_S, HOLGURA_SUELTA_MAX_MM, VELOCIDAD_PUENTE_MM_S, Config, cargar  # noqa: E402
+from . import avisos, memoria
 from .percepcion import centro_parada, crear_fuente  # noqa: E402
 from .planificacion import (  # noqa: E402
     Mesa, NoAgarrable, Reparto, SinSitio, Tramo, a_brida, altura_agarre, envolver_giro, planificar, validar_puntos)
@@ -97,6 +97,8 @@ class Celda:
         self._camara_lista_t: float | None = None
         self._tiradas = 0                 # respuestas atrasadas de RAPID que se han tirado (solo se avisan las primeras)
         self._lentas = 0                  # preguntas que RAPID ha contestado despacio (solo se avisan las primeras)
+        self._cuerda_json = getattr(cfg, "cuerda_altura", None)   # celda.cuerda_altura_mm del JSON: vale si RAPID no esta en agarreModo 2
+        self._cuerda_de_rapid = False     # la cuerda que se usa viene de RAPID (agarreModo 2) y no del JSON
 
     def _informar(self, **datos) -> None:
         if self.informar is not None:
@@ -207,11 +209,12 @@ class Celda:
         self.cfg = replace(self.cfg, desviacion_egm_max=egm_max, alcance_max=alcance, ventana_semiancho=egm_max - 100.0,
                            z_mesa=z, radio_base=radio_base)
 
-    def _numeros(self, mensaje: str, nombre: str, esperado: str, n: int) -> list[float]:
-        """Pide a RAPID un grupo de ajustes y devuelve sus n numeros (formato nombre:v1:v2:...)."""
+    def _numeros(self, mensaje: str, nombre: str, esperado: str, n: int, opcionales: int = 0) -> list[float]:
+        """Pide a RAPID un grupo de ajustes y devuelve sus n numeros (formato nombre:v1:v2:...), mas hasta `opcionales` que una version
+        antigua de MOD_CajaPinza.mod no manda (entonces la lista es mas corta)."""
         r = self._preguntar(mensaje)
         partes = r.split(":")
-        if len(partes) != n + 1 or partes[0] != nombre:
+        if not n + 1 <= len(partes) <= n + 1 + opcionales or partes[0] != nombre:
             raise RuntimeError(f"RAPID respondio {r!r} a '{mensaje}' (se esperaba {esperado})")
         try:
             return [float(v) for v in partes[1:]]
@@ -228,22 +231,32 @@ class Celda:
             raise RuntimeError("Ajustes de recogida no validos en RAPID: revisa modo, tolerancias y tiempo de camara")
         a_modo, porc, hund, minimo, solape, apertura, grosor, giro_pinza = self._numeros(
             "agarre", "agarre", "agarre:<modo>:<porcentaje>:<hundimiento>:<minimo>:<solape>:<apertura>:<grosor>:<giroPinza>", 8)
-        if (a_modo not in (0.0, 1.0) or not 0.0 < porc <= 100.0 or hund < 0.0 or minimo < 0.0 or solape < 0.0
+        # agarreModo 2 = por la cuerda: agarreHundimiento pasa a ser los mm de la cuerda SOBRE la tapa
+        cuerda = a_modo == 2.0
+        if (a_modo not in (0.0, 1.0, 2.0) or not 0.0 < porc <= 100.0 or hund < 0.0 or minimo < 0.0 or solape < 0.0
                 or apertura < 0.0 or grosor < 0.0):
             raise RuntimeError("Ajustes de agarre no validos en RAPID: revisa modo, porcentaje, alturas y medidas de la pinza")
-        z_cinta, margen, tcp_z, seg_x, seg_y, seg_z, velocidad, z_minima = self._numeros(
-            "celda", "celda", "celda:<zCinta>:<margenAprox>:<tcpZ>:<seguroX>:<seguroY>:<seguroZ>:<velocidad>:<zMinima>", 8)
+        valores = self._numeros(
+            "celda", "celda", "celda:<zCinta>:<margenAprox>:<tcpZ>:<seguroX>:<seguroY>:<seguroZ>:<velocidad>:<zMinima>[:<holguraSuelta>]",
+            8, opcionales=1)
+        z_cinta, margen, tcp_z, seg_x, seg_y, seg_z, velocidad, z_minima = valores[:8]
+        holgura = valores[8] if len(valores) > 8 else 0.0     # un MOD_CajaPinza.mod antiguo no la manda
         if margen < 0.0 or tcp_z <= 0.0 or not 1.0 <= velocidad <= VELOCIDAD_PUENTE_MM_S or z_minima < 0.0:
             raise RuntimeError("Ajustes de la celda no validos en RAPID: revisa margen, tcpZ, velocidad "
                                f"(1 a {VELOCIDAD_PUENTE_MM_S:g} mm/s) y zMinima")
+        if not 0.0 <= holgura <= HOLGURA_SUELTA_MAX_MM:
+            raise RuntimeError(f"holguraSuelta de RAPID no valida ({holgura:g} mm): tiene que estar entre 0 y {HOLGURA_SUELTA_MAX_MM:g} mm")
         self.cfg = replace(
             self.cfg,
             recogida_modo="camara" if modo == 1.0 else "fija", centro_recogida=(x, y), recogida_tol=(tol_x, tol_y),
             camara_offset=(off_x, off_y), camara_offset_giro=off_giro, t_max_camara=t_cam,
             agarre_modo="tapa" if a_modo == 1.0 else "porcentaje", agarre_porcentaje=porc, agarre_hundimiento=hund,
             agarre_minimo=minimo, solape_minimo=solape, apertura_pinza=apertura, grosor_dedo=grosor, giro_pinza=giro_pinza,
+            # sin modo cuerda en RAPID, vale lo que diga el JSON del PC (celda.cuerda_altura_mm), si lo hay
+            cuerda_altura=hund if cuerda else self._cuerda_json, holgura_suelta=holgura,
             z_cinta=z_cinta, margen_aproximacion=margen, largo_herramienta_mm=tcp_z, ventana_inicio=(seg_x, seg_y, seg_z),
             velocidad=velocidad, z_minima=z_minima)
+        self._cuerda_de_rapid = cuerda
         configurar = getattr(self.fuente, "configurar", None)
         if configurar is not None:   # la camara usa la altura de la cinta, el punto de recogida y la espera maxima de RAPID
             configurar(self.cfg)
@@ -323,8 +336,9 @@ class Celda:
             try:
                 prueba.colocar(caja, self.cfg)
             except SinSitio as e:
-                raise RuntimeError(f"La caja {j + 1} de {int(total_conocido)} no cabe en la mesa: {e}. Agranda la zona, "
-                                   "reduce el hueco o la junta, o baja el numero de cajas.") from None
+                # la causa va primero y corta: de este mensaje la app del FlexPendant solo ensena los 70 primeros caracteres
+                resto = " Agranda la zona, reduce el hueco o la junta, o baja el numero de cajas." if e.causa == "llena" else ""
+                raise RuntimeError(f"{e.resumen} (caja {j + 1} de {int(total_conocido)}). {e.detalle}{resto}") from None
 
     # ---------------------------------------------------------------- lo que se le cuenta a la app (por RAPID)
     def _decir(self, mensaje: str) -> None:
@@ -358,6 +372,12 @@ class Celda:
             self._decir("parar:" + motivo.replace("\n", " ").replace(":", ",")[:70])
         except Exception:   # noqa: BLE001
             pass
+
+    @staticmethod
+    def _avisar(lineas: list[str]) -> None:
+        """Los avisos de arranque (celda.avisos): siempre, en consola y antes de mover nada."""
+        for linea in lineas:
+            print("Celda: " + linea)
 
     def _avisar_giro(self, caja) -> None:
         """Cuenta a RAPID el giro de la caja que ha leido el PC; la app lo muestra junto al que puso RAPID."""
@@ -432,6 +452,7 @@ class Celda:
             if i == 0:
                 self._sincronizar_lote()
                 fase("ajustes")
+                self._avisar(avisos.avisos_de_ajustes(self.cfg, self.fuente, self._cuerda_de_rapid))
             self._medida_enviada = (0.0, -1)
             medir = getattr(self.fuente, "medir", None)
             if medir is not None:
@@ -441,6 +462,7 @@ class Celda:
                 self._avisar_medida(3, 1, caja)
             fase("medida")
             if i == 0:
+                self._avisar(avisos.avisos_de_caja(self.cfg, self.fuente, caja))
                 self._preparar_mesa()
             caja = self._resolver_recogida(caja)
             self._comprobar_caja(caja, i + 1)
@@ -449,11 +471,11 @@ class Celda:
                 destino = self._reparto.colocar(caja, self.cfg)
             except SinSitio as e:
                 if self._reparto.colocadas == 0:
-                    raise RuntimeError(f"No encuentro ningun sitio de la mesa al que llegar: {e}. Revisa la mesa, el alcance y "
-                                       "la zona de la base") from None
+                    raise RuntimeError(f"{e.resumen}. {e.detalle}") from None
                 self._llena = True
+                motivo = "" if e.causa == "llena" else f" ({e.resumen})"
                 print(f"Celda: mesa llena con {self._reparto.colocadas} cajas ({self._reparto.ocupacion():.0f} % ocupada). La caja "
-                      f"{caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm se queda en la cinta.")
+                      f"{caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm se queda en la cinta{motivo}.")
                 self._decir("llena")
                 self._informar(evento="llena", cajas=self._reparto.colocadas, ocupacion=round(self._reparto.ocupacion(), 1))
                 return False

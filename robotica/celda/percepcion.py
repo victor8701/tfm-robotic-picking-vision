@@ -139,6 +139,7 @@ class FuenteCamara:
         self._midiendo: tuple | None = None  # (Vista, hasta cuando se ensena) mientras se mide la caja que ha llegado
         self._midiendo_activo = False        # medir() en marcha: el visor no pide imagenes (se las quedaria la medida)
         self._ultima_vista = None
+        self.tam_entregado: tuple[int, int] | None = None   # (ancho, alto) de la ultima imagen que dio la camara; None = aun ninguna
 
     @classmethod
     def desde_config(cls, cfg, proveedor=None) -> "FuenteCamara":
@@ -172,6 +173,12 @@ class FuenteCamara:
             fuente.medida = Parametros(**c["medida"])
         return fuente
 
+    def _ver_tam(self, bgr, modelo) -> None:
+        """Anota el tamano de la imagen que entrega la camara (el arranque del PC lo cuenta) y comprueba que es el de la calibracion."""
+        alto, ancho = bgr.shape[:2]
+        self.tam_entregado = (ancho, alto)
+        _comprobar_resolucion(bgr, modelo)
+
     def configurar(self, cfg) -> None:
         """Pone lo que RAPID dice (la app del FlexPendant): altura de la cinta, punto de recogida y espera maxima a la camara."""
         self.z_cinta = cfg.z_cinta
@@ -196,7 +203,7 @@ class FuenteCamara:
                     raise RuntimeError(f"la camara no da imagen: {motivo}")
                 time.sleep(self.pausa_s)
                 continue
-            _comprobar_resolucion(fot.bgr, modelo)
+            self._ver_tam(fot.bgr, modelo)
             dets = detectar_cajas(fot.bgr, modelo, self.z_cinta, self.alto_mm, self.params, self.fondo, fot.profundidad)
             enteras = [d for d in dets if not d.recortada]
             recortada = recortada or (bool(dets) and not enteras)
@@ -247,7 +254,7 @@ class FuenteCamara:
                     if motivo is None:
                         raise RuntimeError("la camara no tiene mas imagenes (carpeta agotada o camara cerrada)")
                 else:
-                    _comprobar_resolucion(fot.bgr, modelo)
+                    self._ver_tam(fot.bgr, modelo)
                     dets = detectar_cajas(fot.bgr, modelo, self.z_cinta, self.alto_mm, self.params, self.fondo, fot.profundidad)
                     d = elegir([d for d in dets if not d.recortada], self.centro_nominal)
                     vista_alguna = vista_alguna or d is not None
@@ -339,7 +346,7 @@ class FuenteCamara:
                 return self._cache_vista[1]
         if fot is None:
             return Vista(None, [], None, origen, None if n is None else n, n)
-        _comprobar_resolucion(fot.bgr, modelo)
+        self._ver_tam(fot.bgr, modelo)
         dets = detectar_cajas(fot.bgr, modelo, self.z_cinta, self.alto_mm, self.params, self.fondo, fot.profundidad)
         elegida = elegir([d for d in dets if not d.recortada], self.centro_nominal)
         if self.max_cajas is not None:   # solo las N mejores (normalmente 1): lo demas en la imagen es ruido o cajas que no se cogen ahora

@@ -418,7 +418,8 @@ def test_si_la_tanda_no_cabe_en_la_mesa_se_para_antes_de_mover_nada(tmp_path):
     cfg = _cfg(tmp_path, puente)
     _, _, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv), 3)
     assert isinstance(excepcion, RuntimeError)
-    assert "La caja 2 de 3 no cabe en la mesa" in str(excepcion)
+    # la causa va primero (la app del FlexPendant solo ensena los 70 primeros caracteres del motivo)
+    assert str(excepcion).startswith("Mesa llena (caja 2 de 3)") and "Caben 1 caja " in str(excepcion)
     assert puente.objetivos == []
 
 
