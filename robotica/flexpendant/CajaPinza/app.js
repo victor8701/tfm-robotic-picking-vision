@@ -17,6 +17,7 @@
     let rws = null;
     let simulador = null;
     const estado = L.estadoInicial();
+    estado.perfil = 'tecnico';             // calcularVista lo usa para lo que solo ve o puede el tecnico
     const datos = {};                    // nombre de PERS -> Data de RWS
     const senales = {};                  // clave -> Signal de RWS
     const ui = {};                       // componentes FPComponents
@@ -28,8 +29,7 @@
     let cola = Promise.resolve();
     let pintarPedido = false;
     let refrescando = false;
-    let perfil = 'operario';             // 'operario' (solo la Tanda) o 'tecnico' (todo); se pasa con el codigo, y al recargar vuelve a operario
-    let pinTecleado = '';                // digitos del codigo que se estan tecleando
+    const perfil = 'tecnico';            // la app lo ensena todo (Mesa, Parametros, pinza a mano...): no hay modo operario ni codigo
     let resumen = null;                  // resumen de la tanda en curso o de la ultima (L.nuevoResumen)
     let inicioPendiente = null;          // ms en que se pulso INICIAR TANDA: hora de inicio de la tanda
     let ultimoTituloPinza = null;        // para contar las incidencias de la pinza una sola vez
@@ -317,7 +317,6 @@
         document.body.setAttribute('data-modo', estado.modoSimulacion ? 'sim' : 'real');
         $('banda-modo').hidden = estado.modoSimulacion;
         $('marca-real').hidden = estado.modoSimulacion;
-        poner('btn-perfil', perfil === 'tecnico' ? 'Salir del modo técnico' : 'Modo técnico…');
     }
 
     // Sigue la tanda para el resumen: cuando empieza, cuando acaba y las incidencias de la pinza.
@@ -388,53 +387,6 @@
             });
         });
         poner('resumen-historial', resumen.guardado || 'Anotando la tanda en el historial…');
-    }
-
-    // ---------------------------------------------------------------- modo tecnico (codigo de cuatro cifras)
-    function ponerPerfil(nuevo) {
-        perfil = nuevo;
-        estado.perfil = nuevo;   // calcularVista lo usa para lo que solo ve o puede el tecnico
-    }
-
-    function alPulsarPerfil() {
-        if (perfil === 'tecnico') { ponerPerfil('operario'); mostrarPestana('tanda'); pintar(); return; }
-        cerrarPin();
-        $('pin').hidden = false;
-    }
-
-    function cerrarPin() {
-        pinTecleado = '';
-        $('pin').hidden = true;
-        $('pin-aviso').textContent = '';
-        pintarPin();
-    }
-
-    function pintarPin() {
-        const puntos = $('pin-puntos').querySelectorAll('span');
-        for (let i = 0; i < puntos.length; i++) { puntos[i].classList.toggle('lleno', i < pinTecleado.length); }
-    }
-
-    function pinTecla(digito) {
-        if (pinTecleado.length >= 4) { return; }
-        pinTecleado += digito;
-        $('pin-aviso').textContent = '';
-        pintarPin();
-        if (pinTecleado.length < 4) { return; }
-        if (L.codigoCorrecto(pinTecleado)) {
-            ponerPerfil('tecnico');
-            cerrarPin();
-            pintar();
-        } else {
-            pinTecleado = '';
-            $('pin-aviso').textContent = 'Código incorrecto.';
-            pintarPin();
-        }
-    }
-
-    function pinBorrar() {
-        pinTecleado = pinTecleado.slice(0, -1);
-        $('pin-aviso').textContent = '';
-        pintarPin();
     }
 
     function pintarMomento(v) {
@@ -1235,7 +1187,6 @@
     }
 
     function mostrarPestana(nombre) {
-        if (perfil !== 'tecnico') { nombre = 'tanda'; }   // el operario solo ve la Tanda
         $('barra-acciones').hidden = nombre !== 'tanda';
         $('vista-tanda').hidden = nombre !== 'tanda';
         $('vista-mesa').hidden = nombre !== 'mesa';
@@ -1377,12 +1328,6 @@
         $('tab-tanda').addEventListener('click', function () { mostrarPestana('tanda'); });
         $('tab-mesa').addEventListener('click', function () { mostrarPestana('mesa'); });
         $('tab-parametros').addEventListener('click', function () { mostrarPestana('parametros'); refrescarFicheros(); });
-        $('btn-perfil').addEventListener('click', alPulsarPerfil);
-        document.querySelectorAll('#pin .tecla[data-d]').forEach(function (boton) {
-            boton.addEventListener('click', function () { pinTecla(boton.getAttribute('data-d')); });
-        });
-        $('pin-borrar').addEventListener('click', pinBorrar);
-        $('pin-cancelar').addEventListener('click', cerrarPin);
 
         if (window.RWS_SIMULADO) { window.CajaPinzaPrueba = {ui: ui, estado: estado}; }   // solo en las pruebas
 

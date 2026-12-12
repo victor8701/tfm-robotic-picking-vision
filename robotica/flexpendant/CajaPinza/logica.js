@@ -138,10 +138,6 @@
         puente: {x: [-600, 800], y: [-600, 800], z: [0, 800]}
     });
 
-    // Codigo de cuatro cifras para pasar a la vista de tecnico. No es seguridad: evita toques por error en la pantalla
-    // del operario. La proteccion del robot esta en RAPID y en el FlexPendant. Cambiarlo antes de usar la celda.
-    const CODIGO_TECNICO = '4826';
-
     // ---- Ventana Parametros: ajustes de puesta en marcha (PERS de MOD_CajaPinza.mod; el PC los pide a RAPID con los
     // mensajes recogida, agarre y celda). nombre, unidad y margenes que acepta la app. tipo: 'num' (por defecto), 'modo'
     // (opciones), 'lectura' (solo se muestra). solo: 'real' = no cuenta en simulacion. depende: {clave, valor, texto} = solo
@@ -1357,7 +1353,6 @@
     }
 
     // ---- Modo tecnico ----
-    function codigoCorrecto(texto) { return String(texto) === CODIGO_TECNICO; }
 
     // ---- Resumen de la tanda ----
     // r = {inicio, fin, cajasIni, resultado, sinConfirmacion, sinLectura, motivo, guardado}; inicio y fin en ms, o null si no se sabe.
@@ -1467,7 +1462,7 @@
         VALORES_VISITA: VALORES_VISITA, cambiosVisita: cambiosVisita,
         AJUSTES: AJUSTES, valoresPorDefecto: valoresPorDefecto, cambiosHacia: cambiosHacia, aCsv: aCsv, desdeCsv: desdeCsv,
         nombreFicheroValido: nombreFicheroValido, carpetasDe: carpetasDe, opcionesCarpeta: opcionesCarpeta,
-        CODIGO_TECNICO: CODIGO_TECNICO, codigoCorrecto: codigoCorrecto, CABECERA_HISTORIAL: CABECERA_HISTORIAL,
+        CABECERA_HISTORIAL: CABECERA_HISTORIAL,
         nuevoResumen: nuevoResumen, marcarIncidencia: marcarIncidencia, cerrarResumen: cerrarResumen,
         formatoDuracion: formatoDuracion, vistaResumen: vistaResumen, csvFila: csvFila, fechaLocal: fechaLocal,
         filaHistorial: filaHistorial

@@ -325,10 +325,6 @@ body[data-perfil="operario"] .solo-tecnico { display: none !important; }
     border-radius: 8px 8px 0 0; font-size: 16px; color: var(--suave); cursor: pointer;
 }
 .pestana.activa { background: var(--tarjeta); color: var(--texto); font-weight: 600; }
-.pestana-perfil {
-    margin-left: auto; min-height: 44px; padding: 0 18px; border: 1px solid var(--acento); border-radius: 8px;
-    background: #fff; color: var(--acento); font-size: 15px; font-weight: 600; cursor: pointer;
-}
 
 /* ---- Mesa de deposito ---- */
 .cuadricula-mesa { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
@@ -399,19 +395,6 @@ body[data-perfil="operario"] .solo-tecnico { display: none !important; }
 .param-estado { margin-top: 8px; font-size: 14px; min-height: 1.2em; }
 .param-estado.ok { color: var(--ok); }
 .param-estado.error { color: var(--error); }
-
-/* ---- Codigo del modo tecnico (teclado numerico propio) ---- */
-.pin { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 28, 38, 0.55); }
-.pin-caja { width: min(360px, 100%); padding: 18px 20px; border-radius: 12px; background: var(--tarjeta); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
-.pin-caja h2 { margin: 0 0 6px; font-size: 20px; }
-.pin-puntos { display: flex; justify-content: center; gap: 14px; margin: 14px 0 6px; }
-.pin-puntos span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--acento); }
-.pin-puntos span.lleno { background: var(--acento); }
-.pin-aviso { min-height: 1.3em; text-align: center; font-size: 14px; color: var(--error); font-weight: 600; }
-.pin-teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-.tecla { min-height: 64px; border: 1px solid var(--linea); border-radius: 10px; background: #fff; color: var(--texto); font-size: 26px; cursor: pointer; }
-.tecla:active { background: #e8eef4; }
-.tecla-accion { font-size: 16px; color: var(--suave); }
 
 /* Probar la pinza a mano (solo tecnico) */
 .pinza-manual { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--linea); }

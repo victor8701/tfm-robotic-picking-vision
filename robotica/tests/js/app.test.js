@@ -83,19 +83,10 @@ async function abrir(opciones, simExistente) {
             assert.ok(b, 'no hay boton ' + texto + ' en el popup');
             b.parentElement.click();
         },
-        tecla: (digito) => w.document.querySelector('#pin .tecla[data-d="' + digito + '"]').click(),
-        // pasa al modo tecnico tecleando el codigo (la app lo pide con su teclado numerico)
-        entrarTecnico: async () => {
-            w.document.getElementById('btn-perfil').click();
-            for (const d of L.CODIGO_TECNICO) { app.tecla(d); }
-            await hasta(() => w.document.body.getAttribute('data-perfil') === 'tecnico', 'modo tecnico');
-        },
         cerrar: (conservarRapid) => { if (!conservarRapid) { sim.stop(); } w.close(); }
     };
     // espera a que la app haya terminado de abrir las variables de RAPID
     await hasta(() => w.document.body.getAttribute('data-rws') !== null, 'conexion de la app con RAPID');
-    // por defecto las pruebas trabajan en modo tecnico (ven todas las pestanas); operario: true = la vista del operario
-    if (!(opciones && opciones.operario)) { await app.entrarTecnico(); }
     return app;
 }
 
@@ -301,42 +292,35 @@ test('si RAPID rechaza la escritura (mastership) sale un error con el motivo', a
     } finally { app.cerrar(); }
 });
 
-test('un modulo antiguo, sin las PERS hmi*, se nota en pantalla: el operario ve que no es el programa de la app; el tecnico, las variables', async () => {
-    const app = await abrir({sin: ['hmiFase', 'hmiMensaje'], operario: true});
+test('un modulo antiguo, sin las PERS hmi*, se nota en pantalla: dice que variables faltan', async () => {
+    const app = await abrir({sin: ['hmiFase', 'hmiMensaje']});
     try {
-        assert.match(app.texto('avisos'), /no es el de esta app/);
-        assert.doesNotMatch(app.texto('avisos'), /hmiFase/);
-        await app.entrarTecnico();
         assert.match(app.texto('avisos'), /Variables que no encuentro en RAPID: hmiFase, hmiMensaje/);
     } finally { app.cerrar(); }
 });
 
-test('el operario solo ve la Tanda; el modo tecnico pide el codigo de cuatro cifras y se puede volver', async () => {
-    const app = await abrir({operario: true});
+test('la app arranca con todas las pestanas y la pinza a mano a la vista, sin modo tecnico ni codigo', async () => {
+    const app = await abrir();
     try {
-        assert.equal(app.w.document.body.getAttribute('data-perfil'), 'operario');
-        app.pulsar('tab-mesa');
-        app.pulsar('tab-parametros');
-        assert.equal(app.$('vista-mesa').hidden, true);
-        assert.equal(app.$('vista-parametros').hidden, true);
+        assert.equal(app.w.document.body.getAttribute('data-perfil'), 'tecnico');
+        assert.equal(app.w.document.getElementById('btn-perfil'), null);
+        assert.equal(app.w.document.getElementById('pin'), null);
         assert.equal(app.$('vista-tanda').hidden, false);
-        app.pulsar('btn-perfil');
-        assert.equal(app.$('pin').hidden, false);
-        app.tecla('1'); app.tecla('1'); app.tecla('1'); app.tecla('1');
-        assert.equal(app.texto('pin-aviso'), 'Código incorrecto.');
-        assert.equal(app.w.document.body.getAttribute('data-perfil'), 'operario');
-        await app.entrarTecnico();
-        assert.equal(app.$('pin').hidden, true);
         app.pulsar('tab-mesa');
         assert.equal(app.$('vista-mesa').hidden, false);
-        app.pulsar('btn-perfil');                                   // salir del modo tecnico
-        assert.equal(app.w.document.body.getAttribute('data-perfil'), 'operario');
+        assert.equal(app.$('vista-tanda').hidden, true);
+        app.pulsar('tab-parametros');
+        assert.equal(app.$('vista-parametros').hidden, false);
         assert.equal(app.$('vista-mesa').hidden, true);
+        app.pulsar('tab-tanda');
+        assert.equal(app.$('pinza-cerrar').disabled, false);        // la pinza a mano, desde el principio (RAPID parado)
+        assert.equal(app.$('pinza-abrir').disabled, false);
+        assert.deepEqual(app.errores, []);
     } finally { app.cerrar(); }
 });
 
 test('el modo Real se ve: cabecera y ajustes en ambar con el texto MODO REAL; en simulacion no aparece', async () => {
-    const app = await abrir({operario: true});
+    const app = await abrir();
     try {
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
@@ -353,7 +337,7 @@ test('el modo Real se ve: cabecera y ajustes en ambar con el texto MODO REAL; en
 });
 
 test('al terminar la tanda sale el resumen y la linea queda en $HOME/tandas/historial.csv', async () => {
-    const app = await abrir({operario: true});
+    const app = await abrir();
     try {
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
@@ -465,11 +449,8 @@ test('cajas de tamanos distintos: el interruptor escribe cajasVariables; apagado
         const interruptor = () => app.w.document.querySelector('#sw-variables .fp-components-switch-container').click();
         interruptor();
         await hasta(() => app.sim.valor('cajasVariables') === 'FALSE', 'cajasVariables apagado');
-        // el tecnico puede iniciar igualmente (la estimacion es solo una estimacion); el operario no
-        await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'el tecnico no se bloquea');
-        app.pulsar('btn-perfil');                                   // salir del modo tecnico
-        await hasta(() => app.fpHabilitado('btn-iniciar') === false, 'INICIAR bloqueado con 3 cajas iguales');
-        await app.entrarTecnico();
+        // se puede iniciar igualmente (la estimacion es solo una estimacion)
+        await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'INICIAR no se bloquea');
         interruptor();
         await hasta(() => app.sim.valor('cajasVariables') === 'TRUE', 'cajasVariables encendido');
         await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'INICIAR ya no se bloquea');
@@ -576,14 +557,11 @@ test('si la tanda no cabe en la mesa, INICIAR queda bloqueado y lo explica', asy
         app.pulsarPopup('Cancel');
         await dormir(100);
         assert.equal(app.sim.valor('hmiIniciar'), 'FALSE');
-        // operario: sigue bloqueado y lo explica
-        app.pulsar('btn-perfil');
-        await hasta(() => app.fpHabilitado('btn-iniciar') === false, 'INICIAR bloqueado');
-        assert.match(app.texto('motivo-iniciar'), /caben 2 cajas y la tanda tiene 3/);
         assert.match(app.texto('nota-capacidad'), /admite 2 cajas/);
         assert.equal(app.$('nota-capacidad').classList.contains('mala'), true);
-        app.pulsar('c-menos');
-        await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'INICIAR vuelve a valer con 2 cajas');
+        app.pulsar('c-menos');                                      // con 2 cajas ya caben: desaparece el aviso
+        await hasta(() => !/Puedes iniciar igualmente/.test(app.texto('avisos')), 'sin aviso con 2 cajas');
+        assert.equal(app.fpHabilitado('btn-iniciar'), true);
     } finally { app.cerrar(); }
 });
 

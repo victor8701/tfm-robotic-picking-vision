@@ -35,7 +35,7 @@ y se anota qué pasó; no se salta a la siguiente.
 - [ ] IP del controlador; ping desde el portátil; que el puerto de servicio o la red del laboratorio llegue al puente.
 - [ ] **Cómo se abre y cierra la pinza real**: qué salida digital la gobierna y qué entrada confirma que está cerrada. Hoy el módulo usa las
       señales virtuales `PinzaCerrar` y `PinzaCerrada` (`rapid/cfg/EIO/EIO.cfg`); hay que asignarlas a las reales o cambiar el nombre en el módulo.
-      Para saberlo sin escribir RAPID: en la app, modo técnico, tarjeta **Pinza** → **Cerrar** / **Abrir** (RAPID parado) y mirar si la pinza se
+      Para saberlo sin escribir RAPID: en la app, tarjeta **Pinza** (pestaña Tanda) → **Cerrar** / **Abrir** (RAPID parado) y mirar si la pinza se
       mueve y cuánto tarda la confirmación; **Señales…** cambia el nombre de la salida, de una segunda salida de abrir (si la pinza tiene dos) y de la
       confirmación. Si la pinza no devuelve confirmación: Parámetros → *Pinza y agarre* → «Confirmación de la pinza» = No esperar (`confirmarPinza = FALSE`).
       Anotar los nombres y si hace falta tocar `EIO.cfg`.
@@ -49,10 +49,10 @@ y se anota qué pasó; no se salta a la siguiente.
 - [ ] Poner **Valores de la visita** (Parámetros): modo Real, 1 caja, velocidad 30, recogida con la cámara y holgura 10 mm. Elegir aparte el agarre **Cuerda**.
 - [ ] Medir respecto a la **base del robot**, en mm: superficie donde está la caja (`z_cinta`), superficie donde se deja (`z_mesa`), centro de la
       marca de recogida y esquina de la zona de depósito. Con el robot en manual y la pinza hacia abajo sobre cada punto, el botón **Tomar posición
-      del robot** de la app (Recogida, Mesa, Punto de espera; modo técnico, RAPID parado) lee el TCP y lo escribe tras confirmar; antes, comprobar
+      del robot** de la app (Recogida, Mesa, Punto de espera; RAPID parado) lee el TCP y lo escribe tras confirmar; antes, comprobar
       que el largo de la pinza (`tcpZ`, Parámetros → Movimiento) es el real. Convención: x delante, y a la izquierda, z arriba desde el plano de la base.
       La mesa puede estar por debajo de la base (z negativa, hasta −500) o muy pegada a ella; si la app avisa de que «no cabe», es una estimación:
-      el técnico puede iniciar y el PC dice la causa de cada rechazo.
+      se puede iniciar igualmente y el PC dice la causa de cada rechazo.
 - [ ] Comprobar el alcance de la recogida y del depósito con el robot en modo manual (sin EGM), moviendo el TCP con el joystick hasta los dos puntos.
 - [ ] Masa y TCP de la pinza real (`herrPinza`); hoy son los provisionales (TCP 0,0,147; 0,5 kg).
 

@@ -23,7 +23,7 @@
     <script src="app.js"></script>
 </head>
 
-<body data-perfil="operario" data-modo="sim">
+<body data-perfil="tecnico" data-modo="sim">
     <div class="app">
         <header class="barra">
             <div class="barra-titulo">Celda de cajas · GoFa <span id="marca-real" class="marca-real" hidden>MODO REAL</span></div>
@@ -35,7 +35,6 @@
             <button id="tab-tanda" class="pestana activa" type="button">Tanda</button>
             <button id="tab-mesa" class="pestana solo-tecnico" type="button">Mesa de depósito</button>
             <button id="tab-parametros" class="pestana solo-tecnico" type="button">Parámetros</button>
-            <button id="btn-perfil" class="pestana-perfil" type="button">Modo técnico…</button>
         </nav>
 
         <main id="vista-tanda" class="cuadricula">
@@ -276,30 +275,6 @@
             <nav id="param-nav" class="param-nav"></nav>
             <div id="param-contenido" class="param-contenido"></div>
         </main>
-
-        <!-- Codigo para pasar al modo tecnico: teclado numerico propio, sin depender del teclado del FlexPendant -->
-        <div id="pin" class="pin" hidden>
-            <div class="pin-caja" role="dialog" aria-labelledby="pin-titulo">
-                <h2 id="pin-titulo">Modo técnico</h2>
-                <p class="ayuda">Para la puesta en marcha y el mantenimiento. Introduce el código de 4 cifras.</p>
-                <div id="pin-puntos" class="pin-puntos"><span></span><span></span><span></span><span></span></div>
-                <div id="pin-aviso" class="pin-aviso"></div>
-                <div class="pin-teclas">
-                    <button type="button" class="tecla" data-d="1">1</button>
-                    <button type="button" class="tecla" data-d="2">2</button>
-                    <button type="button" class="tecla" data-d="3">3</button>
-                    <button type="button" class="tecla" data-d="4">4</button>
-                    <button type="button" class="tecla" data-d="5">5</button>
-                    <button type="button" class="tecla" data-d="6">6</button>
-                    <button type="button" class="tecla" data-d="7">7</button>
-                    <button type="button" class="tecla" data-d="8">8</button>
-                    <button type="button" class="tecla" data-d="9">9</button>
-                    <button id="pin-cancelar" class="tecla tecla-accion" type="button">Cancelar</button>
-                    <button type="button" class="tecla" data-d="0">0</button>
-                    <button id="pin-borrar" class="tecla tecla-accion" type="button">Borrar</button>
-                </div>
-            </div>
-        </div>
 
         <footer id="avisos" class="avisos"></footer>
         <div id="demo" class="demo" hidden></div>

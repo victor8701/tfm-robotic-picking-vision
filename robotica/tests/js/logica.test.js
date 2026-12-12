@@ -775,13 +775,6 @@ test('la carpeta de fotos es texto: no entra en los ajustes del CSV ni en los va
     for (const c of ['camaraLista1', 'camaraLista2', 'camaraLista3', 'camaraFotos', 'camaraEstado']) { assert.ok(!L.VARIABLES[c].escribe, c); }
 });
 
-test('el codigo del modo tecnico tiene cuatro cifras y solo ese valor abre la vista de tecnico', () => {
-    assert.match(L.CODIGO_TECNICO, /^\d{4}$/);
-    assert.equal(L.codigoCorrecto(L.CODIGO_TECNICO), true);
-    assert.equal(L.codigoCorrecto('0000'), false);
-    assert.equal(L.codigoCorrecto(''), false);
-});
-
 test('el resumen de la tanda solo aparece al acabarla y cuenta cajas, tiempos, pinza e incidencias', () => {
     let r = L.nuevoResumen(1000, 5);
     assert.equal(L.vistaResumen(r, estado({ cajaNum: 2 })).visible, false);
