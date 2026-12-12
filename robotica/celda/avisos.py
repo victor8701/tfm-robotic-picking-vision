@@ -6,6 +6,8 @@ Lo que se avisa sale siempre, haya o no camara: sin ella dice «no aplica» en v
 """
 from __future__ import annotations
 
+import unicodedata
+
 from .planificacion import NoAgarrable, altura_agarre
 
 # Lo que escribe calibracion.camara en info['origen'] del camara.json cuando la calibracion se ha hecho con el tablero. Cualquier otro
@@ -15,6 +17,11 @@ ORIGEN_CALIBRACION_MEDIDA = "calibracion.camara"
 
 def _n(valor) -> str:
     return f"{float(valor):g}"
+
+
+def _ascii(texto) -> str:
+    """Sin tildes ni signos raros (lo que viene de un camara.json puede llevarlos y la consola de Windows no siempre los admite)."""
+    return unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode("ascii")
 
 
 def _tam(tam) -> str:
@@ -54,6 +61,16 @@ def lineas_calibracion(fuente) -> list[str]:
             errores.append(f"puntos tocados {info['rms_toques_mm']:.1f} mm")
         if info.get("fecha"):
             errores.append(f"del {str(info['fecha'])[:10]}")
+        # el camara.json de la ventana (calibracion.app_camara) dice como se hizo: con el tablero puesto «en casa» (sin tocar esquinas con el
+        # robot) o con solo el campo de vision, la posicion es aproximada aunque se haya usado el tablero. Los ficheros sin esos datos no cambian.
+        motivos = []
+        if info.get("intrinsecos_de_fotos") is False:
+            motivos.append("los intrinsecos no salen de fotos del tablero" + (f" ({_ascii(info['intrinsecos'])})" if info.get("intrinsecos") else ""))
+        if info.get("posicion") == "casa":
+            motivos.append("el tablero se puso en casa, sin tocar esquinas con el robot")
+        if motivos:
+            return ["!!! CALIBRACION DE LA CAMARA: APROXIMADA (con el tablero, pero " + "; ".join(motivos) + (f"; {', '.join(errores)}" if errores else "") + ") !!!",
+                    "!!! Las posiciones en mm pueden fallar varios milimetros: comprueba con el flexometro antes de fiarte de ellas !!!"]
         return ["CALIBRACION DE LA CAMARA: MEDIDA (con el tablero" + (": " + ", ".join(errores) if errores else "") + ")"]
     return [f"!!! CALIBRACION DE LA CAMARA: APROXIMADA ({origen}) !!!",
             "!!! Las posiciones en mm pueden fallar varios centimetros: calibra con el tablero (python -m calibracion.app_camara) antes de "

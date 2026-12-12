@@ -247,6 +247,20 @@ def test_la_calibracion_medida_se_dice_con_su_error():
     assert linea == "CALIBRACION DE LA CAMARA: MEDIDA (con el tablero: reproyeccion 0.31 px, validacion 4.3 mm, del 2026-12-14)"
 
 
+def test_la_calibracion_con_el_tablero_en_casa_o_sin_fotos_se_dice_aproximada_y_la_de_esquinas_tocadas_sigue_siendo_medida():
+    base = dict(origen="calibracion.camara", rms_px=0.31, rms_validacion_mm=1.2, fecha="2026-12-14T10:15:00")
+    en_casa = avisos.lineas_calibracion(_FuenteConCamara(_Modelo(**base, intrinsecos_de_fotos=True, posicion="casa")))
+    assert en_casa[0] == ("!!! CALIBRACION DE LA CAMARA: APROXIMADA (con el tablero, pero el tablero se puso en casa, sin tocar esquinas con el robot; "
+                          "reproyeccion 0.31 px, validacion 1.2 mm, del 2026-12-14) !!!")
+    sin_fotos = avisos.lineas_calibracion(_FuenteConCamara(_Modelo(**base, intrinsecos_de_fotos=False, intrinsecos="campo de visión de 62°", posicion="robot")))
+    assert "los intrinsecos no salen de fotos del tablero (campo de vision de 62)" in sin_fotos[0] and "en casa" not in sin_fotos[0]
+    for lineas in (en_casa, sin_fotos):                                  # destacadas y en ASCII, como las demas
+        assert len(lineas) == 2 and all(linea.startswith("!!!") and linea.endswith("!!!") for linea in lineas) and "flexometro" in lineas[1]
+        assert all(ord(c) < 128 for linea in lineas for c in linea)
+    medida = avisos.lineas_calibracion(_FuenteConCamara(_Modelo(**base, intrinsecos_de_fotos=True, posicion="robot")))
+    assert medida == ["CALIBRACION DE LA CAMARA: MEDIDA (con el tablero: reproyeccion 0.31 px, validacion 1.2 mm, del 2026-12-14)"]
+
+
 def test_la_calibracion_aproximada_sale_como_aviso_destacado():
     modelo = _Modelo(origen="cenital aproximada (vision.ver_camara)")
     lineas = avisos.lineas_calibracion(_FuenteConCamara(modelo))
