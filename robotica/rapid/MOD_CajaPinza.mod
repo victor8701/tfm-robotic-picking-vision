@@ -24,7 +24,7 @@ MODULE MOD_CajaPinza
     !                mesa:<x0>:<y0>:<largo>:<ancho>:<z>:<hueco>:<egmMaxPos>:<alcanceMax>, giro_ok, giro_mal,
     !                recogida:<modo>:<x>:<y>:<tolX>:<tolY>:<offX>:<offY>:<offGiro>:<tMaxCamara>,
     !                agarre:<modo>:<porc>:<hund>:<minimo>:<solape>:<apertura>:<grosor>:<giroPinza>,
-    !                celda:<zCinta>:<margenAprox>:<tcpZ>:<seguroX>:<seguroY>:<seguroZ>:<velocidad>:<zMinima>
+    !                celda:<zCinta>:<margenAprox>:<tcpZ>:<seguroX>:<seguroY>:<seguroZ>:<velocidad>:<zMinima>:<holguraSuelta>
     ! fin_caja: T_COM espera a que T_ROB1 cierre la sesion EGM (el robot queda convergido en la salida
     ! tiempoConv segundos) y contesta fin_ok; si no se cierra a tiempo, contesta fallo_egm.
     ! lote: el PC pregunta cuantas cajas tiene la tanda y en que modo esta RAPID (los ajusta la app del
@@ -40,7 +40,11 @@ MODULE MOD_CajaPinza
     ! funciona sin ella, como antes.
 
     ! ---- Configuracion ----
-    CONST string ipPC := "127.0.0.1";
+    ! ipPC: la IP del PC con el puente EGM, la que ve el controlador (en el controlador virtual de RobotStudio, el mismo PC:
+    ! 127.0.0.1). PERS para poder cambiarla desde el FlexPendant (Datos de programa) sin recargar el modulo; T_COM la lee al
+    ! conectar el socket, asi que despues de cambiarla hay que dar Reset y Play. Tiene que ser la misma que la seccion rapid
+    ! de la configuracion del puente (rapid.ip). La pone el script robotica/scripts/configurar_lab.ps1.
+    PERS string ipPC := "127.0.0.1";
     CONST num puertoPC := 5010;
     CONST string nombreUdp := "EGMsensor";
 
@@ -184,6 +188,9 @@ MODULE MOD_CajaPinza
     ! agarrado (el ancho) es mayor que aperturaPinza. aperturaPinza y grosorDedo: 0 = sin comprobar (grosorDedo
     ! tiene que caber en mesaHueco). giroPinza: giro extra de las mordazas respecto a la caja. tcpZ: distancia de la
     ! brida al punto de agarre (el TCP z de herrPinza). margenAproximacion: altura sobre la caja al acercarse.
+    ! agarreModo 2 = por la cuerda: la caja lleva una cuerda en el centro de la tapa y los dedos cierran sobre ella; la altura
+    ! (agarreHundimiento) pasa a ser mm de la cuerda SOBRE la tapa (puede ser 0 o negativa) y no cuentan agarrePorcentaje,
+    ! solapeMinimo ni aperturaPinza. Con agarreModo 0 o 1 el PC usa lo que diga su configuracion (celda.cuerda_altura_mm).
     PERS num giroPinza := 0;
     PERS num agarreModo := 0;
     PERS num agarrePorcentaje := 50;
@@ -194,6 +201,16 @@ MODULE MOD_CajaPinza
     PERS num grosorDedo := 0;
     PERS num tcpZ := 147;
     PERS num margenAproximacion := 65;
+    ! holguraSuelta: mm que la caja queda por ENCIMA de la superficie de la mesa al soltarla (0 = apoyada en ella). En el
+    ! laboratorio, 10: la pinza no llega a rozar la mesa y la caja cae esos milimetros.
+    PERS num holguraSuelta := 0;
+    ! Carga de la pinza para el controlador: masa (kg) y centro de gravedad (mm) respecto a la BRIDA. AplicarSeguro los pone en
+    ! herrBrida (la herramienta de todo el movimiento y del EGM) y en herrPinza al empezar cada tanda. Los valores por defecto
+    ! son provisionales: el laboratorio da los reales (ficha de la pinza, o masa pesada y centro de gravedad estimado).
+    PERS num pinzaMasa := 0.5;
+    PERS num pinzaCdgX := 0;
+    PERS num pinzaCdgY := 0;
+    PERS num pinzaCdgZ := 50;
     ! Tiempos (s). tAntesAgarrar: pausa entre CAJA EN POSICION y empezar el movimiento. tAgarre y tSuelta: pausa
     ! despues de que la pinza confirme el cierre o la apertura, antes de que el PC siga. tMaxPinza: espera maxima
     ! a PinzaCerrada. tMaxCaja: espera maxima a CajaEnRecogida (0 = sin limite).
@@ -202,6 +219,10 @@ MODULE MOD_CajaPinza
     PERS num tSuelta := 0;
     PERS num tMaxPinza := 3;
     PERS num tMaxCaja := 40;
+    ! confirmarPinza: TRUE = al cerrar y al abrir se espera la entrada PinzaCerrada (hasta tMaxPinza; si no llega, fallo_pinza y
+    ! paro). FALSE = la pinza real no da esa confirmacion (o no se fia): se activa o desactiva PinzaCerrar sin mirar PinzaCerrada,
+    ! se espera tAgarre (al cerrar) o tSuelta (al abrir), como minimo 0,5 s, y se da por hecho. Nunca contesta fallo_pinza.
+    PERS bool confirmarPinza := TRUE;
     ! Movimiento y seguridad. velocidad: mm/s maximos del TCP que manda el PC (100 = el tope del puente, que
     ! es config.celda.json: paso_mm 0.4). zMinima: suelo del TCP (0 = el menor de zCinta y mesaZ). seguroX/Y/Z:
     ! punto de espera (TCP) donde empieza cada sesion EGM y a donde vuelve el robot entre cajas.
@@ -310,14 +331,19 @@ MODULE MOD_CajaPinza
     ! Punto de espera sobre la cinta: 300 mm mas alto que el pAprox de la prueba de EGM (390 en la
     ! brida), porque a esa altura la pinza quedaba dentro de la caja que llega (16-nov). A 543 mm de TCP
     ! la pinza queda 123 mm sobre el techo de la caja (420). Es donde arranca cada sesion EGM y a donde
-    ! vuelve el robot entre cajas. pStart: 740 en la brida, con tool0.
+    ! vuelve el robot entre cajas. pStart: 740 en la brida, con herrBrida (el TCP en la brida, igual que tool0).
     ! pSeguro: TCP de la pinza (herrPinza), solo para la comprobacion de alcance.
     VAR robtarget pSeguro := [[600,-6.5,543],[0,0,1,0],[0,0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]];
     VAR robtarget pStart := [[600,-6.5,740],[0,0,1,0],[0,0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]];
     ! pSeguroBrida = pSeguro en la brida (543 + 147 mm del TCP de la pinza). pStart, 50 mm mas arriba. Los tres se
     ! recalculan al empezar cada tanda con seguroX/Y/Z y tcpZ (AplicarSeguro).
     VAR robtarget pSeguroBrida := [[600,-6.5,690],[0,0,1,0],[0,0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]];
-    PERS tooldata herrPinza := [TRUE,[[0,0,147],[1,0,0,0]],[0.5,[0,0,50],[1,0,0,0],0,0,0]];
+    PERS tooldata herrPinza := [TRUE,[[0,0,147],[1,0,0,0]],[0.5,[0,0,-97],[1,0,0,0],0,0,0]];
+    ! herrBrida: la herramienta de todo el movimiento (MoveJ, MoveAbsJ) y del EGM (\Tool de EGMActPose). Su TCP es la brida
+    ! (tframe [0,0,0], como tool0), asi que las coordenadas que manda el PC (de la brida) no cambian; lo unico que anade es la
+    ! carga de la pinza (pinzaMasa y pinzaCdgX/Y/Z, ver AplicarSeguro), que tool0 no tiene. El movimiento previo a la sesion EGM y el EGM
+    ! tienen que usar LA MISMA herramienta (con dos distintas el brazo se mueve al empezar la sesion).
+    PERS tooldata herrBrida := [TRUE,[[0,0,0],[1,0,0,0]],[0.5,[0,0,50],[1,0,0,0],0,0,0]];
     CONST pose pose_cero := [[0,0,0],[1,0,0,0]];
 
     ! ---- Solo T_ROB1 ----
@@ -430,9 +456,10 @@ MODULE MOD_CajaPinza
 
         cajaNum := 0;
         AplicarSeguro;
-        ! Igual que MOD_EGM_prueba: pStart y luego pAprox (pSeguroBrida), con tool0.
-        MoveJ pStart, v100, fine, tool0;
-        MoveJ pSeguroBrida, v100, fine, tool0;
+        ! Igual que MOD_EGM_prueba: pStart y luego pAprox (pSeguroBrida), con herrBrida (el TCP en la brida, como tool0, y la
+        ! carga de la pinza).
+        MoveJ pStart, v100, fine, herrBrida;
+        MoveJ pSeguroBrida, v100, fine, herrBrida;
         jSeguroBrida := CJointT();
 
         WHILE (cajaNum < nTanda) AND (NOT mesaLlena) DO
@@ -501,7 +528,9 @@ MODULE MOD_CajaPinza
                 EGMReset egmID;
                 EGMGetId egmID;
                 EGMSetupUC ROB_1, egmID, "default", nombreUdp \Pose;
-                EGMActPose egmID, pose_cero, EGM_FRAME_BASE, pose_cero, EGM_FRAME_BASE
+                ! \Tool:=herrBrida: la misma herramienta que el MoveJ de antes (TCP en la brida) y con la carga de la pinza. Si esta
+                ! linea no compilara en tu version de RobotWare, quita " \Tool:=herrBrida" (el EGM vuelve a usar tool0) y avisa.
+                EGMActPose egmID \Tool:=herrBrida, pose_cero, EGM_FRAME_BASE, pose_cero, EGM_FRAME_BASE
                     \x:=ventanaPos \y:=ventanaPos \z:=ventanaPos
                     \Rx:=ventanaRot \Ry:=ventanaRot \Rz:=ventanaRot
                     \LpFilter:=20, \SampleRate:=4, \MaxPosDeviation:=egmMaxPos, \MaxSpeedDeviation:=1000;
@@ -533,7 +562,7 @@ MODULE MOD_CajaPinza
                 ! del brazo y acababa con "Joint Out of Range" (15-nov). El PC ya ha subido la pinza por
                 ! encima de la caja, y el barrido articular pasa a mas de 48 mm sobre ella.
                 hmiFase := FASE_VUELTA;
-                MoveAbsJ jSeguroBrida, v300, fine, tool0;
+                MoveAbsJ jSeguroBrida, v300, fine, herrBrida;
                 cajaNum := cajaNum + 1;
             ENDIF
         ENDWHILE
@@ -656,6 +685,12 @@ MODULE MOD_CajaPinza
         pSeguroBrida.trans := [seguroX, seguroY, seguroZ + tcpZ];
         pStart.trans := [seguroX, seguroY, seguroZ + tcpZ + 50];
         herrPinza.tframe.trans.z := tcpZ;
+        ! La carga de la pinza: la misma masa en las dos herramientas. El centro de gravedad se da respecto a la brida; en herrPinza
+        ! (cuyo origen es el TCP, tcpZ mas abajo) es el mismo punto visto desde ahi.
+        herrBrida.tload.mass := pinzaMasa;
+        herrBrida.tload.cog := [pinzaCdgX, pinzaCdgY, pinzaCdgZ];
+        herrPinza.tload.mass := pinzaMasa;
+        herrPinza.tload.cog := [pinzaCdgX, pinzaCdgY, pinzaCdgZ - tcpZ];
     ENDPROC
 
     ! Modo real sin boton: espera CajaEnRecogida, como mucho tMaxCaja s (0 = sin limite).
@@ -750,7 +785,17 @@ MODULE MOD_CajaPinza
                     esperaPinza := 0.5;
                 ENDIF
                 SetDO PinzaCerrar, 1;
-                WaitDI PinzaCerrada, 1 \MaxTime:=esperaPinza \TimeFlag:=fallo;
+                IF confirmarPinza THEN
+                    WaitDI PinzaCerrada, 1 \MaxTime:=esperaPinza \TimeFlag:=fallo;
+                ELSE
+                    ! Sin confirmacion (confirmarPinza = FALSE): se espera tAgarre, como minimo 0,5 s, y se da por cerrada.
+                    fallo := FALSE;
+                    esperaPinza := tAgarre;
+                    IF esperaPinza < 0.5 THEN
+                        esperaPinza := 0.5;
+                    ENDIF
+                    WaitTime esperaPinza;
+                ENDIF
                 IF fallo THEN
                     hmiFase := FASE_ERROR;
                     Aviso "La pinza no ha confirmado el agarre";
@@ -758,8 +803,8 @@ MODULE MOD_CajaPinza
                     salir := TRUE;
                 ELSE
                     hmiFase := FASE_AGARRADA;
-                    ! Pausa para que la pinza apriete antes de que el PC suba la caja.
-                    IF tAgarre > 0 THEN
+                    ! Pausa para que la pinza apriete antes de que el PC suba la caja (con confirmacion; sin ella ya se ha esperado).
+                    IF confirmarPinza AND tAgarre > 0 THEN
                         WaitTime tAgarre;
                     ENDIF
                     SocketSend sock \Str:="cerrada";
@@ -772,7 +817,17 @@ MODULE MOD_CajaPinza
                 SetDO PinzaCerrar, 0;
                 ! Igual que al cerrar: se espera la confirmacion (PinzaCerrada vuelve a 0). En simulacion la baja
                 ! el SmartComponent VacuumPen_SComp al soltar la caja.
-                WaitDI PinzaCerrada, 0 \MaxTime:=esperaPinza \TimeFlag:=fallo;
+                IF confirmarPinza THEN
+                    WaitDI PinzaCerrada, 0 \MaxTime:=esperaPinza \TimeFlag:=fallo;
+                ELSE
+                    ! Sin confirmacion (confirmarPinza = FALSE): se espera tSuelta, como minimo 0,5 s, y se da por abierta.
+                    fallo := FALSE;
+                    esperaPinza := tSuelta;
+                    IF esperaPinza < 0.5 THEN
+                        esperaPinza := 0.5;
+                    ENDIF
+                    WaitTime esperaPinza;
+                ENDIF
                 IF fallo THEN
                     hmiFase := FASE_ERROR;
                     Aviso "La pinza no ha confirmado la apertura";
@@ -780,8 +835,8 @@ MODULE MOD_CajaPinza
                     salir := TRUE;
                 ELSE
                     hmiFase := FASE_SOLTADA;
-                    ! Pausa para que la caja se asiente antes de que el PC se vaya.
-                    IF tSuelta > 0 THEN
+                    ! Pausa para que la caja se asiente antes de que el PC se vaya (con confirmacion; sin ella ya se ha esperado).
+                    IF confirmarPinza AND tSuelta > 0 THEN
                         WaitTime tSuelta;
                     ENDIF
                     SocketSend sock \Str:="abierta";
@@ -834,6 +889,7 @@ MODULE MOD_CajaPinza
                 textoAjustes := "celda:" + NumToStr(zCinta, 1) + ":" + NumToStr(margenAproximacion, 1) + ":" + NumToStr(tcpZ, 1);
                 textoAjustes := textoAjustes + ":" + NumToStr(seguroX, 1) + ":" + NumToStr(seguroY, 1) + ":" + NumToStr(seguroZ, 1);
                 textoAjustes := textoAjustes + ":" + NumToStr(velocidad, 1) + ":" + NumToStr(zMinima, 1);
+                textoAjustes := textoAjustes + ":" + NumToStr(holguraSuelta, 1);
                 SocketSend sock \Str:=textoAjustes;
             ELSEIF orden = "camara" THEN
                 ! La carpeta de fotos que ha elegido la app ("" = la camara de la configuracion del PC).

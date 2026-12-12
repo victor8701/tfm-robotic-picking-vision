@@ -15,6 +15,8 @@ LIMITE_Z_MM = (0.0, 800.0)
 # puente (y su desviacion_mm).
 VELOCIDAD_PUENTE_MM_S = 100.0
 GIRO_PUENTE_RAD_S = 0.625
+# holguraSuelta de RAPID (mm que la caja queda por encima de la mesa al soltarla): de 0 a esto. La app del FlexPendant limita igual.
+HOLGURA_SUELTA_MAX_MM = 100.0
 
 
 @dataclass(frozen=True)
@@ -90,10 +92,14 @@ class Config:
     apertura_pinza: float = 0.0
     grosor_dedo: float = 0.0
     giro_pinza: float = 0.0   # grados sumados al giro de las mordazas (eje_pinzado 'y' = 0)
-    # Agarre por cuerda (solo del PC, no lo pisa RAPID ni la app): la caja tiene una cuerda en el centro de la tapa y los dedos
-    # cierran sobre ella, no sobre las paredes. cuerda_altura = mm de la cuerda sobre la tapa donde se cierra la pinza (puede
-    # ser 0 o negativo si la cuerda queda a ras). None = agarre por paredes (agarre_modo). Se pone en celda.cuerda_altura_mm.
+    # Agarre por cuerda: la caja tiene una cuerda en el centro de la tapa y los dedos cierran sobre ella, no sobre las paredes.
+    # cuerda_altura = mm de la cuerda sobre la tapa donde se cierra la pinza (0 = a ras). None = agarre por paredes (agarre_modo).
+    # Vale lo que diga RAPID si la app pone agarreModo = 2 (cuerda; agarreHundimiento es entonces la altura de la cuerda); si no, lo del
+    # JSON del PC (celda.cuerda_altura_mm), y entonces la app del FlexPendant no lo sabe (celda.ciclo lo avisa al arrancar).
     cuerda_altura: float | None = None
+    # Soltar por encima de la mesa: mm que la caja queda por encima de la superficie al abrir la pinza (0 = apoyada). Es la PERS
+    # holguraSuelta de RAPID (mensaje 'celda'); en el laboratorio, 10.
+    holgura_suelta: float = 0.0
     # Movimiento. velocidad: mm/s maximos del TCP (el puente limita a VELOCIDAD_PUENTE_MM_S). z_minima: suelo del
     # TCP (0 = el menor de z_cinta y z_mesa).
     velocidad: float = 100.0

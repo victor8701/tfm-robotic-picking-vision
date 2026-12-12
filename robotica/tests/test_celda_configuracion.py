@@ -124,8 +124,11 @@ def test_el_desfase_de_la_brida_es_el_tcp_de_la_pinza_en_rapid():
 
 
 def test_egm_controla_la_brida_y_no_el_tcp():
-    # si EGMActPose pasara a usar el TCP de la pinza, sobraria el desfase del PC (a_brida): quitarlo
-    assert re.search(r"EGMActPose egmID, pose_cero,", MODULO)
+    # si EGMActPose pasara a usar el TCP de la pinza, sobraria el desfase del PC (a_brida): quitarlo. Usa herrBrida (TCP en la brida, como
+    # tool0, pero con la carga de la pinza): \Tool:=herrBrida
+    assert re.search(r"EGMActPose egmID \\Tool:=herrBrida, pose_cero,", MODULO)
+    brida = re.search(r"PERS tooldata herrBrida := \[TRUE,\[\[(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\],\[1,0,0,0\]\]", MODULO)
+    assert brida and tuple(float(v) for v in brida.groups()) == (0.0, 0.0, 0.0), "herrBrida tiene que tener el TCP en la brida"
 
 
 def test_el_modulo_de_prueba_de_alcance_usa_la_misma_pinza_y_pseguro():
@@ -135,12 +138,14 @@ def test_el_modulo_de_prueba_de_alcance_usa_la_misma_pinza_y_pseguro():
 
 
 def test_los_movimientos_de_la_celda_y_el_egm_usan_la_misma_herramienta():
-    # EGMActPose controla tool0 (pose_cero): el movimiento antes de la sesion tambien debe ir con tool0.
-    # Con herrPinza (TCP a 147 mm) el controlador tendria dos herramientas distintas y el brazo se movería al empezar.
-    assert re.search(r"EGMActPose egmID, pose_cero,", MODULO)
+    # EGMActPose controla herrBrida (pose_cero, TCP en la brida): el movimiento antes de la sesion tambien debe ir con herrBrida.
+    # Con herrPinza (TCP a 147 mm) o con tool0 (sin la carga de la pinza) el controlador tendria dos herramientas distintas.
+    assert re.search(r"EGMActPose egmID \\Tool:=herrBrida, pose_cero,", MODULO)
     assert re.search(r"VAR robtarget pSeguroBrida := \[\[600,-6\.5,690\]", MODULO)
-    cuerpo = MODULO.split("PROC main_movimiento()")[1].split("ENDPROC")[0]
-    assert "herrPinza" not in cuerpo and "tool0" in cuerpo
+    cuerpo = re.sub(r"!.*", "", MODULO.split("PROC main_movimiento()")[1].split("ENDPROC")[0])      # solo el codigo, sin comentarios
+    assert "herrPinza" not in cuerpo and "tool0" not in cuerpo
+    movimientos = re.findall(r"^\s*(Move\w+) [^;]*?, (\w+);", cuerpo, re.M)
+    assert movimientos and {herramienta for _, herramienta in movimientos} == {"herrBrida"}, movimientos
 
 
 def test_pseguro_brida_es_pseguro_mas_el_largo_de_la_pinza():
@@ -211,13 +216,13 @@ def test_el_tiempo_de_convergencia_cabe_en_la_espera_de_fin_caja():
                      r"esperaConv := tiempoConvReal;\s+ENDIF\s+EGMRunPose", cuerpo)
 
 
-def test_el_arranque_va_a_pstart_y_luego_al_punto_de_espera_con_tool0():
-    # pStart (740) y luego pSeguroBrida (690, el punto de espera), con tool0, antes de activar EGM.
+def test_el_arranque_va_a_pstart_y_luego_al_punto_de_espera_con_herrbrida():
+    # pStart (740) y luego pSeguroBrida (690, el punto de espera), con herrBrida (TCP en la brida), antes de activar EGM.
     m = re.search(r"VAR robtarget pStart := \[\[(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\]", MODULO)
     assert m and tuple(float(v) for v in m.groups()) == (600.0, -6.5, 740.0)
     antes_egm = MODULO.split("PROC main_movimiento()")[1].split("EGMActPose")[0]
-    assert "MoveJ pStart, v100, fine, tool0;" in antes_egm
-    assert "MoveJ pSeguroBrida, v100, fine, tool0;" in antes_egm
+    assert "MoveJ pStart, v100, fine, herrBrida;" in antes_egm
+    assert "MoveJ pSeguroBrida, v100, fine, herrBrida;" in antes_egm
     assert antes_egm.index("MoveJ pStart") < antes_egm.index("MoveJ pSeguroBrida")
 
 
@@ -254,11 +259,11 @@ def test_la_vuelta_entre_cajas_es_por_articulaciones_y_sin_confj_off():
     # Range" (15-nov). La vuelta va por articulaciones (MoveAbsJ) a las tomadas al llegar a pSeguroBrida.
     cuerpo = MODULO.split("PROC main_movimiento()")[1].split("ENDPROC")[0]
     assert not re.search(r"^\s*Conf[JL]\b", cuerpo, re.M)
-    i_llegada = cuerpo.index("MoveJ pSeguroBrida, v100, fine, tool0;")
+    i_llegada = cuerpo.index("MoveJ pSeguroBrida, v100, fine, herrBrida;")
     i_toma = cuerpo.index("jSeguroBrida := CJointT();")
     i_bucle = cuerpo.index("WHILE (cajaNum < nTanda) AND (NOT mesaLlena) DO")
     assert i_llegada < i_toma < i_bucle
-    assert "MoveAbsJ jSeguroBrida, v300, fine, tool0;" in cuerpo
+    assert "MoveAbsJ jSeguroBrida, v300, fine, herrBrida;" in cuerpo
     assert re.search(r"^\s*VAR jointtarget jSeguroBrida;", MODULO, re.M)
 
 
@@ -309,7 +314,7 @@ MENSAJES_AJUSTES = {
                  "camaraOffsetGiro", "tMaxCamara"],
     "agarre": ["agarreModo", "agarrePorcentaje", "agarreHundimiento", "agarreMinimo", "solapeMinimo", "aperturaPinza",
                "grosorDedo", "giroPinza"],
-    "celda": ["zCinta", "margenAproximacion", "tcpZ", "seguroX", "seguroY", "seguroZ", "velocidad", "zMinima"],
+    "celda": ["zCinta", "margenAproximacion", "tcpZ", "seguroX", "seguroY", "seguroZ", "velocidad", "zMinima", "holguraSuelta"],
 }
 
 
@@ -343,7 +348,7 @@ def test_los_valores_por_defecto_de_rapid_son_los_de_la_configuracion_del_pc():
     for pers, campo in (("agarrePorcentaje", "agarre_porcentaje"), ("agarreHundimiento", "agarre_hundimiento"),
                         ("agarreMinimo", "agarre_minimo"), ("solapeMinimo", "solape_minimo"),
                         ("aperturaPinza", "apertura_pinza"), ("grosorDedo", "grosor_dedo"), ("giroPinza", "giro_pinza"),
-                        ("velocidad", "velocidad"), ("zMinima", "z_minima")):
+                        ("velocidad", "velocidad"), ("zMinima", "z_minima"), ("holguraSuelta", "holgura_suelta")):
         assert _pers_num(pers) == d(campo), pers
     # las que ya estaban en el JSON: los valores por defecto de RAPID son los de la configuracion de la celda
     cfg = cargar(RAIZ / "celda" / "config_celda.json")
@@ -363,7 +368,7 @@ def test_los_puntos_seguros_se_recalculan_con_el_punto_de_espera_y_el_tcp():
     assert "herrPinza.tframe.trans.z := tcpZ;" in cuerpo
     # se aplica antes de moverse al punto de espera
     arranque = MODULO.split("PROC main_movimiento()")[1]
-    assert arranque.index("AplicarSeguro;") < arranque.index("MoveJ pStart, v100, fine, tool0;")
+    assert arranque.index("AplicarSeguro;") < arranque.index("MoveJ pStart, v100, fine, herrBrida;")
 
 
 def test_los_tiempos_de_rapid_son_los_de_la_app_y_no_valores_fijos():
@@ -375,11 +380,60 @@ def test_los_tiempos_de_rapid_son_los_de_la_app_y_no_valores_fijos():
     assert "\\MaxTime:=40" not in MODULO
 
 
+def test_ippc_es_editable_desde_el_flexpendant_y_no_una_constante():
+    # En el laboratorio la IP del PC es otra: PERS para cambiarla en Datos de programa sin recargar el modulo (T_COM la lee al conectar)
+    assert re.search(r'^\s*PERS string ipPC := "127\.0\.0\.1";', MODULO, re.M)
+    assert not re.search(r"CONST string ipPC", MODULO)
+    assert "SocketConnect sock, ipPC, puertoPC;" in MODULO
+
+
+def test_la_confirmacion_de_la_pinza_es_opcional_y_sin_ella_nunca_hay_fallo_pinza():
+    assert re.search(r"^\s*PERS bool confirmarPinza := TRUE;", MODULO, re.M)      # por defecto, como hasta ahora
+    com = MODULO.split("PROC main_pinza()")[1]
+    for orden, valor, tiempo in (("cerrar", 1, "tAgarre"), ("abrir", 0, "tSuelta")):
+        rama = com.split(f'ELSEIF orden = "{orden}" THEN')[1] if orden != "cerrar" else com.split(f'orden = "{orden}" THEN')[1]
+        rama = rama.split("ELSEIF orden")[0]
+        con, _, sin = rama.partition("ELSE\n")
+        # con confirmacion, igual que antes: espera la entrada y puede dar fallo
+        assert re.search(rf"IF confirmarPinza THEN\s+WaitDI PinzaCerrada, {valor} \\MaxTime:=esperaPinza \\TimeFlag:=fallo;", con)
+        # sin ella: no lee PinzaCerrada, espera el tiempo de la app (minimo 0,5 s) y da por hecha la orden
+        espera_fija = "ENDIF".join(sin.split("ENDIF")[:2])          # hasta el ENDIF de fuera (el de dentro es el del minimo de 0,5 s)
+        assert "WaitDI" not in espera_fija and "fallo := FALSE;" in espera_fija
+        assert f"esperaPinza := {tiempo};" in espera_fija and "esperaPinza < 0.5" in espera_fija and "WaitTime esperaPinza;" in espera_fija
+        assert f"IF confirmarPinza AND {tiempo} > 0 THEN" in rama      # no se espera dos veces
+    assert com.count('"fallo_pinza"') == 2     # solo en las dos ramas con confirmacion (fallo nunca es TRUE sin ella)
+
+
+def test_la_holgura_al_soltar_se_manda_al_pc_al_final_del_mensaje_celda():
+    rama = MODULO.split('ELSEIF orden = "celda" THEN')[1].split("ELSEIF")[0]
+    assert rama.index("NumToStr(zMinima, 1)") < rama.index("NumToStr(holguraSuelta, 1)") < rama.index("SocketSend")
+    assert _pers_num("holguraSuelta") == 0      # simulacion sin cambios; 10 en el laboratorio (boton «Valores de la visita»)
+
+
+def test_la_carga_de_la_pinza_se_pone_en_las_dos_herramientas_al_empezar_la_tanda():
+    # la masa y el centro de gravedad los da el laboratorio: PERS editables; AplicarSeguro los copia a las herramientas
+    for nombre, defecto in (("pinzaMasa", 0.5), ("pinzaCdgX", 0.0), ("pinzaCdgY", 0.0), ("pinzaCdgZ", 50.0)):
+        assert _pers_num(nombre) == defecto, nombre
+    cuerpo = MODULO.split("PROC AplicarSeguro()")[1].split("ENDPROC")[0]
+    assert "herrBrida.tload.mass := pinzaMasa;" in cuerpo
+    assert "herrBrida.tload.cog := [pinzaCdgX, pinzaCdgY, pinzaCdgZ];" in cuerpo
+    assert "herrPinza.tload.mass := pinzaMasa;" in cuerpo
+    # herrPinza tiene su origen en el TCP, tcpZ mas abajo que la brida: el mismo punto visto desde alli
+    assert "herrPinza.tload.cog := [pinzaCdgX, pinzaCdgY, pinzaCdgZ - tcpZ];" in cuerpo
+    # los valores por defecto de las herramientas son los de las PERS (0,5 kg y centro de gravedad a 50 mm de la brida)
+    pinza = re.search(r"PERS tooldata herrPinza := \[TRUE,\[\[0,0,[\d.]+\],\[1,0,0,0\]\],\[([\d.]+),\[(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\]", MODULO)
+    brida = re.search(r"PERS tooldata herrBrida := \[TRUE,\[\[0,0,0\],\[1,0,0,0\]\],\[([\d.]+),\[(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\]", MODULO)
+    assert pinza and brida
+    assert float(pinza.group(1)) == float(brida.group(1)) == _pers_num("pinzaMasa")
+    assert tuple(float(v) for v in brida.groups()[1:]) == (_pers_num("pinzaCdgX"), _pers_num("pinzaCdgY"), _pers_num("pinzaCdgZ"))
+    assert tuple(float(v) for v in pinza.groups()[1:]) == (_pers_num("pinzaCdgX"), _pers_num("pinzaCdgY"), _pers_num("pinzaCdgZ") - 147.0)
+
+
 def test_el_socket_de_rapid_del_puente_coincide_con_ipPC_y_puertoPC_de_rapid():
     """T_COM se conecta a ipPC:puertoPC; con socket_rapid.via = puente, el puente tiene que escuchar ahi (en el controlador virtual, el mismo PC)."""
     puente = json.loads((RAIZ / "puente_egm" / "config.celda.json").read_text(encoding="utf-8"))["sesiones"][0]
     assert puente["rapid"]["puerto"] == int(_constante("puertoPC"))
-    assert puente["rapid"]["ip"] == re.search(r'CONST string ipPC := "([^"]+)";', MODULO).group(1)
+    assert puente["rapid"]["ip"] == re.search(r'PERS string ipPC := "([^"]+)";', MODULO).group(1)
     for nombre in ("config_celda.json", "config_celda_windows.json"):
         assert cargar(RAIZ / "celda" / nombre).rapid_via == "puente"
 
