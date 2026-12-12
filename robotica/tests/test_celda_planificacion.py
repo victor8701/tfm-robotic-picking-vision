@@ -250,6 +250,47 @@ def test_el_plan_agarra_y_deposita_a_la_altura_de_agarre_de_cada_caja():
         assert tramos["transporte"].puntos[-1].t[2] == pytest.approx(150.0 + h)     # deposito
 
 
+def test_con_cuerda_la_altura_de_agarre_es_la_de_la_cuerda_y_no_cuentan_las_paredes():
+    cfg = cfg_prueba(cuerda_altura=40.0, apertura_pinza=90.0, solape_minimo=50.0)
+    # la caja es mas ancha que la apertura y mas baja que el solape: con paredes no se cogeria, con cuerda si
+    caja = Caja(300.0, 200.0, 30.0, 0.0)
+    assert altura_agarre(caja, cfg) == pytest.approx(70.0)           # tapa (30) + cuerda (40)
+    with pytest.raises(NoAgarrable):
+        altura_agarre(caja, replace(cfg, cuerda_altura=None))
+    # una cuerda a ras o por debajo de la tapa tambien vale, mientras los dedos no toquen la cinta
+    assert altura_agarre(Caja(150.0, 100.0, 120.0, 0.0), replace(cfg, cuerda_altura=-20.0)) == pytest.approx(100.0)
+    with pytest.raises(NoAgarrable, match="agarreMinimo"):
+        altura_agarre(Caja(150.0, 100.0, 30.0, 0.0), replace(cfg, cuerda_altura=-30.0, agarre_minimo=10.0))
+
+
+def test_el_plan_con_cuerda_agarra_sobre_la_tapa_y_se_aproxima_por_encima_de_la_cuerda():
+    cfg = cfg_prueba(cuerda_altura=60.0, z_cinta=300.0, z_mesa=150.0, margen_aproximacion=100.0)
+    caja = Caja(150.0, 100.0, 120.0, 0.0, (400.0, 0.0))
+    tramos = {t.nombre: t for t in planificar(caja, cfg)}
+    z_agarre = tramos["aproximacion"].puntos[-1].t[2]
+    assert z_agarre == pytest.approx(300.0 + 120.0 + 60.0)                       # sobre la tapa, a la altura de la cuerda
+    assert tramos["aproximacion"].puntos[1].t[2] == pytest.approx(z_agarre + 100.0)   # la aproximacion pasa por encima de ella
+    assert tramos["transporte"].puntos[-1].t[2] == pytest.approx(150.0 + 120.0 + 60.0)   # la caja cuelga: base a z_mesa
+    # centro de la caja: la cuerda esta en el centro de la tapa
+    assert tuple(tramos["aproximacion"].puntos[-1].t[:2]) == pytest.approx((400.0, 0.0))
+    # y el plan hacia un sitio de la mesa tambien cabe en la ventana del EGM
+    tramos = planificar(caja, cfg, Reparto(MESA).colocar(caja, cfg))
+    validar_puntos(tramos, cfg)
+    assert tramos[0].puntos[-1].t[2] == pytest.approx(300.0 + 180.0)
+
+
+def test_el_json_de_la_celda_lee_la_altura_de_la_cuerda(tmp_path):
+    import json
+    from pathlib import Path
+    from celda.config import cargar
+    RAIZ = Path(__file__).resolve().parents[1]
+    d = json.loads((RAIZ / "celda" / "config_celda.json").read_text(encoding="utf-8"))
+    assert cargar(RAIZ / "celda" / "config_celda.json").cuerda_altura is None         # por defecto, agarre por paredes
+    d["celda"]["cuerda_altura_mm"] = 35.0
+    (tmp_path / "cfg.json").write_text(json.dumps(d), encoding="utf-8")
+    assert cargar(tmp_path / "cfg.json").cuerda_altura == 35.0
+
+
 def test_el_giro_de_la_pinza_se_suma_al_de_las_mordazas():
     base = a_matriz(orientacion_pinza(20.0, "y"))
     girada = a_matriz(orientacion_pinza(20.0, "y", 90.0))

@@ -90,6 +90,10 @@ class Config:
     apertura_pinza: float = 0.0
     grosor_dedo: float = 0.0
     giro_pinza: float = 0.0   # grados sumados al giro de las mordazas (eje_pinzado 'y' = 0)
+    # Agarre por cuerda (solo del PC, no lo pisa RAPID ni la app): la caja tiene una cuerda en el centro de la tapa y los dedos
+    # cierran sobre ella, no sobre las paredes. cuerda_altura = mm de la cuerda sobre la tapa donde se cierra la pinza (puede
+    # ser 0 o negativo si la cuerda queda a ras). None = agarre por paredes (agarre_modo). Se pone en celda.cuerda_altura_mm.
+    cuerda_altura: float | None = None
     # Movimiento. velocidad: mm/s maximos del TCP (el puente limita a VELOCIDAD_PUENTE_MM_S). z_minima: suelo del
     # TCP (0 = el menor de z_cinta y z_mesa).
     velocidad: float = 100.0
@@ -149,6 +153,7 @@ def cargar(ruta) -> Config:
         tolerancia_paso=float(k.get("tolerancia_paso_mm", 30.0)),
         estado_mesa=str(Path(ruta).resolve().parent / "estado_mesa.json"),
         recogida_estricta=bool(c.get("recogida_estricta", False)),
+        cuerda_altura=None if c.get("cuerda_altura_mm") is None else float(c["cuerda_altura_mm"]),
         camara=_resolver_camara(d.get("camara"), Path(ruta).resolve().parent),
     )
     if cfg.n_cajas < 1:

@@ -59,6 +59,14 @@ def altura_agarre(caja: Caja, cfg) -> float:
     NoAgarrable si la caja es mas baja que solape_minimo, si agarre_minimo deja el punto por encima de la tapa o si
     el lado que cierran las mordazas (el ancho) no cabe en la apertura (apertura_pinza = 0: sin comprobar).
     """
+    if cfg.cuerda_altura is not None:
+        # Cuerda en el centro de la tapa: los dedos cierran sobre ella, asi que ni el solape con la pared ni la apertura
+        # respecto al ancho de la caja cuentan. La altura puede quedar por encima de la tapa.
+        h = caja.alto + cfg.cuerda_altura
+        if h < cfg.agarre_minimo:
+            raise NoAgarrable(f"la cuerda queda a {h:g} mm de la base y los dedos necesitan al menos {cfg.agarre_minimo:g} mm "
+                              "(agarreMinimo) para no tocar la cinta o la mesa")
+        return h
     if caja.alto < cfg.solape_minimo:
         raise NoAgarrable(f"la caja mide {caja.alto:g} mm de alto y el dedo necesita tocar al menos "
                           f"{cfg.solape_minimo:g} mm de pared (solapeMinimo)")
@@ -320,7 +328,7 @@ def _ruta(caja: Caja, cfg, mesa: Mesa, puesta: Puesta, puestas: list[Puesta], in
     x, y = mesa.a_base(puesta.u, puesta.v)
     x, y = float(x), float(y)
     z_dep = mesa.z + h
-    z_bajo = max(cfg.z_cinta + caja.alto + cfg.margen_aproximacion, z_dep + cfg.margen_aproximacion)
+    z_bajo = max(cfg.z_cinta + max(caja.alto, h) + cfg.margen_aproximacion, z_dep + cfg.margen_aproximacion)
     mas_alta = max((p.alto for p in puestas), default=0.0)
     alto_libre = max(mas_alta, caja.alto)
     z_salida = max(cfg.z_seguro, mesa.z + alto_libre + cfg.margen_aproximacion)
@@ -391,7 +399,7 @@ def planificar(caja: Caja, cfg, destino: Destino | None = None) -> list[Tramo]:
     q = orientacion_pinza(caja.giro_deg, cfg.eje_pinzado, cfg.giro_pinza)
     h = altura_agarre(caja, cfg)
     z_agarre = cfg.z_cinta + h
-    z_aprox = cfg.z_cinta + caja.alto + cfg.margen_aproximacion
+    z_aprox = cfg.z_cinta + max(caja.alto, h) + cfg.margen_aproximacion   # con cuerda, h puede quedar por encima de la tapa
     z_deposito = cfg.z_mesa + h
     z_seg = cfg.z_seguro
     z_salida = max(z_seg, cfg.z_mesa + caja.alto + cfg.margen_aproximacion)
