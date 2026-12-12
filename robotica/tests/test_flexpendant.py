@@ -316,12 +316,14 @@ def test_la_altura_de_agarre_de_la_app_es_la_que_calcula_el_pc():
 
     base = cargar(RAIZ / "celda" / "config_celda.json")
     casos = _tablas()["agarres"]
-    assert len(casos) >= 10 and any("error" in c for c in casos) and any("h" in c for c in casos)
+    assert len(casos) >= 14 and any("error" in c for c in casos) and any("h" in c for c in casos)
+    assert sum(c["agarre"]["modo"] == 2 for c in casos) >= 4 and any(c["agarre"]["modo"] == 2 and "error" in c for c in casos)
     for caso in casos:
         g, c = caso["agarre"], caso["caja"]
+        # modo 2 = cuerda: agarreHundimiento es la altura de la cuerda sobre la tapa (lo que el PC lee de RAPID como cuerda_altura)
         cfg = replace(base, agarre_modo="tapa" if g["modo"] == 1 else "porcentaje", agarre_porcentaje=g["porcentaje"],
                       agarre_hundimiento=g["hundimiento"], agarre_minimo=g["minimo"], solape_minimo=g["solape"],
-                      apertura_pinza=g["apertura"])
+                      apertura_pinza=g["apertura"], cuerda_altura=g["hundimiento"] if g["modo"] == 2 else None)
         try:
             h = altura_agarre(Caja(c["largo"], c["ancho"], c["alto"], 0.0), cfg)
         except NoAgarrable:
@@ -330,11 +332,38 @@ def test_la_altura_de_agarre_de_la_app_es_la_que_calcula_el_pc():
         assert caso.get("h") == pytest.approx(h), caso
 
 
+@requiere_node
+def test_las_alturas_del_deposito_de_la_app_son_las_que_calcula_el_pc():
+    """El punto de soltar (mesaZ + h + holgura), la altura de viaje y la de salida: la app (puntosDestino) y el PC (Reparto + planificar)."""
+    from dataclasses import replace
+
+    from celda.config import cargar
+    from celda.percepcion import Caja
+    from celda.planificacion import Mesa, Reparto, planificar
+
+    base = cargar(RAIZ / "celda" / "config_celda.json")
+    casos = _tablas()["zetas"]
+    assert len(casos) >= 5 and any(c["holgura"] > 0 for c in casos) and any(c["zMesa"] < 0 for c in casos)
+    for caso in casos:
+        g, c = caso["agarre"], caso["caja"]
+        cfg = replace(base, agarre_modo="tapa" if g["modo"] == 1 else "porcentaje", agarre_porcentaje=g["porcentaje"],
+                      agarre_hundimiento=g["hundimiento"], agarre_minimo=g["minimo"], solape_minimo=g["solape"],
+                      apertura_pinza=g["apertura"], cuerda_altura=g["hundimiento"] if g["modo"] == 2 else None,
+                      holgura_suelta=caso["holgura"], margen_aproximacion=caso["margen"], z_cinta=caso["zCinta"], z_mesa=caso["zMesa"])
+        caja = Caja(c["largo"], c["ancho"], c["alto"], 0.0)
+        destino = Reparto(Mesa(400.0, -150.0, 300.0, 300.0, caso["zMesa"], 40.0)).colocar(caja, cfg)
+        tramos = planificar(caja, cfg, destino)
+        z_soltar, z_salida = float(tramos[1].puntos[-1].t[2]), float(tramos[2].puntos[0].t[2])
+        assert caso["z"] == pytest.approx([destino.z_viaje, destino.z_viaje, z_soltar, z_salida]), caso
+
+
 def test_los_valores_por_defecto_de_la_app_son_los_del_modulo_de_rapid():
     """El boton Valores por defecto repone lo que dice la app: tiene que ser lo que RAPID tiene al cargar el modulo."""
     t = _tablas()
     assert len(t["ajustes"]) >= 40 and list(t["defectos"]) == t["ajustes"]
     for clave, valor in t["defectos"].items():
-        m = re.search(r"PERS num " + clave + r" := (-?[\d.]+);", MODULO)
-        assert m, f"falta PERS num {clave} en MOD_CajaPinza.mod"
-        assert float(m.group(1)) == pytest.approx(valor), clave
+        # un ajuste de modo sobre una PERS bool (confirmarPinza) vale 1/0 en el fichero CSV; en la app es true/false
+        m = re.search(r"PERS (num|bool) " + clave + r" := (-?[\d.]+|TRUE|FALSE);", MODULO)
+        assert m, f"falta PERS num o bool {clave} en MOD_CajaPinza.mod"
+        en_rapid = {"TRUE": 1.0, "FALSE": 0.0}[m.group(2)] if m.group(1) == "bool" else float(m.group(2))
+        assert en_rapid == pytest.approx(float(valor)), clave

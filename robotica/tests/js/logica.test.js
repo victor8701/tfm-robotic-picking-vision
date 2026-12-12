@@ -403,7 +403,7 @@ test('la vista de la mesa cuenta sitios, marca los hechos y el actual y dibuja l
     assert.deepEqual(v.mesa.huecos.map((h) => h.estado), ['hecha', 'actual', 'prevista', 'libre', 'libre']);
     assert.match(v.mesa.resumen, /Caben 5 cajas de 200 × 200 × 200 mm\. La tanda \(3\) cabe\./);
     assert.deepEqual(v.mesa.campos.map((c) => c.clave),
-        ['mesaX0', 'mesaY0', 'mesaLargo', 'mesaAncho', 'mesaZ', 'mesaHueco', 'cajaLargo', 'cajaAncho', 'cajaAlto']);
+        ['mesaX0', 'mesaY0', 'mesaLargo', 'mesaAncho', 'mesaZ', 'mesaHueco', 'mesaGiro', 'mesaJunta', 'cajaLargo', 'cajaAncho', 'cajaAlto']);
     assert.deepEqual([...new Set(v.mesa.campos.map((c) => c.grupo))], ['zona', 'caja']);   // el limite del EGM esta en Parametros
     assert.equal(v.mesa.geometria.huecos.length, 5);
     assert.ok(v.mesa.geometria.zona.w > 0 && v.mesa.geometria.inalcanzable.length > 0);
@@ -540,7 +540,7 @@ test('los ajustes de puesta en marcha tienen por defecto los de RAPID', () => {
 
 test('la ventana Parametros reparte los ajustes en secciones y dice por que alguno no se puede cambiar', () => {
     const v = L.calcularVista(estado({fase: F.ESPERA_INICIAR})).parametros;
-    assert.deepEqual(v.secciones.map((s) => s.id), ['recogida', 'camara', 'pinza', 'tiempos', 'movimiento']);
+    assert.deepEqual(v.secciones.map((s) => s.id), ['recogida', 'camara', 'pinza', 'carga', 'tiempos', 'movimiento']);
     const item = (clave) => v.secciones.flatMap((s) => s.items).find((i) => i.clave === clave);
     // en simulacion, la camara y la recogida en Y no cuentan; X si, con aviso de que la estacion manda
     assert.equal(item('recogidaModo').activo, false);
@@ -698,7 +698,7 @@ test('el CSV acepta separadores y comas decimales de Excel, cabecera opcional, c
 test('el CSV ignora lo que no vale y lo dice: ajustes desconocidos, valores raros, fuera de margen y modos invalidos', () => {
     const e = L.estadoInicial();
     const r = L.desdeCsv([
-        'parametro;valor', 'velocidad;50', 'nCajas;7', 'tAgarre;abc', 'tMaxPinza;0.1', 'zCinta;99999', 'agarreModo;2', 'recogidaModo;1', 'solapeMinimo;'
+        'parametro;valor', 'velocidad;50', 'nCajas;7', 'tAgarre;abc', 'tMaxPinza;0.1', 'zCinta;99999', 'agarreModo;3', 'recogidaModo;1', 'solapeMinimo;'
     ].join('\n'), e);
     assert.deepEqual(r.cambios.map((c) => c.clave).sort(), ['recogidaModo', 'velocidad']);
     const motivo = Object.fromEntries(r.ignorados.map((i) => [i.texto, i.motivo]));
@@ -706,7 +706,7 @@ test('el CSV ignora lo que no vale y lo dice: ajustes desconocidos, valores raro
     assert.equal(motivo.tAgarre, 'valor no numérico');
     assert.match(motivo.tMaxPinza, /fuera de margen \(0\.5 a 30\)/);
     assert.match(motivo.zCinta, /fuera de margen/);
-    assert.match(motivo.agarreModo, /modo no válido \(0 = Porcentaje, 1 = Desde la tapa\)/);
+    assert.match(motivo.agarreModo, /modo no válido \(0 = Porcentaje, 1 = Desde la tapa, 2 = Cuerda\)/);
     assert.equal(motivo.solapeMinimo, 'valor no numérico');
     assert.deepEqual(r.ignorados.map((i) => i.linea), [3, 4, 5, 6, 7, 9]);
     // un fichero que no es de ajustes no reconoce nada
@@ -859,4 +859,254 @@ test('mesa llena: la tanda acaba antes de todas las cajas, la siguiente exige Pl
     assert.equal(vr.tono, 'ok');
     assert.equal(vr.filas.find((f) => f.nombre === 'Resultado').valor, 'Mesa llena');
     assert.equal(vr.filas.find((f) => f.nombre === 'Sin colocar').valor, '2 · la última caja se queda en la cinta');
+});
+
+// ---------------------------------------------------------------- visita 1 al laboratorio: cuerda, holgura, mesa baja, pinza a mano y posiciones
+const cuerda = (cambios) => ({agarre: Object.assign({modo: 2, porcentaje: 50, hundimiento: 40, minimo: 10, solape: 10, apertura: 0}, cambios)});
+
+test('agarre por cuerda: h = alto + cuerda (puede pasar de la tapa), sin solape ni apertura, y se rechaza si queda bajo el minimo', () => {
+    assert.deepEqual(L.alturaAgarre({largo: 200, ancho: 150, alto: 120}, cuerda()), {h: 160});
+    assert.deepEqual(L.alturaAgarre({largo: 200, ancho: 150, alto: 120}, cuerda({hundimiento: 0})), {h: 120});
+    // una caja baja y ancha: por las paredes se rechaza (solape y apertura), con cuerda se agarra
+    assert.deepEqual(L.alturaAgarre({largo: 300, ancho: 200, alto: 5}, cuerda({apertura: 90, solape: 40, hundimiento: 40})), {h: 45});
+    assert.ok(L.alturaAgarre({largo: 300, ancho: 200, alto: 5}, cuerda({modo: 0, apertura: 90, solape: 40})).error);
+    assert.match(L.alturaAgarre({largo: 100, ancho: 100, alto: 5}, cuerda({hundimiento: 0, minimo: 30})).error, /la cuerda queda a 5 mm/);
+});
+
+test('el punto de soltar lleva la holgura y el de viaje cuenta la cuerda que sobresale de la tapa', () => {
+    const caja = {largo: 200, ancho: 150, alto: 120};
+    const lim = Object.assign(cuerda(), {holgura: 10, margen: 65, zCinta: 220});
+    // h = 160: suelta a 300 + 160 + 10 = 470; viaja a max(220 + 160 + 65, 470 + 65) = 535; sale a max(485, 300 + 120 + 65) = 485
+    const z = L.puntosDestino(caja, {x: 550, y: 0, zMesa: 300, xEntrada: 550, altoLibre: 120}, lim).map((p) => p.z);
+    assert.deepEqual(z, [535, 535, 470, 485]);
+    // sin holgura ni cuerda es lo de siempre: h = 60 (el centro), suelta a 300 + 60 = 360 y viaja a max(220 + 120 + 65, 360 + 65) = 425
+    const antes = L.puntosDestino(caja, {x: 550, y: 0, zMesa: 300, xEntrada: 550, altoLibre: 120}, {margen: 65, zCinta: 220}).map((p) => p.z);
+    assert.deepEqual(antes, [425, 425, 360, 485]);
+});
+
+test('la altura de la mesa admite hasta -500 en la app, y el suelo del TCP rechaza las que dejarian el punto de soltar bajo el plano de la base', () => {
+    assert.equal(L.limitarCampoMesa('mesaZ', -300), -300);
+    assert.equal(L.limitarCampoMesa('mesaZ', -900), -500);
+    const caja = {largo: 120, ancho: 100, alto: 120};
+    const mesa = (z) => ({x0: 300, y0: -150, largo: 300, ancho: 300, z: z, hueco: 40});   // la entrada (x0 + largo + media caja + hueco) queda a 700, dentro del alcance
+    // egmMaxPos grande: una mesa tan baja queda lejos del punto de espera y el limite del EGM por defecto no deja llegar
+    const lim = (z) => L.limitesDeEstado(estado({egmMaxPos: 1000, agarreModo: 2, agarreHundimiento: 40, holguraSuelta: 10, mesaZ: z}));
+    // h + holgura = 170: la mesa puede llegar a -170 (el TCP baja a z = 0)
+    assert.ok(L.estimarMesa(mesa(-100), caja, lim(-100)).capacidad >= 1);
+    assert.equal(L.estimarMesa(mesa(-200), caja, lim(-200)).capacidad, 0);
+});
+
+test('Parametros con cuerda: la altura de la cuerda vale (con su nombre y su ayuda), el solape y la apertura no; en las paredes, al reves', () => {
+    const item = (e, clave) => L.calcularVista(estado(Object.assign({fase: F.ESPERA_INICIAR}, e))).parametros.secciones.flatMap((s) => s.items).find((i) => i.clave === clave);
+    const modo = item({agarreModo: 2}, 'agarreModo');
+    assert.deepEqual(modo.opciones.map((o) => o.texto), ['Porcentaje', 'Desde la tapa', 'Cuerda']);
+    assert.equal(item({agarreModo: 2}, 'agarreHundimiento').activo, true);
+    assert.equal(item({agarreModo: 2}, 'agarreHundimiento').nombre, 'Cuerda sobre la tapa');
+    assert.match(item({agarreModo: 2}, 'agarreHundimiento').ayuda, /ENCIMA de la tapa/);
+    assert.equal(item({agarreModo: 2}, 'solapeMinimo').activo, false);
+    assert.match(item({agarreModo: 2}, 'solapeMinimo').nota, /Solo con los modos Porcentaje y Desde la tapa/);
+    assert.equal(item({agarreModo: 2}, 'aperturaPinza').activo, false);
+    assert.equal(item({agarreModo: 1}, 'agarreHundimiento').nombre, 'Agarre bajo la tapa');
+    assert.equal(item({agarreModo: 1}, 'solapeMinimo').activo, true);
+    assert.equal(item({agarreModo: 0}, 'agarreHundimiento').activo, false);
+    assert.equal(item({agarreModo: 0}, 'agarrePorcentaje').activo, true);
+});
+
+test('confirmarPinza es un ajuste de modo sobre una PERS bool: el CSV lo guarda como 1/0 y lo lee como true/false', () => {
+    const e = estado({confirmarPinza: false});
+    assert.match(L.aCsv(e), /^confirmarPinza;0;/m);
+    assert.match(L.aCsv(estado({confirmarPinza: true})), /^confirmarPinza;1;/m);
+    const r = L.desdeCsv('confirmarPinza;1', e);
+    assert.deepEqual(r.cambios.map((c) => [c.clave, c.ahora, c.textoAntes, c.textoAhora]), [['confirmarPinza', true, 'No esperar', 'Esperar PinzaCerrada']]);
+    assert.equal(L.desdeCsv('confirmarPinza;0', e).cambios.length, 0);            // ya vale eso
+    assert.match(L.desdeCsv('confirmarPinza;2', e).ignorados[0].motivo, /modo no válido/);
+    const item = L.calcularVista(estado({fase: F.ESPERA_INICIAR, confirmarPinza: false})).parametros.secciones.flatMap((s) => s.items).find((i) => i.clave === 'confirmarPinza');
+    assert.equal(item.valor, 0);
+    assert.equal(item.bool, true);
+});
+
+test('la carga de la pinza: masa con dos decimales y centro de gravedad, en su seccion, y el valor por defecto es el de RAPID', () => {
+    const v = L.calcularVista(estado({fase: F.ESPERA_INICIAR})).parametros;
+    const carga = v.secciones.find((s) => s.id === 'carga');
+    assert.deepEqual(carga.items.map((i) => i.clave), ['pinzaMasa', 'pinzaCdgX', 'pinzaCdgY', 'pinzaCdgZ']);
+    assert.equal(carga.items[0].protegido, true);
+    assert.equal(L.limitarCampoMesa('pinzaMasa', 0.855), 0.86);
+    assert.equal(L.limitarCampoMesa('pinzaMasa', 9), 5);
+    assert.equal(L.limitarCampoMesa('pinzaMasa', 0), 0.1);
+    assert.deepEqual(L.desdeCsv('pinzaMasa;0.85', estado()).cambios.map((c) => c.ahora), [0.85]);
+    const d = L.valoresPorDefecto();
+    assert.deepEqual([d.pinzaMasa, d.pinzaCdgX, d.pinzaCdgY, d.pinzaCdgZ, d.holguraSuelta, d.confirmarPinza], [0.5, 0, 0, 50, 0, true]);
+});
+
+test('el tecnico puede iniciar aunque la estimacion diga que no caben (con aviso); el operario sigue bloqueado', () => {
+    const operario = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 5}));
+    assert.equal(operario.botones.iniciar.habilitado, false);
+    const tecnico = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 5, perfil: 'tecnico'}));
+    assert.equal(tecnico.botones.iniciar.habilitado, true);
+    assert.match(tecnico.botones.iniciar.avisoSitio, /estimación de la app dice que en la mesa caben 2 cajas y la tanda tiene 5/);
+    const aviso = tecnico.avisos.find((a) => /Puedes iniciar igualmente/.test(a.texto));
+    assert.ok(aviso && aviso.solo === 'tecnico');
+    // si cabe, ni aviso ni texto
+    const cabe = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 2, perfil: 'tecnico'}));
+    assert.equal(cabe.botones.iniciar.avisoSitio, '');
+    assert.equal(cabe.avisos.some((a) => /Puedes iniciar igualmente/.test(a.texto)), false);
+});
+
+test('las ordenes de la pinza a mano: una salida (1 cierra, 0 abre) o dos (se quita la contraria antes)', () => {
+    const una = {cerrar: 'PinzaCerrar', abrir: '', confirmacion: 'PinzaCerrada'};
+    const dos = {cerrar: 'GripCierra', abrir: 'GripAbre', confirmacion: 'GripListo'};
+    assert.deepEqual(L.ordenesPinza(una, 'cerrar'), [{senal: 'PinzaCerrar', valor: 1}]);
+    assert.deepEqual(L.ordenesPinza(una, 'abrir'), [{senal: 'PinzaCerrar', valor: 0}]);
+    assert.deepEqual(L.ordenesPinza(dos, 'cerrar'), [{senal: 'GripAbre', valor: 0}, {senal: 'GripCierra', valor: 1}]);
+    assert.deepEqual(L.ordenesPinza(dos, 'abrir'), [{senal: 'GripCierra', valor: 0}, {senal: 'GripAbre', valor: 1}]);
+    assert.deepEqual(L.SENALES_PINZA, una);
+});
+
+test('el nombre de una senal: letras, numeros y guion bajo; el de abrir puede quedar vacio', () => {
+    assert.equal(L.nombreSenalValido(' PinzaCerrar ', false).nombre, 'PinzaCerrar');
+    assert.equal(L.nombreSenalValido('do_Grip_1', false).ok, true);
+    for (const mal of ['', '   ', 'con espacio', 'tilde_ñ', '1abc', 'a-b', 'x'.repeat(33), null]) {
+        assert.equal(L.nombreSenalValido(mal, false).ok, false, String(mal));
+    }
+    assert.equal(L.nombreSenalValido('', true).ok, true);
+});
+
+test('los botones de la pinza: solo se ven al tecnico y se bloquean con la tanda en marcha, con el motivo', () => {
+    assert.equal(L.calcularVista(estado({fase: F.ESPERA_INICIAR})).pinza.botones.visible, false);   // operario
+    const parado = L.calcularVista(estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico'})).pinza.botones;
+    assert.equal(parado.visible, true);
+    assert.deepEqual([parado.cerrar.habilitado, parado.abrir.habilitado, parado.cerrar.motivo], [true, true, '']);
+    assert.equal(L.calcularVista(estado({fase: F.PARADO, ejecucion: 'stopped', perfil: 'tecnico'})).pinza.botones.cerrar.habilitado, true);
+    const enMarcha = L.calcularVista(estado({fase: F.EGM_ABIERTO, perfil: 'tecnico'})).pinza.botones;
+    assert.deepEqual([enMarcha.cerrar.habilitado, enMarcha.abrir.habilitado], [false, false]);
+    assert.match(enMarcha.cerrar.motivo, /Bloqueado mientras la tanda está en marcha/);
+    assert.match(L.calcularVista(estado({fase: F.ERROR, perfil: 'tecnico'})).pinza.botones.cerrar.motivo, /hasta reiniciar/);
+    assert.match(L.calcularVista(estado({rws: false, perfil: 'tecnico'})).pinza.botones.cerrar.motivo, /Sin conexión con RAPID/);
+});
+
+test('la prueba de pinza a mano mide lo que tarda la confirmacion, avisa si no llega y no espera con confirmarPinza FALSE', () => {
+    const e = estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico', tMaxPinza: 3});
+    L.ponerSenal(e, 'pinzaCerrar', false, 0);
+    L.ponerSenal(e, 'pinzaCerrada', false, 0);
+    assert.equal(L.vistaPinza(e, 500, true).prueba.texto, '');
+    L.empezarPruebaPinza(e, 'cerrar', 1000);
+    L.ponerSenal(e, 'pinzaCerrar', true, 1010);
+    let p = L.vistaPinza(e, 1500, true);
+    assert.match(p.prueba.texto, /esperando la confirmación… 0,5 s/);
+    assert.equal(p.esperando, true);
+    L.ponerSenal(e, 'pinzaCerrada', true, 1800);
+    p = L.vistaPinza(e, 2000, true);
+    assert.equal(p.prueba.texto, 'Confirmada en 0,8 s.');
+    assert.equal(p.prueba.tono, 'ok');
+    assert.equal(p.esperando, false);
+    // sin confirmacion: pasado tMaxPinza
+    const f = estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico', tMaxPinza: 3});
+    L.ponerSenal(f, 'pinzaCerrar', false, 0);
+    L.ponerSenal(f, 'pinzaCerrada', false, 0);
+    L.empezarPruebaPinza(f, 'cerrar', 1000);
+    L.ponerSenal(f, 'pinzaCerrar', true, 1010);
+    p = L.vistaPinza(f, 4500, true);
+    assert.match(p.prueba.texto, /SIN CONFIRMACIÓN: pasaron 3,0 s y PinzaCerrada no ha cambiado/);
+    assert.equal(p.prueba.tono, 'error');
+    // abrir se confirma cuando PinzaCerrada baja
+    L.empezarPruebaPinza(e, 'abrir', 5000);
+    L.ponerSenal(e, 'pinzaCerrar', false, 5010);
+    assert.equal(L.vistaPinza(e, 5100, true).prueba.tono, 'espera');
+    L.ponerSenal(e, 'pinzaCerrada', false, 5400);
+    assert.equal(L.vistaPinza(e, 5500, true).prueba.texto, 'Confirmada en 0,4 s.');
+    // confirmarPinza = FALSE: RAPID no espera, la app tampoco
+    const g = estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico', confirmarPinza: false});
+    L.ponerSenal(g, 'pinzaCerrar', false, 0);
+    L.empezarPruebaPinza(g, 'cerrar', 1000);
+    assert.match(L.vistaPinza(g, 1200, true).prueba.texto, /No espero la confirmación \(confirmarPinza = FALSE\)/);
+    // y si ya estaba como se pide, queda confirmada al instante
+    const h = estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico'});
+    L.ponerSenal(h, 'pinzaCerrar', true, 0);
+    L.ponerSenal(h, 'pinzaCerrada', true, 0);
+    L.empezarPruebaPinza(h, 'cerrar', 1000);
+    assert.match(L.vistaPinza(h, 1100, true).prueba.texto, /PinzaCerrada ya estaba así/);
+});
+
+test('las ordenes de pinza a mano no cuentan como ordenes de la tanda; las de RAPID, si', () => {
+    const e = estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico'});
+    L.ponerSenal(e, 'pinzaCerrar', false, 0);
+    L.empezarPruebaPinza(e, 'cerrar', 1000);
+    L.ponerSenal(e, 'pinzaCerrar', true, 1010);
+    assert.deepEqual([e.pinza.cerrar, e.pinza.abrir], [0, 0]);
+    L.ponerSenal(e, 'pinzaCerrar', false, 3000);       // abrir lo hace RAPID en la tanda: eso si cuenta
+    assert.deepEqual([e.pinza.cerrar, e.pinza.abrir], [0, 1]);
+    // si la orden a mano no cambia la salida (ya valia eso) no se descuenta nada
+    const f = estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico'});
+    L.ponerSenal(f, 'pinzaCerrar', true, 0);
+    L.empezarPruebaPinza(f, 'cerrar', 1000);
+    assert.equal(f.pruebaPinza.sinContar, 0);
+    L.ponerSenal(f, 'pinzaCerrar', false, 3000);
+    assert.equal(f.pinza.abrir, 1);
+});
+
+test('con nombres de senal distintos la tarjeta Pinza los usa', () => {
+    const e = estado({fase: F.ESPERA_INICIAR, perfil: 'tecnico', senalesPinza: {cerrar: 'GripCierra', abrir: 'GripAbre', confirmacion: 'GripListo'}});
+    const p = L.calcularVista(e).pinza;
+    assert.deepEqual(p.nombres, {cerrar: 'GripCierra', abrir: 'GripAbre', confirmacion: 'GripListo'});
+    L.ponerSenal(e, 'pinzaCerrar', false, 0);
+    L.empezarPruebaPinza(e, 'cerrar', 100);
+    L.ponerSenal(e, 'pinzaCerrada', false, 200);
+    assert.match(L.vistaPinza(e, 4000, true).prueba.texto, /SIN CONFIRMACIÓN: pasaron 3,0 s y GripListo no ha cambiado/);
+});
+
+// robtarget de la brida (tool0) con la pinza hacia abajo, como lo da el controlador virtual en el punto de espera
+const RT_ABAJO = {x: '599.990248680115', y: '-6.50586187839508', z: '690.360188484192', q1: '8.4839848568663e-05', q2: '6.20855371380458e-06', q3: '1', q4: '4.8297756620741e-06'};
+
+test('el TCP sale de la brida y tcpZ: con la pinza hacia abajo queda tcpZ mas bajo, y inclinada se desplaza por su eje', () => {
+    const tcp = L.tcpDeRobtarget(RT_ABAJO, 147);
+    assert.ok(Math.abs(tcp.x - 600.0152) < 1e-3 && Math.abs(tcp.y - (-6.5044)) < 1e-3 && Math.abs(tcp.z - 543.3602) < 1e-3);   // lo que da RWS con herrPinza
+    assert.equal(tcp.haciaAbajo, true);
+    // la herramienta girada 90 grados sobre y: apunta a +x
+    const c = Math.SQRT1_2;
+    const lado = L.tcpDeRobtarget({x: 500, y: 0, z: 400, q1: c, q2: 0, q3: c, q4: 0}, 100);
+    assert.ok(Math.abs(lado.x - 600) < 1e-9 && Math.abs(lado.y) < 1e-9 && Math.abs(lado.z - 400) < 1e-9);
+    assert.equal(lado.haciaAbajo, false);
+    // sin tcpZ, la brida; datos que faltan o cuaternion nulo, nada
+    assert.equal(L.tcpDeRobtarget(RT_ABAJO, 0).z, 690.360188484192);
+    assert.equal(L.tcpDeRobtarget(null, 147), null);
+    assert.equal(L.tcpDeRobtarget({x: 1, y: 2, z: 3, q1: 0, q2: 0, q3: 0, q4: 0}, 147), null);
+    assert.equal(L.tcpDeRobtarget({x: 'a', y: 2, z: 3, q1: 1, q2: 0, q3: 0, q4: 0}, 147), null);
+    assert.equal(L.urlRobtarget(), '/rw/motionsystem/mechunits/ROB_1/robtarget?tool=tool0&wobj=wobj0&coordinate=Base');
+});
+
+test('tomar la posicion: propone los campos de cada grupo, redondeados a 0,1 mm, y rechaza lo que no cabe en el campo', () => {
+    const e = estado({tcpZ: 147});
+    const espera = L.propuestaPosicion(e, 'espera', RT_ABAJO);
+    assert.equal(espera.ok, true);
+    assert.deepEqual(espera.cambios.map((c) => [c.clave, c.ahora]), [['seguroX', 600], ['seguroY', -6.5], ['seguroZ', 543.4]]);
+    assert.equal(espera.texto, 'x = 600 · y = -6,5 · z = 543,4 mm');
+    assert.equal(espera.aviso, '');
+    assert.deepEqual(L.propuestaPosicion(e, 'recogida', RT_ABAJO).cambios.map((c) => c.clave), ['recogidaX', 'recogidaY', 'zCinta']);
+    assert.deepEqual(L.propuestaPosicion(e, 'mesa', RT_ABAJO).cambios.map((c) => c.clave), ['mesaX0', 'mesaY0', 'mesaZ']);
+    // una mesa a -520 no cabe en el campo (minimo -500): no se escribe nada
+    const baja = L.propuestaPosicion(e, 'mesa', Object.assign({}, RT_ABAJO, {z: '-373'}));
+    assert.equal(baja.ok, false);
+    assert.deepEqual(baja.fuera.map((f) => [f.clave, f.valor, f.min, f.max]), [['mesaZ', -520, -500, 800]]);
+    // el tcpZ de la app es el que cuenta (no el de herrPinza en RAPID)
+    assert.equal(L.propuestaPosicion(estado({tcpZ: 200}), 'espera', RT_ABAJO).cambios[2].ahora, 490.4);
+    assert.equal(L.propuestaPosicion(e, 'espera', null).ok, false);
+    assert.equal(L.propuestaPosicion(e, 'nada', RT_ABAJO).ok, false);
+    assert.match(L.propuestaPosicion(e, 'espera', {x: 1, y: 2, z: 3, q1: 1, q2: 0, q3: 0, q4: 0}).aviso, /no apunta hacia abajo/);
+});
+
+test('Valores de la visita: cinco ajustes (modo Real, 1 caja, 30 mm/s, camara, holgura 10) y nada mas', () => {
+    assert.deepEqual(L.VALORES_VISITA.map((v) => [v.clave, v.valor]),
+        [['modoSimulacion', false], ['nCajas', 1], ['velocidad', 30], ['recogidaModo', 1], ['holguraSuelta', 10]]);
+    const e = estado({modoSimulacion: true, nCajas: 5, velocidad: 100, recogidaModo: 0, holguraSuelta: 0});
+    const r = L.cambiosVisita(e);
+    assert.deepEqual(r.cambios.map((c) => c.clave), ['modoSimulacion', 'nCajas', 'velocidad', 'recogidaModo', 'holguraSuelta']);
+    assert.deepEqual(r.cambios.map((c) => c.textoAhora), ['Real', '1', '30', 'Cámara', '10']);
+    assert.deepEqual(r.cambios.map((c) => c.textoAntes), ['Simulación', '5', '100', 'Fija', '0']);
+    assert.deepEqual(r.cambios.filter((c) => c.protegido).map((c) => c.clave), ['velocidad']);
+    assert.equal(r.iguales, 0);
+    // los que ya valen eso no cambian; con todos puestos, nada
+    const puestos = estado({modoSimulacion: false, nCajas: 1, velocidad: 30, recogidaModo: 1, holguraSuelta: 10});
+    assert.deepEqual(L.cambiosVisita(puestos), {cambios: [], iguales: 5});
+    // no menciona el agarre, la zona de la mesa ni nada mas
+    assert.equal(r.cambios.some((c) => /agarre|mesa|zCinta|tcp/i.test(c.clave)), false);
 });

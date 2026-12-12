@@ -85,6 +85,12 @@
         grosorDedo:          {tipo: 'num',    clave: 'grosorDedo', escribe: true},
         tcpZ:                {tipo: 'num',    clave: 'tcpZ', escribe: true},
         margenAproximacion:  {tipo: 'num',    clave: 'margenAproximacion', escribe: true},
+        holguraSuelta:       {tipo: 'num',    clave: 'holguraSuelta', escribe: true},
+        confirmarPinza:      {tipo: 'bool',   clave: 'confirmarPinza', escribe: true},
+        pinzaMasa:           {tipo: 'num',    clave: 'pinzaMasa', escribe: true},
+        pinzaCdgX:           {tipo: 'num',    clave: 'pinzaCdgX', escribe: true},
+        pinzaCdgY:           {tipo: 'num',    clave: 'pinzaCdgY', escribe: true},
+        pinzaCdgZ:           {tipo: 'num',    clave: 'pinzaCdgZ', escribe: true},
         tAntesAgarrar:       {tipo: 'num',    clave: 'tAntesAgarrar', escribe: true},
         tAgarre:             {tipo: 'num',    clave: 'tAgarre', escribe: true},
         tSuelta:             {tipo: 'num',    clave: 'tSuelta', escribe: true},
@@ -107,14 +113,17 @@
 
     // Mesa de deposito. Valores por defecto de MOD_CajaPinza.mod: la mesa de la simulacion (mesa_marron).
     const MESA_SIM = Object.freeze({mesaX0: -900, mesaY0: 150, mesaLargo: 1200, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40, mesaGiro: 0, mesaJunta: 15});
-    // Campos numericos de la pestana Mesa: grupo, nombre, margenes que acepta la app y ayuda.
+    // Campos numericos de la pestana Mesa: grupo, nombre, margenes que acepta la app y ayuda. unidad: mm si no se dice.
+    // mesaZ admite negativos (mesa por debajo del plano de la base): el PC lo comprueba contra el suelo del TCP.
     const CAMPOS = Object.freeze([
-        {grupo: 'zona', clave: 'mesaX0',    nombre: 'Esquina X mínima',   min: -3000, max: 3000, ayuda: 'x más pequeña de la zona'},
-        {grupo: 'zona', clave: 'mesaY0',    nombre: 'Esquina Y mínima',   min: -3000, max: 3000, ayuda: 'y más pequeña de la zona'},
-        {grupo: 'zona', clave: 'mesaLargo', nombre: 'Largo (en X)',       min: 50,    max: 4000, ayuda: 'hacia +x desde la esquina'},
-        {grupo: 'zona', clave: 'mesaAncho', nombre: 'Ancho (en Y)',       min: 50,    max: 4000, ayuda: 'hacia +y desde la esquina'},
-        {grupo: 'zona', clave: 'mesaZ',     nombre: 'Altura de la mesa',  min: 0,     max: 800,  ayuda: 'z de la superficie'},
-        {grupo: 'zona', clave: 'mesaHueco', nombre: 'Hueco entre cajas',  min: 0,     max: 300,  ayuda: 'también al borde; más que las mordazas'},
+        {grupo: 'zona', clave: 'mesaX0',    nombre: 'Esquina X mínima',   min: -3000, max: 3000, ayuda: 'x de la esquina de x e y menores'},
+        {grupo: 'zona', clave: 'mesaY0',    nombre: 'Esquina Y mínima',   min: -3000, max: 3000, ayuda: 'y de la esquina de x e y menores'},
+        {grupo: 'zona', clave: 'mesaLargo', nombre: 'Largo (en X)',       min: 50,    max: 4000, ayuda: 'hacia +x desde la esquina (con giro 0)'},
+        {grupo: 'zona', clave: 'mesaAncho', nombre: 'Ancho (en Y)',       min: 50,    max: 4000, ayuda: 'hacia +y desde la esquina (con giro 0)'},
+        {grupo: 'zona', clave: 'mesaZ',     nombre: 'Altura de la mesa',  min: -500,  max: 800,  ayuda: 'z de la superficie (negativa si está bajo el plano de la base)'},
+        {grupo: 'zona', clave: 'mesaHueco', nombre: 'Hueco para las mordazas', min: 0, max: 300, ayuda: 'por fuera de las caras que agarra la pinza'},
+        {grupo: 'zona', clave: 'mesaGiro',  nombre: 'Giro de la zona',    unidad: '°', min: -180, max: 180, ayuda: 'antihorario, sobre la esquina; 0 = largo en +x'},
+        {grupo: 'zona', clave: 'mesaJunta', nombre: 'Junta entre cajas',  min: 0,     max: 100,  ayuda: 'entre cajas y con el borde, en el resto de lados'},
         {grupo: 'caja', clave: 'cajaLargo', nombre: 'Largo máximo',       min: 10,    max: 600,  ayuda: 'lado largo de la mayor caja'},
         {grupo: 'caja', clave: 'cajaAncho', nombre: 'Ancho máximo',       min: 10,    max: 600,  ayuda: 'lado corto de la mayor caja'},
         {grupo: 'caja', clave: 'cajaAlto',  nombre: 'Alto máximo',        min: 10,    max: 600,  ayuda: 'altura de la mayor caja'}
@@ -138,8 +147,14 @@
     // (opciones), 'lectura' (solo se muestra). solo: 'real' = no cuenta en simulacion. depende: {clave, valor, texto} = solo
     // vale con ese modo. protegido: pide confirmacion (advertencia). ----
     const MODO_CAMARA = {clave: 'recogidaModo', valor: 1, texto: 'el modo Cámara'};
+    const MODO_PAREDES = {clave: 'agarreModo', valores: [0, 1], texto: 'los modos Porcentaje y Desde la tapa (no con Cuerda)'};
+
+    // ¿Se cumple la condicion `depende` de un ajuste? Un solo valor (valor) o una lista (valores).
+    function cumpleDepende(e, d) {
+        return d.valores ? d.valores.indexOf(e[d.clave]) >= 0 : e[d.clave] === d.valor;
+    }
     const PARAMETROS = Object.freeze([
-        {id: 'recogida', titulo: 'Recogida',
+        {id: 'recogida', titulo: 'Recogida', tomar: 'recogida',
             ayuda: 'Dónde está la caja que se agarra, en mm desde la base del robot. En simulación el punto lo da el sensor de la cinta.',
             items: [
                 {clave: 'recogidaModo', tipo: 'modo', nombre: 'Posición de la caja', solo: 'real',
@@ -179,30 +194,55 @@
                     ayuda: 'Lo que dice el PC al abrirla: ok, no existe, sin calibración... Solo se muestra.'}
             ]},
         {id: 'pinza', titulo: 'Pinza y agarre',
-            ayuda: 'Cómo agarra la pinza. h es la altura del punto de agarre sobre la base de la caja.',
+            ayuda: 'Cómo agarra y suelta la pinza. h es la altura del punto de agarre sobre la base de la caja.',
             items: [
                 {clave: 'giroPinza', nombre: 'Giro de la pinza', unidad: '°', min: -180, max: 180,
                     ayuda: 'Giro extra de las mordazas respecto a la caja (montaje de la pinza). 90 = mordazas en el otro eje.'},
                 {clave: 'agarreModo', tipo: 'modo', nombre: 'Altura de agarre',
-                    opciones: [{valor: 0, texto: 'Porcentaje'}, {valor: 1, texto: 'Desde la tapa'}],
-                    ayuda: 'Porcentaje: h = alto × %. Desde la tapa: los dedos cierran siempre a la misma distancia bajo la tapa.'},
+                    opciones: [{valor: 0, texto: 'Porcentaje'}, {valor: 1, texto: 'Desde la tapa'}, {valor: 2, texto: 'Cuerda'}],
+                    ayuda: 'Porcentaje: h = alto × %. Desde la tapa: los dedos cierran siempre a la misma distancia bajo la tapa. Cuerda: la caja lleva una cuerda en el centro de la tapa y los dedos cierran sobre ella (h = alto + altura de la cuerda).'},
                 {clave: 'agarrePorcentaje', nombre: 'Agarre (porcentaje)', unidad: '%', min: 1, max: 100, depende: {clave: 'agarreModo', valor: 0, texto: 'el modo Porcentaje'},
                     ayuda: '50 = a media altura de la caja.'},
-                {clave: 'agarreHundimiento', nombre: 'Agarre bajo la tapa', unidad: 'mm', min: 0, max: 500, depende: {clave: 'agarreModo', valor: 1, texto: 'el modo Desde la tapa'},
-                    ayuda: 'h = alto − este valor.'},
+                {clave: 'agarreHundimiento', nombre: 'Agarre bajo la tapa (o cuerda)', unidad: 'mm', min: 0, max: 500,
+                    depende: {clave: 'agarreModo', valores: [1, 2], texto: 'el modo Desde la tapa o Cuerda'},
+                    nombreSegun: function (e) { return e.agarreModo === 2 ? 'Cuerda sobre la tapa' : 'Agarre bajo la tapa'; },
+                    ayuda: 'Desde la tapa: h = alto − este valor. Cuerda: mm de cuerda por encima de la tapa donde cierran los dedos (h = alto + este valor).',
+                    ayudaSegun: function (e) {
+                        return e.agarreModo === 2
+                            ? 'Mm de cuerda por ENCIMA de la tapa donde cierran los dedos: h = alto + este valor. El PC usa este valor y no el del JSON (celda.cuerda_altura_mm).'
+                            : 'h = alto − este valor.';
+                    }},
                 {clave: 'agarreMinimo', nombre: 'Agarre mínimo', unidad: 'mm', min: 0, max: 500,
                     ayuda: 'h no baja de esto: los dedos sobresalen por debajo del punto de agarre y no deben tocar la cinta.'},
-                {clave: 'solapeMinimo', nombre: 'Alto mínimo agarrable', unidad: 'mm', min: 0, max: 500,
-                    ayuda: 'Lo que debe tocar el dedo la pared: una caja más baja no se coge.'},
-                {clave: 'aperturaPinza', nombre: 'Apertura de la pinza', unidad: 'mm', min: 0, max: 500,
-                    ayuda: 'El PC rechaza cajas cuyo lado agarrado (el ancho) es mayor. 0 = sin comprobar.'},
+                {clave: 'solapeMinimo', nombre: 'Alto mínimo agarrable', unidad: 'mm', min: 0, max: 500, depende: MODO_PAREDES,
+                    ayuda: 'Lo que debe tocar el dedo la pared: una caja más baja no se coge. Con cuerda no se comprueba.'},
+                {clave: 'aperturaPinza', nombre: 'Apertura de la pinza', unidad: 'mm', min: 0, max: 500, depende: MODO_PAREDES,
+                    ayuda: 'El PC rechaza cajas cuyo lado agarrado (el ancho) es mayor. 0 = sin comprobar. Con cuerda no se comprueba.'},
                 {clave: 'grosorDedo', nombre: 'Grosor del dedo', unidad: 'mm', min: 0, max: 200,
                     ayuda: 'Tiene que caber en el hueco entre cajas de la mesa. 0 = sin comprobar.'},
                 {clave: 'tcpZ', nombre: 'Largo de la pinza (TCP z)', unidad: 'mm', min: 1, max: 600, protegido: true,
                     advertencia: 'Distancia de la brida al punto de agarre: tiene que ser la de la pinza real o el robot irá a otro punto.',
                     ayuda: 'De la brida al punto donde cierran los dedos.'},
                 {clave: 'margenAproximacion', nombre: 'Margen de aproximación', unidad: 'mm', min: 0, max: 500,
-                    ayuda: 'Altura sobre la caja al acercarse y al transportar.'}
+                    ayuda: 'Altura sobre la caja al acercarse y al transportar.'},
+                {clave: 'holguraSuelta', nombre: 'Holgura al soltar', unidad: 'mm', min: 0, max: 100,
+                    ayuda: 'La caja se suelta a esta altura sobre la superficie de la mesa y cae esos milímetros (0 = apoyada). En el laboratorio, 10.'},
+                {clave: 'confirmarPinza', tipo: 'modo', bool: true, nombre: 'Confirmación de la pinza',
+                    opciones: [{valor: 1, texto: 'Esperar PinzaCerrada'}, {valor: 0, texto: 'No esperar'}],
+                    ayuda: 'Esperar: RAPID espera la señal PinzaCerrada al cerrar y al abrir, y para con fallo_pinza si no llega en el máximo de la pestaña Tiempos. No esperar: solo una pausa fija (0,5 s o la pausa configurada) y nunca falla; para una pinza real sin señal de confirmación.'}
+            ]},
+        {id: 'carga', titulo: 'Carga de la pinza',
+            ayuda: 'Masa y centro de gravedad de la pinza respecto a la brida, sin la caja. Al empezar cada tanda RAPID los pone en las dos herramientas (herrPinza y herrBrida): con valores equivocados el robot se mueve peor y el controlador puede parar por sobrecarga.',
+            items: [
+                {clave: 'pinzaMasa', nombre: 'Masa de la pinza', unidad: 'kg', min: 0.1, max: 5, decimales: 2, protegido: true,
+                    advertencia: 'Es la carga que el controlador supone en la brida: tiene que ser la de la pinza real (ficha o pesada).',
+                    ayuda: 'Ficha de la pinza o pesada. El GoFa admite hasta 5 kg en total (pinza más caja).'},
+                {clave: 'pinzaCdgX', nombre: 'Centro de gravedad X', unidad: 'mm', min: -300, max: 300,
+                    ayuda: 'Respecto a la brida, en el eje x de la herramienta.'},
+                {clave: 'pinzaCdgY', nombre: 'Centro de gravedad Y', unidad: 'mm', min: -300, max: 300,
+                    ayuda: 'Respecto a la brida, en el eje y de la herramienta.'},
+                {clave: 'pinzaCdgZ', nombre: 'Centro de gravedad Z', unidad: 'mm', min: -300, max: 600,
+                    ayuda: 'Respecto a la brida, a lo largo de la herramienta (hacia donde apunta la pinza). Por defecto, 50.'}
             ]},
         {id: 'tiempos', titulo: 'Tiempos',
             ayuda: 'Segundos. Las pausas dan tiempo a la pinza y a la caja; los máximos paran el programa con un aviso si algo no llega.',
@@ -222,7 +262,7 @@
                 {clave: 'tiempoConv', nombre: 'Quieto antes de cerrar el EGM', unidad: 's', min: 0.5, max: 20,
                     ayuda: 'Segundos que el robot espera quieto en la salida antes de cerrar el EGM. En modo real no baja de 1,5 (RAPID: tiempoConvReal; la cámara mide con el robot quieto).'}
             ]},
-        {id: 'movimiento', titulo: 'Movimiento y seguridad',
+        {id: 'movimiento', titulo: 'Movimiento y seguridad', tomar: 'espera',
             ayuda: 'Límites del movimiento. Cambiar los protegidos pide confirmación.',
             items: [
                 {clave: 'velocidad', nombre: 'Velocidad máxima', unidad: 'mm/s', min: 5, max: 100, protegido: true,
@@ -271,12 +311,23 @@
     const AJUSTES = Object.freeze(PARAMETROS.reduce(function (todos, s) {
         return todos.concat(s.items.filter(function (it) { return it.tipo !== 'lectura' && it.tipo !== 'carpeta'; }).map(function (it) {
             return {clave: it.clave, nombre: it.nombre, unidad: it.unidad || '', tipo: it.tipo || 'num', min: it.min, max: it.max,
-                opciones: it.opciones || null, protegido: !!it.protegido, seccion: s.titulo};
+                opciones: it.opciones || null, protegido: !!it.protegido, seccion: s.titulo, bool: !!it.bool, decimales: it.decimales || 1};
         }));
     }, []).concat(CAMPOS.map(function (c) {
-        return {clave: c.clave, nombre: c.nombre, unidad: 'mm', tipo: 'num', min: c.min, max: c.max, opciones: null, protegido: false,
-            seccion: c.grupo === 'zona' ? 'Mesa de depósito' : 'Caja de referencia'};
+        return {clave: c.clave, nombre: c.nombre, unidad: c.unidad || 'mm', tipo: 'num', min: c.min, max: c.max, opciones: null, protegido: false,
+            seccion: c.grupo === 'zona' ? 'Mesa de depósito' : 'Caja de referencia', bool: false, decimales: 1};
     })));
+
+    // Como se ve el valor de un ajuste en un texto: el de la opcion si es de modo ("Cuerda"), y si no el numero.
+    function textoValorAjuste(clave, valor) {
+        const a = AJUSTES.filter(function (x) { return x.clave === clave; })[0];
+        if (a && a.opciones) {
+            const n = typeof valor === 'boolean' ? (valor ? 1 : 0) : valor;
+            const o = a.opciones.filter(function (op) { return op.valor === n; })[0];
+            if (o) { return o.texto; }
+        }
+        return String(valor);
+    }
 
     // Valores por defecto de MOD_CajaPinza.mod (clave -> valor); test_flexpendant.py comprueba que son los del modulo.
     function valoresPorDefecto() {
@@ -293,7 +344,8 @@
         AJUSTES.forEach(function (a) {
             if (!Object.prototype.hasOwnProperty.call(valores, a.clave)) { return; }
             if (e[a.clave] === valores[a.clave]) { iguales += 1; return; }
-            cambios.push({clave: a.clave, nombre: a.nombre, unidad: a.unidad, antes: e[a.clave], ahora: valores[a.clave], protegido: a.protegido});
+            cambios.push({clave: a.clave, nombre: a.nombre, unidad: a.opciones ? '' : a.unidad, antes: e[a.clave], ahora: valores[a.clave], protegido: a.protegido,
+                textoAntes: textoValorAjuste(a.clave, e[a.clave]), textoAhora: textoValorAjuste(a.clave, valores[a.clave])});
         });
         return {cambios: cambios, iguales: iguales};
     }
@@ -302,7 +354,7 @@
     function aCsv(e) {
         const filas = ['parametro;valor;unidad;descripcion'];
         AJUSTES.forEach(function (a) {
-            filas.push([a.clave, e[a.clave], a.unidad, (a.seccion + ': ' + a.nombre).replace(/;/g, ',')].join(';'));
+            filas.push([a.clave, a.bool ? (e[a.clave] ? 1 : 0) : e[a.clave], a.unidad, (a.seccion + ': ' + a.nombre).replace(/;/g, ',')].join(';'));
         });
         return filas.join('\r\n') + '\r\n';
     }
@@ -330,7 +382,8 @@
             let bruto = (celdas[1] || '').trim();
             if (separador !== ',') { bruto = bruto.replace(',', '.'); }
             if (!/^-?\d+(\.\d+)?$/.test(bruto)) { ignorados.push({linea: i + 1, texto: clave, motivo: 'valor no numérico'}); return; }
-            const v = Math.round(Number(bruto) * 10) / 10;
+            const factor = Math.pow(10, a.decimales || 1);
+            const v = Math.round(Number(bruto) * factor) / factor;
             if (a.tipo === 'modo') {
                 if (!a.opciones.some(function (o) { return o.valor === v; })) {
                     ignorados.push({linea: i + 1, texto: clave, motivo: 'modo no válido (' + a.opciones.map(function (o) { return o.valor + ' = ' + o.texto; }).join(', ') + ')'});
@@ -340,7 +393,7 @@
                 ignorados.push({linea: i + 1, texto: clave, motivo: 'fuera de margen (' + a.min + ' a ' + a.max + ')'});
                 return;
             }
-            valores[clave] = v;
+            valores[clave] = a.bool ? v === 1 : v;
         });
         const r = cambiosHacia(e, valores);
         return {reconocidos: Object.keys(valores).length, cambios: r.cambios, iguales: r.iguales, ignorados: ignorados};
@@ -363,6 +416,29 @@
         pinzaCerrar: 'PinzaCerrar',
         pinzaCerrada: 'PinzaCerrada'
     });
+
+    // Las de la pinza se pueden cambiar en la app (modo tecnico): una pinza real puede llamar distinto a sus senales o tener dos salidas, una
+    // para abrir y otra para cerrar (abrir = '' si tiene una sola: PinzaCerrar a 1 cierra y a 0 abre, como hace RAPID).
+    const SENALES_PINZA = Object.freeze({cerrar: SENALES.pinzaCerrar, abrir: '', confirmacion: SENALES.pinzaCerrada});
+
+    // Nombre valido de una senal del controlador (el abrir puede quedar vacio).
+    function nombreSenalValido(texto, puedeEstarVacio) {
+        const n = String(texto === undefined || texto === null ? '' : texto).trim();
+        if (n === '') { return {ok: !!puedeEstarVacio, nombre: '', motivo: puedeEstarVacio ? '' : 'Escribe el nombre de la señal.'}; }
+        if (!/^[A-Za-z_][A-Za-z0-9_]{0,31}$/.test(n)) {
+            return {ok: false, nombre: n, motivo: 'El nombre de una señal lleva letras, números y guiones bajos, sin espacios ni tildes (hasta 32 caracteres).'};
+        }
+        return {ok: true, nombre: n, motivo: ''};
+    }
+
+    // Lo que hay que escribir en las salidas para cerrar o abrir la pinza a mano, en orden. Con una salida: PinzaCerrar a 1 / a 0. Con dos: antes
+    // de dar una orden se quita la contraria, y abrir deja cerrar a 0 y abrir a 1.
+    function ordenesPinza(cfg, accion) {
+        if (accion === 'cerrar') {
+            return (cfg.abrir ? [{senal: cfg.abrir, valor: 0}] : []).concat([{senal: cfg.cerrar, valor: 1}]);
+        }
+        return [{senal: cfg.cerrar, valor: 0}].concat(cfg.abrir ? [{senal: cfg.abrir, valor: 1}] : []);
+    }
 
     // Pasos de una caja, en orden. soloSim: no existen en real (no hay cinta que mover).
     const PASOS = Object.freeze([
@@ -430,15 +506,22 @@
             cajasVariables: true,
             mensajes: false,
             caja: '',
-            senales: {sensor: null, cinta: null, pinzaCerrar: null, pinzaCerrada: null},
+            senales: {sensor: null, cinta: null, pinzaCerrar: null, pinzaCerrada: null, pinzaAbrir: null},
             // Ordenes de pinza vistas por la senal PinzaCerrar (subida = cerrar, bajada = abrir) en la tanda en curso;
             // cambio: cuando cambio por ultima vez PinzaCerrar o PinzaCerrada (ms).
             pinza: {cerrar: 0, abrir: 0, ultima: null, caja: 0, tUltima: 0, cambio: 0},
+            perfil: 'operario',    // 'operario' | 'tecnico': lo pone app.js (calcularVista lo usa para lo que solo ve o puede el tecnico)
+            // Senales de la pinza: salida que cierra (1) y abre (0), una segunda salida que abre (si la pinza tiene dos) y entrada de confirmacion
+            senalesPinza: {cerrar: SENALES_PINZA.cerrar, abrir: SENALES_PINZA.abrir, confirmacion: SENALES_PINZA.confirmacion},
+            // Orden de pinza dada a mano desde la app: orden 'cerrar'|'abrir'|null, t0 (ms), tConf (ms en que cambio la confirmacion),
+            // fallo (texto si no se pudo escribir) y sinContar (cambios de PinzaCerrar que son de esta orden y no cuentan como de la tanda)
+            pruebaPinza: {orden: null, t0: 0, tConf: null, fallo: '', sinContar: 0},
             // Puesta en marcha (ventana Parametros): los valores por defecto de MOD_CajaPinza.mod
             recogidaModo: 0, recogidaX: 700, recogidaY: 0, recogidaTolX: 50, recogidaTolY: 50,
             camaraOffsetX: 0, camaraOffsetY: 0, camaraOffsetGiro: 0, tMaxCamara: 5, zCinta: 220,
             giroPinza: 0, agarreModo: 0, agarrePorcentaje: 50, agarreHundimiento: 30, agarreMinimo: 10, solapeMinimo: 10,
-            aperturaPinza: 0, grosorDedo: 0, tcpZ: 147, margenAproximacion: 65,
+            aperturaPinza: 0, grosorDedo: 0, tcpZ: 147, margenAproximacion: 65, holguraSuelta: 0, confirmarPinza: true,
+            pinzaMasa: 0.5, pinzaCdgX: 0, pinzaCdgY: 0, pinzaCdgZ: 50,
             tAntesAgarrar: 0, tAgarre: 0, tSuelta: 0, tMaxPinza: 3, tMaxCaja: 40, tiempoConv: 1,
             velocidad: 100, zMinima: 0, seguroX: 600, seguroY: -6.5, seguroZ: 543,
             // Camara de ensayo: la carpeta de fotos que elige la app, la lista de carpetas que da el PC y lo que el PC dice de la elegida
@@ -453,7 +536,16 @@
         e.senales[clave] = valor;
         if (antes === valor) { return e; }
         if (clave === 'pinzaCerrar' || clave === 'pinzaCerrada') { e.pinza.cambio = ahora; }
+        if (clave === 'pinzaCerrada') {
+            // la confirmacion de una orden dada a mano: la pinza cerrada tras cerrar, abierta tras abrir
+            const pr = e.pruebaPinza;
+            if (pr.orden !== null && pr.tConf === null && valor === (pr.orden === 'cerrar')) { pr.tConf = ahora; }
+        }
         if (clave === 'pinzaCerrar' && antes !== null && antes !== undefined) {
+            if (e.pruebaPinza.sinContar > 0) {   // la orden la dio la app a mano: no es de la tanda
+                e.pruebaPinza.sinContar -= 1;
+                return e;
+            }
             const orden = valor ? 'cerrar' : 'abrir';
             e.pinza[orden] += 1;
             e.pinza.ultima = orden;
@@ -462,6 +554,17 @@
         }
         return e;
     }
+
+    // Empieza una orden de pinza a mano (cerrar | abrir): la prueba queda a la espera de la confirmacion. Si la confirmacion ya vale lo esperado,
+    // cuenta como confirmada al instante. app.js escribe las senales de ordenesPinza.
+    function empezarPruebaPinza(e, accion, ahora) {
+        const esperada = accion === 'cerrar';
+        const cambiara = e.senales.pinzaCerrar !== null && e.senales.pinzaCerrar !== undefined && e.senales.pinzaCerrar !== esperada;
+        e.pruebaPinza = {orden: accion, t0: ahora, tConf: e.senales.pinzaCerrada === esperada ? ahora : null, fallo: '', sinContar: cambiara ? 1 : 0};
+        return e;
+    }
+
+    function segundosTexto(ms) { return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ','); }
 
     function haceTexto(ms) {
         const s = Math.max(0, Math.round(ms / 1000));
@@ -495,16 +598,18 @@
                     let nota = '';
                     let aplica = true;
                     if (it.solo === 'real' && sim) { nota = 'Solo en Real: en simulación el punto lo da el sensor de la cinta.'; aplica = false; }
-                    else if (it.depende && e[it.depende.clave] !== it.depende.valor) { nota = 'Solo con ' + it.depende.texto + '.'; aplica = false; }
+                    else if (it.depende && !cumpleDepende(e, it.depende)) { nota = 'Solo con ' + it.depende.texto + '.'; aplica = false; }
                     else if (it.notaSim && sim) { nota = it.notaSim; }
                     const tipo = it.tipo || 'num';
                     const opciones = tipo === 'carpeta' ? opcionesCarpeta(e) : (it.opciones || null);
                     if (tipo === 'carpeta' && opciones.length === 1 && nota === '') {
                         nota = 'El PC aún no ha dado la lista de carpetas: ¿está en marcha, en Real y con camara.raiz_carpetas en su configuración?';
                     }
-                    return {clave: it.clave, tipo: tipo, nombre: it.nombre, unidad: it.unidad || '', valor: e[it.clave], min: it.min, max: it.max,
-                        opciones: opciones, texto: it.texto ? it.texto(e) : null, ayuda: it.ayuda, protegido: !!it.protegido, nota: nota,
-                        activo: tipo !== 'lectura' && editable && aplica};
+                    const valor = it.bool ? (e[it.clave] ? 1 : 0) : e[it.clave];
+                    return {clave: it.clave, tipo: tipo, nombre: it.nombreSegun ? it.nombreSegun(e) : it.nombre, unidad: it.unidad || '', valor: valor,
+                        min: it.min, max: it.max, decimales: it.decimales || 1, bool: !!it.bool,
+                        opciones: opciones, texto: it.texto ? it.texto(e) : null, ayuda: it.ayudaSegun ? it.ayudaSegun(e) : it.ayuda,
+                        protegido: !!it.protegido, nota: nota, activo: tipo !== 'lectura' && editable && aplica};
                 })};
             })
         };
@@ -512,7 +617,7 @@
 
     // Lo que muestra la tarjeta Pinza: el estado segun las dos senales (orden PinzaCerrar y confirmacion PinzaCerrada),
     // y cuantas ordenes se han visto en la tanda.
-    function vistaPinza(e, ahora) {
+    function vistaPinza(e, ahora, editable) {
         const orden = e.senales.pinzaCerrar;
         const conf = e.senales.pinzaCerrada;
         const p = e.pinza;
@@ -536,8 +641,35 @@
         }
         let resumen = 'Órdenes de esta tanda: cerrar ' + p.cerrar + ' · abrir ' + p.abrir;
         if (p.ultima) { resumen += ' · última: ' + p.ultima + ' (caja ' + p.caja + ') ' + haceTexto(ahora - p.tUltima); }
+        // La orden a mano (botones Cerrar y Abrir, solo tecnico): cuanto tardo la confirmacion
+        const pr = e.pruebaPinza;
+        const nombres = e.senalesPinza;
+        let prueba = {texto: '', tono: 'neutro'};
+        if (pr.fallo) {
+            prueba = {texto: pr.fallo, tono: 'error'};
+        } else if (pr.orden !== null) {
+            const que = pr.orden === 'cerrar' ? 'cerrar' : 'abrir';
+            const max = Math.max(e.tMaxPinza, 0.5);
+            if (pr.tConf !== null) {
+                prueba = {texto: pr.tConf <= pr.t0 ? 'Orden de ' + que + ' enviada: ' + nombres.confirmacion + ' ya estaba así.'
+                    : 'Confirmada en ' + segundosTexto(pr.tConf - pr.t0) + ' s.', tono: 'ok'};
+            } else if (!e.confirmarPinza) {
+                prueba = {texto: 'Orden de ' + que + ' enviada. No espero la confirmación (confirmarPinza = FALSE).', tono: 'neutro'};
+            } else if (ahora - pr.t0 > max * 1000) {
+                prueba = {texto: 'SIN CONFIRMACIÓN: pasaron ' + segundosTexto(max * 1000) + ' s y ' + nombres.confirmacion + ' no ha cambiado.', tono: 'error'};
+            } else {
+                prueba = {texto: 'Orden de ' + que + ' enviada; esperando la confirmación… ' + segundosTexto(ahora - pr.t0) + ' s', tono: 'espera'};
+            }
+        }
+        const tecnico = e.perfil === 'tecnico';
+        const motivo = editable ? '' : (!e.rws ? 'Sin conexión con RAPID.' : (e.fase === FASES.ERROR ? 'Bloqueado hasta reiniciar el programa.' : 'Bloqueado mientras la tanda está en marcha.'));
         return {estado: estado, titulo: titulo, tono: tono, detalle: detalle, resumen: resumen,
-            orden: orden === undefined ? null : orden, confirmacion: conf === undefined ? null : conf};
+            orden: orden === undefined ? null : orden, confirmacion: conf === undefined ? null : conf,
+            prueba: prueba, nombres: {cerrar: nombres.cerrar, abrir: nombres.abrir, confirmacion: nombres.confirmacion},
+            botones: {visible: tecnico, cerrar: {habilitado: tecnico && !!editable, motivo: motivo},
+                abrir: {habilitado: tecnico && !!editable, motivo: motivo}},
+            abrirSenal: e.senales.pinzaAbrir === undefined ? null : e.senales.pinzaAbrir,
+            esperando: pr.orden !== null && pr.tConf === null && !pr.fallo && e.confirmarPinza && ahora - pr.t0 <= Math.max(e.tMaxPinza, 0.5) * 1000};
     }
 
     // Guarda en el estado el valor de una PERS de RAPID (nombre de RAPID, valor en bruto).
@@ -642,6 +774,7 @@
         return {
             egmMaxPos: e.egmMaxPos, alcanceMax: e.alcanceMax,
             inicio: [e.seguroX, e.seguroY, e.seguroZ], zCinta: e.zCinta, margen: e.margenAproximacion, tcp: e.tcpZ, zMinima: e.zMinima,
+            holgura: e.holguraSuelta,
             agarre: {modo: e.agarreModo, porcentaje: e.agarrePorcentaje, hundimiento: e.agarreHundimiento, minimo: e.agarreMinimo,
                 solape: e.solapeMinimo, apertura: e.aperturaPinza}
         };
@@ -650,6 +783,15 @@
     // altura_agarre del PC: altura h del punto de agarre sobre la base de la caja. {h} o {error: texto}.
     function alturaAgarre(caja, lim) {
         const a = (lim && lim.agarre) || AGARRE_POR_DEFECTO;
+        if (a.modo === 2) {
+            // Cuerda en el centro de la tapa (altura_agarre del PC): la altura de la cuerda esta en `hundimiento`, sobre la tapa; ni el solape
+            // con la pared ni la apertura cuentan, y h puede quedar por encima de la tapa.
+            const hc = caja.alto + a.hundimiento;
+            if (hc < a.minimo) {
+                return {error: 'la cuerda queda a ' + hc + ' mm de la base y los dedos necesitan al menos ' + a.minimo + ' mm (agarreMinimo) para no tocar la cinta o la mesa'};
+            }
+            return {h: hc};
+        }
         if (caja.alto < a.solape) {
             return {error: 'la caja mide ' + caja.alto + ' mm de alto y el dedo necesita tocar al menos ' + a.solape + ' mm de pared'};
         }
@@ -670,8 +812,8 @@
         const margen = l.margen !== undefined ? l.margen : PC.margen;
         const ag = alturaAgarre(caja, l);
         const h = ag.error === undefined ? ag.h : caja.alto / 2;   // sin agarre posible, solo para el dibujo
-        const zDeposito = d.zMesa + h;
-        const zViaje = Math.max(zCinta + caja.alto + margen, zDeposito + margen);
+        const zDeposito = d.zMesa + h + (l.holgura || 0);           // holgura: la caja se suelta unos mm por encima de la mesa
+        const zViaje = Math.max(zCinta + Math.max(caja.alto, h) + margen, zDeposito + margen);   // con cuerda, h puede pasar de la tapa
         const zSalida = Math.max(PC.zSeguro, d.zMesa + Math.max(caja.alto, d.altoLibre) + margen);
         return [{x: d.xEntrada, y: d.y, z: zViaje}, {x: d.x, y: d.y, z: zViaje}, {x: d.x, y: d.y, z: zDeposito}, {x: d.x, y: d.y, z: zSalida}];
     }
@@ -778,7 +920,8 @@
 
     function limitarCampoMesa(clave, valor) {
         const c = CAMPOS.concat(CAMPOS_PARAMETROS).filter(function (k) { return k.clave === clave; })[0];
-        const v = Math.round(aNum(valor, 0) * 10) / 10;
+        const factor = Math.pow(10, c && c.decimales ? c.decimales : 1);
+        const v = Math.round(aNum(valor, 0) * factor) / factor;
         return c ? Math.max(c.min, Math.min(c.max, v)) : v;
     }
 
@@ -803,6 +946,93 @@
             }),
             inalcanzable: inalcanzable.map(function (t) { return {x: px(t.x), y: py(t.y + t.h), w: r(t.w * k), h: r(t.h * k)}; })
         };
+    }
+
+    // ---- Tomar la posicion del robot (modo tecnico, con RAPID parado): app.js lee por RWS el robtarget de la brida (tool0, en la base) y aqui se
+    // pasa al TCP de la pinza y se propone para los campos de cada grupo ----
+    const TOMAR_POSICION = Object.freeze({
+        recogida: {boton: 'Recogida X, Y y altura de la cinta', destino: 'la recogida (Recogida X, Recogida Y y altura de la cinta)',
+            campos: [{eje: 'x', clave: 'recogidaX'}, {eje: 'y', clave: 'recogidaY'}, {eje: 'z', clave: 'zCinta'}]},
+        mesa: {boton: 'esquina y altura de la mesa', destino: 'la esquina de la mesa (esquina X, esquina Y y altura de la mesa)',
+            campos: [{eje: 'x', clave: 'mesaX0'}, {eje: 'y', clave: 'mesaY0'}, {eje: 'z', clave: 'mesaZ'}]},
+        espera: {boton: 'punto de espera X, Y y Z', destino: 'el punto de espera (X, Y y Z)',
+            campos: [{eje: 'x', clave: 'seguroX'}, {eje: 'y', clave: 'seguroY'}, {eje: 'z', clave: 'seguroZ'}]}
+    });
+
+    // Punto de la herramienta herrPinza (a tcpZ mm de la brida, sobre el eje z de la herramienta) a partir del robtarget de la brida (tool0) en la
+    // base: x, y, z, y el cuaternion q1..q4 (q1 = w). Da la misma posicion que pedir el robtarget con herrPinza, pero no depende de que RAPID ya
+    // haya puesto el tcpZ de la app en herrPinza (lo hace al empezar cada tanda). null si falta algun dato.
+    function tcpDeRobtarget(rt, tcpZ) {
+        if (!rt) { return null; }
+        const v = ['x', 'y', 'z', 'q1', 'q2', 'q3', 'q4'].map(function (k) { return aNum(rt[k], NaN); });
+        if (!v.every(Number.isFinite)) { return null; }
+        const norma = Math.sqrt(v[3] * v[3] + v[4] * v[4] + v[5] * v[5] + v[6] * v[6]);
+        if (norma < 1e-6) { return null; }
+        const w = v[3] / norma;
+        const a = v[4] / norma;
+        const b = v[5] / norma;
+        const c = v[6] / norma;
+        const ez = [2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];   // eje z de la herramienta en la base
+        return {x: v[0] + tcpZ * ez[0], y: v[1] + tcpZ * ez[1], z: v[2] + tcpZ * ez[2], haciaAbajo: ez[2] < -0.9};
+    }
+
+    const MECHUNIT = 'ROB_1';
+
+    // La posicion de la brida (tool0) respecto a la base, que da RWS (probado en el controlador virtual de RobotStudio).
+    function urlRobtarget() {
+        return '/rw/motionsystem/mechunits/' + MECHUNIT + '/robtarget?tool=tool0&wobj=wobj0&coordinate=Base';
+    }
+
+    function mm1(valor) { return (Math.round(valor * 10) / 10).toString().replace('.', ','); }
+
+    // Que se escribiria en los campos de un grupo (recogida | mesa | espera) con la posicion leida. Un valor fuera de los margenes del campo no se
+    // escribe (suele ser una lectura mala): {ok, tcp, cambios, fuera, destino, texto, aviso}.
+    function propuestaPosicion(e, grupo, rt) {
+        const g = TOMAR_POSICION[grupo];
+        const tcp = tcpDeRobtarget(rt, e.tcpZ);
+        if (!g) { return {ok: false, motivo: 'Grupo desconocido.', cambios: [], fuera: []}; }
+        if (tcp === null) { return {ok: false, motivo: 'RWS no ha dado la posición del robot.', cambios: [], fuera: []}; }
+        const campos = CAMPOS.concat(CAMPOS_PARAMETROS);
+        const cambios = [];
+        const fuera = [];
+        g.campos.forEach(function (c) {
+            const campo = campos.filter(function (k) { return k.clave === c.clave; })[0];
+            const valor = Math.round(tcp[c.eje] * 10) / 10;
+            if (valor < campo.min || valor > campo.max) {
+                fuera.push({clave: c.clave, nombre: campo.nombre, valor: valor, min: campo.min, max: campo.max});
+            } else {
+                cambios.push({clave: c.clave, nombre: campo.nombre, unidad: 'mm', antes: e[c.clave], ahora: valor, protegido: !!campo.protegido,
+                    textoAntes: String(e[c.clave]), textoAhora: String(valor)});
+            }
+        });
+        return {ok: fuera.length === 0, motivo: '', tcp: tcp, cambios: cambios, fuera: fuera, destino: g.destino,
+            texto: 'x = ' + mm1(tcp.x) + ' · y = ' + mm1(tcp.y) + ' · z = ' + mm1(tcp.z) + ' mm',
+            aviso: tcp.haciaAbajo ? '' : 'La pinza no apunta hacia abajo: el PC supone que sí.'};
+    }
+
+    // ---- Valores de la visita al laboratorio: los cinco ajustes con los que se sale, y nada mas ----
+    const VALORES_VISITA = Object.freeze([
+        {clave: 'modoSimulacion', valor: false, nombre: 'Modo', unidad: '', protegido: false},
+        {clave: 'nCajas', valor: 1, nombre: 'Cajas de la tanda', unidad: '', protegido: false},
+        {clave: 'velocidad', valor: 30, nombre: 'Velocidad máxima', unidad: 'mm/s', protegido: true},
+        {clave: 'recogidaModo', valor: 1, nombre: 'Posición de la caja', unidad: '', protegido: false},
+        {clave: 'holguraSuelta', valor: 10, nombre: 'Holgura al soltar', unidad: 'mm', protegido: false}
+    ]);
+
+    function textoVisita(clave, valor) {
+        return clave === 'modoSimulacion' ? (valor ? 'Simulación' : 'Real') : textoValorAjuste(clave, valor);
+    }
+
+    // Lo que cambiaria el boton con el estado actual y cuantos ya valen eso.
+    function cambiosVisita(e) {
+        const cambios = [];
+        let iguales = 0;
+        VALORES_VISITA.forEach(function (v) {
+            if (e[v.clave] === v.valor) { iguales += 1; return; }
+            cambios.push({clave: v.clave, nombre: v.nombre, unidad: v.unidad, antes: e[v.clave], ahora: v.valor, protegido: v.protegido,
+                textoAntes: textoVisita(v.clave, e[v.clave]), textoAhora: textoVisita(v.clave, v.valor)});
+        });
+        return {cambios: cambios, iguales: iguales};
     }
 
     // ---- Textos de cada momento ----
@@ -862,6 +1092,7 @@
         const e = Object.assign(estadoInicial(), est);
         if (e.fase === FASES.ESPERA_INICIAR || e.fase === FASES.A_SEGURA) { e.cajaNum = 0; }   // la tanda aun no ha empezado
         const sim = e.modoSimulacion;
+        const tecnico = e.perfil === 'tecnico';
         const fase = e.fase;
         const parado = e.ejecucion === 'stopped';
         const enCaja = (fase >= FASES.COLOCANDO && fase <= FASES.VUELTA) || fase === FASES.MIDIENDO;
@@ -940,7 +1171,8 @@
         // Botones
         let motivoIniciar = '';
         const iniciarListo = puedeActuar && fase === FASES.ESPERA_INICIAR;
-        const iniciarOk = iniciarListo && !faltaSitio;
+        // El tecnico puede iniciar aunque la estimacion diga que no caben (es solo una estimacion, y el PC para si no hay sitio); el operario no.
+        const iniciarOk = iniciarListo && (!faltaSitio || tecnico);
         if (!iniciarOk) {
             if (iniciarListo && faltaSitio) {
                 motivoIniciar = 'En la mesa caben ' + capacidad + ' cajas y la tanda tiene ' + total
@@ -1057,6 +1289,10 @@
         if (coincide === false) {
             avisos.push({nivel: 'error', texto: 'El PC lee ' + textoGiro(giroPc) + ' y RAPID puso la caja a ' + textoGiro(giroRapid) + ': el PC no usa la caja.csv de esta tanda.'});
         }
+        if (faltaSitio && tecnico) {
+            avisos.push({nivel: 'aviso', solo: 'tecnico', texto: 'Según la estimación de la mesa caben ' + capacidad + ' cajas y la tanda tiene ' + total
+                + '. Puedes iniciar igualmente: el PC reparte con las medidas reales y para si no cabe.'});
+        }
         if (agarreRef.error !== undefined) {
             avisos.push({nivel: 'aviso', texto: 'Con los ajustes de agarre, la caja de referencia no se puede agarrar: ' + agarreRef.error + '. El PC rechaza las cajas así antes de moverse.'});
         }
@@ -1085,7 +1321,9 @@
             caja: caja,
             progreso: progreso,
             botones: {
-                iniciar: {habilitado: iniciarOk, motivo: motivoIniciar, avisoSinPc: !e.pcConectado},
+                iniciar: {habilitado: iniciarOk, motivo: motivoIniciar, avisoSinPc: !e.pcConectado,
+                    avisoSitio: iniciarOk && faltaSitio ? 'La estimación de la app dice que en la mesa caben ' + capacidad + ' cajas y la tanda tiene ' + total
+                        + '. El PC reparte con las medidas reales y para antes de mover si una no cabe.' : ''},
                 cajaEnPosicion: {habilitado: cajaOk, motivo: motivoCaja},
                 abortar: {habilitado: abortarOk}
             },
@@ -1095,7 +1333,7 @@
             avisos: avisos,
             chips: chips,
             senales: senales,
-            pinza: vistaPinza(e, ahora),
+            pinza: vistaPinza(e, ahora, editable),
             parametros: vistaParametros(e, editable),
             mesa: {
                 campos: CAMPOS.map(function (c) {
@@ -1221,7 +1459,12 @@
         puntoPermitido: puntoPermitido, nuevoReparto: nuevoReparto, colocar: colocar, repartir: repartir,
         estimarMesa: estimarMesa, limitarCampoMesa: limitarCampoMesa, geometriaMesa: geometriaMesa,
         PARAMETROS: PARAMETROS, CAMPOS_PARAMETROS: CAMPOS_PARAMETROS, textoConfirmacion: textoConfirmacion,
-        limitesDeEstado: limitesDeEstado, alturaAgarre: alturaAgarre,
+        limitesDeEstado: limitesDeEstado, alturaAgarre: alturaAgarre, textoValorAjuste: textoValorAjuste,
+        SENALES_PINZA: SENALES_PINZA, nombreSenalValido: nombreSenalValido, ordenesPinza: ordenesPinza,
+        empezarPruebaPinza: empezarPruebaPinza, cumpleDepende: cumpleDepende,
+        TOMAR_POSICION: TOMAR_POSICION, tcpDeRobtarget: tcpDeRobtarget, propuestaPosicion: propuestaPosicion,
+        urlRobtarget: urlRobtarget, MECHUNIT: MECHUNIT,
+        VALORES_VISITA: VALORES_VISITA, cambiosVisita: cambiosVisita,
         AJUSTES: AJUSTES, valoresPorDefecto: valoresPorDefecto, cambiosHacia: cambiosHacia, aCsv: aCsv, desdeCsv: desdeCsv,
         nombreFicheroValido: nombreFicheroValido, carpetasDe: carpetasDe, opcionesCarpeta: opcionesCarpeta,
         CODIGO_TECNICO: CODIGO_TECNICO, codigoCorrecto: codigoCorrecto, CABECERA_HISTORIAL: CABECERA_HISTORIAL,

@@ -465,7 +465,11 @@ test('cajas de tamanos distintos: el interruptor escribe cajasVariables; apagado
         const interruptor = () => app.w.document.querySelector('#sw-variables .fp-components-switch-container').click();
         interruptor();
         await hasta(() => app.sim.valor('cajasVariables') === 'FALSE', 'cajasVariables apagado');
+        // el tecnico puede iniciar igualmente (la estimacion es solo una estimacion); el operario no
+        await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'el tecnico no se bloquea');
+        app.pulsar('btn-perfil');                                   // salir del modo tecnico
         await hasta(() => app.fpHabilitado('btn-iniciar') === false, 'INICIAR bloqueado con 3 cajas iguales');
+        await app.entrarTecnico();
         interruptor();
         await hasta(() => app.sim.valor('cajasVariables') === 'TRUE', 'cajasVariables encendido');
         await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'INICIAR ya no se bloquea');
@@ -563,6 +567,17 @@ test('si la tanda no cabe en la mesa, INICIAR queda bloqueado y lo explica', asy
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
         app.pulsar('c-mas'); app.pulsar('c-mas');   // 3 cajas
         await hasta(() => app.sim.valor('nCajas') === '3', '3 cajas');
+        // tecnico: aviso con opcion de iniciar igualmente (la confirmacion lo repite)
+        await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'el tecnico puede iniciar');
+        assert.match(app.texto('avisos'), /caben 2 cajas y la tanda tiene 3\. Puedes iniciar igualmente/);
+        app.pulsarFp('btn-iniciar');
+        await hasta(() => app.popup().length > 0, 'popup');
+        assert.match(app.popup().join(' '), /estimación de la app dice que en la mesa caben 2 cajas y la tanda tiene 3/);
+        app.pulsarPopup('Cancel');
+        await dormir(100);
+        assert.equal(app.sim.valor('hmiIniciar'), 'FALSE');
+        // operario: sigue bloqueado y lo explica
+        app.pulsar('btn-perfil');
         await hasta(() => app.fpHabilitado('btn-iniciar') === false, 'INICIAR bloqueado');
         assert.match(app.texto('motivo-iniciar'), /caben 2 cajas y la tanda tiene 3/);
         assert.match(app.texto('nota-capacidad'), /admite 2 cajas/);
@@ -693,7 +708,7 @@ test('la pestana Parametros tiene sus secciones y el limite del EGM ya no esta e
         assert.equal(app.$('vista-tanda').hidden, true);
         assert.equal(app.$('vista-mesa').hidden, true);
         assert.deepEqual(Array.from(app.$('param-nav').querySelectorAll('button')).map((b) => b.textContent),
-            ['Recogida', 'Cámara', 'Pinza y agarre', 'Tiempos', 'Movimiento y seguridad']);
+            ['Recogida', 'Cámara', 'Pinza y agarre', 'Carga de la pinza', 'Tiempos', 'Movimiento y seguridad']);
         // una seccion cada vez
         assert.equal(app.$('psec-recogida').hidden, false);
         assert.equal(app.$('psec-pinza').hidden, true);
@@ -1045,6 +1060,290 @@ test('en simulacion los botones de la carpeta de fotos estan apagados y la app n
         app.pulsar('par-camaraCarpeta-1');
         await dormir(120);
         assert.equal(app.sim.valor('camaraCarpeta'), '""');
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+// ---------------------------------------------------------------- visita 1 al laboratorio: pinza a mano, posiciones, valores de la visita y cuerda
+// Pulsa un boton (de la pagina o de ABB, con fp = true), espera el popup que sale, comprueba su texto y pulsa OK (o `boton`).
+const confirmar = async (app, id, regex, boton, fp) => {
+    const antes = app.popup().length;
+    if (fp) { app.pulsarFp(id); } else { app.pulsar(id); }
+    await hasta(() => app.popup().length > antes, 'popup de confirmacion de ' + id);
+    if (regex) { assert.match(app.popup().join(' '), regex); }
+    app.pulsarPopup(boton || 'OK');
+};
+
+test('pinza a mano: Cerrar y Abrir escriben la salida, miden lo que tarda la confirmacion y no cuentan como ordenes de la tanda', async () => {
+    const app = await abrir({retardoPinza: 60});
+    try {
+        assert.equal(app.$('pinza-cerrar').disabled, false);         // RAPID parado: se puede
+        assert.equal(app.texto('pinza-motivo'), '');
+        assert.equal(app.texto('pinza-titulo'), 'ABIERTA');
+        await confirmar(app, 'pinza-cerrar', /Se moverá la pinza: manos fuera.*PinzaCerrar = 1.*Medirá lo que tarda en llegar la confirmación \(PinzaCerrada\)/s);
+        await hasta(() => /^Confirmada en 0,\d s\.$/.test(app.texto('pinza-prueba')), 'confirmada');
+        assert.deepEqual(app.sim.escritas, [{senal: 'PinzaCerrar', valor: 1}]);
+        assert.equal(app.$('pinza-prueba').className, 'pinza-prueba tono-ok');
+        await hasta(() => app.texto('pinza-titulo') === 'CERRADA', 'la tarjeta ve la pinza cerrada');
+        assert.match(app.texto('pinza-resumen'), /cerrar 0 · abrir 0$/);        // lo hecho a mano no es una orden de la tanda
+        // cancelar no escribe nada
+        await confirmar(app, 'pinza-abrir', /PinzaCerrar = 0/, 'Cancel', false);
+        await dormir(150);
+        assert.equal(app.sim.escritas.length, 1);
+        // abrir: la confirmacion baja
+        await confirmar(app, 'pinza-abrir', null);
+        await hasta(() => app.sim.escritas.length === 2 && /^Confirmada en 0,\d s\.$/.test(app.texto('pinza-prueba')), 'abierta y confirmada');
+        assert.deepEqual(app.sim.escritas[1], {senal: 'PinzaCerrar', valor: 0});
+        await hasta(() => app.texto('pinza-titulo') === 'ABIERTA', 'la tarjeta ve la pinza abierta');
+        assert.match(app.texto('pinza-resumen'), /cerrar 0 · abrir 0$/);
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('pinza a mano: se apaga con la tanda en marcha, dice por que, y vuelve cuando la tanda acaba', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        assert.equal(app.$('pinza-cerrar').disabled, false);         // esperando INICIAR: se puede
+        assert.equal(app.$('pinza-abrir').disabled, false);
+        await confirmar(app, 'btn-iniciar', null, undefined, true);
+        await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'esperando el boton');
+        assert.equal(app.$('pinza-cerrar').disabled, true);
+        assert.equal(app.$('pinza-abrir').disabled, true);
+        assert.match(app.texto('pinza-motivo'), /Bloqueado mientras la tanda está en marcha/);
+        app.pulsar('pinza-cerrar');                                  // aunque se pulse, no hay nada que confirmar ni escribir
+        await dormir(100);
+        assert.deepEqual(app.sim.escritas, []);
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('pinza a mano: sin confirmacion avisa pasado tMaxPinza; con confirmarPinza FALSE no espera', async () => {
+    const sin = await abrir({retardoPinza: null, valores: {tMaxPinza: '0.5'}});
+    try {
+        await confirmar(sin, 'pinza-cerrar', null);
+        await hasta(() => /esperando la confirmación/.test(sin.texto('pinza-prueba')), 'esperando');
+        assert.equal(sin.$('pinza-prueba').className, 'pinza-prueba tono-espera');
+        await hasta(() => /SIN CONFIRMACIÓN: pasaron 0,5 s y PinzaCerrada no ha cambiado/.test(sin.texto('pinza-prueba')), 'sin confirmacion', 3000);
+        assert.equal(sin.$('pinza-prueba').className, 'pinza-prueba tono-error');
+        assert.equal(sin.sim.senalPorNombre('PinzaCerrar'), 1);      // la orden se dio; es la confirmacion la que no llega
+    } finally { sin.cerrar(); }
+    const libre = await abrir({retardoPinza: null, valores: {confirmarPinza: 'FALSE'}});
+    try {
+        await confirmar(libre, 'pinza-cerrar', /confirmarPinza = FALSE: no se espera la confirmación/);
+        await hasta(() => /No espero la confirmación \(confirmarPinza = FALSE\)/.test(libre.texto('pinza-prueba')), 'sin esperar');
+        assert.deepEqual(libre.errores, []);
+    } finally { libre.cerrar(); }
+});
+
+test('pinza a mano: si el controlador no deja escribir la senal, lo dice con el motivo y no queda esperando', async () => {
+    const app = await abrir({falloSenal: 'Error setting signal. >>> Operation not allowed in this operating mode.'});
+    try {
+        await confirmar(app, 'pinza-cerrar', null);
+        await hasta(() => /No he podido escribir la señal PinzaCerrar/.test(app.texto('pinza-prueba')), 'fallo de escritura');
+        assert.match(app.texto('pinza-prueba'), /Operation not allowed in this operating mode/);
+        assert.match(app.texto('pinza-prueba'), /modo de funcionamiento/);
+        assert.equal(app.$('pinza-prueba').className, 'pinza-prueba tono-error');
+        assert.equal(app.$('pinza-cerrar').disabled, false);         // se puede volver a intentar
+        assert.deepEqual(app.sim.escritas, []);
+    } finally { app.cerrar(); }
+});
+
+test('pinza a mano con dos salidas: se configuran los nombres, se lee la nueva senal y cerrar quita antes la de abrir', async () => {
+    const app = await abrir({senalesExtra: ['PinzaAbrir', 'GripListo'], retardoPinza: 30});
+    try {
+        assert.equal(app.$('pinza-senales').hidden, true);
+        app.pulsar('pinza-senales-btn');
+        assert.equal(app.$('pinza-senales').hidden, false);
+        assert.equal(app.$('pinza-fila-abrir').hidden, true);        // por defecto una sola salida
+        const ui = app.w.CajaPinzaPrueba.ui;
+        // un nombre que no vale: se dice y el campo vuelve al anterior
+        ui.senalAbrir.onchange('con espacio');
+        await hasta(() => /letras, números/.test(app.texto('pinza-senales-estado')), 'nombre no valido');
+        assert.equal(app.$('pinza-senales-estado').className, 'motivo error');
+        // una senal que no existe en el controlador
+        ui.senalAbrir.onchange('NoExiste');
+        await hasta(() => /No encuentro la señal NoExiste/.test(app.texto('pinza-senales-estado')), 'senal inexistente');
+        // la segunda salida
+        ui.senalAbrir.onchange('PinzaAbrir');
+        await hasta(() => app.texto('pinza-senales-estado') === 'Leo PinzaAbrir.', 'leo PinzaAbrir');
+        assert.equal(app.$('pinza-fila-abrir').hidden, false);
+        assert.match(app.texto('pinza-nombre-abrir'), /PinzaAbrir/);
+        await confirmar(app, 'pinza-cerrar', /PinzaAbrir = 0 y PinzaCerrar = 1/);
+        await hasta(() => app.sim.escritas.length === 2, 'dos escrituras');
+        assert.deepEqual(app.sim.escritas, [{senal: 'PinzaAbrir', valor: 0}, {senal: 'PinzaCerrar', valor: 1}]);
+        await hasta(() => /^Confirmada en/.test(app.texto('pinza-prueba')), 'confirmada');
+        await confirmar(app, 'pinza-abrir', /PinzaCerrar = 0 y PinzaAbrir = 1/);
+        await hasta(() => app.sim.escritas.length === 4, 'cuatro escrituras');
+        assert.deepEqual(app.sim.escritas.slice(2), [{senal: 'PinzaCerrar', valor: 0}, {senal: 'PinzaAbrir', valor: 1}]);
+        await hasta(() => app.$('pinza-led-abrir').className === 'led on', 'el led de abrir sigue la senal');
+        // la senal de confirmacion se puede cambiar: ya no mira PinzaCerrada
+        ui.senalConf.onchange('GripListo');
+        await hasta(() => app.texto('pinza-senales-estado') === 'Leo GripListo.', 'leo GripListo');
+        assert.match(app.texto('pinza-nombre-conf'), /GripListo/);
+        await confirmar(app, 'pinza-cerrar', /Medirá lo que tarda en llegar la confirmación \(GripListo\)/);
+        await hasta(() => /SIN CONFIRMACIÓN|esperando la confirmación/.test(app.texto('pinza-prueba')), 'GripListo no sigue a PinzaCerrar en la estacion');
+        // vaciar la de abrir vuelve a una sola salida
+        ui.senalAbrir.onchange('');
+        await hasta(() => /Sin segunda salida/.test(app.texto('pinza-senales-estado')), 'una sola salida');
+        assert.equal(app.$('pinza-fila-abrir').hidden, true);
+        // quedan guardados para la siguiente vez, si el navegador lo permite
+        let guardado = null;
+        try { guardado = JSON.parse(app.w.localStorage.getItem('cajapinza.senalesPinza')); } catch (e) { /* sin almacenamiento en este entorno */ }
+        if (guardado) { assert.deepEqual(guardado, {cerrar: 'PinzaCerrar', abrir: '', confirmacion: 'GripListo'}); }
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('tomar posicion: Recogida, Mesa y Punto de espera leen el robot por RWS, piden confirmacion y escriben los campos de su grupo', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        // el robot con la pinza en la cinta: brida a 367, TCP a 220
+        app.sim.ponerRobtarget({x: '612.5', y: '-20.04', z: '367'});
+        app.pulsar('tab-parametros');
+        app.pulsar('pnav-recogida');
+        assert.match(app.texto('tomar-recogida'), /Tomar posición del robot → Recogida X, Y y altura de la cinta/);
+        await confirmar(app, 'tomar-recogida', /a 147 mm de la brida.*x = 612,5 · y = -20 · z = 220 mm.*Se escribirá en la recogida.*Comprueba antes que el largo de la pinza/s, 'Cancel', false);
+        await dormir(100);
+        assert.equal(app.sim.valor('recogidaX'), '700');            // cancelado: nada cambia
+        await confirmar(app, 'tomar-recogida', null);
+        await hasta(() => app.sim.valor('recogidaX') === '612.5' && app.sim.valor('recogidaY') === '-20' && app.sim.valor('zCinta') === '220', 'recogida escrita');
+        assert.match(app.texto('tomar-recogida-motivo'), /^Tomada: x = 612,5 · y = -20 · z = 220 mm\./);
+        // punto de espera, en su seccion
+        app.pulsar('pnav-movimiento');
+        app.sim.ponerRobtarget({x: '600', y: '-6.5', z: '690'});
+        await confirmar(app, 'tomar-espera', /Se escribirá en el punto de espera/);
+        await hasta(() => app.sim.valor('seguroX') === '600' && app.sim.valor('seguroY') === '-6.5' && app.sim.valor('seguroZ') === '543', 'espera escrita');
+        // esquina de la mesa
+        app.pulsar('tab-mesa');
+        app.sim.ponerRobtarget({x: '420', y: '-150', z: '500'});
+        await confirmar(app, 'tomar-mesa', /Se escribirá en la esquina de la mesa \(esquina X, esquina Y y altura de la mesa\)/);
+        await hasta(() => app.sim.valor('mesaX0') === '420' && app.sim.valor('mesaY0') === '-150' && app.sim.valor('mesaZ') === '353', 'mesa escrita');
+        assert.match(app.texto('tomar-mesa-motivo'), /^Tomada: x = 420 · y = -150 · z = 353 mm\./);
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('tomar posicion: un valor que no cabe en el campo no se escribe, y un fallo de RWS se cuenta; durante la tanda esta apagado', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-mesa');
+        const mesaZ = app.sim.valor('mesaZ');
+        app.sim.ponerRobtarget({x: '420', y: '-150', z: '-373'});     // TCP a -520: la mesa admite hasta -500
+        await confirmar(app, 'tomar-mesa', /Posición fuera de margen.*mesaZ|No cabe en: .*Altura de la mesa = -520 \(admite -500 a 800\).*No se ha escrito nada/s);
+        await dormir(100);
+        assert.equal(app.sim.valor('mesaZ'), mesaZ);
+        assert.equal(app.sim.valor('mesaX0'), '-1120');
+        // un fallo al leer la posicion
+        app.sim.ponerRobtarget({z: '690'});
+        const falla = await abrir({falloRobtarget: 'HTTP 400: tool herrPinza no existe'});
+        try {
+            falla.sim.play();
+            await hasta(() => falla.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+            falla.pulsar('tab-mesa');
+            falla.pulsar('tomar-mesa');
+            await hasta(() => falla.popup().join(' ').includes('No he podido leer la posición del robot'), 'error de lectura');
+            assert.match(falla.popup().join(' '), /HTTP 400/);
+        } finally { falla.cerrar(); }
+        // con la tanda en marcha, apagado y con motivo
+        await confirmar(app, 'btn-iniciar', null, undefined, true);
+        await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'esperando el boton');
+        assert.equal(app.$('tomar-mesa').disabled, true);
+        assert.match(app.texto('tomar-mesa-motivo'), /Bloqueado mientras la tanda está en marcha/);
+    } finally { app.cerrar(); }
+});
+
+test('Valores de la visita: cambia exactamente cinco ajustes y nada mas', async () => {
+    const app = await abrir({valores: {nCajas: '5', velocidad: '100', holguraSuelta: '0', recogidaModo: '0'}});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-parametros');
+        assert.match(app.texto('par-visita'), /Valores de la visita/);
+        const antes = Object.assign({}, app.sim.pers);
+        assert.equal(antes.modoSimulacion, 'TRUE');
+        await confirmar(app, 'par-visita', /Se cambiarán \d ajustes.*Simulación → Real.*No se toca nada más.*¿Continuar\?/s);
+        await hasta(() => /Valores de la visita puestos/.test(app.texto('par-estado')), 'valores puestos');
+        await hasta(() => app.sim.valor('modoSimulacion') === 'FALSE' && app.sim.valor('nCajas') === '1' && app.sim.valor('velocidad') === '30'
+            && app.sim.valor('recogidaModo') === '1' && app.sim.valor('holguraSuelta') === '10', 'las cinco PERS escritas');
+        await dormir(300);                                                // si la app tocara algo mas, ya lo habria escrito
+        const despues = app.sim.pers;
+        const distintos = Object.keys(despues).filter((k) => despues[k] !== antes[k]).sort();
+        assert.deepEqual(distintos, ['holguraSuelta', 'modoSimulacion', 'nCajas', 'recogidaModo', 'velocidad']);
+        assert.equal(despues.modoSimulacion, 'FALSE');
+        assert.equal(despues.nCajas, '1');
+        assert.equal(despues.velocidad, '30');
+        assert.equal(despues.recogidaModo, '1');
+        assert.equal(despues.holguraSuelta, '10');
+        assert.equal(despues.agarreModo, antes.agarreModo);          // la cuerda se elige aparte
+        // ya puestos: lo dice y no pregunta
+        app.pulsar('par-visita');
+        await hasta(() => /ya están puestos/.test(app.texto('par-estado')), 'ya puestos');
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('Parametros con cuerda: el modo Cuerda activa la altura de la cuerda y apaga el solape y la apertura; la holgura se escribe', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-parametros');
+        app.pulsar('pnav-pinza');
+        assert.equal(app.$('par-agarreModo-2').textContent, 'Cuerda');
+        assert.match(app.texto('pnota-agarreHundimiento'), /modo Desde la tapa o Cuerda/);        // en Porcentaje no vale
+        app.pulsar('par-agarreModo-2');
+        await hasta(() => app.sim.valor('agarreModo') === '2', 'agarreModo 2');
+        await hasta(() => app.texto('pnota-agarreHundimiento') === '', 'la cuerda ya vale');
+        assert.match(app.texto('payuda-agarreHundimiento'), /ENCIMA de la tapa/);
+        assert.match(app.texto('pnota-solapeMinimo'), /Solo con los modos Porcentaje y Desde la tapa/);
+        assert.match(app.texto('pnota-aperturaPinza'), /Solo con los modos Porcentaje y Desde la tapa/);
+        app.pulsar('par-agarreModo-1');
+        await hasta(() => app.sim.valor('agarreModo') === '1', 'agarreModo 1');
+        await hasta(() => app.texto('pnota-solapeMinimo') === '', 'el solape vale otra vez');
+        assert.match(app.texto('payuda-agarreHundimiento'), /h = alto − este valor/);
+        // la holgura con que se suelta la caja
+        app.w.CajaPinzaPrueba.ui.campos.holguraSuelta.onchange('12');
+        await hasta(() => app.sim.valor('holguraSuelta') === '12', 'holgura escrita');
+        // confirmarPinza: un ajuste de modo sobre una PERS bool
+        assert.equal(app.$('par-confirmarPinza-1').classList.contains('activo'), true);
+        app.pulsar('par-confirmarPinza-0');
+        await hasta(() => app.sim.valor('confirmarPinza') === 'FALSE', 'confirmarPinza FALSE');
+        assert.equal(app.$('par-confirmarPinza-0').classList.contains('activo'), true);
+        // la carga de la pinza, con dos decimales
+        app.pulsar('pnav-carga');
+        app.w.CajaPinzaPrueba.ui.campos.pinzaMasa.onchange('0.855');
+        await hasta(() => app.popup().length > 0, 'ajuste protegido');
+        assert.match(app.popup().join(' '), /0,86|0\.86/);
+        app.pulsarPopup('OK');
+        await hasta(() => app.sim.valor('pinzaMasa') === '0.86', 'masa escrita con dos decimales');
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('la mesa tiene giro y junta, y la altura admite valores negativos hasta -500', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-mesa');
+        assert.equal(app.texto('nota-giro-mesa'), '');
+        const ui = app.w.CajaPinzaPrueba.ui;
+        ui.campos.mesaGiro.onchange('30');
+        await hasta(() => app.sim.valor('mesaGiro') === '30', 'giro escrito');
+        await hasta(() => /giro/i.test(app.texto('nota-giro-mesa')), 'nota del giro');
+        ui.campos.mesaJunta.onchange('20');
+        await hasta(() => app.sim.valor('mesaJunta') === '20', 'junta escrita');
+        ui.campos.mesaZ.onchange('-300');
+        await hasta(() => app.popup().length > 0 || app.sim.valor('mesaZ') === '-300', 'altura negativa');
+        if (app.sim.valor('mesaZ') !== '-300') { app.pulsarPopup('OK'); await hasta(() => app.sim.valor('mesaZ') === '-300', 'altura -300 escrita'); }
+        ui.campos.mesaZ.onchange('-900');
+        await hasta(() => app.sim.valor('mesaZ') === '-500' || app.popup().length > 0, 'se limita a -500');
         assert.deepEqual(app.errores, []);
     } finally { app.cerrar(); }
 });

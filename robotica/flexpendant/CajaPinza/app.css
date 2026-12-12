@@ -412,3 +412,13 @@ body[data-perfil="operario"] .solo-tecnico { display: none !important; }
 .tecla { min-height: 64px; border: 1px solid var(--linea); border-radius: 10px; background: #fff; color: var(--texto); font-size: 26px; cursor: pointer; }
 .tecla:active { background: #e8eef4; }
 .tecla-accion { font-size: 16px; color: var(--suave); }
+
+/* Probar la pinza a mano (solo tecnico) */
+.pinza-manual { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--linea); }
+.pinza-prueba { margin: 2px 0 4px; font-size: 14px; font-weight: 600; min-height: 1.2em; }
+.pinza-prueba.tono-ok { color: var(--ok); }
+.pinza-prueba.tono-error { color: var(--error); }
+.pinza-prueba.tono-espera { color: var(--espera); }
+.pinza-senales { margin-top: 6px; }
+.motivo.error { color: var(--error); }
+.motivo.ok { color: var(--ok); }

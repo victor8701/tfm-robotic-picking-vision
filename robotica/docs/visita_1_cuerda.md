@@ -7,9 +7,12 @@ y se anota qué pasó; no se salta a la siguiente.
 ## Cómo agarra el programa
 
 - El PC mide la caja con la webcam (centro, giro, largo y ancho) y manda al robot al **centro de la tapa**, que es donde está la cuerda.
-- Con `celda.cuerda_altura_mm` en el JSON, los dedos cierran a esa altura **sobre la tapa** (no pellizcan paredes). La aproximación baja
+- Con el agarre **Cuerda** los dedos cierran a esa altura **sobre la tapa** (no pellizcan paredes). La aproximación baja
   en vertical por encima de la cuerda y la caja cuelga de ella hasta la mesa. Ver `altura_agarre` en `celda/planificacion.py`.
-- Lo lee solo el PC (`celda/config_celda_lab.json`): RAPID y la app no cambian.
+- **Dónde se pone:** en la app, Parámetros → *Pinza y agarre* → Modo de agarre **Cuerda** y «Cuerda sobre la tapa» (mm). RAPID se lo manda al PC
+  y la app dibuja y comprueba lo mismo que hará el PC. `celda.cuerda_altura_mm` del JSON (`celda/config_celda_lab.json`) es solo el plan B si la
+  app no está en Cuerda; en ese caso el PC lo avisa al arrancar («!!! AVISO … agarreModo no es cuerda»).
+- Al soltar, la caja queda `holguraSuelta` mm por encima de la mesa (app → Pinza y agarre); 10 mm es el valor de «Valores de la visita».
 
 ## Antes de ir (en casa, lunes)
 
@@ -21,6 +24,8 @@ y se anota qué pasó; no se salta a la siguiente.
 - [ ] Medir la caja: largo, ancho y alto reales (la webcam sin profundidad usa `camara.alto_mm`; hoy 120).
 - [ ] Llevar el portátil con `TFM_Windows` al día (`git pull`), el puente compilado y ejecutable, la webcam y su cable, el tablero impreso, un
       cable de red, flexómetro y cinta para marcar dónde va la caja.
+- [ ] Probar la red en casa: `scripts\configurar_lab.ps1` ([comandos.md](comandos.md) §0 bis) pone las IP del puente, del PC y del controlador
+      en `salida_lab\` sin tocar los originales.
 - [ ] Llevar la lista de [configuracion.md](configuracion.md) con las IP en blanco para rellenar.
 
 ## Etapa 1: leer el controlador (sin mover nada)
@@ -30,6 +35,10 @@ y se anota qué pasó; no se salta a la siguiente.
 - [ ] IP del controlador; ping desde el portátil; que el puerto de servicio o la red del laboratorio llegue al puente.
 - [ ] **Cómo se abre y cierra la pinza real**: qué salida digital la gobierna y qué entrada confirma que está cerrada. Hoy el módulo usa las
       señales virtuales `PinzaCerrar` y `PinzaCerrada` (`rapid/cfg/EIO/EIO.cfg`); hay que asignarlas a las reales o cambiar el nombre en el módulo.
+      Para saberlo sin escribir RAPID: en la app, modo técnico, tarjeta **Pinza** → **Cerrar** / **Abrir** (RAPID parado) y mirar si la pinza se
+      mueve y cuánto tarda la confirmación; **Señales…** cambia el nombre de la salida, de una segunda salida de abrir (si la pinza tiene dos) y de la
+      confirmación. Si la pinza no devuelve confirmación: Parámetros → *Pinza y agarre* → «Confirmación de la pinza» = No esperar (`confirmarPinza = FALSE`).
+      Anotar los nombres y si hace falta tocar `EIO.cfg`.
 
 **Seguir si:** hay EGM y se sabe cómo se cierra la pinza. **Si no hay EGM:** parar el ciclo aquí; solo se hace la parte de visión (etapa 3).
 
@@ -37,8 +46,13 @@ y se anota qué pasó; no se salta a la siguiente.
 
 - [ ] Cargar `MOD_CajaPinza.mod` y `SYS.cfg`/`EIO.cfg` como se hizo en RobotStudio ([manual_robotstudio_cajapinza.md](manual_robotstudio_cajapinza.md)),
       sin tocar el módulo salvo las señales. Instalar la app `CajaPinza` en el HOME del controlador.
+- [ ] Poner **Valores de la visita** (Parámetros): modo Real, 1 caja, velocidad 30, recogida con la cámara y holgura 10 mm. Elegir aparte el agarre **Cuerda**.
 - [ ] Medir respecto a la **base del robot**, en mm: superficie donde está la caja (`z_cinta`), superficie donde se deja (`z_mesa`), centro de la
-      marca de recogida y esquina de la zona de depósito. Anotarlos y ponerlos en la pestaña Parámetros de la app.
+      marca de recogida y esquina de la zona de depósito. Con el robot en manual y la pinza hacia abajo sobre cada punto, el botón **Tomar posición
+      del robot** de la app (Recogida, Mesa, Punto de espera; modo técnico, RAPID parado) lee el TCP y lo escribe tras confirmar; antes, comprobar
+      que el largo de la pinza (`tcpZ`, Parámetros → Movimiento) es el real. Convención: x delante, y a la izquierda, z arriba desde el plano de la base.
+      La mesa puede estar por debajo de la base (z negativa, hasta −500) o muy pegada a ella; si la app avisa de que «no cabe», es una estimación:
+      el técnico puede iniciar y el PC dice la causa de cada rechazo.
 - [ ] Comprobar el alcance de la recogida y del depósito con el robot en modo manual (sin EGM), moviendo el TCP con el joystick hasta los dos puntos.
 - [ ] Masa y TCP de la pinza real (`herrPinza`); hoy son los provisionales (TCP 0,0,147; 0,5 kg).
 

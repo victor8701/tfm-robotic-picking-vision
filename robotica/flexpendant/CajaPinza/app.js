@@ -33,6 +33,11 @@
     let resumen = null;                  // resumen de la tanda en curso o de la ultima (L.nuevoResumen)
     let inicioPendiente = null;          // ms en que se pulso INICIAR TANDA: hora de inicio de la tanda
     let ultimoTituloPinza = null;        // para contar las incidencias de la pinza una sola vez
+    let escribiendoPinza = false;        // se esta escribiendo una orden de pinza a mano
+    let tomando = false;                 // se esta leyendo la posicion del robot
+    let temporizadorPrueba = null;       // repinta la espera de la confirmacion de la pinza
+    const ultimoTomar = {};              // grupo -> lo ultimo que se tomo (texto)
+    const CLAVE_SENALES = 'cajapinza.senalesPinza';   // localStorage: nombres de las senales de la pinza
     const DIR_TANDAS = '$HOME/tandas';
     const FICHERO_HISTORIAL = DIR_TANDAS + '/historial.csv';
 
@@ -100,6 +105,7 @@
 
     // Ajuste de la tanda: se ve al instante y se escribe 300 ms despues del ultimo toque.
     function ajustar(nombre, valor) {
+        if (L.VARIABLES[nombre].tipo === 'bool') { valor = L.aBool(valor); }   // un ajuste de modo con 1/0 sobre un bool de RAPID
         estado[L.VARIABLES[nombre].clave] = valor;
         escrituras[nombre] = valor;
         pedirPintar();
@@ -154,15 +160,42 @@
         return def.lee !== false;
     }
 
+    // Nombre de cada senal que lee la app: las de la pinza son las que se configuran en la tarjeta Pinza (modo tecnico).
+    const CLAVES_SENAL = ['sensor', 'cinta', 'pinzaCerrar', 'pinzaCerrada', 'pinzaAbrir'];
+
+    function nombreSenal(clave) {
+        const n = estado.senalesPinza;
+        if (clave === 'pinzaCerrar') { return n.cerrar; }
+        if (clave === 'pinzaCerrada') { return n.confirmacion; }
+        if (clave === 'pinzaAbrir') { return n.abrir; }
+        return L.SENALES[clave];
+    }
+
     async function abrirSenal(clave, nombre) {
         const s = await rws.IO.getSignal(nombre);
         L.ponerSenal(estado, clave, L.aNum(await s.getValue(), 0) !== 0, Date.now());
         s.addCallbackOnChanged(function (valor) {
+            if (senales[clave] !== s) { return; }   // una suscripcion de antes de cambiar el nombre de la senal
             L.ponerSenal(estado, clave, L.aNum(valor, 0) !== 0, Date.now());
             pedirPintar();
         });
         await s.subscribe(false);
         senales[clave] = s;
+    }
+
+    // Cambia la senal que se lee en `clave` (al cambiar su nombre): suelta la anterior y abre la nueva. true si se pudo leer.
+    async function reabrirSenal(clave) {
+        const vieja = senales[clave];
+        delete senales[clave];
+        estado.senales[clave] = null;
+        if (vieja && typeof vieja.unsubscribe === 'function') { try { await vieja.unsubscribe(); } catch (err) { /* ya no avisa */ } }
+        const nombre = nombreSenal(clave);
+        let leida = false;
+        if (nombre) {
+            try { await abrirSenal(clave, nombre); leida = true; } catch (err) { console.warn('CajaPinza: no puedo leer la senal ' + nombre, err); }
+        }
+        pedirPintar();
+        return leida;
     }
 
     async function abrirEjecucion() {
@@ -195,10 +228,12 @@
         estado.rws = leidas > 0;
         pedirPintar();
 
-        const claves = Object.keys(L.SENALES);
-        for (let i = 0; i < claves.length; i++) {
-            try { await abrirSenal(claves[i], L.SENALES[claves[i]]); } catch (err) {
-                console.warn('CajaPinza: no puedo leer la senal ' + L.SENALES[claves[i]], err);
+        cargarSenalesPinza();
+        for (let i = 0; i < CLAVES_SENAL.length; i++) {
+            const nombre = nombreSenal(CLAVES_SENAL[i]);
+            if (!nombre) { continue; }
+            try { await abrirSenal(CLAVES_SENAL[i], nombre); } catch (err) {
+                console.warn('CajaPinza: no puedo leer la senal ' + nombre, err);
             }
         }
         await abrirEjecucion();
@@ -258,6 +293,7 @@
         pintarCaja(v);
         pintarMesa(v);
         pintarParametros(v);
+        pintarTomar(v);
         pintarAvisos(v);
     }
 
@@ -355,8 +391,13 @@
     }
 
     // ---------------------------------------------------------------- modo tecnico (codigo de cuatro cifras)
+    function ponerPerfil(nuevo) {
+        perfil = nuevo;
+        estado.perfil = nuevo;   // calcularVista lo usa para lo que solo ve o puede el tecnico
+    }
+
     function alPulsarPerfil() {
-        if (perfil === 'tecnico') { perfil = 'operario'; mostrarPestana('tanda'); pintar(); return; }
+        if (perfil === 'tecnico') { ponerPerfil('operario'); mostrarPestana('tanda'); pintar(); return; }
         cerrarPin();
         $('pin').hidden = false;
     }
@@ -380,7 +421,7 @@
         pintarPin();
         if (pinTecleado.length < 4) { return; }
         if (L.codigoCorrecto(pinTecleado)) {
-            perfil = 'tecnico';
+            ponerPerfil('tecnico');
             cerrarPin();
             pintar();
         } else {
@@ -408,6 +449,20 @@
         poner('pinza-resumen', pinza.resumen);
         $('pinza-led-orden').className = 'led' + (pinza.orden === true ? ' on' : (pinza.orden === false ? ' off' : ''));
         $('pinza-led-conf').className = 'led' + (pinza.confirmacion === true ? ' on' : (pinza.confirmacion === false ? ' off' : ''));
+        poner('pinza-nombre-orden', 'Orden de cerrar (' + pinza.nombres.cerrar + ')');
+        poner('pinza-nombre-conf', 'Confirmación (' + pinza.nombres.confirmacion + ')');
+        $('pinza-fila-abrir').hidden = pinza.nombres.abrir === '';
+        poner('pinza-nombre-abrir', 'Orden de abrir (' + pinza.nombres.abrir + ')');
+        $('pinza-led-abrir').className = 'led' + (pinza.abrirSenal === true ? ' on' : (pinza.abrirSenal === false ? ' off' : ''));
+        // abrir y cerrar a mano (solo tecnico)
+        $('pinza-cerrar').disabled = !pinza.botones.cerrar.habilitado || escribiendoPinza;
+        $('pinza-abrir').disabled = !pinza.botones.abrir.habilitado || escribiendoPinza;
+        poner('pinza-prueba', pinza.prueba.texto);
+        $('pinza-prueba').className = 'pinza-prueba tono-' + pinza.prueba.tono;
+        poner('pinza-motivo', pinza.botones.cerrar.habilitado ? '' : pinza.botones.cerrar.motivo);
+        if (pinza.esperando && temporizadorPrueba === null) {   // el texto "esperando… 1,2 s" avanza solo
+            temporizadorPrueba = setTimeout(function () { temporizadorPrueba = null; pedirPintar(); }, 250);
+        }
         poner('caja-texto', v.caja.texto);
         reconstruir('pasos', v.pasos.map(function (p) { return p.id + p.estado; }).join('|'), function (cont) {
             v.pasos.forEach(function (p) {
@@ -594,6 +649,8 @@
         poner('mesa-resumen', m.resumen);
         poner('mesa-limites', m.limites);
         poner('nota-mesa', m.editable ? '' : 'Bloqueado mientras la tanda está en marcha.');
+        poner('nota-giro-mesa', estado.mesaGiro !== 0
+            ? 'Con giro distinto de 0 el dibujo y la estimación de la app no giran la zona: el PC reparte con el giro de RAPID.' : '');
         $('mesa-sim').disabled = !m.editable;
         dibujarMesa(m);
     }
@@ -648,6 +705,7 @@
             ayuda.className = 'ayuda';
             ayuda.textContent = sec.ayuda;
             tarjeta.appendChild(ayuda);
+            if (sec.tomar) { tarjeta.appendChild(crearTomar(sec.tomar)); }
             const rejilla = document.createElement('div');
             rejilla.className = 'param-campos';
             sec.items.forEach(function (it) {
@@ -675,7 +733,7 @@
                             b.className = 'segmento';
                             b.textContent = op.texto;
                             b.addEventListener('click', function () {
-                                if (parametroActivo(it.clave)) { ajustar(it.clave, op.valor); }
+                                if (parametroActivo(it.clave)) { ajustar(it.clave, it.bool ? op.valor === 1 : op.valor); }
                             });
                             grupo.appendChild(b);
                         });
@@ -695,6 +753,7 @@
                 }
                 const ayudaItem = document.createElement('div');
                 ayudaItem.className = 'param-ayuda';
+                ayudaItem.id = 'payuda-' + it.clave;
                 ayudaItem.textContent = it.ayuda + (it.protegido ? ' Pide confirmación al cambiarlo.' : '');
                 caja.appendChild(ayudaItem);
                 const nota = document.createElement('div');
@@ -726,10 +785,12 @@
             s.items.forEach(function (it) {
                 clase('pitem-' + it.clave, 'inactivo', it.tipo !== 'lectura' && !it.activo);
                 poner('pnota-' + it.clave, it.nota || (v.parametros.editable ? '' : 'Bloqueado mientras la tanda está en marcha.'));
+                poner('payuda-' + it.clave, it.ayuda + (it.protegido ? ' Pide confirmación al cambiarlo.' : ''));
                 if (it.tipo === 'num') {
                     const campo = ui.campos && ui.campos[it.clave];
                     if (campo) {
                         if (campo.text !== String(it.valor)) { campo.text = String(it.valor); }
+                        if (campo.desc !== it.nombre) { campo.desc = it.nombre; campo.label = it.nombre + ' (' + (it.unidad || 'mm') + ')'; }   // p. ej. cuerda o agarre bajo la tapa
                         campo.enabled = it.activo;
                     }
                 } else if (it.tipo === 'modo') {
@@ -822,7 +883,11 @@
     }
 
     function textoCambios(cambios) {
-        const lista = cambios.slice(0, 6).map(function (c) { return c.nombre + ': ' + c.antes + ' → ' + c.ahora + (c.unidad ? ' ' + c.unidad : ''); });
+        const lista = cambios.slice(0, 6).map(function (c) {
+            const antes = c.textoAntes !== undefined ? c.textoAntes : c.antes;
+            const ahora = c.textoAhora !== undefined ? c.textoAhora : c.ahora;
+            return c.nombre + ': ' + antes + ' → ' + ahora + (c.unidad ? ' ' + c.unidad : '');
+        });
         return lista.join('; ') + (cambios.length > 6 ? '; …' : '');
     }
 
@@ -909,12 +974,189 @@
         });
     }
 
+    // ---------------------------------------------------------------- abrir y cerrar la pinza a mano (modo tecnico)
+    // Los nombres de las senales se guardan en el navegador del FlexPendant (localStorage) para la siguiente vez; sin almacenamiento, vuelven a los de siempre.
+    function cargarSenalesPinza() {
+        try {
+            const guardado = JSON.parse(window.localStorage.getItem(CLAVE_SENALES));
+            if (guardado && typeof guardado === 'object') {
+                ['cerrar', 'abrir', 'confirmacion'].forEach(function (k) {
+                    if (typeof guardado[k] === 'string' && L.nombreSenalValido(guardado[k], k === 'abrir').ok) { estado.senalesPinza[k] = guardado[k].trim(); }
+                });
+            }
+        } catch (err) { /* sin almacenamiento: valen los de siempre */ }
+        if (ui.senalCerrar) {
+            ui.senalCerrar.text = estado.senalesPinza.cerrar;
+            ui.senalAbrir.text = estado.senalesPinza.abrir;
+            ui.senalConf.text = estado.senalesPinza.confirmacion;
+        }
+    }
+
+    function guardarSenalesPinza() {
+        try { window.localStorage.setItem(CLAVE_SENALES, JSON.stringify(estado.senalesPinza)); } catch (err) { /* sin almacenamiento */ }
+    }
+
+    function estadoSenales(texto, nivel) {
+        const el = $('pinza-senales-estado');
+        el.textContent = texto;
+        el.className = 'motivo' + (nivel ? ' ' + nivel : '');
+    }
+
+    // Cambia el nombre de una senal de la pinza ('cerrar' | 'abrir' | 'confirmacion') y vuelve a leerla.
+    async function cambiarSenalPinza(campo, texto) {
+        const clave = {cerrar: 'pinzaCerrar', abrir: 'pinzaAbrir', confirmacion: 'pinzaCerrada'}[campo];
+        const campoUi = {cerrar: ui.senalCerrar, abrir: ui.senalAbrir, confirmacion: ui.senalConf}[campo];
+        const r = L.nombreSenalValido(texto, campo === 'abrir');
+        if (!r.ok) {
+            estadoSenales(r.motivo, 'error');
+            campoUi.text = estado.senalesPinza[campo];
+            return;
+        }
+        estado.senalesPinza[campo] = r.nombre;
+        campoUi.text = r.nombre;
+        guardarSenalesPinza();
+        const leida = await reabrirSenal(clave);
+        if (r.nombre === '') { estadoSenales('Sin segunda salida: abrir es poner ' + estado.senalesPinza.cerrar + ' a 0.', 'ok'); }
+        else if (leida) { estadoSenales('Leo ' + r.nombre + '.', 'ok'); }
+        else { estadoSenales('No encuentro la señal ' + r.nombre + ' en el controlador (o no se puede leer).', 'error'); }
+    }
+
+    function pinzaManual(accion) {
+        const v = L.calcularVista(estado);
+        if (!v.pinza.botones.visible || !v.pinza.botones[accion].habilitado || escribiendoPinza) { return; }
+        const P = FPComponents.Popup_A;
+        const ordenes = L.ordenesPinza(estado.senalesPinza, accion);
+        const lineas = ['Se moverá la pinza: manos fuera.',
+            'Se escribirá en el controlador: ' + ordenes.map(function (o) { return o.senal + ' = ' + o.valor; }).join(' y ') + '.',
+            estado.confirmarPinza ? 'Medirá lo que tarda en llegar la confirmación (' + estado.senalesPinza.confirmacion + ').'
+                : 'confirmarPinza = FALSE: no se espera la confirmación.',
+            (accion === 'cerrar' ? '¿Cerrar' : '¿Abrir') + ' la pinza?'];
+        P.confirm(accion === 'cerrar' ? 'Cerrar la pinza' : 'Abrir la pinza', lineas, function (acc) {
+            if (acc === P.OK) { ejecutarPinza(accion); }
+        }, P.STYLE ? P.STYLE.WARNING : null);
+    }
+
+    // Escribe las salidas por RWS (setSignalValue): con RAPID parado nadie leeria una PERS, asi que se escribe la senal misma.
+    async function ejecutarPinza(accion) {
+        if (!ajustesEditables() || escribiendoPinza) { return; }
+        escribiendoPinza = true;
+        L.empezarPruebaPinza(estado, accion, Date.now());
+        pedirPintar();
+        const ordenes = L.ordenesPinza(estado.senalesPinza, accion);
+        let actual = '';
+        try {
+            for (let i = 0; i < ordenes.length; i++) {
+                actual = ordenes[i].senal;
+                await rws.IO.setSignalValue(ordenes[i].senal, ordenes[i].valor);
+            }
+        } catch (err) {
+            const pr = estado.pruebaPinza;
+            pr.orden = null;
+            pr.sinContar = 0;
+            pr.fallo = 'No he podido escribir la señal ' + actual + ': ' + textoError(err)
+                + '. El controlador no deja escribirla ahora (modo de funcionamiento, permisos o señal bloqueada).';
+        } finally {
+            escribiendoPinza = false;
+            pedirPintar();
+        }
+    }
+
+    // ---------------------------------------------------------------- tomar la posicion del robot (modo tecnico, RAPID parado)
+    function crearTomar(grupo) {
+        const g = L.TOMAR_POSICION[grupo];
+        const cont = document.createElement('div');
+        const fila = document.createElement('div');
+        fila.className = 'fila';
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.id = 'tomar-' + grupo;
+        boton.className = 'chip-boton';
+        boton.textContent = 'Tomar posición del robot → ' + g.boton;
+        boton.addEventListener('click', function () { tomarPosicion(grupo); });
+        fila.appendChild(boton);
+        cont.appendChild(fila);
+        const motivo = document.createElement('div');
+        motivo.id = 'tomar-' + grupo + '-motivo';
+        motivo.className = 'motivo';
+        cont.appendChild(motivo);
+        return cont;
+    }
+
+    function pintarTomar(v) {
+        const libre = perfil === 'tecnico' && v.ajustes.editable;
+        Object.keys(L.TOMAR_POSICION).forEach(function (g) {
+            const b = $('tomar-' + g);
+            if (!b) { return; }
+            b.disabled = !libre || tomando;
+            poner('tomar-' + g + '-motivo', libre ? (ultimoTomar[g] || '') : (perfil === 'tecnico' ? 'Bloqueado mientras la tanda está en marcha.' : ''));
+        });
+    }
+
+    async function leerRobtarget() {
+        const res = await rws.Network.get(L.urlRobtarget());
+        const obj = JSON.parse(res.responseText);
+        return obj.state[0];
+    }
+
+    async function tomarPosicion(grupo) {
+        if (perfil !== 'tecnico' || !ajustesEditables() || tomando) { return; }
+        tomando = true;
+        pedirPintar();
+        let rt;
+        try {
+            rt = await leerRobtarget();
+        } catch (err) {
+            tomando = false;
+            pedirPintar();
+            avisarError('No he podido leer la posición del robot', err);
+            return;
+        }
+        tomando = false;
+        pedirPintar();
+        const P = FPComponents.Popup_A;
+        const r = L.propuestaPosicion(estado, grupo, rt);
+        if (r.cambios.length === 0 && r.fuera.length === 0) {
+            P.message('Tomar posición del robot', [r.motivo || 'No he podido leer la posición.'], null, P.STYLE ? P.STYLE.DANGER : null);
+            return;
+        }
+        if (!r.ok) {
+            P.message('Posición fuera de margen', ['El TCP está en ' + r.texto + ' (base del robot).',
+                'No cabe en: ' + r.fuera.map(function (f) { return f.nombre + ' = ' + f.valor + ' (admite ' + f.min + ' a ' + f.max + ')'; }).join('; ') + '.',
+                'No se ha escrito nada.'], null, P.STYLE ? P.STYLE.WARNING : null);
+            return;
+        }
+        const lineas = ['TCP de la pinza (a ' + estado.tcpZ + ' mm de la brida), en la base del robot: ' + r.texto + '.'];
+        if (r.aviso) { lineas.push(r.aviso); }
+        lineas.push('Se escribirá en ' + r.destino + ': ' + textoCambios(r.cambios) + '.');
+        lineas.push('Comprueba antes que el largo de la pinza (tcpZ) es el real. ¿Escribirlo?');
+        P.confirm('Tomar posición del robot', lineas, function (accion) {
+            if (accion !== P.OK) { return; }
+            if (!ajustesEditables()) { ultimoTomar[grupo] = 'La tanda ha empezado: no se ha cambiado nada.'; pedirPintar(); return; }
+            r.cambios.forEach(function (c) { ajustar(c.clave, c.ahora); });
+            ultimoTomar[grupo] = 'Tomada: ' + r.texto + '.';
+            pedirPintar();
+        }, P.STYLE ? P.STYLE.WARNING : null);
+    }
+
+    // ---------------------------------------------------------------- valores de la visita
+    function ponerValoresVisita() {
+        if (!ajustesEditables()) { return; }
+        const r = L.cambiosVisita(estado);
+        if (r.cambios.length === 0) { estadoAjustes('Los cinco valores de la visita ya están puestos.', 'ok'); return; }
+        const lineas = ['Se cambiarán ' + r.cambios.length + ' ajustes: ' + textoCambios(r.cambios) + '.'];
+        const protegidos = r.cambios.filter(function (c) { return c.protegido; });
+        if (protegidos.length > 0) { lineas.push('Incluye ajustes protegidos: ' + protegidos.map(function (c) { return c.nombre; }).join(', ') + '.'); }
+        lineas.push('No se toca nada más (el agarre por cuerda se elige aparte, en Pinza y agarre). ¿Continuar?');
+        confirmarYAplicar('Valores de la visita', lineas, r.cambios, 'Valores de la visita puestos (' + r.cambios.length + ' ajustes).');
+    }
+
     // ---------------------------------------------------------------- acciones del usuario
     function alPulsarIniciar() {
         const v = L.calcularVista(estado);
         if (!v.botones.iniciar.habilitado || bloqueo.iniciar !== null) { return; }
         const lineas = [v.resumenTanda + '.'];
         if (v.botones.iniciar.avisoSinPc) { lineas.push('El PC no está conectado a RAPID: nadie dirigirá el robot por EGM.'); }
+        if (v.botones.iniciar.avisoSitio) { lineas.push(v.botones.iniciar.avisoSitio); }
         lineas.push('¿Empezar la tanda?');
         const P = FPComponents.Popup_A;
         P.confirm('Iniciar tanda', lineas, function (accion) {
@@ -1058,7 +1300,7 @@
             campo.desc = c.nombre;
             campo.label = c.nombre + ' (' + (c.unidad || 'mm') + ')';
             campo.variant = FP_COMPONENTS_KEYBOARD_NUM;
-            campo.regex = /^-?\d{1,4}(\.\d)?$/;
+            campo.regex = c.decimales === 2 ? /^-?\d{1,4}(\.\d{1,2})?$/ : /^-?\d{1,4}(\.\d)?$/;
             campo.validator = function (texto) {
                 const v = parseFloat(texto);
                 return Number.isFinite(v) && v >= c.min && v <= c.max;
@@ -1092,6 +1334,26 @@
         $('par-guardar').addEventListener('click', guardarAjustes);
         $('par-cargar').addEventListener('click', cargarAjustes);
         $('par-defecto').addEventListener('click', ponerValoresPorDefecto);
+        $('par-visita').addEventListener('click', ponerValoresVisita);
+        $('tomar-mesa').addEventListener('click', function () { tomarPosicion('mesa'); });
+        $('pinza-cerrar').addEventListener('click', function () { pinzaManual('cerrar'); });
+        $('pinza-abrir').addEventListener('click', function () { pinzaManual('abrir'); });
+        $('pinza-senales-btn').addEventListener('click', function () { $('pinza-senales').hidden = !$('pinza-senales').hidden; });
+        const crearSenal = function (idCampo, campo, nombre, clave) {
+            const c = new P.Input_A();
+            c.desc = nombre;
+            c.label = nombre;
+            c.variant = FP_COMPONENTS_KEYBOARD_ALPHA;
+            c.regex = /^[A-Za-z0-9_]{0,32}$/;
+            c.validator = function (texto) { return L.nombreSenalValido(texto, campo === 'abrir').ok; };
+            c.text = estado.senalesPinza[campo];
+            c.onchange = function (texto) { cambiarSenalPinza(campo, texto); };
+            c.attachToId(idCampo);
+            ui[clave] = c;
+        };
+        crearSenal('in-senalCerrar', 'cerrar', 'Señal que cierra la pinza (1 cierra, 0 abre)', 'senalCerrar');
+        crearSenal('in-senalAbrir', 'abrir', 'Señal que abre (vacío si solo hay una)', 'senalAbrir');
+        crearSenal('in-senalConf', 'confirmacion', 'Señal de pinza cerrada (confirmación)', 'senalConf');
         ui.variables = new P.Switch_A();
         ui.variables.desc = 'Cajas de tamaños distintos (simulación)';
         ui.variables.onchange = function (activo) { if (ajustesEditables()) { ajustar('cajasVariables', activo); } else { pedirPintar(); } };

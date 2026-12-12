@@ -41,11 +41,28 @@ const casosAgarre = [
     [{largo: 150, ancho: 100, alto: 80}, ag({modo: 1})], [{largo: 150, ancho: 100, alto: 200}, ag({modo: 1, hundimiento: 45})],
     [{largo: 150, ancho: 100, alto: 100}, ag({porcentaje: 10, minimo: 25})], [{largo: 150, ancho: 100, alto: 20}, ag({minimo: 30, solape: 5})],
     [{largo: 150, ancho: 100, alto: 15}, ag({solape: 20})], [{largo: 150, ancho: 100, alto: 120}, ag({apertura: 90})],
-    [{largo: 300, ancho: 80, alto: 120}, ag({apertura: 90})], [{largo: 150, ancho: 100, alto: 40}, ag({modo: 1, hundimiento: 50})]
+    [{largo: 300, ancho: 80, alto: 120}, ag({apertura: 90})], [{largo: 150, ancho: 100, alto: 40}, ag({modo: 1, hundimiento: 50})],
+    // modo 2 = cuerda: h = alto + altura de la cuerda (agarreHundimiento); ni el solape ni la apertura cuentan; h puede pasar de la tapa
+    [{largo: 200, ancho: 150, alto: 120}, ag({modo: 2, hundimiento: 40})], [{largo: 200, ancho: 150, alto: 120}, ag({modo: 2, hundimiento: 0})],
+    [{largo: 300, ancho: 200, alto: 15}, ag({modo: 2, hundimiento: 5, apertura: 90, solape: 40})],
+    [{largo: 100, ancho: 100, alto: 5}, ag({modo: 2, hundimiento: 0, minimo: 30})]
 ];
 const agarres = casosAgarre.map(([caja, a]) => Object.assign({caja, agarre: a}, L.alturaAgarre(caja, {agarre: a})));
+// alturas del punto de deposito: viaje, viaje, soltar (con holgura) y salida, para caja, agarre, holgura, margen, z de la cinta y z de la mesa
+const casosZ = [
+    [{largo: 200, ancho: 150, alto: 120}, ag({modo: 2, hundimiento: 40}), 10, 65, 220, 300],
+    [{largo: 200, ancho: 150, alto: 120}, ag({modo: 2, hundimiento: 40}), 10, 40, 220, -100],
+    [{largo: 200, ancho: 100, alto: 120}, ag({}), 0, 65, 220, 320],
+    [{largo: 150, ancho: 100, alto: 200}, ag({modo: 1, hundimiento: 45}), 10, 65, 220, 200],
+    [{largo: 120, ancho: 100, alto: 60}, ag({modo: 2, hundimiento: 0}), 0, 65, 220, 100]
+];
+const zetas = casosZ.map(([caja, a, holgura, margen, zCinta, zMesa]) => {
+    const lim = {agarre: a, holgura, margen, zCinta};
+    const pts = L.puntosDestino(caja, {x: 550, y: 0, zMesa, xEntrada: 550, altoLibre: caja.alto}, lim);
+    return {caja, agarre: a, holgura, margen, zCinta, zMesa, z: pts.map((p) => p.z)};
+});
 console.log(JSON.stringify({
-    repartos, agarres, defectos: L.valoresPorDefecto(), ajustes: L.AJUSTES.map((a) => a.clave), MESA_SIM: L.MESA_SIM, CAJA_SIM: L.CAJA_SIM, PC: L.PC,
+    repartos, agarres, zetas, defectos: L.valoresPorDefecto(), ajustes: L.AJUSTES.map((a) => a.clave), MESA_SIM: L.MESA_SIM, CAJA_SIM: L.CAJA_SIM, PC: L.PC,
     TAREA: L.TAREA, MODULO: L.MODULO, MAX_CAJAS: L.MAX_CAJAS, N_GIROS: L.N_GIROS, GIRO_MIN: L.GIRO_MIN,
     GIRO_PASO: L.GIRO_PASO, SIN_GIRO: L.SIN_GIRO, SEMILLA_MOD: L.SEMILLA_MOD,
     FASES: L.FASES, VARIABLES: L.VARIABLES, SENALES: L.SENALES,

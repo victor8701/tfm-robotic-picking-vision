@@ -57,11 +57,35 @@
                         <b id="pinza-titulo" class="pinza-titulo">—</b>
                     </div>
                     <div class="pinza-leds">
-                        <span class="pinza-led"><span id="pinza-led-orden" class="led"></span>Orden de cerrar (PinzaCerrar)</span>
-                        <span class="pinza-led"><span id="pinza-led-conf" class="led"></span>Confirmación (PinzaCerrada)</span>
+                        <span class="pinza-led"><span id="pinza-led-orden" class="led"></span><span id="pinza-nombre-orden">Orden de cerrar (PinzaCerrar)</span></span>
+                        <span id="pinza-fila-abrir" class="pinza-led" hidden><span id="pinza-led-abrir" class="led"></span><span id="pinza-nombre-abrir">Orden de abrir</span></span>
+                        <span class="pinza-led"><span id="pinza-led-conf" class="led"></span><span id="pinza-nombre-conf">Confirmación (PinzaCerrada)</span></span>
                     </div>
                     <div id="pinza-detalle" class="pinza-detalle"></div>
                     <div id="pinza-resumen" class="pinza-resumen"></div>
+
+                    <!-- Abrir y cerrar la pinza a mano (solo tecnico, con RAPID parado o esperando INICIAR): escribe las salidas por RWS -->
+                    <div class="solo-tecnico pinza-manual">
+                        <div class="fila">
+                            <span class="etiqueta">Probar la pinza</span>
+                            <div class="segmentos">
+                                <button id="pinza-cerrar" class="chip-boton" type="button">Cerrar</button>
+                                <button id="pinza-abrir" class="chip-boton" type="button">Abrir</button>
+                                <button id="pinza-senales-btn" class="chip-boton" type="button">Señales…</button>
+                            </div>
+                        </div>
+                        <div id="pinza-prueba" class="pinza-prueba"></div>
+                        <div id="pinza-motivo" class="motivo"></div>
+                        <div id="pinza-senales" class="pinza-senales" hidden>
+                            <div class="ayuda">Nombres de las señales del controlador. Una pinza con una sola salida usa solo «cerrar» (1 cierra, 0 abre, como RAPID); con dos salidas, pon también la de abrir. RAPID usa PinzaCerrar y PinzaCerrada: si la pinza real las llama distinto, define esos nombres en el controlador.</div>
+                            <div class="campos-mesa">
+                                <div id="in-senalCerrar" class="campo-mesa"></div>
+                                <div id="in-senalAbrir" class="campo-mesa"></div>
+                                <div id="in-senalConf" class="campo-mesa"></div>
+                            </div>
+                            <div id="pinza-senales-estado" class="motivo"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <ol id="pasos" class="pasos"></ol>
@@ -200,7 +224,7 @@
                 <p class="ayuda">Las cajas se dejan <b>sin girar y en filas</b>, desde la esquina cercana al robot; cada una se coloca con su medida real, dejando el hueco indicado. Lo que el robot no alcanza se salta.</p>
 
                 <h3>1 · Zona de la mesa <span class="unidad">mm, desde la base del robot</span></h3>
-                <p class="ayuda">El rectángulo donde se pueden dejar cajas: una esquina, hasta dónde llega en x y en y, y a qué altura está la superficie.</p>
+                <p class="ayuda"><b>Cotas desde el origen de la base del robot:</b> X hacia delante, Y a la izquierda y Z hacia arriba desde el plano donde está atornillada (negativa si la mesa queda por debajo). La <b>primera esquina</b> es la de <b>x e y menores</b>; el largo va hacia +x, el ancho hacia +y, y el giro (antihorario) gira la zona sobre esa esquina. Mide con el TCP de la pinza sobre el punto, o toma la posición del robot con el botón de abajo.</p>
                 <div class="campos-mesa">
                     <div id="in-mesaX0" class="campo-mesa"></div>
                     <div id="in-mesaY0" class="campo-mesa"></div>
@@ -208,10 +232,15 @@
                     <div id="in-mesaAncho" class="campo-mesa"></div>
                     <div id="in-mesaZ" class="campo-mesa"></div>
                     <div id="in-mesaHueco" class="campo-mesa"></div>
+                    <div id="in-mesaGiro" class="campo-mesa"></div>
+                    <div id="in-mesaJunta" class="campo-mesa"></div>
                 </div>
+                <div id="nota-giro-mesa" class="motivo"></div>
                 <div class="fila">
                     <button id="mesa-sim" class="chip-boton" type="button">Medidas de la mesa de la simulación</button>
+                    <button id="tomar-mesa" class="chip-boton" type="button">Tomar posición del robot → esquina y altura</button>
                 </div>
+                <div id="tomar-mesa-motivo" class="motivo"></div>
 
                 <h3>2 · Caja de referencia <span class="unidad">mm</span></h3>
                 <p class="ayuda">La mayor caja que esperas. Solo sirve para calcular cuántas caben (el dibujo y el aviso de INICIAR); el reparto real usa la medida de cada caja. En la simulación son también las medidas de las cajas que genera RAPID.</p>
@@ -237,7 +266,9 @@
                     <button id="par-guardar" class="chip-boton" type="button">Guardar en fichero</button>
                     <button id="par-cargar" class="chip-boton" type="button">Cargar de fichero</button>
                     <button id="par-defecto" class="chip-boton" type="button">Valores por defecto</button>
+                    <button id="par-visita" class="chip-boton" type="button">Valores de la visita</button>
                 </div>
+                <div class="motivo">«Valores de la visita» pone solo cinco ajustes: modo Real, 1 caja, velocidad 30 mm/s, posición de la caja por cámara y holgura al soltar 10 mm. No toca el resto (el agarre por cuerda se elige en Pinza y agarre).</div>
                 <div class="motivo">Guarda o carga todos los ajustes (esta pestaña, la zona de la mesa y la caja de referencia) en <b>$HOME/parametros/&lt;nombre&gt;.csv</b> del controlador. Los ajustes de cada tanda no entran.</div>
                 <div id="par-ficheros" class="par-ficheros"></div>
                 <div id="par-estado" class="param-estado"></div>

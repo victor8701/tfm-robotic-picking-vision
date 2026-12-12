@@ -28,7 +28,13 @@
             giroPc: null,          // function (giroCaja) -> giro que "lee" el PC; por defecto, el mismo
             egmMaxPos: 1500,       // egmMaxPos de RAPID (con 1000 solo caben 4 cajas de 200 mm en la mesa de la simulacion)
             valores: {},           // PERS que arrancan con otro valor que el de RAPID (en bruto, p. ej. {cajasVariables: 'FALSE'})
-            camara: null           // function (carpeta) -> {fotos, estado}: lo que "dice" el PC al elegir la carpeta de fotos (por defecto, nada)
+            camara: null,          // function (carpeta) -> {fotos, estado}: lo que "dice" el PC al elegir la carpeta de fotos (por defecto, nada)
+            senalesExtra: [],      // otras senales del controlador (p. ej. una segunda salida de la pinza: ['PinzaAbrir'])
+            retardoPinza: 30,      // ms que tarda PinzaCerrada en seguir a PinzaCerrar cuando se escribe a mano (null = no confirma nunca)
+            falloSenal: null,      // texto con el que falla escribir una senal (controlador en manual, senal bloqueada...)
+            robtarget: {x: '599.990248680115', y: '-6.50586187839508', z: '690.360188484192',   // brida (tool0) en la base: la pinza hacia abajo
+                q1: '8.4839848568663e-05', q2: '6.20855371380458e-06', q3: '1', q4: '4.8297756620741e-06'},
+            falloRobtarget: null   // texto con el que falla la lectura de la posicion del robot
         }, opciones || {});
         const F = L.FASES;
 
@@ -53,6 +59,8 @@
         Object.assign(pers, o.valores);
         const nombresSenal = {sensor: 'CajaEnRecogida', cinta: 'CintaMover', pinzaCerrar: 'PinzaCerrar', pinzaCerrada: 'PinzaCerrada'};
         const senal = {CajaEnRecogida: 0, CintaMover: 0, PinzaCerrar: 0, PinzaCerrada: 0};
+        o.senalesExtra.forEach(function (n) { senal[n] = 0; });
+        const escritas = [];   // lo que ha escrito la app en las senales: {senal, valor}
         const oyentesPers = {};
         const oyentesSenal = {};
         const oyentesEjecucion = [];
@@ -210,11 +218,27 @@
             };
         }
 
+        // Escribir una senal desde la app (RWS.IO.setSignalValue). PinzaCerrada sigue a PinzaCerrar con un retardo, como el SmartComponent
+        // de la estacion (o la pinza real); retardoPinza null = la pinza no confirma.
+        function escribirSenal(nombre, valor) {
+            if (o.falloSenal) { return Promise.reject({message: o.falloSenal}); }
+            if (!(nombre in senal)) { return Promise.reject({message: 'Error setting signal. >>> Signal not found.'}); }
+            escritas.push({senal: nombre, valor: Number(valor)});
+            ponerSenal(nombre, Number(valor));
+            if (nombre === 'PinzaCerrar' && o.retardoPinza !== null) {
+                const v = Number(valor);
+                setTimeout(function () { ponerSenal('PinzaCerrada', v); }, o.retardoPinza);
+            }
+            return Promise.resolve();
+        }
+
         function crearSenal(nombre) {
             return {
                 getValue: function () { return Promise.resolve(senal[nombre]); },
                 addCallbackOnChanged: function (cb) { (oyentesSenal[nombre] = oyentesSenal[nombre] || []).push(cb); },
-                subscribe: function () { return Promise.resolve(); }
+                subscribe: function () { return Promise.resolve(); },
+                unsubscribe: function () { oyentesSenal[nombre] = []; return Promise.resolve(); },
+                setValue: function (valor) { return escribirSenal(nombre, valor); }
             };
         }
 
@@ -283,6 +307,15 @@
             IO: {
                 getSignal: function (nombre) {
                     return nombre in senal ? Promise.resolve(crearSenal(nombre)) : Promise.reject('Signal ' + nombre + ' not found');
+                },
+                setSignalValue: function (nombre, valor) { return escribirSenal(nombre, valor); }
+            },
+            // GET de RWS en bruto: solo la posicion del robot (robtarget de la brida respecto a la base), con lo que devuelve el controlador
+            Network: {
+                get: function (url) {
+                    if (!/^\/rw\/motionsystem\/mechunits\/ROB_1\/robtarget\?/.test(url)) { return Promise.reject({message: 'GET ' + url + ': no simulado'}); }
+                    if (o.falloRobtarget) { return Promise.reject({message: o.falloRobtarget}); }
+                    return Promise.resolve({responseText: JSON.stringify({state: [Object.assign({_type: 'ms-robtargets', _title: 'ROB_1'}, o.robtarget)]})});
                 }
             }
         };
@@ -296,7 +329,10 @@
             valor: function (nombre) { return pers[nombre]; },
             ejecucion: function () { return ejecucion; },
             forzarSenal: function (clave, valor) { ponerSenal(nombresSenal[clave], valor ? 1 : 0); },
-            senal: function (clave) { return senal[nombresSenal[clave]]; }
+            senal: function (clave) { return senal[nombresSenal[clave]]; },
+            senalPorNombre: function (nombre) { return senal[nombre]; },
+            escritas: escritas,
+            ponerRobtarget: function (rt) { o.robtarget = Object.assign({}, o.robtarget, rt); }
         };
     }
 
