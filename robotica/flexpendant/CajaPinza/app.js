@@ -287,7 +287,7 @@
     // Sigue la tanda para el resumen: cuando empieza, cuando acaba y las incidencias de la pinza.
     function seguirTanda(v) {
         const fase = estado.fase;
-        const activa = fase >= L.FASES.A_SEGURA && fase <= L.FASES.VUELTA;
+        const activa = (fase >= L.FASES.A_SEGURA && fase <= L.FASES.VUELTA) || fase === L.FASES.MIDIENDO;
         if (activa && (resumen === null || resumen.resultado !== null)) {
             // tanda nueva; si la app se abrio con una tanda ya en marcha, no se sabe a que hora empezo
             resumen = L.nuevoResumen(inicioPendiente, v.caja.total);
@@ -299,6 +299,7 @@
                 if (v.pinza.titulo === 'SIN LECTURA') { resumen = L.marcarIncidencia(resumen, 'sinLectura'); }
             }
             if (fase === L.FASES.FIN) { cerrarTanda('terminada', ''); }
+            else if (fase === L.FASES.MESA_LLENA) { cerrarTanda('mesa llena', 'la última caja se queda en la cinta'); }
             else if (fase === L.FASES.ERROR) { cerrarTanda('error', estado.mensaje); }
             else if (fase === L.FASES.PARADO || fase === L.FASES.ESPERA_INICIAR) { cerrarTanda('abortada', 'RAPID volvió al principio'); }
         }

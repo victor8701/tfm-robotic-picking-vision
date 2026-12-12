@@ -196,14 +196,14 @@ test('progreso y pasos mientras se hace la caja 3 de 5', () => {
     assert.equal(v.caja.texto, 'Caja 3 de 5');
     assert.equal(v.caja.actual, 3);
     const estados = v.pasos.map(p => p.estado);
-    assert.deepEqual(estados, ['hecho', 'hecho', 'hecho', 'hecho', 'actual', 'pendiente', 'pendiente', 'pendiente']);
+    assert.deepEqual(estados, ['hecho', 'hecho', 'hecho', 'hecho', 'hecho', 'actual', 'pendiente', 'pendiente', 'pendiente']);
     assert.ok(v.progreso > 2 / 5 && v.progreso < 3 / 5);
     assert.deepEqual(v.giros.map(g => g.estado), ['hecha', 'hecha', 'actual', 'pendiente', 'pendiente']);
 });
 
 test('en real no hay pasos de cinta ni lista de giros, y el giro sale del PC', () => {
     const v = L.calcularVista(estado({fase: F.EGM_ABIERTO, modoSimulacion: false, giroPc: -15}));
-    assert.deepEqual(v.pasos.map(p => p.id), ['posicion', 'egm', 'agarrada', 'soltada', 'cerrando', 'vuelta']);
+    assert.deepEqual(v.pasos.map(p => p.id), ['posicion', 'midiendo', 'egm', 'agarrada', 'soltada', 'cerrando', 'vuelta']);
     assert.equal(v.giros.length, 0);
     assert.equal(v.orientacion.giro, -15);
     assert.match(v.orientacion.etiqueta, /PC/);
@@ -531,7 +531,7 @@ test('los ajustes de puesta en marcha tienen por defecto los de RAPID', () => {
     const e = L.estadoInicial();
     assert.deepEqual([e.recogidaModo, e.recogidaX, e.recogidaY, e.zCinta], [0, 700, 0, 220]);
     assert.deepEqual([e.agarreModo, e.agarrePorcentaje, e.agarreMinimo, e.solapeMinimo, e.aperturaPinza], [0, 50, 10, 10, 0]);
-    assert.deepEqual([e.tAntesAgarrar, e.tAgarre, e.tSuelta, e.tMaxPinza, e.tMaxCaja, e.tiempoConv], [0, 0, 0, 3, 40, 2.5]);
+    assert.deepEqual([e.tAntesAgarrar, e.tAgarre, e.tSuelta, e.tMaxPinza, e.tMaxCaja, e.tiempoConv], [0, 0, 0, 3, 40, 1]);
     assert.deepEqual([e.velocidad, e.zMinima, e.seguroX, e.seguroY, e.seguroZ, e.tcpZ, e.margenAproximacion], [100, 0, 600, -6.5, 543, 147, 65]);
     // todo ajuste de la ventana es una PERS que la app lee y escribe
     for (const c of L.CAMPOS_PARAMETROS) { assert.equal(L.VARIABLES[c.clave].escribe, true, c.clave); }
@@ -836,4 +836,27 @@ test('los avisos de PERS que faltan: al operario le basta con saber que no es el
     assert.ok(alOperario.some((a) => a.nivel === 'error' && /no es el de esta app/.test(a.texto)));
     assert.equal(alOperario.some((a) => /hmiFase/.test(a.texto)), false);
     assert.ok(v.avisos.some((a) => a.solo === 'tecnico' && /hmiFase, hmiMensaje/.test(a.texto)));
+});
+
+test('midiendo la caja: el PC mide con el robot quieto; es la caja en curso y se puede abortar', () => {
+    const v = L.calcularVista(estado({fase: F.MIDIENDO, cajaNum: 1}));
+    assert.equal(v.caja.texto, 'Caja 2 de 5');
+    assert.equal(v.banner.titulo, 'Midiendo la caja');
+    assert.equal(v.pasos.find((p) => p.id === 'midiendo').estado, 'actual');
+    assert.equal(v.botones.abortar.habilitado, true);
+    assert.equal(v.botones.cajaEnPosicion.habilitado, false);
+});
+
+test('mesa llena: la tanda acaba antes de todas las cajas, la siguiente exige Play y el resumen lo dice', () => {
+    const v = L.calcularVista(estado({fase: F.MESA_LLENA, cajaNum: 3, ejecucion: 'stopped'}));
+    assert.equal(v.banner.titulo, 'Mesa llena');
+    assert.equal(v.banner.tono, 'espera');
+    assert.equal(v.caja.texto, '3 de 5 cajas hechas (mesa llena)');
+    assert.equal(v.ajustes.editable, true);
+    assert.equal(v.botones.iniciar.habilitado, false);
+    const r = L.cerrarResumen(L.nuevoResumen(0, 5), 'mesa llena', 60000, 'la última caja se queda en la cinta');
+    const vr = L.vistaResumen(r, estado({cajaNum: 3}));
+    assert.equal(vr.tono, 'ok');
+    assert.equal(vr.filas.find((f) => f.nombre === 'Resultado').valor, 'Mesa llena');
+    assert.equal(vr.filas.find((f) => f.nombre === 'Sin colocar').valor, '2 · la última caja se queda en la cinta');
 });

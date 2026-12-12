@@ -30,7 +30,7 @@
     // Momentos de la celda: FASE_<NOMBRE> de MOD_CajaPinza.mod.
     const FASES = Object.freeze({
         PARADO: 0, ESPERA_INICIAR: 1, A_SEGURA: 2, COLOCANDO: 3, CINTA: 4, ESPERA_CAJA: 5, EGM_ABIERTO: 6,
-        AGARRADA: 7, SOLTADA: 8, CERRANDO_EGM: 9, VUELTA: 10, FIN: 11, ERROR: 99
+        AGARRADA: 7, SOLTADA: 8, CERRANDO_EGM: 9, VUELTA: 10, FIN: 11, MESA_LLENA: 12, MIDIENDO: 13, ERROR: 99
     });
 
     // PERS de MOD_CajaPinza que usa la app. clave: nombre en el estado. escribe: la app la escribe.
@@ -56,6 +56,8 @@
         mesaAncho:         {tipo: 'num',    clave: 'mesaAncho', escribe: true},
         mesaZ:             {tipo: 'num',    clave: 'mesaZ', escribe: true},
         mesaHueco:         {tipo: 'num',    clave: 'mesaHueco', escribe: true},
+        mesaGiro:          {tipo: 'num',    clave: 'mesaGiro', escribe: true},
+        mesaJunta:         {tipo: 'num',    clave: 'mesaJunta', escribe: true},
         egmMaxPos:         {tipo: 'num',    clave: 'egmMaxPos', escribe: true},
         alcanceMax:        {tipo: 'num',    clave: 'alcanceMax'},
         cajaLargo:         {tipo: 'num',    clave: 'cajaLargo', escribe: true},
@@ -104,7 +106,7 @@
     });
 
     // Mesa de deposito. Valores por defecto de MOD_CajaPinza.mod: la mesa de la simulacion (mesa_marron).
-    const MESA_SIM = Object.freeze({mesaX0: -900, mesaY0: 150, mesaLargo: 1200, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40});
+    const MESA_SIM = Object.freeze({mesaX0: -900, mesaY0: 150, mesaLargo: 1200, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40, mesaGiro: 0, mesaJunta: 15});
     // Campos numericos de la pestana Mesa: grupo, nombre, margenes que acepta la app y ayuda.
     const CAMPOS = Object.freeze([
         {grupo: 'zona', clave: 'mesaX0',    nombre: 'Esquina X mínima',   min: -3000, max: 3000, ayuda: 'x más pequeña de la zona'},
@@ -218,7 +220,7 @@
                 {clave: 'tMaxCamara', nombre: 'Máximo esperando a la cámara', unidad: 's', min: 0, max: 60, solo: 'real', depende: MODO_CAMARA,
                     ayuda: 'Espera máxima a una detección: si no llega, el PC se para.'},
                 {clave: 'tiempoConv', nombre: 'Quieto antes de cerrar el EGM', unidad: 's', min: 0.5, max: 20,
-                    ayuda: 'Segundos que el robot espera quieto en la salida antes de cerrar el EGM. Es lo que más alarga el ciclo.'}
+                    ayuda: 'Segundos que el robot espera quieto en la salida antes de cerrar el EGM. En modo real no baja de 1,5 (RAPID: tiempoConvReal; la cámara mide con el robot quieto).'}
             ]},
         {id: 'movimiento', titulo: 'Movimiento y seguridad',
             ayuda: 'Límites del movimiento. Cambiar los protegidos pide confirmación.',
@@ -367,6 +369,7 @@
         {id: 'colocar',  texto: 'Poner la caja',        fases: [FASES.COLOCANDO],    soloSim: true},
         {id: 'cinta',    texto: 'Cinta hasta el sensor', fases: [FASES.CINTA],        soloSim: true},
         {id: 'posicion', texto: 'Caja en posición',      fases: [FASES.ESPERA_CAJA]},
+        {id: 'midiendo', texto: 'Midiendo la caja',      fases: [FASES.MIDIENDO]},
         {id: 'egm',      texto: 'EGM: a por la caja',    fases: [FASES.EGM_ABIERTO]},
         {id: 'agarrada', texto: 'Agarrada, a la mesa',   fases: [FASES.AGARRADA]},
         {id: 'soltada',  texto: 'Soltada, salida',       fases: [FASES.SOLTADA]},
@@ -420,6 +423,7 @@
             mensaje: '',
             mesaX0: MESA_SIM.mesaX0, mesaY0: MESA_SIM.mesaY0, mesaLargo: MESA_SIM.mesaLargo,
             mesaAncho: MESA_SIM.mesaAncho, mesaZ: MESA_SIM.mesaZ, mesaHueco: MESA_SIM.mesaHueco,
+            mesaGiro: MESA_SIM.mesaGiro, mesaJunta: MESA_SIM.mesaJunta,
             egmMaxPos: 1500,
             alcanceMax: 790,
             cajaLargo: CAJA_SIM.cajaLargo, cajaAncho: CAJA_SIM.cajaAncho, cajaAlto: CAJA_SIM.cajaAlto,
@@ -435,7 +439,7 @@
             camaraOffsetX: 0, camaraOffsetY: 0, camaraOffsetGiro: 0, tMaxCamara: 5, zCinta: 220,
             giroPinza: 0, agarreModo: 0, agarrePorcentaje: 50, agarreHundimiento: 30, agarreMinimo: 10, solapeMinimo: 10,
             aperturaPinza: 0, grosorDedo: 0, tcpZ: 147, margenAproximacion: 65,
-            tAntesAgarrar: 0, tAgarre: 0, tSuelta: 0, tMaxPinza: 3, tMaxCaja: 40, tiempoConv: 2.5,
+            tAntesAgarrar: 0, tAgarre: 0, tSuelta: 0, tMaxPinza: 3, tMaxCaja: 40, tiempoConv: 1,
             velocidad: 100, zMinima: 0, seguroX: 600, seguroY: -6.5, seguroZ: 543,
             // Camara de ensayo: la carpeta de fotos que elige la app, la lista de carpetas que da el PC y lo que el PC dice de la elegida
             camaraCarpeta: '', camaraLista1: '', camaraLista2: '', camaraLista3: '', camaraFotos: 0, camaraEstado: ''
@@ -839,6 +843,10 @@
             return {titulo: 'Cerrando el EGM', detalle: 'El robot queda quieto unos segundos y se cierra la sesión.', tono: 'activo'};
         case FASES.VUELTA:
             return {titulo: 'Volviendo a la posición segura', detalle: 'Movimiento por articulaciones hasta el punto de espera.', tono: 'activo'};
+        case FASES.MIDIENDO:
+            return {titulo: 'Midiendo la caja', detalle: 'El robot espera quieto con el EGM cerrado: el PC mide la caja y busca sitio en la mesa.', tono: 'activo'};
+        case FASES.MESA_LLENA:
+            return {titulo: 'Mesa llena', detalle: 'No caben más cajas: la última se queda en la cinta. Para otra tanda: relanza el PC y pulsa Play.', tono: 'espera'};
         case FASES.FIN:
             return {titulo: 'Tanda terminada', detalle: 'Todas las cajas hechas. Para otra tanda: relanza el PC y pulsa Play.', tono: 'ok'};
         case FASES.ERROR:
@@ -856,7 +864,7 @@
         const sim = e.modoSimulacion;
         const fase = e.fase;
         const parado = e.ejecucion === 'stopped';
-        const enCaja = fase >= FASES.COLOCANDO && fase <= FASES.VUELTA;
+        const enCaja = (fase >= FASES.COLOCANDO && fase <= FASES.VUELTA) || fase === FASES.MIDIENDO;
         const total = limitarCajas(e.nCajas);
         const puedeActuar = e.rws && e.usarHmi && !parado;
 
@@ -869,7 +877,7 @@
             };
         } else {
             banner = Object.assign({fase: fase}, textoFase(fase, e));
-            if (parado && fase !== FASES.FIN && fase !== FASES.ERROR && fase !== FASES.PARADO) {
+            if (parado && fase !== FASES.FIN && fase !== FASES.MESA_LLENA && fase !== FASES.ERROR && fase !== FASES.PARADO) {
                 banner = {
                     fase: fase, tono: 'parado', titulo: 'Programa parado',
                     detalle: 'Estaba en: ' + banner.titulo + '. Pulsa Play para que siga.'
@@ -893,8 +901,8 @@
         const hechas = Math.min(Math.max(e.cajaNum, 0), total);
         const actual = enCaja ? Math.min(e.cajaNum + 1, total) : null;
         let caja;
-        if (fase === FASES.FIN) {
-            caja = {actual: null, hechas: hechas, total: total, texto: hechas + ' de ' + total + ' cajas hechas'};
+        if (fase === FASES.FIN || fase === FASES.MESA_LLENA) {
+            caja = {actual: null, hechas: hechas, total: total, texto: hechas + ' de ' + total + ' cajas hechas' + (fase === FASES.MESA_LLENA ? ' (mesa llena)' : '')};
         } else if (actual !== null) {
             caja = {actual: actual, hechas: hechas, total: total, texto: 'Caja ' + actual + ' de ' + total};
         } else {
@@ -927,7 +935,7 @@
         const faltaSitio = sim && !e.cajasVariables && !cabeTodo;
 
         // Abortar: parar RAPID y volver al principio (Stop + PP a Main desde la app)
-        const abortarOk = e.rws && !parado && fase >= FASES.ESPERA_INICIAR && fase <= FASES.VUELTA;
+        const abortarOk = e.rws && !parado && ((fase >= FASES.ESPERA_INICIAR && fase <= FASES.VUELTA) || fase === FASES.MIDIENDO);
 
         // Botones
         let motivoIniciar = '';
@@ -942,6 +950,7 @@
             else if (parado) { motivoIniciar = 'El programa está parado: pulsa Play.'; }
             else if (fase === FASES.PARADO) { motivoIniciar = 'Arranca el programa con Play.'; }
             else if (fase === FASES.FIN) { motivoIniciar = 'Tanda terminada: para otra, relanza el PC y pulsa Play.'; }
+            else if (fase === FASES.MESA_LLENA) { motivoIniciar = 'Mesa llena: para otra tanda, relanza el PC y pulsa Play.'; }
             else { motivoIniciar = 'La tanda ya está en marcha.'; }
         }
         let motivoCaja = '';
@@ -955,7 +964,7 @@
         }
 
         // Ajustes
-        const editable = e.rws && (fase === FASES.PARADO || fase === FASES.ESPERA_INICIAR || fase === FASES.FIN);
+        const editable = e.rws && (fase === FASES.PARADO || fase === FASES.ESPERA_INICIAR || fase === FASES.FIN || fase === FASES.MESA_LLENA);
         const giroFijo = e.indiceFijo >= 1 && e.indiceFijo <= N_GIROS;
         const opciones = [];
         for (let k = 1; k <= N_GIROS; k++) { opciones.push({indice: k, giro: giroDeIndice(k), texto: textoGiro(giroDeIndice(k))}); }
@@ -1036,7 +1045,7 @@
         if (e.rws && !e.usarHmi) {
             avisos.push({nivel: 'aviso', texto: 'usarHmi = FALSE en RAPID: el programa no espera a la app; esta pantalla solo muestra el estado.'});
         }
-        if (e.rws && !parado && fase !== FASES.FIN && fase !== FASES.ERROR && !e.pcConectado) {
+        if (e.rws && !parado && fase !== FASES.FIN && fase !== FASES.MESA_LLENA && fase !== FASES.ERROR && !e.pcConectado) {
             avisos.push({nivel: 'aviso', texto: 'El PC no está conectado a RAPID (T_COM): arranca el PC antes de dar Play.'});
         }
         if (sim && !semillaValida(e.semilla)) {
@@ -1153,8 +1162,8 @@
         const incidencias = [];
         if (r.sinConfirmacion > 0) { incidencias.push('pinza sin confirmar ' + vecesTexto(r.sinConfirmacion)); }
         if (r.sinLectura > 0) { incidencias.push('sin lectura de la pinza ' + vecesTexto(r.sinLectura)); }
-        const resultado = {terminada: 'Terminada', abortada: 'Abortada', error: 'Parada por error'}[r.resultado];
-        const tono = {terminada: 'ok', abortada: 'aviso', error: 'error'}[r.resultado];
+        const resultado = {terminada: 'Terminada', 'mesa llena': 'Mesa llena', abortada: 'Abortada', error: 'Parada por error'}[r.resultado];
+        const tono = {terminada: 'ok', 'mesa llena': 'ok', abortada: 'aviso', error: 'error'}[r.resultado];
         return {
             visible: true, titulo: 'Resumen de la tanda', tono: tono,
             filas: [
