@@ -36,6 +36,13 @@ RMS_ACEPTABLE_PX = 1.0
 ANCHO_RAPIDO_PX = 640             # la detección en vivo se hace con la imagen reducida a este ancho
 
 
+def _de_fotos(info: dict) -> bool:
+    """¿Los intrínsecos de un camara.json salen de fotos del tablero? (los ficheros antiguos solo lo dicen en «intrinsecos»)"""
+    if "intrinsecos_de_fotos" in info:
+        return bool(info["intrinsecos_de_fotos"])
+    return info.get("intrinsecos") == "fotos"
+
+
 @dataclass(frozen=True)
 class Resumen:
     n: int
@@ -54,6 +61,8 @@ class Asistente:
         self.dist: np.ndarray | None = None
         self.informe_intrinsecos: InformeIntrinsecos | None = None
         self.origen_intrinsecos = ""                              # «fotos» o «campo de visión»
+        self.intrinsecos_de_fotos = False                         # True: salen de fotos del tablero (los de un camara.json, si el suyo lo dice); False: solo el campo de visión
+        self.posicion_en_casa = False                             # True: el tablero se puso «en casa» (sin tocar esquinas con el robot): la posición es aproximada
         self.modelo: ModeloCamara | None = None
         self.informe_posicion: InformeExtrinsecos | None = None
 
@@ -153,6 +162,7 @@ class Asistente:
         informe = calibrar_intrinsecos_con_esquinas(esquinas, self.tam, self.tablero)
         self.informe_intrinsecos, self.K, self.dist, self.tam = informe, informe.K, informe.dist, informe.tam
         self.origen_intrinsecos = "fotos"
+        self.intrinsecos_de_fotos = True
         self.modelo = self.informe_posicion = None
         return informe
 
@@ -166,6 +176,7 @@ class Asistente:
         self.K, self.dist = intrinsecos_por_campo_de_vision(self.tam, fov_horizontal_deg), np.zeros(5)
         self.informe_intrinsecos = None
         self.origen_intrinsecos = f"campo de visión de {fov_horizontal_deg:g}°"
+        self.intrinsecos_de_fotos = False
         self.modelo = self.informe_posicion = None
 
     def usar_intrinsecos_de(self, ruta) -> None:
@@ -175,7 +186,20 @@ class Asistente:
         self.K, self.dist, self.tam = m.K, m.dist, m.tam
         self.informe_intrinsecos = None
         self.origen_intrinsecos = f"los de {Path(ruta).name}"
+        self.intrinsecos_de_fotos = _de_fotos(m.info)
         self.modelo = self.informe_posicion = None
+
+    def usar_calibracion_de(self, ruta) -> ModeloCamara:
+        """Recupera una calibración ya guardada entera (intrínsecos y posición): la app la usa al abrirse para poder probar la detección sin repetir
+        la calibración. ValueError si el fichero no vale."""
+        m = ModeloCamara.cargar(ruta)
+        self.K, self.dist, self.tam = m.K, m.dist, m.tam
+        self.informe_intrinsecos = self.informe_posicion = None
+        self.origen_intrinsecos = f"los de {Path(ruta).name}"
+        self.intrinsecos_de_fotos = _de_fotos(m.info)
+        self.posicion_en_casa = m.info.get("posicion") == "casa"
+        self.modelo = m
+        return m
 
     # ---------------------------------------------------------------- posición de la cámara en la base
     def _base_de(self, uv: np.ndarray, origen: np.ndarray, giro_deg: float) -> np.ndarray:
@@ -200,15 +224,17 @@ class Asistente:
         c, f = t.columnas, t.filas
         return ([toque(0, 0), toque(c - 1, 0), toque(0, f - 1)], [toque(c - 1, f - 1), toque(c // 2, f // 2)])
 
-    def calcular_posicion(self, bgr: np.ndarray, z_plano: float, toques: list[Toque], validacion: list[Toque] | None = None
-                          ) -> tuple[ModeloCamara, InformeExtrinsecos]:
-        """Pose de la cámara en la base con una foto de la cámara fija y el tablero tendido sobre el plano z = z_plano."""
+    def calcular_posicion(self, bgr: np.ndarray, z_plano: float, toques: list[Toque], validacion: list[Toque] | None = None,
+                          en_casa: bool = False) -> tuple[ModeloCamara, InformeExtrinsecos]:
+        """Pose de la cámara en la base con una foto de la cámara fija y el tablero tendido sobre el plano z = z_plano. en_casa: los toques son
+        los de `toques_en_casa` (el tablero puesto a ojo), no esquinas tocadas con el robot."""
         if self.K is None:
             raise ValueError("primero los intrínsecos: calcúlalos con las fotos o usa el campo de visión")
         if (bgr.shape[1], bgr.shape[0]) != self.tam:
             raise ValueError(f"los intrínsecos son de {self.tam[0]}x{self.tam[1]} y la cámara da {bgr.shape[1]}x{bgr.shape[0]}: usa la misma resolución")
         modelo, informe = calibrar_extrinsecos(bgr, self.K, self.dist, self.tablero, toques, z_plano, validacion)
         self.modelo, self.informe_posicion = modelo, informe
+        self.posicion_en_casa = bool(en_casa)
         return modelo, informe
 
     # ---------------------------------------------------------------- resultado
@@ -220,6 +246,8 @@ class Asistente:
         ruta.parent.mkdir(parents=True, exist_ok=True)
         info = dict(self.modelo.info)
         info["intrinsecos"] = self.origen_intrinsecos
+        info["intrinsecos_de_fotos"] = self.intrinsecos_de_fotos
+        info["posicion"] = "casa" if self.posicion_en_casa else "robot"
         if self.informe_intrinsecos is not None:
             info["rms_intrinsecos_px"] = self.informe_intrinsecos.rms_px
             info["fotos_intrinsecos"] = self.informe_intrinsecos.n_usadas
