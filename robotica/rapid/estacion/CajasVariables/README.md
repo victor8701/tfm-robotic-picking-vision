@@ -38,3 +38,13 @@ Sin el SDK instalado, se hace igual con cualquier `RspakTool`. `Logica.cs` (lect
 
 ## Sin comprobar
 Solo está compilado y probado `Logica.cs`; el resto (que `CreateSolidBox` ponga la caja donde se espera —si no, lo corrige una vez y lo avisa—, que `Copy()` deje la copia en su sitio, que cambiar la geometría con la simulación en marcha no dé problemas, el `DispatcherTimer`) está por probar en RobotStudio.
+
+## RobotStudio 2023 (licencia de la universidad)
+
+RobotStudio 2023 va sobre .NET Framework 4.8, así que lleva su propia compilación:
+
+```
+dotnet build -c Release -p:RS=2023
+```
+
+Deja la DLL en `bin\Paquete2023`; se copia con `ruta_caja_csv.txt` a `Desktop\TFM_RAPID\Addin2023\CajasVariables`. El fichero `ParaBinAddins2023\CajasVariables.rsaddin` va (con permiso de administrador) a `C:\Program Files (x86)\ABB\RobotStudio 2023\Bin\Addins`. Se carga solo al abrir la estación. Compilado y con `AddinMain` localizable en .NET Framework; sin probar dentro de RobotStudio 2023.

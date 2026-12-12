@@ -1,1 +1,1 @@
-C:\Users\Viktor\Documents\RobotStudio\Projects\TFM_3\Virtual Controllers\ControllerTFG_EGM\HOME\caja.csv
+C:\Users\Viktor\Documents\RobotStudio\Projects\Proyecto_1mayo_RS2023\Virtual Controllers\ControllerTFG_EGM\HOME\caja.csv

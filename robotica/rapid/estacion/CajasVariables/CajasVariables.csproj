@@ -20,12 +20,25 @@
     <RobotStudioBin Condition="'$(RobotStudioBin)' == ''">$(MSBuildProgramFiles32)\ABB\RobotStudio 2026\Bin</RobotStudioBin>
   </PropertyGroup>
 
+  <!-- RobotStudio 2023 (licencia de la universidad): va sobre .NET Framework 4.8.  dotnet build -c Release -p:RS=2023 -->
+  <PropertyGroup Condition="'$(RS)' == '2023'">
+    <TargetFramework>net48</TargetFramework>
+    <DisableImplicitFrameworkReferences>false</DisableImplicitFrameworkReferences>
+    <GenerateTargetFrameworkAttribute>true</GenerateTargetFrameworkAttribute>
+    <RobotStudioBin>$(MSBuildProgramFiles32)\ABB\RobotStudio 2023\Bin</RobotStudioBin>
+  </PropertyGroup>
+
   <ItemGroup>
     <Compile Include="Logica.cs" />
     <Compile Include="Addin.cs" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(RS)' == '2023'">
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RS)' != '2023'">
     <Reference Include="$(Net10)\System*.dll;$(Net10)\Microsoft*.dll;$(Net10)\mscorlib.dll;$(Net10)\netstandard.dll"
                Exclude="$(Net10)\*.Native.dll;$(Net10)\Microsoft.DiaSymReader.Native*.dll">
       <Private>false</Private>
@@ -34,6 +47,9 @@
                Exclude="$(Escritorio10)\*.Native.dll">
       <Private>false</Private>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="ABB.Robotics.Math"><HintPath>$(RobotStudioBin)\ABB.Robotics.Math.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="ABB.Robotics.RobotStudio"><HintPath>$(RobotStudioBin)\ABB.Robotics.RobotStudio.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="ABB.Robotics.RobotStudio.Stations"><HintPath>$(RobotStudioBin)\ABB.Robotics.RobotStudio.Stations.dll</HintPath><Private>false</Private></Reference>
@@ -41,8 +57,8 @@
 
   <!-- Deja el .dll y el .rsaddin juntos en bin\Paquete, listos para copiar. -->
   <Target Name="Paquete" AfterTargets="Build">
-    <MakeDir Directories="$(MSBuildProjectDirectory)\bin\Paquete" />
-    <Copy SourceFiles="$(OutDir)CajasVariables.dll;$(MSBuildProjectDirectory)\CajasVariables.rsaddin" DestinationFolder="$(MSBuildProjectDirectory)\bin\Paquete" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)\bin\Paquete$(RS)" />
+    <Copy SourceFiles="$(OutDir)CajasVariables.dll;$(MSBuildProjectDirectory)\CajasVariables.rsaddin" DestinationFolder="$(MSBuildProjectDirectory)\bin\Paquete$(RS)" />
   </Target>
 
 </Project>
