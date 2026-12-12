@@ -1,18 +1,26 @@
-"""Asistente con ventana para calibrar la cámara (webcam o la de la celda), paso a paso y con la imagen en vivo.
+"""Asistente con ventana para calibrar la cámara (webcam USB, la del móvil o la de la celda) y ajustar la detección de la caja, con la imagen en vivo.
 
-    python -m calibracion.app_camara                       (Windows: & "C:\\Program Files\\Python311\\python.exe" -m calibracion.app_camara --indice 1)
-    python -m calibracion.app_camara --indice 1 --salida celda/camara_webcam.json
-    python -m calibracion.app_camara --url https://MI-SERVICIO.onrender.com/c/MI-CLAVE   (el móvil como cámara: la dirección que abre el teléfono)
+    Doble clic en scripts/app_camara.bat                  (o:  python -m calibracion.app_camara)
 
-Cuatro pestañas:
+La ventana recuerda la cámara, la resolución, el tablero, las medidas reales y el último guardado (salida_lab/app_camara_sesion.json): no hace falta
+escribir comandos ni volver a teclear lo de la última vez. Las opciones de la línea de comandos solo sirven para saltarse lo recordado:
+
+    python -m calibracion.app_camara --indice 1 --tam 1280x720 --salida celda/camara_lab.json
+    python -m calibracion.app_camara --url https://MI-SERVICIO.onrender.com/c/MI-CLAVE   (el móvil como cámara; la dirección NO se guarda)
+
+Cinco pestañas:
   1 Tablero      el tablero de ajedrez que se imprime (columnas, filas y lado del cuadro medido con una regla).
   2 Cámara       «intrínsecos»: unas 15 fotos del tablero en distintas posiciones e inclinaciones (a mano o en automático) y calcular.
   3 Posición     con la cámara FIJA y el tablero tendido sobre la superficie donde irán las cajas: en casa se dice qué punto del robot es el centro
                  del tablero (700, 0 = la recogida); con el robot se dan las esquinas tocadas y sus x, y.
-  4 Probar       la cámara en vivo con las cajas que identifica (contorno, centro, hilo) y las coordenadas en el robot de cada punto en el que
-                 pinches; y guardar el camara.json que usa la celda.
+  4 Detección    el color de la caja (marrón, negro o un rango HSV a mano con cuentagotas), el área mínima, el lado mínimo, la limpieza de la máscara y
+                 el alto de la caja, con la imagen y la máscara lado a lado: el efecto se ve al instante.
+  5 Probar y guardar   lo que lee el programa (centro, giro, largo, ancho, alto y confianza: la mediana de ~10 imágenes) frente a las medidas reales
+                 tecleadas, con el error en mm; y «Guardar todo»: camara_lab.json y la sección camara de config_celda_lab.json, con copia de lo anterior.
 
-La lógica está en `calibracion.asistente` (sin ventana); aquí solo la ventana (Tkinter, que ya trae Python) y la cámara en un hilo.
+Arriba, siempre a la vista: si la calibración es APROXIMADA o MEDIDA (con su error) y lo que toca hacer ahora.
+
+La lógica está en `calibracion.laboratorio` y `calibracion.asistente` (sin ventana); aquí solo la ventana (Tkinter, que ya trae Python) y la cámara en un hilo.
 """
 from __future__ import annotations
 
@@ -23,16 +31,18 @@ import threading
 import time
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, ttk
+from urllib.parse import urlsplit
 
 import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from calibracion import laboratorio as lab  # noqa: E402
 from calibracion.asistente import FOTOS_RECOMENDADAS, Asistente  # noqa: E402
 from calibracion.camara import Toque, guardar_tablero  # noqa: E402
-from vision.deteccion import detectar_cajas, dibujar, elegir, ordenar  # noqa: E402
+from vision.deteccion import dibujar  # noqa: E402
 from vision.proveedores import abrir_camara_usb  # noqa: E402
 
 TICK_MS = 40
@@ -40,9 +50,12 @@ PERIODO_DETECCION_S = 0.15
 ESTABLE_PX = 2.0                 # el tablero se considera quieto si sus esquinas se mueven menos de esto entre dos detecciones
 ESTABLE_VECES = 6                # ...durante este número de detecciones seguidas (~1 s): en automático, se guarda sola la foto
 ESPERA_TRAS_FOTO_S = 1.5
-ANCHO_MAX, ALTO_MAX = 800, 600   # tamaño máximo de la imagen en la ventana
+SIN_CAJA_PARA_BORRAR = 8         # detecciones seguidas sin ver ninguna caja (~1,2 s) tras las que se olvida la lectura anterior
+ANCHO_MAX, ALTO_MAX = 800, 450   # tamaño mínimo de la imagen en la ventana (800x450 es un 16:9 justo); si se agranda la ventana, crece
 VERDE, ROJO, AMARILLO = (0, 200, 0), (0, 0, 255), (0, 255, 255)
-PESTANAS = ("1  Tablero", "2  Cámara", "3  Posición", "4  Probar y guardar")
+PESTANAS = ("1  Tablero", "2  Cámara", "3  Posición", "4  Detección", "5  Probar y guardar")
+TAB_TABLERO, TAB_CAMARA, TAB_POSICION, TAB_DETECCION, TAB_PROBAR = range(5)
+COLOR_NIVEL = {"ok": "#007000", "aviso": "#b36b00", "mal": "#b00000"}
 
 TEXTO_TABLERO = (
     "El tablero es un tablero de ajedrez que se IMPRIME. Pulsa «Guardar tablero para imprimir», imprímelo AL 100 % (sin «ajustar a la página») y "
@@ -55,14 +68,17 @@ TEXTO_CAMARA = (
     "guarda sola cada foto cuando el tablero se queda quieto. Luego «Calcular»."
 )
 TEXTO_POSICION = (
-    "Deja la cámara FIJA como va a trabajar (no la muevas después) y tiende el tablero PLANO sobre la superficie donde irán las cajas, entero "
-    "en la imagen. EN CASA decide qué punto del robot es el centro del tablero (la recogida es 700, 0) y cuánto está girado (0 = derecho en la "
-    "imagen). CON EL ROBOT toca esquinas con el TCP y escribe cada una: «columna,fila:x,y» (una por línea; con una «v » delante, la esquina sirve "
-    "para validar y no entra en el ajuste)."
+    "Cámara FIJA como va a trabajar y el tablero PLANO sobre la superficie de las cajas, entero en la imagen. EN CASA: di qué punto del robot es "
+    "su centro (la recogida es 700, 0) y su giro (0 = derecho). CON EL ROBOT: toca esquinas con el TCP y escribe «columna,fila:x,y» (una por línea; "
+    "con «v » delante, la esquina solo valida)."
+)
+TEXTO_DETECCION = (
+    "Ajusta el color hasta que la MÁSCARA (a la derecha) sea una mancha blanca limpia sobre la caja. Pincha sobre la caja (cuentagotas) y el rango "
+    "se rellena solo; afina con los deslizadores. Verde: lo que el programa toma por caja; amarillo: la elegida."
 )
 TEXTO_PROBAR = (
-    "Prueba: la cámara ya calibrada. Pon una caja en la superficie: debe salir su contorno, el centro con sus coordenadas en el robot (mm) y el "
-    "hilo. Pincha en la imagen para ver las coordenadas de ese punto. Si es lo que esperas, guarda el camara.json: es el que usa la celda."
+    "Pon la caja en la superficie, mide con una regla su largo y su ancho y escríbelos: sale el error en mm de lo que lee el programa (mediana "
+    "de ~10 imágenes; debe ser < 10 mm). Pincha en la imagen para ver las coordenadas de ese punto. «Guardar todo» deja escrito lo que usa la celda."
 )
 
 
@@ -137,15 +153,47 @@ def parsear_toques(texto: str) -> tuple[list[Toque], list[Toque]]:
     return toques, validacion
 
 
+def _g(valor: float) -> str:
+    return f"{valor:g}"
+
+
+def _servidor(url: str) -> str:
+    """Solo el servidor de una dirección: la del móvil lleva la clave y la barra de mensajes sale en las capturas de pantalla."""
+    try:
+        return urlsplit(url).netloc or "sin dirección"
+    except ValueError:
+        return "sin dirección"
+
+
 class App(tk.Tk):
-    def __init__(self, proveedor=None, indice: int = 0, tam: tuple[int, int] | None = (1280, 720), salida: str = "celda/camara_webcam.json",
-                 columnas: int = 9, filas: int = 6, cuadro_mm: float = 25.0, pausa_captura_s: float = 0.0, url: str = ""):
+    def __init__(self, proveedor=None, indice: int | None = None, tam: tuple[int, int] | None = None, salida: str | None = None,
+                 columnas: int | None = None, filas: int | None = None, cuadro_mm: float | None = None, pausa_captura_s: float = 0.0, url: str = "",
+                 ruta_sesion=None, ruta_config=None):
         super().__init__()
         self.title("Calibración de la cámara")
-        self.asistente = Asistente(columnas, filas, cuadro_mm)
+        self._ruta_sesion = Path(ruta_sesion) if ruta_sesion else lab.RUTA_SESION
+        self._ruta_config = Path(ruta_config) if ruta_config else lab.RUTA_CONFIG_LAB
+        # lo recordado de la última vez; lo que se pide al abrir manda sobre ello
+        self.sesion = lab.Sesion.cargar(self._ruta_sesion)
+        if indice is not None:
+            self.sesion.indice = int(indice)
+        if tam is not None:
+            self.sesion.tam = (int(tam[0]), int(tam[1]))
+        if columnas is not None:
+            self.sesion.columnas = int(columnas)
+        if filas is not None:
+            self.sesion.filas = int(filas)
+        if cuadro_mm is not None:
+            self.sesion.cuadro_mm = float(cuadro_mm)
+        if salida is not None:
+            self.sesion.ultima_salida = str(salida)
+        self.asistente = Asistente(self.sesion.columnas, self.sesion.filas, self.sesion.cuadro_mm)
+        self.medidor = lab.Medidor()
         self.captura: Captura | None = None
-        self._tam_pedido = tam
+        self._tam_pedido: tuple[int, int] | None = None
+        self._tam_entregado: tuple[int, int] | None = None
         self._pausa_captura = pausa_captura_s
+        self._url_actual = url
         self._cola: queue.Queue = queue.Queue()
         self._pendientes = 0
         self._esq_vivas: np.ndarray | None = None
@@ -156,48 +204,74 @@ class App(tk.Tk):
         self._t_ultima_foto = 0.0
         self._guardando = False
         self._dets: list = []
+        self._mascara: np.ndarray | None = None
+        self._error_deteccion = ""
+        self._sin_caja = 0
+        self._ultimo_frame: np.ndarray | None = None
+        self._rango_anterior: tuple | None = None
+        self._firma: tuple | None = None
+        self._guardado = False
+        self._visto = ("", "", "", "")
         self._foto_tk = None
         self._escala = 1.0
-        self._vista_tam = (1, 1)
         self._mensaje = tk.StringVar(value="")
-        self._construir(indice, salida, url)
-        self._abrir(proveedor, indice, url)
+        self._construir(url)
+        self._abrir(proveedor, self.sesion.indice, url)
+        self._recuperar_calibracion()
         self.protocol("WM_DELETE_WINDOW", self.cerrar)
-        self.bind("<space>", lambda e: self._guardar_foto() if self._pestana() == 1 else None)
+        self.bind("<space>", lambda e: self._guardar_foto() if self._pestana() == TAB_CAMARA else None)
         self.after(TICK_MS, self._tick)
 
     # ---------------------------------------------------------------- ventana
-    def _construir(self, indice: int, salida: str, url: str = "") -> None:
+    def _construir(self, url: str = "") -> None:
+        s = self.sesion
         sup = ttk.Frame(self)
         sup.pack(fill="x", padx=8, pady=(8, 0))
         ttk.Label(sup, text="Cámara (índice):").pack(side="left")
-        self.v_indice = tk.IntVar(value=indice)
+        self.v_indice = tk.IntVar(value=s.indice)
         ttk.Spinbox(sup, from_=0, to=9, width=4, textvariable=self.v_indice).pack(side="left", padx=4)
-        ttk.Button(sup, text="Abrir", command=lambda: self._abrir(None, self.v_indice.get(), "")).pack(side="left")
+        ttk.Label(sup, text="Resolución:").pack(side="left", padx=(8, 0))
+        opciones = [f"{w}x{h}" for w, h in lab.RESOLUCIONES]
+        if f"{s.tam[0]}x{s.tam[1]}" not in opciones:
+            opciones.append(f"{s.tam[0]}x{s.tam[1]}")
+        self.v_tam = tk.StringVar(value=f"{s.tam[0]}x{s.tam[1]}")
+        caja_tam = ttk.Combobox(sup, values=opciones, textvariable=self.v_tam, width=10, state="readonly")
+        caja_tam.pack(side="left", padx=4)
+        caja_tam.bind("<<ComboboxSelected>>", lambda e: self._abrir_desde_la_ventana())
+        ttk.Button(sup, text="Abrir", command=self._abrir_desde_la_ventana).pack(side="left")
         ttk.Button(sup, text="¿Cuál es cuál?", command=self._cual_es_cual).pack(side="left", padx=8)
         ttk.Label(sup, text="o URL del móvil:").pack(side="left", padx=(8, 0))
         self.v_url = tk.StringVar(value=url)
-        ttk.Entry(sup, textvariable=self.v_url, width=30).pack(side="left", padx=4)
-        ttk.Button(sup, text="Abrir URL", command=lambda: self._abrir(None, self.v_indice.get(), self.v_url.get().strip())).pack(side="left")
+        ttk.Entry(sup, textvariable=self.v_url, width=26).pack(side="left", padx=4)
+        ttk.Button(sup, text="Abrir URL", command=lambda: self._abrir(None, self._indice(), self.v_url.get().strip())).pack(side="left")
         self.l_resolucion = ttk.Label(sup, text="")
         self.l_resolucion.pack(side="left", padx=8)
 
+        estado = ttk.Frame(self)
+        estado.pack(fill="x", padx=8, pady=(6, 0))
+        self.l_estado = ttk.Label(estado, text="", font=("TkDefaultFont", 10, "bold"), wraplength=1100, justify="left")
+        self.l_estado.pack(anchor="w")
+        self.l_siguiente = ttk.Label(estado, text="", wraplength=1100, justify="left")
+        self.l_siguiente.pack(anchor="w")
+
         cuerpo = ttk.Frame(self)
         cuerpo.pack(fill="both", expand=True, padx=8, pady=8)
-        self.canvas = tk.Canvas(cuerpo, width=ANCHO_MAX, height=ALTO_MAX, bg="#202020", highlightthickness=0)
-        self.canvas.pack(side="left")
-        self.canvas.bind("<Button-1>", self._pinchar)
         derecha = ttk.Frame(cuerpo)
-        derecha.pack(side="left", fill="both", expand=True, padx=(10, 0))
+        derecha.pack(side="right", fill="y", padx=(10, 0))
+        self.canvas = tk.Canvas(cuerpo, width=ANCHO_MAX, height=ALTO_MAX, bg="#202020", highlightthickness=0)
+        self.canvas.pack(side="left", fill="both", expand=True)       # si se agranda la ventana, la imagen crece con ella (hasta su tamaño real)
+        self.canvas.bind("<Button-1>", self._pinchar)
         self.nb = ttk.Notebook(derecha)
         self.nb.pack(fill="both", expand=True)
         self.paginas = [ttk.Frame(self.nb, padding=8) for _ in PESTANAS]
         for p, t in zip(self.paginas, PESTANAS):
             self.nb.add(p, text=t)
-        self._pestana_tablero(self.paginas[0])
-        self._pestana_camara(self.paginas[1])
-        self._pestana_posicion(self.paginas[2], )
-        self._pestana_probar(self.paginas[3], salida)
+        self.v_alto = tk.StringVar(value=_g(s.alto_caja))          # el alto de la caja (alto_mm): se ve en la pestaña 4 y en la 5
+        self._pestana_tablero(self.paginas[TAB_TABLERO])
+        self._pestana_camara(self.paginas[TAB_CAMARA])
+        self._pestana_posicion(self.paginas[TAB_POSICION])
+        self._pestana_deteccion(self.paginas[TAB_DETECCION])
+        self._pestana_probar(self.paginas[TAB_PROBAR], s.ultima_salida or str(lab.RUTA_CAMARA_LAB))
         self.l_mensaje = ttk.Label(self, textvariable=self._mensaje, anchor="w", relief="sunken", padding=4)
         self.l_mensaje.pack(fill="x", side="bottom")
 
@@ -249,42 +323,101 @@ class App(tk.Tk):
         ttk.Button(fila3, text="Usar", command=self._usar_fov).pack(side="left", padx=6)
 
     def _pestana_posicion(self, p) -> None:
+        s = self.sesion
         self._texto(p, TEXTO_POSICION)
-        self.v_modo = tk.StringVar(value="casa")
+        self.v_modo = tk.StringVar(value=s.modo_posicion)
         ttk.Radiobutton(p, text="En casa (decido dónde está el tablero)", variable=self.v_modo, value="casa").pack(anchor="w")
         fila = ttk.Frame(p)
         fila.pack(anchor="w", pady=4)
-        self.v_cx, self.v_cy, self.v_giro, self.v_z = (tk.StringVar(value=v) for v in ("700", "0", "0", "220"))
+        self.v_cx, self.v_cy, self.v_giro, self.v_z = (tk.StringVar(value=_g(v)) for v in (s.centro_x, s.centro_y, s.giro_tablero, s.z_superficie))
         for texto, var in (("Centro X", self.v_cx), ("Y", self.v_cy), ("Giro °", self.v_giro), ("Altura z", self.v_z)):
             ttk.Label(fila, text=texto).pack(side="left")
             ttk.Entry(fila, textvariable=var, width=6).pack(side="left", padx=(2, 8))
         ttk.Radiobutton(p, text="Con el robot (esquinas tocadas)", variable=self.v_modo, value="robot").pack(anchor="w", pady=(8, 0))
-        self.t_toques = tk.Text(p, width=36, height=5)
+        self.t_toques = tk.Text(p, width=36, height=4)
         self.t_toques.pack(anchor="w")
-        self.t_toques.insert("1.0", "0,0:700,-100\n8,0:700,100\n0,5:550,-100\nv 8,5:550,100")
+        self.t_toques.insert("1.0", s.toques)
         ttk.Button(p, text="Calcular la posición de la cámara", command=self._calcular_posicion).pack(anchor="w", pady=8)
-        self.t_resultado_pos = tk.Text(p, width=36, height=9, state="disabled", wrap="word")
+        self.t_resultado_pos = tk.Text(p, width=36, height=6, state="disabled", wrap="word")
         self.t_resultado_pos.pack(anchor="w")
 
+    def _pestana_deteccion(self, p) -> None:
+        s = self.sesion
+        self._texto(p, TEXTO_DETECCION)
+        fila = ttk.Frame(p)
+        fila.pack(anchor="w")
+        ttk.Label(fila, text="Color de la caja:").pack(side="left", padx=(0, 6))
+        self.v_color = tk.StringVar(value=s.color)
+        for texto, valor in (("Marrón", "marron"), ("Negro", "negro"), ("Otro (a mano)", "otro")):
+            ttk.Radiobutton(fila, text=texto, variable=self.v_color, value=valor, command=self._elegir_color).pack(side="left", padx=(0, 6))
+        rejilla = ttk.Frame(p)
+        rejilla.pack(anchor="w", pady=4)
+        self.v_hsv: dict[tuple[int, int], tk.IntVar] = {}
+        for k, (nombre, tope) in enumerate((("H (tono)", 180), ("S (saturación)", 255), ("V (brillo)", 255))):
+            ttk.Label(rejilla, text=nombre).grid(row=k, column=0, sticky="w")
+            for j, valor in enumerate((s.hsv_bajo[k], s.hsv_alto[k])):
+                var = tk.IntVar(value=valor)
+                self.v_hsv[(k, j)] = var
+                tk.Scale(rejilla, from_=0, to=tope, orient="horizontal", variable=var, length=115, width=10, highlightthickness=0).grid(row=k, column=1 + j, padx=2)
+        ttk.Label(rejilla, text="mín").grid(row=3, column=1)
+        ttk.Label(rejilla, text="máx").grid(row=3, column=2)
+        fila_cuentagotas = ttk.Frame(p)
+        fila_cuentagotas.pack(anchor="w", pady=2)
+        ttk.Label(fila_cuentagotas, text="Cuentagotas: pincha sobre la caja.").pack(side="left")
+        ttk.Button(fila_cuentagotas, text="Deshacer", command=self._deshacer_cuentagotas).pack(side="left", padx=8)
+        mas = ttk.Frame(p)
+        mas.pack(anchor="w", pady=4)
+        self.v_area, self.v_lado = tk.StringVar(value=_g(s.area_min_px)), tk.StringVar(value=_g(s.lado_min_mm))
+        self.v_apertura, self.v_cierre = tk.StringVar(value=str(s.apertura_px)), tk.StringVar(value=str(s.cierre_px))
+        campos = (("Área mín. (px)", self.v_area, 100, 100000, 100), ("Lado mín. (mm)", self.v_lado, 5, 300, 5),
+                  ("Quitar motas (px)", self.v_apertura, 1, 51, 2), ("Cerrar huecos (px)", self.v_cierre, 1, 101, 2),
+                  ("Alto caja (mm)", self.v_alto, 10, 800, 5))
+        for n, (texto, var, desde, hasta, paso) in enumerate(campos):
+            ttk.Label(mas, text=texto).grid(row=n // 2, column=2 * (n % 2), sticky="w", padx=(0, 4))
+            ttk.Spinbox(mas, from_=desde, to=hasta, increment=paso, width=7, textvariable=var).grid(row=n // 2, column=2 * (n % 2) + 1, padx=(0, 12), pady=1)
+        self.l_lectura_det = ttk.Label(p, text="", wraplength=340, justify="left")
+        self.l_lectura_det.pack(anchor="w", pady=6)
+
     def _pestana_probar(self, p, salida: str) -> None:
+        s = self.sesion
         self._texto(p, TEXTO_PROBAR)
         fila = ttk.Frame(p)
         fila.pack(anchor="w")
         ttk.Label(fila, text="Alto de la caja (mm)").pack(side="left")
-        self.v_alto = tk.StringVar(value="120")
         ttk.Entry(fila, textvariable=self.v_alto, width=6).pack(side="left", padx=6)
         self.v_marcar = tk.BooleanVar(value=True)
         ttk.Checkbutton(fila, text="Marcar cajas", variable=self.v_marcar).pack(side="left", padx=6)
+        ttk.Label(p, text="Medidas reales de la caja de prueba (con una regla), en mm:").pack(anchor="w", pady=(8, 2))
+        fila_real = ttk.Frame(p)
+        fila_real.pack(anchor="w")
+        self.v_largo_real = tk.StringVar(value="" if s.largo_caja is None else _g(s.largo_caja))
+        self.v_ancho_real = tk.StringVar(value="" if s.ancho_caja is None else _g(s.ancho_caja))
+        for texto, var in (("Largo", self.v_largo_real), ("Ancho", self.v_ancho_real)):
+            ttk.Label(fila_real, text=texto).pack(side="left")
+            ttk.Entry(fila_real, textvariable=var, width=7).pack(side="left", padx=(2, 10))
+        fila_centro = ttk.Frame(p)
+        fila_centro.pack(anchor="w", pady=2)
+        self.v_caja_x = tk.StringVar(value="" if s.caja_x is None else _g(s.caja_x))
+        self.v_caja_y = tk.StringVar(value="" if s.caja_y is None else _g(s.caja_y))
+        ttk.Label(fila_centro, text="Dónde está su centro (opcional): x").pack(side="left")
+        ttk.Entry(fila_centro, textvariable=self.v_caja_x, width=7).pack(side="left", padx=(2, 6))
+        ttk.Label(fila_centro, text="y").pack(side="left")
+        ttk.Entry(fila_centro, textvariable=self.v_caja_y, width=7).pack(side="left", padx=(2, 6))
+        self.l_lectura = ttk.Label(p, text="", wraplength=340, justify="left")
+        self.l_lectura.pack(anchor="w", pady=8)
         self.l_pinchado = ttk.Label(p, text="Pincha en la imagen para ver sus coordenadas.", wraplength=330, justify="left")
-        self.l_pinchado.pack(anchor="w", pady=8)
+        self.l_pinchado.pack(anchor="w", pady=(0, 6))
         ttk.Label(p, text="Guardar el camara.json en:").pack(anchor="w")
         fila2 = ttk.Frame(p)
         fila2.pack(anchor="w", fill="x")
         self.v_salida = tk.StringVar(value=salida)
         ttk.Entry(fila2, textvariable=self.v_salida, width=34).pack(side="left")
         ttk.Button(fila2, text="…", width=3, command=self._elegir_salida).pack(side="left", padx=4)
-        ttk.Button(p, text="Guardar la calibración", command=self._guardar).pack(anchor="w", pady=8)
-        self.l_uso = ttk.Label(p, text="", wraplength=330, justify="left")
+        fila3 = ttk.Frame(p)
+        fila3.pack(anchor="w", pady=8)
+        ttk.Button(fila3, text="Guardar todo", command=self._guardar_todo).pack(side="left")
+        ttk.Button(fila3, text="Guardar solo la calibración", command=self._guardar).pack(side="left", padx=8)
+        self.l_uso = ttk.Label(p, text="", wraplength=340, justify="left")
         self.l_uso.pack(anchor="w")
 
     # ---------------------------------------------------------------- utilidades
@@ -315,23 +448,109 @@ class App(tk.Tk):
             self._pendientes -= 1
             al_acabar(resultado, error)
 
+    # ---------------------------------------------------------------- lo que se recuerda
+    @staticmethod
+    def _numero(var, defecto: float | None, positivo: bool = False) -> float | None:
+        """El número de un campo (con coma o punto). Si está vacío o no vale, `defecto`."""
+        try:
+            v = float(str(var.get()).strip().replace(",", "."))
+        except (ValueError, tk.TclError):
+            return defecto
+        if v != v or v in (float("inf"), float("-inf")) or (positivo and v <= 0):
+            return defecto
+        return v
+
+    def _leer_sesion(self) -> None:
+        """Pasa a la sesión lo que hay en los campos (cada tick y antes de guardar). Lo que no vale se queda como estaba."""
+        s, n = self.sesion, self._numero
+        try:
+            s.indice = min(max(int(self.v_indice.get()), 0), 9)
+        except (ValueError, tk.TclError):
+            pass
+        t = self.asistente.tablero                                   # el tablero que ya se aplicó, no lo que se está tecleando
+        s.columnas, s.filas, s.cuadro_mm = t.columnas, t.filas, t.cuadro_mm
+        s.modo_posicion = self.v_modo.get()
+        s.centro_x, s.centro_y, s.giro_tablero = n(self.v_cx, s.centro_x), n(self.v_cy, s.centro_y), n(self.v_giro, s.giro_tablero)
+        s.toques = self.t_toques.get("1.0", "end").rstrip("\n")
+        s.z_superficie = n(self.v_z, s.z_superficie)
+        s.alto_caja = n(self.v_alto, s.alto_caja, True)
+        s.largo_caja, s.ancho_caja = n(self.v_largo_real, None, True), n(self.v_ancho_real, None, True)
+        s.caja_x, s.caja_y = n(self.v_caja_x, None), n(self.v_caja_y, None)
+        s.area_min_px, s.lado_min_mm = n(self.v_area, s.area_min_px, True), n(self.v_lado, s.lado_min_mm, True)
+        s.apertura_px = min(max(int(n(self.v_apertura, s.apertura_px, True)), 1), 51)
+        s.cierre_px = min(max(int(n(self.v_cierre, s.cierre_px, True)), 1), 101)
+        try:
+            bajo = tuple(int(self.v_hsv[(k, 0)].get()) for k in range(3))
+            alto = tuple(int(self.v_hsv[(k, 1)].get()) for k in range(3))
+        except (ValueError, tk.TclError):
+            return
+        if (bajo, alto) != (tuple(s.hsv_bajo), tuple(s.hsv_alto)):
+            s.poner_rango(bajo, alto)
+            self.v_color.set(s.color)
+
+    def _guardar_sesion(self) -> None:
+        try:
+            self._leer_sesion()
+            self.sesion.guardar(self._ruta_sesion)
+        except (OSError, tk.TclError):
+            pass                                                     # no recordar no impide trabajar
+
+    def _recuperar_calibracion(self) -> None:
+        """Si la última vez se guardó una calibración, se recupera: se puede probar la detección sin repetirla."""
+        ruta = Path(self.sesion.ultima_salida) if self.sesion.ultima_salida else None
+        if ruta is None or not ruta.is_file():
+            return
+        try:
+            modelo = self.asistente.usar_calibracion_de(ruta)
+        except ValueError:
+            return
+        fecha = str(modelo.info.get("fecha", ""))[:10]
+        self.decir(f"Calibración recuperada de {ruta.name}" + (f" (del {fecha})" if fecha else "")
+                   + ": si has movido la cámara, repite la pestaña 3.")
+
     # ---------------------------------------------------------------- cámara
+    def _tam_de_la_ventana(self) -> tuple[int, int]:
+        try:
+            return _tam(self.v_tam.get())
+        except argparse.ArgumentTypeError:
+            return self.sesion.tam
+
+    def _indice(self) -> int:
+        try:
+            return min(max(int(self.v_indice.get()), 0), 9)
+        except (ValueError, tk.TclError):
+            return self.sesion.indice
+
+    def _abrir_desde_la_ventana(self) -> None:
+        self._abrir(None, self._indice(), "")
+
     def _abrir(self, proveedor, indice: int, url: str = "") -> None:
         if self.captura is not None:
             self.captura.cerrar()
             self.captura = None
+        self._url_actual = url
+        self._tam_entregado = None
+        self.medidor.reiniciar()
+        self._sin_caja = 0
+        tam = self._tam_de_la_ventana()
+        # con el móvil (por url) la resolución la decide el móvil: ni se compara con la pedida ni se recuerda como la de una cámara USB
+        self._tam_pedido = None if (proveedor is not None or url) else tam
         if proveedor is None and url:
             self.decir("Conectando con la cámara del móvil…")
             self.update_idletasks()
         try:
             if proveedor is None:
-                proveedor = abrir_camara_usb(int(indice), self._tam_pedido, None, url or None)
+                proveedor = abrir_camara_usb(int(indice), tam, None, url or None)
             self.captura = Captura(proveedor, self._pausa_captura)
         except ValueError as e:
             ayuda = "" if url else ". Prueba otro índice (¿Cuál es cuál?), cierra los programas que usen la cámara y mira el permiso de cámara de Windows."
             self.decir(f"{e}{ayuda}", True)
             return
-        self.decir(f"Cámara del móvil ({url}) abierta." if url else f"Cámara {indice} abierta.")
+        self.sesion.indice = int(indice)
+        if self._tam_pedido is not None:
+            self.sesion.tam = tam                                    # la url (el móvil) no pide resolución: no se recuerda la de otra cámara
+        self._guardar_sesion()
+        self.decir(f"Cámara del móvil ({_servidor(url)}) abierta." if url else f"Cámara {indice} abierta a {tam[0]}x{tam[1]}.")
 
     def _cual_es_cual(self) -> None:
         """Una ventana con la imagen de cada cámara y su número (cierra la actual un momento)."""
@@ -353,6 +572,17 @@ class App(tk.Tk):
         ttk.Label(top, text="El número de cada cámara está en su esquina. Ciérrala y escribe el número en «Cámara (índice)» y pulsa Abrir.",
                   wraplength=600).pack(pady=6)
         self.decir("Cámaras que abren: " + ", ".join(f"{i} ({w}x{h})" for i, (w, h) in halladas))
+
+    def _avisar_resolucion(self, tam: tuple[int, int]) -> None:
+        """La primera imagen (o la de después de cambiar de cámara): ¿es la resolución pedida y la de la calibración?"""
+        partes = []
+        if self._tam_pedido is not None and tam != tuple(self._tam_pedido):
+            partes.append(f"Has pedido {self._tam_pedido[0]}x{self._tam_pedido[1]} y la cámara da {tam[0]}x{tam[1]}.")
+        if self.asistente.tam is not None and tam != tuple(self.asistente.tam):
+            partes.append(f"La calibración es de {self.asistente.tam[0]}x{self.asistente.tam[1]}: la cámara tiene que dar esa resolución "
+                          "(elígela arriba) o hay que calibrar de nuevo.")
+        if partes:
+            self.decir(" ".join(partes), True)
 
     # ---------------------------------------------------------------- pestaña 1: tablero
     def _aplicar_tablero(self) -> bool:
@@ -468,9 +698,10 @@ class App(tk.Tk):
         if frame is None:
             self.decir("Abre la cámara primero.", True)
             return
+        en_casa = self.v_modo.get() == "casa"
         try:
             z = float(self.v_z.get().replace(",", "."))
-            if self.v_modo.get() == "casa":
+            if en_casa:
                 cx, cy, giro = (float(v.get().replace(",", ".")) for v in (self.v_cx, self.v_cy, self.v_giro))
                 toques, validacion = self.asistente.toques_en_casa(cx, cy, giro)
             else:
@@ -479,7 +710,7 @@ class App(tk.Tk):
             self.decir(f"Datos no válidos: {e}", True)
             return
         self.decir("Calculando la posición de la cámara...")
-        self._lanzar(lambda: self.asistente.calcular_posicion(frame, z, toques, validacion), self._posicion_calculada)
+        self._lanzar(lambda: self.asistente.calcular_posicion(frame, z, toques, validacion, en_casa=en_casa), self._posicion_calculada)
 
     def _posicion_calculada(self, resultado, error) -> None:
         if error is not None:
@@ -497,12 +728,54 @@ class App(tk.Tk):
         lineas += [f"AVISO: {a}" for a in inf.avisos]
         self._escribir_resultado("\n".join(lineas))
         self.decir(f"Posición calculada: {inf.criterio}." + (" Repite con el tablero bien tendido y entero." if inf.criterio == "repetir" else
-                                                              " Pasa a la pestaña 4 para probarla y guardarla."), inf.criterio == "repetir")
+                                                              " Pasa a la pestaña 4 para ajustar el color de la caja."), inf.criterio == "repetir")
 
-    # ---------------------------------------------------------------- pestaña 4: probar y guardar
+    # ---------------------------------------------------------------- pestaña 4: detección
+    def _poner_deslizadores(self) -> None:
+        s = self.sesion
+        for k in range(3):
+            self.v_hsv[(k, 0)].set(s.hsv_bajo[k])
+            self.v_hsv[(k, 1)].set(s.hsv_alto[k])
+        self.v_color.set(s.color)
+
+    def _elegir_color(self) -> None:
+        self.sesion.poner_color(self.v_color.get())
+        self._poner_deslizadores()
+
+    def _deshacer_cuentagotas(self) -> None:
+        if self._rango_anterior is None:
+            self.decir("No hay cuentagotas que deshacer.")
+            return
+        self.sesion.poner_rango(*self._rango_anterior)
+        self._rango_anterior = None
+        self._poner_deslizadores()
+        self.decir("Rango de color anterior recuperado.")
+
+    def _cuentagotas(self, ev) -> None:
+        frame = self._ultimo_frame
+        if frame is None:
+            return
+        ancho = frame.shape[1]
+        x = (ev.x / self._escala) % ancho if self._escala > 0 else 0.0     # la imagen y la máscara son dos mitades iguales: vale pinchar en cualquiera
+        y = ev.y / self._escala if self._escala > 0 else 0.0
+        try:
+            bajo, alto = lab.rango_hsv_desde_clic(frame, x, y)
+        except ValueError as e:
+            self.decir(f"Cuentagotas: {e}", True)
+            return
+        self._rango_anterior = (tuple(self.sesion.hsv_bajo), tuple(self.sesion.hsv_alto))
+        self.sesion.poner_rango(bajo, alto)
+        self._poner_deslizadores()
+        self.decir(f"Cuentagotas: H {bajo[0]}-{alto[0]}, S {bajo[1]}-{alto[1]}, V {bajo[2]}-{alto[2]}. Mira la máscara: si falta caja, abre el rango.")
+
+    # ---------------------------------------------------------------- pestaña 5: probar y guardar
     def _pinchar(self, ev) -> None:
+        pestana = self._pestana()
+        if pestana == TAB_DETECCION:
+            self._cuentagotas(ev)
+            return
         modelo = self.asistente.modelo
-        if modelo is None or self._pestana() != 3:
+        if modelo is None or pestana != TAB_PROBAR:
             return
         px = np.array([[ev.x / self._escala, ev.y / self._escala]])
         try:
@@ -526,38 +799,68 @@ class App(tk.Tk):
             self.decir(str(e), True)
             return
         tam = self.asistente.tam
+        self.sesion.ultima_salida = str(ruta)
+        self._guardar_sesion()
         self.l_uso.configure(text=(f"Guardada en {ruta} ({tam[0]}x{tam[1]}). Úsala en la celda poniendo en el JSON de la celda "
                                    f"camara.calibracion = esa ruta y origen.tam = [{tam[0]}, {tam[1]}]; y para verla: "
-                                   f"python -m vision.ver_camara --calibracion {ruta} --z {self.v_z.get()}"))
+                                   f"python -m vision.ver_camara --calibracion {ruta} --z {self.v_z.get()}"), foreground="#000000")
         self.decir(f"Calibración guardada en {ruta}.")
+
+    def _guardar_todo(self) -> None:
+        """camara_lab.json y la sección camara de config_celda_lab.json, con copia de lo anterior (ver `laboratorio.guardar_todo`)."""
+        self._leer_sesion()
+        try:
+            g = lab.guardar_todo(self.asistente, self.sesion, self._tam_entregado, self.v_salida.get().strip() or None, self._ruta_config,
+                                 desde_url=bool(self._url_actual))
+        except (ValueError, OSError) as e:
+            self.decir(str(e), True)
+            self.l_uso.configure(text=str(e), foreground="#b00000")
+            return
+        self._guardado = True
+        self.sesion.ultima_salida = str(g.camara_json)
+        self._guardar_sesion()
+        lineas = [f"Guardado: {g.camara_json} y la sección «camara» de {g.config}.",
+                  f"Valores usados: superficie z = {self.sesion.z_superficie:g} mm, alto de la caja {self.sesion.alto_caja:g} mm, "
+                  f"tablero en ({self.sesion.centro_x:g}, {self.sesion.centro_y:g}) mm" + (" (puesto en casa)." if self.sesion.modo_posicion == "casa" else ".")]
+        if g.copias:
+            lineas.append("Copia de lo anterior: " + ", ".join(c.name for c in g.copias) + ".")
+        lineas += [f"AVISO: {a}" for a in g.avisos]
+        self.l_uso.configure(text="\n".join(lineas), foreground="#b36b00" if g.avisos else "#007000")
+        self.decir("Todo guardado." + (" Hay avisos: léelos abajo." if g.avisos else ""), bool(g.avisos))
 
     # ---------------------------------------------------------------- imagen en vivo
     def _detectar(self, frame: np.ndarray, pestana: int) -> None:
-        """Lanza (si no hay otra en marcha) la detección que toca en esta pestaña: el tablero (2 y 3) o las cajas (4)."""
+        """Lanza (si no hay otra en marcha) la detección que toca en esta pestaña: el tablero (2 y 3) o las cajas y su máscara (4 y 5)."""
         if self._detectando or time.monotonic() - self._t_deteccion < PERIODO_DETECCION_S:
             return
         self._detectando = True
         self._t_deteccion = time.monotonic()
-        if pestana == 3:
-            modelo = self.asistente.modelo
-            if modelo is None or not self.v_marcar.get():
-                self._detectando = False
-                self._dets = []
-                return
-            try:
-                z, alto = float(self.v_z.get().replace(",", ".")), float(self.v_alto.get().replace(",", "."))
-            except ValueError:
+        if pestana in (TAB_DETECCION, TAB_PROBAR):
+            z, alto = self._numero(self.v_z, None), self._numero(self.v_alto, None, True)
+            if z is None or alto is None:
                 self._detectando = False
                 return
-            self._lanzar(lambda: ordenar(detectar_cajas(frame, modelo, z, alto, {"modo": "color"}))[:1], self._cajas_detectadas)
-        elif pestana in (1, 2):
+            params, modelo = self.sesion.params_deteccion(), self.asistente.modelo
+            self._lanzar(lambda: lab.deteccion_en_vivo(frame, params, modelo, z, alto), self._cajas_detectadas)
+        elif pestana in (TAB_CAMARA, TAB_POSICION):
             self._lanzar(lambda: self.asistente.esquinas_rapidas(frame), self._tablero_detectado)
         else:
             self._detectando = False
 
-    def _cajas_detectadas(self, dets, error) -> None:
+    def _cajas_detectadas(self, resultado, error) -> None:
         self._detectando = False
-        self._dets = [] if error is not None else dets
+        if error is not None:
+            self._dets, self._mascara, self._error_deteccion = [], None, str(error)
+            return
+        self._error_deteccion = ""
+        self._mascara, self._dets = resultado
+        if self._dets:
+            self._sin_caja = 0
+            self.medidor.anadir(self._dets[0])
+        else:                                                        # se quitó la caja: pasado un momento, la lectura de antes ya no vale
+            self._sin_caja += 1
+            if self._sin_caja >= SIN_CAJA_PARA_BORRAR:
+                self.medidor.reiniciar()
 
     def _tablero_detectado(self, esq, error) -> None:
         self._detectando = False
@@ -567,14 +870,14 @@ class App(tk.Tk):
         else:
             self._estable = 0
         self._ultima_esq, self._esq_vivas = esq, esq
-        if (self.v_auto.get() and self._pestana() == 1 and esq is not None and self._estable >= ESTABLE_VECES and not self._guardando
+        if (self.v_auto.get() and self._pestana() == TAB_CAMARA and esq is not None and self._estable >= ESTABLE_VECES and not self._guardando
                 and time.monotonic() - self._t_ultima_foto > ESPERA_TRAS_FOTO_S):
             self._estable = 0
             self._guardar_foto()
 
     def _vista(self, frame: np.ndarray, pestana: int) -> np.ndarray:
         vista = frame.copy()
-        if pestana in (1, 2):
+        if pestana in (TAB_CAMARA, TAB_POSICION):
             t = self.asistente.tablero
             if self._esq_vivas is not None:
                 cv2.drawChessboardCorners(vista, (t.columnas, t.filas), self._esq_vivas.astype(np.float32).reshape(-1, 1, 2), True)
@@ -583,12 +886,46 @@ class App(tk.Tk):
                 texto, color = "no veo el tablero entero", ROJO
             cv2.putText(vista, texto, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 0), 4, cv2.LINE_AA)
             cv2.putText(vista, texto, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, color, 2, cv2.LINE_AA)
-        elif pestana == 3:
+        elif pestana in (TAB_DETECCION, TAB_PROBAR):
             if self.asistente.modelo is None:
-                cv2.putText(vista, "calcula antes la posicion (pestana 3)", (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, ROJO, 2, cv2.LINE_AA)
-            elif self._dets:
+                aviso = ("sin calibrar: se ve la mascara, no las medidas en mm" if pestana == TAB_DETECCION else "calcula antes la posicion (pestana 3)")
+                cv2.putText(vista, aviso, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, ROJO, 2, cv2.LINE_AA)
+            elif self._dets and (pestana == TAB_DETECCION or self.v_marcar.get()):
                 vista = dibujar(vista, self._dets, self._dets[0])
+            if pestana == TAB_DETECCION:
+                mascara = self._mascara if self._mascara is not None else np.zeros(frame.shape[:2], np.uint8)
+                vista = lab.lado_a_lado(vista, mascara, self._dets)
         return vista
+
+    def _refrescar_estado(self) -> None:
+        """El estado de la calibración, lo que toca hacer y lo que lee el programa: las etiquetas que se ven en todas las pestañas."""
+        self._leer_sesion()
+        firma = (self.sesion.z_superficie, self.sesion.alto_caja, tuple(self.sesion.hsv_bajo), tuple(self.sesion.hsv_alto), self.sesion.area_min_px,
+                 self.sesion.lado_min_mm, self.sesion.apertura_px, self.sesion.cierre_px, id(self.asistente.modelo))
+        if firma != self._firma:                                     # algo que cambia la medida: la mediana de antes ya no vale, ni lo guardado
+            self._firma = firma
+            self.medidor.reiniciar()
+            self._guardado = False
+        e = lab.estado_calibracion(self.asistente)
+        lectura = self.medidor.lectura()
+        err = lab.errores(lectura, self.sesion.real())
+        if self.asistente.modelo is None:
+            lineas = ["Sin calibrar todavía: la máscara se ve, pero las medidas en mm no salen hasta calcular la posición de la cámara (pestaña 3)."]
+        else:
+            lineas = lab.texto_lectura(lectura, err)
+        if self._error_deteccion:
+            lineas.append(f"Error en la detección: {self._error_deteccion}")
+        texto_lectura = "\n".join(lineas)
+        color_lectura = "#000000" if err is None else (COLOR_NIVEL["ok"] if err.ok else COLOR_NIVEL["mal"])
+        siguiente = "Siguiente: " + lab.siguiente_paso(self.asistente, self.asistente.n_fotos, self._tam_entregado is not None, lectura, self._guardado)
+        visto = (f"CALIBRACIÓN {e.etiqueta}. {e.detalle}", e.nivel, texto_lectura + color_lectura, siguiente)
+        if visto == self._visto:
+            return
+        self._visto = visto
+        self.l_estado.configure(text=visto[0], foreground=COLOR_NIVEL[e.nivel])
+        self.l_siguiente.configure(text=siguiente)
+        for etiqueta in (self.l_lectura, self.l_lectura_det):
+            etiqueta.configure(text=texto_lectura, foreground=color_lectura)
 
     def _tick(self) -> None:
         try:
@@ -601,11 +938,18 @@ class App(tk.Tk):
                 else:
                     frame = self.captura.ultimo()
                     if frame is not None:
+                        self._ultimo_frame = frame
+                        tam = (frame.shape[1], frame.shape[0])
+                        if tam != self._tam_entregado:
+                            self._tam_entregado = tam
+                            self._avisar_resolucion(tam)
                         pestana = self._pestana()
                         self._detectar(frame, pestana)
                         self._mostrar(self._vista(frame, pestana))
-                        self.l_resolucion.configure(text=f"imagen de {frame.shape[1]}x{frame.shape[0]}")
-            if self._pestana() == 1:
+                        pedida = "" if self._tam_pedido is None or tuple(self._tam_pedido) == tam else f" (pedida {self._tam_pedido[0]}x{self._tam_pedido[1]})"
+                        self.l_resolucion.configure(text=f"imagen de {tam[0]}x{tam[1]}{pedida}")
+            self._refrescar_estado()
+            if self._pestana() == TAB_CAMARA:
                 self._actualizar_fotos()
         finally:
             if self.winfo_exists():
@@ -613,7 +957,8 @@ class App(tk.Tk):
 
     def _mostrar(self, bgr: np.ndarray) -> None:
         alto, ancho = bgr.shape[:2]
-        self._escala = min(ANCHO_MAX / ancho, ALTO_MAX / alto, 1.0)
+        ancho_lienzo, alto_lienzo = max(self.canvas.winfo_width(), ANCHO_MAX), max(self.canvas.winfo_height(), ALTO_MAX)
+        self._escala = min(ancho_lienzo / ancho, alto_lienzo / alto, 1.0)
         if self._escala < 1.0:
             bgr = cv2.resize(bgr, (round(ancho * self._escala), round(alto * self._escala)), interpolation=cv2.INTER_AREA)
         self._foto_tk = tk.PhotoImage(data=a_ppm(bgr))
@@ -621,6 +966,7 @@ class App(tk.Tk):
         self.canvas.create_image(0, 0, image=self._foto_tk, anchor="nw")
 
     def cerrar(self) -> None:
+        self._guardar_sesion()
         if self.captura is not None:
             self.captura.cerrar()
             self.captura = None
@@ -637,16 +983,17 @@ def _tam(texto: str) -> tuple[int, int]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--indice", type=int, default=0, help="cámara que se abre al empezar (se cambia en la ventana)")
+    ap.add_argument("--indice", type=int, default=None, help="cámara que se abre al empezar (por defecto, la de la última vez; se cambia en la ventana)")
     ap.add_argument("--url", default="", help="en vez de una cámara USB, el móvil: la página propia (https://servidor/c/clave) o el vídeo de una app (la URL que dé)")
-    ap.add_argument("--tam", type=_tam, default=(1280, 720), help="resolución pedida a la cámara (la misma que usará la celda)")
-    ap.add_argument("--salida", default="celda/camara_webcam.json", help="dónde se guarda el camara.json")
-    ap.add_argument("--columnas", type=int, default=9)
-    ap.add_argument("--filas", type=int, default=6)
-    ap.add_argument("--cuadro", type=float, default=25.0, help="lado del cuadro del tablero en mm (el que mides en tu impresión)")
+    ap.add_argument("--tam", type=_tam, default=None, help="resolución pedida a la cámara (por defecto, la de la última vez; la misma que usará la celda)")
+    ap.add_argument("--salida", default=None, help="dónde se guarda el camara.json (por defecto, el último guardado o celda/camara_lab.json)")
+    ap.add_argument("--config", default=None, help="el JSON de la celda cuya sección camara se actualiza con «Guardar todo» (por defecto celda/config_celda_lab.json)")
+    ap.add_argument("--columnas", type=int, default=None)
+    ap.add_argument("--filas", type=int, default=None)
+    ap.add_argument("--cuadro", type=float, default=None, help="lado del cuadro del tablero en mm (el que mides en tu impresión)")
     args = ap.parse_args(argv)
     try:
-        app = App(None, args.indice, args.tam, args.salida, args.columnas, args.filas, args.cuadro, url=args.url)
+        app = App(None, args.indice, args.tam, args.salida, args.columnas, args.filas, args.cuadro, url=args.url, ruta_config=args.config)
     except tk.TclError as e:
         print(f"No puedo abrir la ventana: {e}")
         return 2

@@ -1,5 +1,5 @@
-"""La ventana del asistente de calibracion (calibracion.app_camara) con una camara falsa: guia los cuatro pasos y deja el camara.json.
-Necesita pantalla (en WSL, WSLg); sin ella se salta."""
+"""La ventana del asistente de calibracion (calibracion.app_camara) con una camara falsa: guia los pasos, ajusta la deteccion del color, mide
+la caja de prueba y deja el camara.json (y la configuracion de la celda con «Guardar todo»). Necesita pantalla (en WSL, WSLg); sin ella se salta."""
 import time
 import tkinter as tk
 from pathlib import Path
@@ -48,6 +48,15 @@ def fotos():
     return fotos_tablero(12)
 
 
+@pytest.fixture(autouse=True)
+def aislar_lo_que_recuerda(tmp_path, monkeypatch):
+    """La ventana recuerda su sesion y escribe en celda/: en las pruebas, siempre en una carpeta temporal (nunca la sesion ni la configuracion reales)."""
+    import calibracion.laboratorio as lab
+    monkeypatch.setattr(lab, "RUTA_SESION", tmp_path / "sesion" / "app_camara_sesion.json")
+    monkeypatch.setattr(lab, "RUTA_CAMARA_LAB", tmp_path / "celda_lab" / "camara_lab.json")
+    monkeypatch.setattr(lab, "RUTA_CONFIG_LAB", tmp_path / "celda_lab" / "config_celda_lab.json")
+
+
 @pytest.fixture
 def app(tmp_path, fotos):
     from calibracion.app_camara import App
@@ -81,7 +90,7 @@ def test_la_ventana_arranca_con_la_camara_y_pinta_la_imagen(app):
     assert bombear(app, lambda: app._foto_tk is not None)
     assert app.canvas.find_all()                                              # hay imagen en el lienzo
     assert "imagen de 1280x960" in app.l_resolucion.cget("text")
-    assert [app.nb.tab(i, "text") for i in range(4)] == ["1  Tablero", "2  Cámara", "3  Posición", "4  Probar y guardar"]
+    assert [app.nb.tab(i, "text") for i in range(5)] == ["1  Tablero", "2  Cámara", "3  Posición", "4  Detección", "5  Probar y guardar"]
 
 
 def test_el_tablero_se_cambia_y_avisa_si_el_origen_seria_ambiguo(app):
@@ -138,7 +147,7 @@ def test_el_asistente_entero_deja_un_camara_json_que_mide(app, fotos, tmp_path):
     texto = app.t_resultado_pos.get("1.0", "end")
     assert "Cámara en la base" in texto and "VALIDACIÓN" in texto and ("OBJETIVO" in texto or "ACEPTABLE" in texto)
 
-    app.nb.select(3)
+    app.nb.select(4)
     from vision.escena import CajaSintetica, escena
     from test_asistente_calibracion import camara_de_la_celda
     app.camara_falsa.poner(escena(camara_de_la_celda(), [CajaSintetica(200.0, 140.0, 120.0, 20.0, (730.0, 30.0))], z_plano=220.0))
@@ -182,7 +191,7 @@ def test_los_errores_se_dicen_y_no_rompen_nada(app):
     app._calcular_posicion()
     esperar_trabajos(app)
     assert "primero los intrínsecos" in app._mensaje.get()
-    app.nb.select(3)
+    app.nb.select(4)
     app._guardar()
     assert "todavía no hay calibración" in app._mensaje.get()
     app.v_fov.set("5")
@@ -256,3 +265,223 @@ def test_se_abre_la_camara_del_movil_por_url_desde_la_ventana(app, monkeypatch):
     assert pedidas[-1] == (1, None) and "Cámara 1 abierta" in app._mensaje.get()          # el botón Abrir vuelve a la cámara por número
     app._abrir(None, 0, "http://malo/video")
     assert "misma Wi-Fi" in app._mensaje.get() and "Prueba otro índice" not in app._mensaje.get() and app.captura is None
+
+
+# ---------------------------------------------------------------- lo que recuerda, la deteccion en vivo y «Guardar todo»
+def pinchazo(x, y):
+    from types import SimpleNamespace
+    return SimpleNamespace(x=x, y=y)
+
+
+def calibracion_ya_guardada(tmp_path, **sesion):
+    """Una calibracion ya guardada (la camara de la celda) y la sesion que apunta a ella: la ventana la recupera al abrirse."""
+    import calibracion.laboratorio as lab
+    from test_asistente_calibracion import camara_de_la_celda
+    ruta = tmp_path / "previa" / "camara_lab.json"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    camara_de_la_celda().guardar(ruta)
+    lab.Sesion(ultima_salida=str(ruta), **sesion).guardar()
+    return ruta
+
+
+def escena_con_caja(centro=(730.0, 30.0)):
+    """Lo que ve la camara de la celda con una caja de 200 x 140 x 120 mm girada 20° sobre la superficie (z = 220)."""
+    from test_asistente_calibracion import camara_de_la_celda
+    from vision.escena import CajaSintetica, escena
+    return escena(camara_de_la_celda(), [CajaSintetica(200.0, 140.0, 120.0, 20.0, centro)], z_plano=220.0)
+
+
+def lectura_completa(a):
+    import calibracion.laboratorio as lab
+    lectura = a.medidor.lectura()
+    return lectura is not None and lectura.n >= lab.N_MEDIANA
+
+
+def test_recuerda_camara_resolucion_y_medidas_de_la_ultima_vez_y_lo_que_se_pide_al_abrir_manda(tmp_path, fotos):
+    import calibracion.laboratorio as lab
+    from calibracion.app_camara import App
+    s = lab.Sesion(indice=2, tam=(1024, 768), columnas=7, filas=4, cuadro_mm=30.0, alto_caja=95.0, largo_caja=210.0, ancho_caja=130.0)
+    s.poner_color("negro")
+    s.guardar()
+    a = App(CamaraFalsa(fotos[0]))
+    try:
+        assert (a.v_indice.get(), a.v_tam.get()) == (2, "1024x768")
+        t = a.asistente.tablero
+        assert (t.columnas, t.filas, t.cuadro_mm) == (7, 4, 30.0)
+        assert a.v_color.get() == "negro" and a.v_alto.get() == "95" and a.v_largo_real.get() == "210" and a.v_ancho_real.get() == "130"
+        a.v_largo_real.set("250")
+        a.v_hsv[(0, 0)].set(3)                                                  # un rango a mano: ya no es el del negro
+    finally:
+        a.cerrar()
+    despues = lab.Sesion.cargar()                                               # se guardo al cerrar
+    assert despues.largo_caja == 250.0 and despues.hsv_bajo[0] == 3 and despues.color == "otro" and despues.indice == 2
+    b = App(CamaraFalsa(fotos[0]), indice=1, tam=(640, 480), cuadro_mm=22.5)    # lo que se pide al abrir manda sobre lo recordado
+    try:
+        assert (b.v_indice.get(), b.v_tam.get(), b.asistente.tablero.cuadro_mm) == (1, "640x480", 22.5)
+        assert b.v_largo_real.get() == "250"                                    # y lo demas se sigue recordando
+    finally:
+        b.cerrar()
+
+
+def test_la_resolucion_se_elige_en_la_ventana_y_si_la_camara_da_otra_lo_dice(app, monkeypatch):
+    import calibracion.app_camara as A
+    pedidas = []
+
+    def abre(indice, tam, api=None, url=None):
+        pedidas.append((indice, tam, url))
+        return CamaraFalsa(app.camara_falsa.bgr)                                # da 1280x960 pidan lo que pidan
+    monkeypatch.setattr(A, "abrir_camara_usb", abre)
+    app.v_indice.set(1)
+    app.v_tam.set("640x480")
+    app._abrir_desde_la_ventana()
+    assert pedidas[-1] == (1, (640, 480), None)
+    assert "Cámara 1 abierta a 640x480" in app._mensaje.get() and app.sesion.tam == (640, 480) and app.sesion.indice == 1
+    assert bombear(app, lambda: "Has pedido 640x480 y la cámara da 1280x960" in app._mensaje.get())
+    assert "pedida 640x480" in app.l_resolucion.cget("text")
+    app.v_tam.set("1920x1080")                                                  # el móvil decide su resolución: no se compara ni se recuerda
+    app._abrir(None, 1, "http://192.168.1.50:8080/video")
+    assert pedidas[-1] == (1, (1920, 1080), "http://192.168.1.50:8080/video") and app.sesion.tam == (640, 480)
+    assert bombear(app, lambda: app._tam_entregado is not None)
+    assert "Has pedido" not in app._mensaje.get()
+
+
+def test_la_direccion_del_movil_no_se_recuerda(app, monkeypatch):
+    import calibracion.app_camara as A
+    import calibracion.laboratorio as lab
+    monkeypatch.setattr(A, "abrir_camara_usb", lambda indice, tam, api=None, url=None: CamaraFalsa(app.camara_falsa.bgr))
+    app.v_url.set("https://servidor.example/c/CLAVE-SECRETA")
+    app._abrir(None, 0, app.v_url.get().strip())
+    assert "servidor.example" in app._mensaje.get() and "CLAVE-SECRETA" not in app._mensaje.get()      # ni en la barra de mensajes
+    app.cerrar()
+    assert "CLAVE-SECRETA" not in lab.RUTA_SESION.read_text(encoding="utf-8")
+
+
+def test_el_estado_y_el_siguiente_paso_se_ven_desde_el_principio(app):
+    assert bombear(app, lambda: app._tam_entregado is not None and "Siguiente:" in app.l_siguiente.cget("text"))
+    assert "SIN CALIBRAR" in app.l_estado.cget("text") and str(app.l_estado.cget("foreground")) == "#b00000"
+    assert app.l_siguiente.cget("text").startswith("Siguiente: Pestaña 1")
+    app.v_fov.set("62")
+    app._usar_fov()
+    assert bombear(app, lambda: app.l_siguiente.cget("text").startswith("Siguiente: Pestaña 3"))
+    assert "SIN CALIBRAR" in app.l_estado.cget("text")                          # los intrínsecos no bastan: falta la posición
+
+
+def test_deteccion_en_vivo_mascara_cuentagotas_y_deslizadores(tmp_path):
+    import calibracion.laboratorio as lab
+    from calibracion.app_camara import App
+    from vision.deteccion import COLORES
+    calibracion_ya_guardada(tmp_path)
+    a = App(CamaraFalsa(escena_con_caja()))
+    try:
+        a.nb.select(3)
+        assert bombear(a, lambda: a._mascara is not None and bool(a._dets))
+        assert bombear(a, lambda: a._foto_tk.width() / a._foto_tk.height() > 2.4)    # la imagen y la máscara, una junto a la otra
+        marron = (a.sesion.hsv_bajo, a.sesion.hsv_alto)
+        # cuentagotas: un clic sobre la caja rellena el rango con su color (y se puede deshacer)
+        cx, cy = np.mean(a._dets[0].esquinas_px, axis=0)
+        a._pinchar(pinchazo(round(cx * a._escala), round(cy * a._escala)))
+        primero = (a.sesion.hsv_bajo, a.sesion.hsv_alto)
+        assert primero != marron and a.sesion.color == "otro" and "Cuentagotas" in a._mensaje.get()
+        assert [a.v_hsv[(k, 0)].get() for k in range(3)] == list(a.sesion.hsv_bajo) and [a.v_hsv[(k, 1)].get() for k in range(3)] == list(a.sesion.hsv_alto)
+        a._deshacer_cuentagotas()
+        assert (a.sesion.hsv_bajo, a.sesion.hsv_alto) == marron and a.sesion.color == "marron" and a.v_color.get() == "marron"
+        ancho = a._ultimo_frame.shape[1]                                            # un clic en la mitad de la máscara apunta al mismo píxel
+        a._pinchar(pinchazo(round((ancho + cx) * a._escala), round(cy * a._escala)))
+        assert max(abs(x - y) for x, y in zip(primero[0] + primero[1], a.sesion.hsv_bajo + a.sesion.hsv_alto)) <= 12
+        a._deshacer_cuentagotas()
+        # deslizadores: el efecto se ve enseguida (con el brillo mínimo altísimo, la caja ya no sale)
+        a.v_hsv[(2, 0)].set(250)
+        assert bombear(a, lambda: a.sesion.hsv_bajo[2] == 250 and a.sesion.color == "otro" and not a._dets)
+        a.v_color.set("marron")
+        a._elegir_color()                                                           # el botón «Marrón» deja sus valores en los deslizadores
+        assert a.v_hsv[(2, 0)].get() == COLORES["marron"]["hsv_bajo"][2]
+        assert bombear(a, lambda: bool(a._dets))
+        # área mínima: con un valor enorme no hay caja que valga
+        a.v_area.set("1000000")
+        assert bombear(a, lambda: a.sesion.area_min_px == 1000000.0 and not a._dets)
+        a.v_area.set("500")
+        assert bombear(a, lambda: bool(a._dets))
+        # el alto de la caja entra en la medida
+        a.v_alto.set("150")
+        assert bombear(a, lambda: a.sesion.alto_caja == 150.0 and lectura_completa(a) and abs(a.medidor.lectura().alto - 150.0) < 1e-6)
+    finally:
+        a.cerrar()
+    assert lab.Sesion.cargar().alto_caja == 150.0
+
+
+def test_con_la_calibracion_recuperada_se_lee_la_caja_con_su_error_y_guardar_todo_deja_la_celda_escrita(tmp_path):
+    import json
+    import calibracion.laboratorio as lab
+    from calibracion.app_camara import App
+    calibracion_ya_guardada(tmp_path, largo_caja=200.0, ancho_caja=140.0, caja_x=730.0, caja_y=30.0)
+    ruta_cfg = tmp_path / "celda_lab" / "config_celda_lab.json"
+    ruta_cfg.parent.mkdir(parents=True, exist_ok=True)
+    ruta_cfg.write_text(json.dumps({"celda": {"z_cinta": 220.0, "centro_recogida": [700.0, 0.0]},
+                                    "camara": {"visor": {"mostrar": True}, "origen": {"tipo": "carpeta", "ruta": "x"}}}), encoding="utf-8")
+    a = App(CamaraFalsa(escena_con_caja()), ruta_config=ruta_cfg)
+    try:
+        assert "Calibración recuperada de camara_lab.json" in a._mensaje.get()
+        a.nb.select(4)
+        assert bombear(a, lambda: lectura_completa(a) and "BIEN" in a.l_lectura.cget("text"))
+        texto = a.l_lectura.cget("text")
+        assert "Centro  x = 730 mm,  y = 30 mm" in texto and "Error:" in texto and "(objetivo < 10 mm)" in texto
+        assert str(a.l_lectura.cget("foreground")) == "#007000"
+        assert "APROXIMADA" in a.l_estado.cget("text") and a.l_siguiente.cget("text").startswith("Siguiente: Pestaña 5")
+        a.v_largo_real.set("300")                                                   # con otra medida real el error sube y se pone en rojo
+        assert bombear(a, lambda: "MAL" in a.l_lectura.cget("text"))
+        assert str(a.l_lectura.cget("foreground")) == "#b00000"
+        a.v_largo_real.set("200")
+        assert bombear(a, lambda: "BIEN" in a.l_lectura.cget("text"))
+
+        destino = tmp_path / "celda_lab" / "camara_lab.json"
+        a.v_salida.set(str(destino))
+        a._guardar_todo()
+        assert destino.is_file() and ModeloCamara.cargar(destino).tam == (1280, 960)
+        cfg = json.loads(ruta_cfg.read_text(encoding="utf-8"))
+        cam = cfg["camara"]
+        assert cam["calibracion"] == "camara_lab.json" and cam["modo"] == "color" and cam["color"] == "marron" and cam["alto_mm"] == 120.0
+        assert cam["origen"]["tipo"] == "opencv" and cam["origen"]["indice"] == 0 and cam["origen"]["tam"] == [1280, 960]
+        assert cam["visor"] == {"mostrar": True} and cfg["celda"]["z_cinta"] == 220.0     # lo demás, como estaba
+        assert len(list(ruta_cfg.parent.glob("config_celda_lab.json.anterior-*"))) == 1
+        uso = a.l_uso.cget("text")
+        assert "Guardado:" in uso and "Valores usados: superficie z = 220 mm" in uso and "AVISO: Calibración APROXIMADA" in uso
+        assert a._guardado is True and "Todo guardado" in a._mensaje.get()
+        assert bombear(a, lambda: a.l_siguiente.cget("text").startswith("Siguiente: Guardado."))
+        a.v_alto.set("130")                                                         # cambia algo que cambia la medida: lo guardado ya no vale
+        assert bombear(a, lambda: a._guardado is False)
+    finally:
+        a.cerrar()
+    assert lab.Sesion.cargar().ultima_salida == str(destino)
+
+
+def test_guardar_todo_sin_calibracion_o_con_otra_resolucion_lo_dice_y_no_escribe_nada(app, tmp_path):
+    from calibracion.app_camara import App
+    app._guardar_todo()
+    assert "todavía no hay calibración" in app._mensaje.get() and str(app.l_uso.cget("foreground")) == "#b00000"
+    assert not (tmp_path / "celda_lab").exists()
+    calibracion_ya_guardada(tmp_path)
+    b = App(CamaraFalsa(np.zeros((480, 640, 3), np.uint8)))                         # la calibración es de 1280x960 y esta cámara da 640x480
+    try:
+        assert bombear(b, lambda: "La calibración es de 1280x960" in b._mensaje.get())
+        b._guardar_todo()
+        assert "la calibración es de 1280x960 y la cámara da 640x480" in b._mensaje.get()
+        assert not (tmp_path / "celda_lab").exists()
+    finally:
+        b.cerrar()
+
+
+def test_si_se_quita_la_caja_la_lectura_se_borra(tmp_path):
+    from calibracion.app_camara import App
+    from test_asistente_calibracion import camara_de_la_celda
+    from vision.escena import escena
+    calibracion_ya_guardada(tmp_path)
+    camara = CamaraFalsa(escena_con_caja())
+    a = App(camara)
+    try:
+        a.nb.select(4)
+        assert bombear(a, lambda: a.medidor.lectura() is not None)
+        camara.poner(escena(camara_de_la_celda(), [], z_plano=220.0))                # se quita la caja
+        assert bombear(a, lambda: a.medidor.lectura() is None)
+        assert bombear(a, lambda: "No veo ninguna caja" in a.l_lectura.cget("text"))
+    finally:
+        a.cerrar()

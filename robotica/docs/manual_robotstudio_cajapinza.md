@@ -348,7 +348,7 @@ b) **Ver la webcam en vivo** con lo que identifica (contorno, centro e hilo), si
 ```
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --indice 1 --alto 120
 ```
-c) **Calibrarla con el asistente (recomendado).** Una ventana con la cámara en vivo y cuatro pestañas: 1 **Tablero** (guardar el tablero para imprimir al 100 %, medir un cuadro con una regla y escribir su lado en mm); 2 **Cámara** (unas 15 fotos del tablero moviéndolo e inclinándolo, a mano con Espacio o en «Automático»; «Calcular» debe dar «muy bien», error < 0,5 px); 3 **Posición** (la cámara ya FIJA y el tablero plano sobre la superficie de las cajas: en casa, centro del tablero en 700, 0, giro 0, altura 220; «Calcular» debe dar OBJETIVO < 2 mm o ACEPTABLE < 5 mm); 4 **Probar y guardar** (pon una caja: contorno, centro con coordenadas en el robot e hilo; pincha para ver las coordenadas de un punto; «Guardar la calibración»). Detalles y problemas típicos: `docs/vision.md`, Prueba 12.
+c) **Calibrarla con el asistente (recomendado).** Se abre con doble clic en `scripts\app_camara.bat` (recuerda la cámara, la resolución y lo de la última vez). Una ventana con la cámara en vivo y cinco pestañas: 1 **Tablero** (guardar el tablero para imprimir al 100 %, medir un cuadro con una regla y escribir su lado en mm); 2 **Cámara** (unas 15 fotos del tablero moviéndolo e inclinándolo, a mano con Espacio o en «Automático»; «Calcular» debe dar «muy bien», error < 0,5 px); 3 **Posición** (la cámara ya FIJA y el tablero plano sobre la superficie de las cajas: en casa, centro del tablero en 700, 0, giro 0, altura 220; «Calcular» debe dar OBJETIVO < 2 mm o ACEPTABLE < 5 mm); 4 **Detección** (el color de la caja con la máscara al lado, cuentagotas, área mínima, limpieza y alto de la caja); 5 **Probar y guardar** (lo que lee el programa en vivo, el error en mm frente al largo y el ancho reales de la caja y «Guardar todo», que escribe `camara_lab.json` y la sección `camara` de `config_celda_lab.json`). Detalles y problemas típicos: `docs/vision.md`, Prueba 12.
 ```
 & "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --indice 1 --tam 1280x720 --salida celda\camara_webcam.json
 ```
@@ -472,7 +472,7 @@ cd ~/repos/tfm-robotica-bimanual/robotica && python3 -m vision.generar_ejemplos 
 |---|---|---|
 | Ver qué cámaras hay | Windows (PowerShell), carpeta `robotica` | `& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --listar --ver` |
 | Ver la webcam en vivo | Windows | `& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --indice 1 --alto 120` |
-| Calibrarla (ventana) | Windows | `& "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --indice 1 --tam 1280x720 --salida celda\camara_webcam.json` |
+| Calibrarla y ajustar la detección (ventana) | Windows | doble clic en `scripts\app_camara.bat` (o `& "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --indice 1 --tam 1280x720`) |
 | Calibración aproximada | Windows | `& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --indice 1 --altura 700 --fov 62 --alto 120 --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0` |
 | Celda con la webcam | Windows | `& "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_webcam.json --indice 1` |
 | Ver la cámara del móvil (11.3 d) | Windows | `& "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url 'https://celda-camara.onrender.com/c/TU-CLAVE' --alto 120` |

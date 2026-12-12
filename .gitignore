@@ -116,3 +116,6 @@ robotica/ejemplos_vision/
 # ===== Ficheros que genera robotica/scripts/configurar_lab.ps1 (IP del laboratorio; no son los originales) =====
 salida_lab/
 robotica/salida_lab/
+
+# Copias de lo anterior que deja «Guardar todo» en la app de la camara
+robotica/celda/*.anterior-*

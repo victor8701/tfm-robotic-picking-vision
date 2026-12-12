@@ -12,7 +12,6 @@ from calibracion import laboratorio as lab
 from calibracion.asistente import Asistente
 from celda.config import cargar
 from vision.camara import ModeloCamara
-from vision.deteccion import detectar_cajas
 from vision.escena import CajaSintetica, escena
 
 from test_asistente_calibracion import camara_de_la_celda, foto_del_tablero_en_la_cinta, fotos_tablero
@@ -381,3 +380,17 @@ def test_guardar_todo_no_escribe_nada_si_algo_falla(tmp_path, config_lab, asiste
 def test_el_json_de_la_celda_del_laboratorio_que_se_sube_a_git_no_lleva_claves_ni_direcciones():
     texto = CONFIG_LAB.read_text(encoding="utf-8")
     assert "onrender.com/c/" not in texto
+
+
+def test_el_lanzador_app_camara_bat_es_ascii_con_saltos_de_linea_de_windows_y_cada_salto_tiene_su_etiqueta():
+    """El doble clic de Windows: cmd lee el .bat con su página de códigos (nada de tildes) y, con saltos de línea Unix, puede no encontrar las etiquetas."""
+    import re
+    datos = (Path(__file__).resolve().parents[1] / "scripts" / "app_camara.bat").read_bytes()
+    assert all(b < 128 for b in datos)
+    assert datos.count(b"\r\n") == datos.count(b"\n") > 10
+    texto = datos.decode("ascii")
+    assert "-m calibracion.app_camara %*" in texto and 'pushd "%~dp0.."' in texto and "popd" in texto
+    assert "py -3" in texto and "import cv2, numpy, tkinter" in texto and "python.exe" in texto
+    etiquetas = {linea.strip()[1:].lower() for linea in texto.splitlines() if linea.startswith(":")}
+    saltos = re.findall(r"(?:goto|call) :(\w+)", texto, re.IGNORECASE)
+    assert saltos and all(s.lower() in etiquetas or s.lower() == "eof" for s in saltos)

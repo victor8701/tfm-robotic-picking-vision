@@ -268,10 +268,12 @@ Calibrar con tu caja (webcam **mirando recto hacia abajo**; mismos números que 
 & $py -m vision.ver_camara --indice 1 --tam 1280x720 --altura 700 --alto 120 --caja-real 310x210 --color negro --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
 ```
 
-O calibrar con el tablero impreso (más preciso):
+O calibrar con el tablero impreso y ajustar la detección con la ventana (más preciso): **doble clic en `scripts\app_camara.bat`** (recuerda la cámara,
+la resolución y lo de la última vez; «Guardar todo» deja `celda\camara_lab.json` y la sección `camara` de `celda\config_celda_lab.json`). Desde la terminal,
+solo si quieres saltarte lo recordado:
 
 ```powershell
-& $py -m calibracion.app_camara --indice 1 --tam 1280x720 --salida celda\camara_webcam.json
+& $py -m calibracion.app_camara --indice 1 --tam 1280x720
 ```
 
 Lanzar la celda (antes, en `celda\config_celda_real_webcam.json`: `alto_mm` y, si la caja es negra, añade `"color": "negro",` dentro de `camara`):

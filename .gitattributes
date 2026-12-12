@@ -61,3 +61,6 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Lanzadores de Windows: con saltos de linea CRLF (con LF, cmd puede no encontrar las etiquetas)
+robotica/scripts/*.bat text eol=crlf

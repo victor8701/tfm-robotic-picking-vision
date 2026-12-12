@@ -16,9 +16,11 @@ y se anota qué pasó; no se salta a la siguiente.
 
 ## Antes de ir (en casa, lunes)
 
-- [ ] Ensayo con la webcam y **la caja con su cuerda** sobre la mesa de casa: `vision.ver_camara` ([comandos.md](comandos.md) §6). Comprobar
-      que la caja se identifica con la cuerda puesta (la cuerda no debe cambiar el contorno ni el centro). Si falla, ajustar el color (Prueba 5
-      de [vision.md](vision.md)).
+- [ ] Ensayo con la webcam y **la caja con su cuerda** sobre la mesa de casa: doble clic en `scripts\app_camara.bat` (la ventana de la cámara,
+      Prueba 12 de [vision.md](vision.md)). Calibrar «en casa» (pestañas 1 a 3), poner la caja con su cuerda y, en la pestaña **4 Detección**,
+      ajustar el color hasta que la máscara sea una mancha blanca limpia: la cuerda no debe cambiar el contorno ni el centro. En la **5**, teclear
+      el largo y el ancho reales: el error debe salir en verde (< 10 mm). **Guardar todo** deja `celda\camara_lab.json` y la sección `camara` de
+      `celda\config_celda_lab.json` (con copia de lo anterior); la ventana recuerda la cámara y la resolución para el martes.
 - [ ] Medir la cuerda: mm que sobresale por encima de la tapa, o a qué altura de la base queda el punto donde cierran los dedos →
       `celda.cuerda_altura_mm` en `celda/config_celda_lab.json` (hoy 40, provisional).
 - [ ] Medir la caja: largo, ancho y alto reales (la webcam sin profundidad usa `camara.alto_mm`; hoy 120).
@@ -60,10 +62,14 @@ y se anota qué pasó; no se salta a la siguiente.
 
 ## Etapa 3: la cámara (se puede hacer aunque no haya EGM)
 
-- [ ] Fijar la webcam cenital sobre la marca de recogida, a altura conocida y sin que se mueva.
-- [ ] Calibrar con el tablero (`calibracion.camara`, Prueba 7 de [vision.md](vision.md)): hace falta que la caja medida caiga donde está de verdad
-      (comprobar con el flexómetro: error menor de 10 mm).
-- [ ] Con la caja encima de la marca: `vision.ver_camara` muestra contorno y centro correctos.
+- [ ] Fijar la webcam cenital sobre la marca de recogida, a altura conocida y sin que se mueva (después de calibrar no se toca).
+- [ ] Doble clic en `scripts\app_camara.bat` (recuerda la cámara, la resolución y lo del ensayo de casa). Arriba dice si la calibración es
+      **APROXIMADA** o **MEDIDA**. Con el tablero tendido en la superficie de recogida, pestaña **3 Posición** → «Con el robot»: tocar esquinas con
+      el TCP y escribir sus x, y (la calibración pasa a MEDIDA). Si no se llega a tocar esquinas vale «En casa», pero queda APROXIMADA.
+- [ ] Pestaña **4 Detección** con la caja y su cuerda sobre la marca (comprobar con luz del laboratorio: madera, blanco, gris o tubo) y pestaña
+      **5** con las medidas reales de la caja: el error tiene que salir en verde (< 10 mm). Comprobar el centro con el flexómetro.
+- [ ] **Guardar todo.** Si avisa de que la superficie o el punto de recogida no son los de RAPID, poner los mismos en la app del FlexPendant
+      (Parámetros → Recogida) o corregirlos en la ventana.
 
 **Seguir si:** el centro medido coincide con el real a 10 mm o menos.
 
@@ -79,5 +85,5 @@ Orden de arranque igual que en [comandos.md](comandos.md) §6: puente → PC →
 
 - RobotWare, opción EGM sí/no, IP, nombre de las señales de la pinza.
 - `z_cinta`, `z_mesa`, centro de recogida, zona de depósito, `cuerda_altura_mm` y masa de la pinza que quedaron.
-- Error de la cámara medido en la etapa 3 y si hubo que tocar el color.
+- Error de la cámara medido en la etapa 3 (APROXIMADA o MEDIDA) y el color o los parámetros de detección que quedaron.
 - Lo que falló y en qué punto se paró (para el plan de la visita 2).
