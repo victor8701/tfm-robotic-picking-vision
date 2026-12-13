@@ -4,8 +4,8 @@ Deja un JSON (`camara.json`) con los intrínsecos de la cámara y su pose en la 
 (`vision.deteccion`, `celda.percepcion.FuenteCamara`). Se hace en tres pasos, con un tablero de ajedrez impreso:
 
   1. Imprimir el tablero a escala:
-         python3 -m calibracion.camara tablero --columnas 9 --filas 6 --cuadro 25 --salida tablero.png
-     (imprimir al 100 % y medir un cuadro con una regla; ese lado es el `--cuadro` de los pasos siguientes).
+         python3 -m calibracion.camara tablero --columnas 9 --filas 6 --cuadro 25 --papel A4 --salida tablero_A4.pdf
+     (una hoja A4 —o A3 con `--papel A3 --cuadro 35`— a escala exacta; imprimir al 100 % y medir un cuadro con una regla; ese lado es el `--cuadro` de los pasos siguientes).
 
   2. Intrínsecos (una vez por cámara y objetivo): 12 a 20 fotos del tablero desde distintas posiciones e inclinaciones, en una
      carpeta, ocupando la imagen entera en alguna de ellas.
@@ -61,7 +61,9 @@ def imagen_tablero(tablero: Tablero, dpi: int = 300, margen_mm: float = 10.0) ->
             if (f + c) % 2 == 0:
                 img[m + f * p:m + (f + 1) * p, m + c * p:m + (c + 1) * p] = 0
     texto = f"Tablero {tablero.columnas}x{tablero.filas} esquinas, cuadro {tablero.cuadro_mm:g} mm. Imprimir al 100 %."
-    cv2.putText(img, texto, (m, img.shape[0] - int(pie * 0.35)), cv2.FONT_HERSHEY_SIMPLEX, p / 70.0 * 0.9, 0, max(1, p // 40), cv2.LINE_AA)
+    (tw1, th1), _ = cv2.getTextSize(texto, cv2.FONT_HERSHEY_SIMPLEX, 1.0, 1)
+    escala = min(pie * 0.45 / th1, (img.shape[1] - 2 * m) / tw1)                  # unos 5 mm de alto, y nunca más ancho que el tablero
+    cv2.putText(img, texto, (m, img.shape[0] - int(pie * 0.35)), cv2.FONT_HERSHEY_SIMPLEX, escala, 0, max(1, int(round(escala * 2))), cv2.LINE_AA)
     return img
 
 
@@ -72,6 +74,86 @@ def guardar_tablero(tablero: Tablero, ruta, dpi: int = 300) -> None:
         Image.fromarray(img).save(str(ruta), dpi=(dpi, dpi))   # con los puntos por pulgada: la impresora respeta la escala
     except ImportError:
         cv2.imwrite(str(ruta), img)
+
+
+PAPELES_MM = {"A4": (297.0, 210.0), "A3": (420.0, 297.0)}     # apaisados (ancho, alto)
+MARGEN_HOJA_MM = 8.0                                              # margen blanco alrededor del tablero (también hace falta para detectarlo)
+PIE_HOJA_MM = 12.0                                                # la línea de texto bajo el tablero
+
+
+def medidas_hoja(tablero: Tablero) -> tuple[float, float]:
+    """(ancho, alto) en mm de la imagen del tablero con su margen y su pie."""
+    return ((tablero.columnas + 1) * tablero.cuadro_mm + 2 * MARGEN_HOJA_MM,
+            (tablero.filas + 1) * tablero.cuadro_mm + 2 * MARGEN_HOJA_MM + PIE_HOJA_MM)
+
+
+def papel_para(tablero: Tablero) -> str | None:
+    """El papel más pequeño (A4 o A3, apaisado) en el que cabe el tablero a escala real; None si no cabe ni en A3."""
+    ancho, alto = medidas_hoja(tablero)
+    for nombre in ("A4", "A3"):
+        W, H = PAPELES_MM[nombre]
+        if ancho <= W and alto <= H:
+            return nombre
+    return None
+
+
+def hoja_tablero(tablero: Tablero, papel: str | None = None, dpi: int = 300) -> np.ndarray:
+    """Página completa (gris) con el tablero centrado, de las medidas exactas del papel: al imprimirla al 100 % los cuadros miden `cuadro_mm`."""
+    papel = papel or papel_para(tablero)
+    if papel is None or papel not in PAPELES_MM:
+        ancho, alto = medidas_hoja(tablero)
+        raise ValueError(f"el tablero ocupa {ancho:.0f} x {alto:.0f} mm con su margen y no cabe en una hoja A3 (420 x 297): usa un cuadro menor o menos esquinas")
+    W, H = (round(m * dpi / 25.4) for m in PAPELES_MM[papel])
+    img = imagen_tablero(tablero, dpi, MARGEN_HOJA_MM)
+    if img.shape[1] > W or img.shape[0] > H:
+        raise ValueError(f"el tablero no cabe en una hoja {papel}: usa A3, un cuadro menor o menos esquinas")
+    hoja = np.full((H, W), 255, np.uint8)
+    y0, x0 = (H - img.shape[0]) // 2, (W - img.shape[1]) // 2
+    hoja[y0:y0 + img.shape[0], x0:x0 + img.shape[1]] = img
+    return hoja
+
+
+def _escribir_pdf(ruta, gris: np.ndarray, ancho_mm: float, alto_mm: float) -> None:
+    """PDF de una sola página con la imagen a tamaño real (sin Pillow: solo zlib)."""
+    import zlib
+    h, w = gris.shape
+    pw, ph = ancho_mm * 72.0 / 25.4, alto_mm * 72.0 / 25.4
+    datos = zlib.compress(np.ascontiguousarray(gris).tobytes(), 9)
+    contenido = f"q {pw:.3f} 0 0 {ph:.3f} 0 0 cm /Im0 Do Q".encode()
+    objetos = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {pw:.3f} {ph:.3f}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>".encode(),
+        f"<< /Length {len(contenido)} >>\nstream\n".encode() + contenido + b"\nendstream",
+        (f"<< /Type /XObject /Subtype /Image /Width {w} /Height {h} /ColorSpace /DeviceGray /BitsPerComponent 8 "
+         f"/Filter /FlateDecode /Length {len(datos)} >>\nstream\n").encode() + datos + b"\nendstream",
+    ]
+    salida = bytearray(b"%PDF-1.4\n")
+    desplazamientos = []
+    for n, objeto in enumerate(objetos, start=1):
+        desplazamientos.append(len(salida))
+        salida += f"{n} 0 obj\n".encode() + objeto + b"\nendobj\n"
+    inicio_xref = len(salida)
+    salida += f"xref\n0 {len(objetos) + 1}\n0000000000 65535 f \n".encode()
+    for d in desplazamientos:
+        salida += f"{d:010d} 00000 n \n".encode()
+    salida += f"trailer\n<< /Size {len(objetos) + 1} /Root 1 0 R >>\nstartxref\n{inicio_xref}\n%%EOF\n".encode()
+    Path(ruta).write_bytes(bytes(salida))
+
+
+def guardar_hoja(tablero: Tablero, ruta, papel: str | None = None, dpi: int = 300) -> str:
+    """Guarda el tablero en una hoja A4 o A3 apaisada a escala exacta (PDF si la ruta acaba en .pdf; si no, PNG). Devuelve el papel."""
+    papel = papel or papel_para(tablero)
+    hoja = hoja_tablero(tablero, papel, dpi)
+    if str(ruta).lower().endswith(".pdf"):
+        _escribir_pdf(ruta, hoja, *PAPELES_MM[papel])
+    else:
+        try:
+            from PIL import Image
+            Image.fromarray(hoja).save(str(ruta), dpi=(dpi, dpi))
+        except ImportError:
+            cv2.imwrite(str(ruta), hoja)
+    return papel
 
 
 # ---------------------------------------------------------------- intrínsecos
@@ -270,8 +352,12 @@ def _imagenes(ruta) -> dict[str, np.ndarray]:
 
 def _cmd_tablero(a) -> int:
     t = Tablero(a.columnas, a.filas, a.cuadro)
-    guardar_tablero(t, a.salida, a.dpi)
-    print(f"tablero {t.columnas}x{t.filas} esquinas ({t.columnas + 1}x{t.filas + 1} cuadros de {t.cuadro_mm:g} mm) en {a.salida}")
+    papel = ""
+    if a.papel or str(a.salida).lower().endswith(".pdf"):
+        papel = f" en una hoja {guardar_hoja(t, a.salida, a.papel, a.dpi)} apaisada"
+    else:
+        guardar_tablero(t, a.salida, a.dpi)
+    print(f"tablero {t.columnas}x{t.filas} esquinas ({t.columnas + 1}x{t.filas + 1} cuadros de {t.cuadro_mm:g} mm){papel} en {a.salida}")
     print("Imprímelo al 100 % (sin ajustar a la página) y mide un cuadro con una regla: ese es el --cuadro de los pasos siguientes.")
     return 0
 
@@ -327,7 +413,8 @@ def main(argv=None) -> int:
     t.add_argument("--filas", type=int, default=6)
     t.add_argument("--cuadro", type=float, default=25.0, help="lado del cuadro en mm")
     t.add_argument("--dpi", type=int, default=300)
-    t.add_argument("--salida", default="tablero.png")
+    t.add_argument("--salida", default="tablero.png", help="si acaba en .pdf o si das --papel, una hoja A4 o A3 apaisada a escala exacta")
+    t.add_argument("--papel", choices=sorted(PAPELES_MM), default=None, help="hoja completa de ese papel (por defecto, la más pequeña en la que cabe)")
 
     i = sub.add_parser("intrinsecos", help="intrínsecos y distorsión con fotos del tablero")
     i.add_argument("fotos", help="carpeta con las fotos del tablero")
@@ -351,7 +438,7 @@ def main(argv=None) -> int:
         # sin orden: en vez del error seco de argparse, la guia y las tres ordenes
         ap.print_help()
         print("\nFalta la orden: tablero, intrinsecos o extrinsecos (en ese orden, ver arriba). Por ejemplo:\n"
-              "  python3 -m calibracion.camara tablero --columnas 9 --filas 6 --cuadro 25 --salida tablero.png\n"
+              "  python3 -m calibracion.camara tablero --columnas 9 --filas 6 --cuadro 25 --papel A4 --salida tablero_A4.pdf\n"
               "  python3 -m calibracion.camara intrinsecos -h   (ayuda de una orden)", file=sys.stderr)
         return 2
     args = ap.parse_args(argv)
