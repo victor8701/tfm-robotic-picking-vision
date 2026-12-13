@@ -32,7 +32,7 @@ Por eso la Prueba A de hoy (la cámara con tu webcam) es la que más aporta.
 | **B.** La app en el controlador virtual | Que sabes moverte por la app y rellenar los valores de la visita | RobotStudio con el controlador en marcha | 20 min | **Sí** |
 | **C.** Ensayo general: webcam + puente + controlador virtual | El mismo camino del martes, con el robot de mentira | A + B hechas | 40 min | Sí, si te sobra tiempo |
 | **D.** Ensayo de red con la configuración del laboratorio (`-Casa`) | Que los ficheros de `salida_lab` funcionan y T_COM y el EGM conectan por red | RobotStudio, administrador | 30 min | Opcional: cambia la configuración del controlador virtual |
-| **E.** Sin ordenador | Que no te falte nada en el laboratorio | Impresora, flexómetro | 30 min | **Sí, imprescindible** |
+| **E.** Preparativos (no son pruebas del programa) | Que no te falte nada en el laboratorio | Impresora, flexómetro, la caja | 30 min | **Sí, imprescindible** |
 
 ## Prueba A. La ventana de la cámara con tu webcam
 
@@ -113,7 +113,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Local
 
 (y carga otra vez ese `.mod` y ese `.cfg`, o los originales del repositorio, y reinicia).
 
-## Prueba E. Sin ordenador (imprescindible)
+## Prueba E. Preparativos de hoy (imprescindible)
+
+No es una prueba del programa: son las cosas que preparas hoy con las manos (imprimir, medir, escribir, hacer la maleta). **El martes sí usarás tu portátil** para el puente, el PC y la ventana de la cámara; la maleta lo incluye.
 
 - [ ] **Tablero impreso** al 100 % y pegado en rígido (Prueba A, paso 1). Mejor dos copias.
 - [ ] **Medir la caja:** largo, ancho y alto reales (mm).
@@ -131,7 +133,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Local
 
 ## Etapa 0. Llegada (10 min)
 
-- [ ] Confirma con el técnico los permisos y las respuestas de la Prueba E (RobotWare, EGM, Multitasking, pinza, red).
+- [ ] Confirma con el técnico los permisos y las respuestas a las preguntas de la Prueba E (RobotWare, EGM, Multitasking, pinza, red).
 - [ ] Conecta el cable. En PowerShell mira qué IP tiene tu portátil por ese cable (el adaptador USB-Ethernet, no la Wi-Fi ni la `172.x` de WSL) y haz ping al controlador:
 
 ```powershell
