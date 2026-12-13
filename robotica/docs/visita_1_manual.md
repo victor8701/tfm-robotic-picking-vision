@@ -36,7 +36,7 @@ Por eso la Prueba A de hoy (la cámara con tu webcam) es la que más aporta.
 
 ## Prueba A. La ventana de la cámara con tu webcam
 
-1. **Imprime el tablero** `robotica\tablero.png` **al 100 %** (en el cuadro de impresión de Windows elige «tamaño real», **no** «ajustar a la página») y pégalo en un cartón rígido y plano. Mide con la regla el lado de **un cuadro** en mm.
+1. **Imprime el tablero** `robotica\tablero_A4.pdf` (cuadros de 25 mm, hoja A4 apaisada) **al 100 %** (en el cuadro de impresión elige «tamaño real», **no** «ajustar a la página») y pégalo en un cartón rígido y plano. Mide con la regla el lado de **un cuadro** en mm (si la impresora ha cambiado la escala, vale lo que mides tú). **Para el laboratorio** imprime también `robotica\tablero_A3.pdf` (cuadros de 35 mm, A3): la cámara estará más alta y los cuadros grandes se ven mejor.
 2. **Fija la webcam** mirando recto hacia abajo sobre la mesa, a una altura que puedas medir, y no la muevas hasta acabar.
 3. **Abre la ventana.** Se abre desde `C:\` para que Windows no avise de rutas UNC:
 
@@ -45,7 +45,9 @@ cd C:\
 \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica\scripts\app_camara.bat
 ```
 
-4. **Pestañas 1 a 3 (calibrar «en casa»):** tablero (columnas, filas y lado del cuadro), fotos del tablero (unas 15, en distintas posiciones) y posición (centro del tablero = 700, 0). Arriba pondrá **APROXIMADA**: es lo normal en casa.
+4. **Pestañas 1 a 3 (calibrar «en casa»):** tablero (**Columnas 9, Filas 6**: son las esquinas interiores, no los cuadros), fotos del tablero (unas 15, en distintas posiciones) y posición (centro del tablero = 700, 0). Arriba pondrá **APROXIMADA**: es lo normal en casa. **Si dudas de qué escribir en una casilla, pulsa «¿Qué escribo en esta pestaña?» (arriba a la derecha):** lo explica todo, con el dibujo del tablero.
+   - En la imagen en vivo, cuando el programa ve el tablero, lo marca: **flecha naranja = COLUMNAS** (0 a 8, hacia la derecha), **flecha magenta = FILAS** (0 a 5, hacia abajo) y **«0,0 ORIGEN» = la esquina de arriba a la izquierda**.
+   - Debajo del aviso de «tablero detectado» dice el tamaño de los cuadros en píxeles: **verde** (20 px o más) bien, **naranja** (12 a 20) justo, **rojo** (menos de 12) demasiado lejos. Si sale rojo: acerca el tablero, usa el A3 o sube la resolución a 1920x1080.
 5. **Pestaña 4 Detección:** pon la caja con su cuerda sobre la mesa. Ajusta el color (marrón, negro o cuentagotas) hasta que la máscara sea una **mancha blanca limpia**. La cuerda **no** debe cambiar el contorno ni el centro.
 6. **Pestaña 5:** teclea el largo y el ancho reales de la caja. El error tiene que salir **en verde (< 10 mm)**. Mueve y gira la caja en 3 sitios y mira que se mantiene.
 7. **Guardar todo.** Deja `celda\camara_lab.json` y la sección `camara` de `celda\config_celda_lab.json` (con copia de lo anterior). La ventana recuerda la cámara y la resolución para el martes.
@@ -117,7 +119,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Local
 
 No es una prueba del programa: son las cosas que preparas hoy con las manos (imprimir, medir, escribir, hacer la maleta). **El martes sí usarás tu portátil** para el puente, el PC y la ventana de la cámara; la maleta lo incluye.
 
-- [ ] **Tablero impreso** al 100 % y pegado en rígido (Prueba A, paso 1). Mejor dos copias.
+- [ ] **Tablero impreso** al 100 % y pegado en rígido (Prueba A, paso 1): **uno A4 (`tablero_A4.pdf`) y uno A3 (`tablero_A3.pdf`)**, mejor dos copias del A3. Mide un cuadro de cada uno con la regla y apúntalo.
 - [ ] **Medir la caja:** largo, ancho y alto reales (mm).
 - [ ] **Medir la cuerda:** cuántos mm sobresale por encima de la tapa y de qué color es (si es como el cartón, la máscara la confunde). Que se mantenga de pie (≥ 40 mm).
 - [ ] **Preguntas al laboratorio** (mándalas hoy o el lunes): RobotWare (≥ 7.12) y opciones **EGM** y **Multitasking** (sin Multitasking no hay `T_COM`); permisos para cargar módulos, configuración y reiniciar; red (¿puerto de servicio `192.168.125.1` o red del laboratorio? ¿IP fija para tu portátil?); cómo se abre y cierra la pinza (salidas, entrada de confirmación, masa y TCP); fotos con cinta de las dos mesas (**altura sobre el plano de la base** y hacia dónde apunta X); dónde fijar la cámara; horario y normas.
@@ -126,6 +128,34 @@ No es una prueba del programa: son las cosas que preparas hoy con las manos (imp
 - [ ] **`git pull`** en `TFM_Windows` (para tener el puente al día; si no has cambiado su código, no hace falta recompilarlo: comandos.md apartado 10, «Recompilar el puente»).
 
 ---
+
+## Referencia. Qué escribo en cada casilla de la ventana de la cámara
+
+(Lo mismo, con más detalle y con el dibujo del tablero, sale en la propia ventana con el botón **«¿Qué escribo en esta pestaña?»**, arriba a la derecha.)
+
+**Cómo se numeran las esquinas del tablero.** Cada esquina interior (punto donde se tocan cuatro cuadros) es `columna,fila`. La **(0,0) es la de arriba a la izquierda** tal como se ve en la imagen. Las **columnas** (flecha naranja) crecen hacia la **derecha**, de 0 a 8; las **filas** (flecha magenta) crecen hacia **abajo**, de 0 a 5. Las otras puntas son `8,0` (arriba derecha), `0,5` (abajo izquierda) y `8,5` (abajo derecha).
+
+| Pestaña | Casilla | Qué escribo |
+|---|---|---|
+| 1 Tablero | **Columnas** | **9**: esquinas interiores en horizontal (= cuadros de ancho menos 1; el tablero tiene 10 cuadros de ancho). |
+| | **Filas** | **6**: esquinas interiores en vertical (7 cuadros de alto menos 1). |
+| | **Cuadro (mm)** | El lado de un cuadro de la hoja **impresa**, medido con regla: unos 25 (A4) o 35 (A3). |
+| 2 Cámara | **Fotos / Calcular** | Unas 15 fotos moviendo e inclinando el tablero; luego «Calcular los intrínsecos» (bueno: error < 0,5 px). |
+| | **Automático** | Guarda sola cada foto cuando el tablero se queda quieto. |
+| | **Campo de visión (°)** | Solo si no haces fotos: lo ancha que ve la cámara en horizontal. Una webcam normal: 62. |
+| 3 Posición | **Altura z (mm)** | La altura de la superficie donde está el tablero, sobre el plano de la base del robot. Con el robot, la z que lee el TCP al tocar el tablero; en casa, 220. |
+| | **En casa: Centro X, Y** | Dónde pones el **centro** del tablero, en mm desde la base. Para imitar la recogida: 700 y 0. |
+| | **En casa: Giro (°)** | Cuánto está girado el tablero respecto al eje X del robot (0 si está recto). |
+| | **Con el robot: cuadro de esquinas** | Una línea por esquina: `columna,fila:X,Y` (mm, en «Base», leídos con la punta del TCP tocando esa esquina). Tres esquinas de ajuste (`0,0` · `8,0` · `0,5`) y la cuarta con `v ` delante (`v 8,5:X,Y`), que solo comprueba. Las líneas con `#` no cuentan. |
+| 4 Detección | **Color de la caja** | Marrón, Negro, o «Otro» y ajustas H, S, V a mano. |
+| | **Cuentagotas** | Pincha en la caja, en la imagen: el rango de color se rellena solo. |
+| | **H, S, V (mín y máx)** | H = el color en sí, S = lo vivo que es, V = lo claro que es. Lo que cae entre mín y máx sale en blanco en la máscara. |
+| | **Área mín. (px)** / **Lado mín. (mm)** | Tamaño mínimo para que una mancha cuente como caja (descarta motas). |
+| | **Quitar motas / Cerrar huecos (px)** | Limpia puntitos sueltos / rellena agujeros dentro de la caja. |
+| | **Alto caja (mm)** | La altura real de la caja (la webcam no la mide). |
+| 5 Probar y guardar | **Largo y ancho (mm)** | Mide con regla la **tapa** de la caja: el programa compara y da el error (verde: < 10 mm). |
+| | **Dónde está su centro (opcional)** | Si pones la caja en un punto de coordenadas conocidas (mm, en la base), da cuánto se equivoca al localizarla. |
+| | **Guardar todo** | Deja la calibración y la detección donde las lee la celda (con copia de lo anterior). |
 
 # Parte 2. El martes, paso a paso
 
@@ -189,7 +219,13 @@ Luego **Valores de la visita** y *Altura de agarre* = **Cuerda** (Prueba B, paso
 
 1. Fija la webcam **cenital sobre la marca de recogida**, a altura conocida y sin que se mueva (después de calibrar no se toca). Cámara y soporte a ≥ 900 mm de la base o fuera del recorrido del brazo.
 2. Doble clic en `robotica\scripts\app_camara.bat` (o el comando de la Prueba A). Arriba dice si la calibración es **APROXIMADA** o **MEDIDA**.
-3. **Pestaña 3 Posición → «Con el robot»:** con el tablero tendido en la superficie de recogida, toca las esquinas con la punta del TCP y escribe sus x, y. La calibración pasa a **MEDIDA**. Si no se llega a tocar esquinas vale «En casa», pero queda APROXIMADA.
+3. **Pestaña 3 Posición → «Con el robot»** (marca esa opción; la imagen rotula las esquinas **[1] [2] [3] [v]**). Con el tablero **A3 tendido en la superficie de recogida** y entero en la imagen:
+   1. Mueve el robot en manual y despacio hasta que la **punta del TCP toque la esquina [1] «0,0 ORIGEN»** (arriba a la izquierda en la imagen). Lee en el FlexPendant la posición X, Y del TCP (en «Base») y escribe en el cuadro: `0,0:X,Y` (por ejemplo `0,0:612.5,-103.2`, con punto decimal).
+   2. Lo mismo con la **[2]** (`8,0:X,Y`, arriba a la derecha) y la **[3]** (`0,5:X,Y`, abajo a la izquierda).
+   3. La **[v]** (`v 8,5:X,Y`, abajo a la derecha) lleva una **v** delante: no entra en el cálculo, solo comprueba el resultado.
+   4. **Altura z:** la z que lee el TCP cuando toca el tablero (la altura de la superficie sobre el plano de la base).
+   5. «Calcular la posición de la cámara»: debe salir el error de validación **< 2 mm** (objetivo) o **< 5 mm** (aceptable). La calibración pasa a **MEDIDA**.
+   Si una línea queda sin números (`0,0:`), la ventana avisa en vez de calcular. Si no se llega a tocar esquinas vale «En casa», pero queda APROXIMADA.
 4. **Pestaña 4 Detección** con la caja y su cuerda sobre la marca y **luz del laboratorio** (madera, blanco, gris o tubo): ajusta el color hasta que la máscara sea una mancha limpia.
 5. **Pestaña 5** con las medidas reales de la caja: error en verde (< 10 mm). Comprueba el centro con el flexómetro.
 6. **Guardar todo.** Si avisa de que la superficie o el punto de recogida no son los de RAPID, pon los mismos en la app (Parámetros → Recogida) o corrígelos en la ventana.
