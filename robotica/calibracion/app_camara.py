@@ -60,7 +60,8 @@ COLOR_NIVEL = {"ok": "#007000", "aviso": "#b36b00", "mal": "#b00000"}
 TEXTO_TABLERO = (
     "El tablero es un tablero de ajedrez que se IMPRIME. Pulsa «Guardar tablero para imprimir», imprímelo AL 100 % (sin «ajustar a la página») y "
     "pégalo sobre algo plano y rígido (cartón, una tabla). Después MIDE con una regla el lado de un cuadro de tu impresión y escríbelo en mm: "
-    "de ese número depende toda la escala."
+    "de ese número depende toda la escala. Columnas y Filas son las ESQUINAS INTERIORES (los puntos donde se tocan cuatro cuadros), es decir, "
+    "los cuadros menos uno: el tablero de este proyecto tiene 10 x 7 cuadros y se escribe 9 x 6."
 )
 TEXTO_CAMARA = (
     "La cámara FIJA donde va a trabajar. Muestra el tablero entero y, con Espacio o el botón, guarda fotos MOVIÉNDOLO e INCLINÁNDOLO "
@@ -883,7 +884,7 @@ class App(tk.Tk):
                 cv2.drawChessboardCorners(vista, (t.columnas, t.filas), self._esq_vivas.astype(np.float32).reshape(-1, 1, 2), True)
                 texto, color = "tablero detectado" + (" (quieto)" if self._estable >= ESTABLE_VECES else ""), VERDE
             else:
-                texto, color = "no veo el tablero entero", ROJO
+                texto, color = f"no veo el tablero entero ({t.columnas}x{t.filas} esquinas)", ROJO
             cv2.putText(vista, texto, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 0), 4, cv2.LINE_AA)
             cv2.putText(vista, texto, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, color, 2, cv2.LINE_AA)
         elif pestana in (TAB_DETECCION, TAB_PROBAR):

@@ -117,7 +117,7 @@ class Asistente:
             return False, "la cámara ha cambiado de resolución: borra las fotos y empieza otra vez"
         esq = detectar_esquinas(bgr, self.tablero)
         if esq is None:
-            return False, "no veo el tablero entero: que salga completo, sin brillos y enfocado"
+            return False, (f"no veo el tablero entero: que salga completo, sin brillos y enfocado (busco {self.tablero.columnas}x{self.tablero.filas} esquinas interiores, o sea los cuadros menos uno)")
         for _, otras in self._fotos:
             if float(np.mean(np.linalg.norm(esq - otras, axis=1))) < SEPARACION_MIN_PX:
                 return False, "esta foto es casi igual a una ya guardada: mueve o inclina el tablero"
