@@ -1,6 +1,7 @@
 # Visita 1 al laboratorio (martes 15-dic-2026): ver la caja con la webcam y cogerla por la cuerda
 
 **Único objetivo:** el robot real detecta una caja con la webcam, la coge por la cuerda y la deja en la mesa. Una caja, un brazo.
+**Manual completo, con los comandos y qué probar en casa:** [visita_1_manual.md](visita_1_manual.md). Esta es la lista corta.
 Sustituye a [guion_V1.md](guion_V1.md) (que era de la visita bimanual con RealSense). Es lo mínimo: si una etapa falla, se para ahí
 y se anota qué pasó; no se salta a la siguiente.
 
