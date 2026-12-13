@@ -6,7 +6,7 @@ Este manual es para probar la visión **sin saber nada de visión**. Cada prueba
 
 Una cámara hace una foto de la caja y el programa calcula **dónde está** (x, y), **cuánto mide** (largo, ancho, alto) y **cuánto está girada**, en milímetros y con los ejes del robot. Para pasar de píxeles de la foto a milímetros del robot necesita saber dónde está la cámara: a eso se le llama **calibrar**.
 
-Hay dos programas que usarás:
+Estos son **nombres de programas de Python**, no comandos: no se escriben solos en la terminal (`vision.probar_en_casa` a secas da «no se reconoce como nombre de un cmdlet»). Se lanzan siempre con `python3 -m <nombre> <opciones>` **desde la carpeta `robotica`**, y cada prueba trae el comando entero con su `cd`. Los programas que usarás:
 
 | Programa | Para qué |
 |---|---|
@@ -25,6 +25,7 @@ Y uno de ayuda: `vision.generar_ejemplos`, que fabrica fotos falsas con respuest
 
 **Comprueba que está todo instalado:**
 ```bash
+cd /home/ubuntu22/repos/tfm-robotica-bimanual/robotica
 python3 -c "import cv2, numpy; print('OpenCV', cv2.__version__)"
 ```
 Tiene que escribir algo como `OpenCV 4.13.0`. Si da «No module named cv2», instala con `pip install opencv-python numpy` y repite.
@@ -327,11 +328,13 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 ```
 1. Mira qué cámaras hay y cuál es cuál. Dice las que ve Windows y los índices que abren, y con `--ver` abre una ventana con la imagen de cada una (se cierra con cualquier tecla). Una cámara con infrarrojos (Windows Hello) sale como dos índices: una en color y otra en blanco y negro:
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --listar --ver
 ```
 **Portátil con webcam externa:** el índice 0 suele ser la cámara frontal del portátil (y el 1, su infrarroja). Si la webcam externa **no sale** (en «Windows tiene conectadas» solo aparece la del portátil, p. ej. `USB2.0 HD IR UVC WebCam (x2)`), Windows no la ve: conéctala por USB (mejor directa al PC, sin hub), espera unos segundos y repite; debe salir otro índice (2, 3...). Con ese número: `--indice <número>`.
 2. Ábrela (pon el `--indice` de la webcam que quieras, el que salió en el paso 1; `--alto` es el alto de tu caja en mm, porque una webcam no mide profundidad):
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --indice 0 --alto 120
 ```
 **Qué tienes que ver:** la imagen de la cámara con una banda arriba («camara USB | VISTA PREVIA | SIN CALIBRAR: mm aproximados»). Pon una caja de cartón marrón sobre una superficie lisa, mirando la cámara desde arriba: debe salir su contorno amarillo, el punto verde en el centro y el hilo de extremo a extremo por el centro. Se sale con la tecla `q` o cerrando la ventana.
@@ -355,6 +358,7 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 
 **Dónde:** en **Windows**, con **doble clic en `robotica\scripts\app_camara.bat`** (busca un Python con opencv y la abre; si falla, lo dice y espera). Sin comandos: la ventana **recuerda** la cámara, la resolución, el tablero, las medidas reales, el color y el último guardado (`salida_lab\app_camara_sesion.json`, que no se sube a git; la dirección del móvil nunca se guarda). Solo si quieres saltarte lo recordado, desde PowerShell en la carpeta `robotica` (`--indice` es el número de tu webcam, el de `--listar --ver`; la ventana también tiene el botón «¿Cuál es cuál?»):
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --indice 1 --tam 1280x720
 ```
 Arriba, siempre a la vista, dice si la calibración es **MEDIDA** (los intrínsecos salen de fotos del tablero y la posición de esquinas tocadas con el robot) o **APROXIMADA** (con el motivo), con su error, y **qué toca hacer ahora**. La resolución se elige arriba (la misma que usará la celda: `origen.tam` del JSON) y avisa si la cámara da otra. Hay cinco pestañas:

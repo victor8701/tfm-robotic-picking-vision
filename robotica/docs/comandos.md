@@ -61,21 +61,20 @@ En el laboratorio el puente y `celda.ciclo` corren en Windows y el robot es otro
 
 ```powershell
 cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
-```
-
-```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1
 ```
 
 **b.** Genera los ficheros. `-Controlador` es la IP del controlador (la que te den en el laboratorio; `192.168.125.1` en el puerto de servicio): busca el adaptador del portátil que está en su red y usa su IP. Si no hay ninguno, dice qué revisar (cable, IP fija sin poner); si hay varios, pregunta cuál. Si prefieres decirle la IP del portátil, añade `-Ip <IP>`.
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Controlador 192.168.125.1
 ```
 
 **c.** Las reglas del cortafuegos (entrada TCP 5010 y UDP 6511, solo desde el controlador) hacen falta una vez y se crean **como administrador**. Si no lo eres, el script lo avisa y sigue: repite el mismo comando en una PowerShell de administrador. Para borrarlas al terminar:
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Quitar
 ```
 
@@ -122,9 +121,6 @@ En **otra** PowerShell:
 
 ```powershell
 cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
-```
-
-```powershell
 & "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_windows.json
 ```
 
@@ -210,6 +206,7 @@ Caja **cerrada** en el centro de la imagen, sobre una superficie plana de otro c
 | `--color negro` | solo si la caja es negra (si es marrón o roja, no lo pongas) |
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & $py -m vision.ver_camara --url $camara --altura 710 --alto 130 --caja-real 370x235 --guardar-calibracion celda\camara_webcam_cajaroja.json --z 220 --centro 700,0
 ```
 
@@ -218,6 +215,7 @@ Caja **cerrada** en el centro de la imagen, sobre una superficie plana de otro c
 ### 5.4 Comprobar
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & $py -m vision.ver_camara --url $camara --calibracion celda\camara_webcam_cajaroja.json --z 220 --alto 130
 ```
 
@@ -228,6 +226,7 @@ Gira y mueve la caja: debe seguir marcando casi **370 x 235**. Cierra con `q`.
 `celda\config_celda_real_movil.json` ya trae `alto_mm` 130, `color` marron y la calibración de 5.3: si cambias de caja, cambia ahí `alto_mm` y `color` (`negro` o `marron`). Con el puente en marcha:
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & $py -m celda.ciclo celda\config_celda_real_movil.json --url $camara
 ```
 
@@ -259,12 +258,14 @@ $py = "C:\Program Files\Python311\python.exe"
 Saber qué número es cada cámara (normalmente `0` portátil, `1` webcam):
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & $py -m vision.ver_camara --listar --ver
 ```
 
 Calibrar con tu caja (webcam **mirando recto hacia abajo**; mismos números que en 5.3). Cierra con `q`:
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & $py -m vision.ver_camara --indice 1 --tam 1280x720 --altura 700 --alto 120 --caja-real 310x210 --color negro --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
 ```
 
@@ -273,12 +274,14 @@ la resolución y lo de la última vez; «Guardar todo» deja `celda\camara_lab.j
 solo si quieres saltarte lo recordado:
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & $py -m calibracion.app_camara --indice 1 --tam 1280x720
 ```
 
 Lanzar la celda (antes, en `celda\config_celda_real_webcam.json`: `alto_mm` y, si la caja es negra, añade `"color": "negro",` dentro de `camara`):
 
 ```powershell
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & $py -m celda.ciclo celda\config_celda_real_webcam.json --indice 1
 ```
 

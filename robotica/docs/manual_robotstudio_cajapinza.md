@@ -342,18 +342,22 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 ```
 a) **Qué cámaras hay y cuál es cuál.** Dice las cámaras que ve Windows y los índices que abren, y abre una ventana con la imagen de cada una y su número (cualquier tecla la cierra). Un portátil con webcam externa suele dar: **0** = la del portátil, **1** = su infrarroja o la externa (míralo en las imágenes). Si la externa no sale, conéctala por USB (directa al PC), espera unos segundos y repite.
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --listar --ver
 ```
 b) **Ver la webcam en vivo** con lo que identifica (contorno, centro e hilo), sin robot. `--indice` es el número de tu webcam, `--alto` el alto de tu caja en mm (una webcam no mide profundidad), `--cajas` cuántas identifica a la vez (1 por defecto). Se sale con `q`. Sin calibrar pone «SIN CALIBRAR» en la banda: contorno, centro e hilo valen, los mm son aproximados.
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --indice 1 --alto 120
 ```
 c) **Calibrarla con el asistente (recomendado).** Se abre con doble clic en `scripts\app_camara.bat` (recuerda la cámara, la resolución y lo de la última vez). Una ventana con la cámara en vivo y cinco pestañas: 1 **Tablero** (guardar el tablero para imprimir al 100 %, medir un cuadro con una regla y escribir su lado en mm); 2 **Cámara** (unas 15 fotos del tablero moviéndolo e inclinándolo, a mano con Espacio o en «Automático»; «Calcular» debe dar «muy bien», error < 0,5 px); 3 **Posición** (la cámara ya FIJA y el tablero plano sobre la superficie de las cajas: en casa, centro del tablero en 700, 0, giro 0, altura 220; «Calcular» debe dar OBJETIVO < 2 mm o ACEPTABLE < 5 mm); 4 **Detección** (el color de la caja con la máscara al lado, cuentagotas, área mínima, limpieza y alto de la caja); 5 **Probar y guardar** (lo que lee el programa en vivo, el error en mm frente al largo y el ancho reales de la caja y «Guardar todo», que escribe `camara_lab.json` y la sección `camara` de `config_celda_lab.json`). Detalles y problemas típicos: `docs/vision.md`, Prueba 12.
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --indice 1 --tam 1280x720 --salida celda\camara_webcam.json
 ```
    Sin calibrar, hay una **cámara aproximada** (la imagen centrada en la recogida; medidas y escala aproximadas): se regenera con la altura de tu webcam sobre la mesa (`--altura`, mm), su campo de visión (`--fov`, 62° es normal) y el alto de tu caja:
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --indice 1 --altura 700 --fov 62 --alto 120 --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
 ```
 
@@ -394,6 +398,7 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 $camara = 'https://celda-camara.onrender.com/c/TU-CLAVE'
 ```
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url $camara --alto 120
 ```
 Se abre una ventana con lo que ve el móvil («camara del movil (URL)  |  VISTA PREVIA»), una foto por segundo, y en el móvil pasa a poner «El PC está mirando». Pon una caja de cartón marrón sobre una superficie lisa, vista desde arriba: contorno, punto verde en el centro e hilo. Si la caja es **negra**, añade `--color negro` y ponla **cerrada** sobre una superficie clara. Se sale con `q`.
@@ -401,21 +406,25 @@ Se abre una ventana con lo que ve el móvil («camara del movil (URL)  |  VISTA 
 **Paso 3. Calibrar.** Fija el móvil mirando hacia abajo y **no lo muevas más**. Una de las tres (todas sustituyen la calibración de la webcam, `celda\camara_webcam.json`):
 - **Con tu caja (lo más rápido, sin imprimir nada).** Móvil mirando **recto hacia abajo** y la caja **cerrada**, en el centro de la imagen, sobre una superficie plana de otro color. `--caja-real` = largo x ancho de la tapa en mm; `--alto` = alto de la caja; `--altura` = del móvil a esa superficie (vale aproximada); `--color negro` si es negra (si es marrón, quítalo). El programa ajusta la escala hasta que la caja mide lo que mide, guarda y abre la ventana («calibrada con tu caja»; se sale con `q`).
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url $camara --altura 800 --alto 120 --caja-real 310x210 --color negro --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
 ```
   Si dice que **no cuadra**, el móvil está inclinado o no ve entera solo tu caja. Una inclinación pequeña no la nota: **comprueba** girando la caja y moviéndola (con el comando de «verla con lo guardado», abajo); debe seguir marcando casi lo mismo.
 - Rápida y aproximada, con el móvil mirando **recto hacia abajo**: `--altura` es la distancia del móvil a la mesa y `--alto` el alto de la caja, en mm. Este comando solo **guarda** esa cámara supuesta: su ventana sigue poniendo «SIN CALIBRAR» (se sale con `q`).
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m vision.ver_camara --url $camara --altura 700 --fov 70 --alto 120 --guardar-calibracion celda\camara_webcam.json --z 220 --centro 700,0
 ```
   Para verla con lo guardado (ya sin «SIN CALIBRAR», aunque sigue siendo aproximada): `... -m vision.ver_camara --url $camara --calibracion celda\camara_webcam.json --z 220 --alto 120`, con tu alto (y `--color negro` si es negra).
 - Con medidas reales: el asistente (los pasos de 11.3 c).
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m calibracion.app_camara --url $camara --salida celda\camara_webcam.json
 ```
 
 **Paso 4. Que RobotStudio coja la caja.** La preparación y los pasos de **11.4** (puente, Reset y Play, recogida en modo **Cámara**, modo **Real**), lanzando la celda con:
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_movil.json --url $camara
 ```
 Antes, en `celda\config_celda_real_movil.json`, dentro de `camara`: `alto_mm` = el alto de tu caja (viene 120) y `color` = `negro` o `marron`. El terminal dice `Cámara del móvil: ...`; en la app, **INICIAR TANDA**, pon la caja y pulsa **CAJA EN POSICIÓN**.
@@ -449,10 +458,12 @@ Cada caja se coge **una a una**: pones una caja delante de la webcam, pulsas **C
 2. **App:** pestaña Parámetros → **Valores por defecto**; luego **Recogida**: *Posición de la caja* = **Cámara**, recogida X = 700, Y = 0 y la **zona permitida ± X / ± Y** = lo que dejes moverse la caja (con la calibración real, 50; con la aproximada, 150: el robot solo va si la caja está dentro; si no, se para con un aviso y no se mueve). Pestaña Tanda: modo **Real** y **Cajas** = las que vayas a coger (1).
 3. **Celda con la webcam.** **Windows (PowerShell)**, en la carpeta `robotica` (sale `Cámara USB: índice N` y se abre la ventana con la webcam en vivo y la caja que identifica):
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_webcam.json
 ```
    La cámara es la de `origen.indice` del JSON; para elegirla al lanzar, sin tocar el JSON, `--indice`: **0** la del portátil, **1** la webcam (los números de 11.3 a):
 ```
+cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 & "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_real_webcam.json --indice 0
 ```
 4. **App:** **INICIAR TANDA**. Pon la caja delante de la webcam, **entera** en la imagen, y pulsa **CAJA EN POSICIÓN**. El PC dice en su terminal `Celda: caja 1 de N (...)` con las medidas y el robot va a donde está. Para la siguiente, cambia la caja de sitio y repite.
