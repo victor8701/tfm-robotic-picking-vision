@@ -48,7 +48,7 @@ Los botones:
 • AUTOMÁTICO: guarda sola cada foto cuando el tablero se queda quieto.
 • QUITAR LA ÚLTIMA / BORRAR TODAS: por si una foto salió mal.
 • «Usar los intrínsecos de un camara.json anterior»: si ya calibraste esta MISMA cámara con la MISMA resolución, no repitas las fotos.
-• CAMPO DE VISIÓN (°): solo si no haces fotos. Es lo ancha que ve la cámara en horizontal, en grados. Una webcam normal: entre 60 y 70; si no lo sabes, 62. Sale menos preciso.
+• CAMPO DE VISIÓN (°): solo si no haces fotos. Es lo ancha que ve la cámara en horizontal, en grados. Una webcam normal: entre 60 y 70. Un MÓVIL con gran angular: entre 100 y 120. Si no lo sabes (o la caja sale más grande o más pequeña de lo real), escribe en «Altura de la cámara» los mm que hay de la lente al tablero (medidos con una cinta) y pulsa «Calcular el °»: con el tablero a la vista, la ventana deduce el campo de visión. Sale menos preciso que las fotos.
 
 Si cambias de cámara, de resolución o de enfoque, hay que repetirlo.
 """

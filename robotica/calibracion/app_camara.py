@@ -369,6 +369,12 @@ class App(tk.Tk):
         ttk.Entry(fila3, textvariable=self.v_fov, width=6).pack(side="left")
         ttk.Label(fila3, text="° horizontal (una webcam: 60-70)").pack(side="left", padx=4)
         ttk.Button(fila3, text="Usar", command=self._usar_fov).pack(side="left", padx=6)
+        fila4 = ttk.Frame(p)
+        fila4.pack(anchor="w")
+        self.v_altura_cam = tk.StringVar(value="")
+        ttk.Label(fila4, text="¿No lo sabes? Altura de la cámara (mm):").pack(side="left")
+        ttk.Entry(fila4, textvariable=self.v_altura_cam, width=6).pack(side="left", padx=4)
+        ttk.Button(fila4, text="Calcular el °", command=self._fov_con_la_altura).pack(side="left")
 
     def _pestana_posicion(self, p) -> None:
         s = self.sesion
@@ -755,6 +761,27 @@ class App(tk.Tk):
         self.asistente.usar_campo_de_vision((frame.shape[1], frame.shape[0]), fov)
         self.l_resultado_int.configure(text=f"Se usa solo el campo de visión de {fov:g}° (sin distorsión: menos preciso). Siguiente: pestaña 3.")
         self.decir("Intrínsecos aproximados con el campo de visión.")
+
+    def _fov_con_la_altura(self) -> None:
+        """Calcula el campo de visión con el tablero a la vista y la altura de la cámara (de la lente al tablero) medida con una cinta."""
+        frame = self.captura.ultimo() if self.captura is not None else None
+        if frame is None:
+            self.decir("Abre la cámara primero.", True)
+            return
+        altura = self._numero(self.v_altura_cam, None, True)
+        if altura is None:
+            self.decir("Escribe la altura de la cámara en mm (de la lente al tablero): por ejemplo 760 si está a 76 cm.", True)
+            return
+        try:
+            fov = self.asistente.campo_de_vision_desde_altura(frame, altura)
+        except ValueError as e:
+            self.decir(str(e), True)
+            return
+        self.v_fov.set(f"{fov:.0f}")
+        self.asistente.usar_campo_de_vision((frame.shape[1], frame.shape[0]), fov)
+        self.l_resultado_int.configure(text=(f"Con la cámara a {altura:g} mm del tablero, el campo de visión sale de {fov:.0f}° y es el que se usa "
+                                             "(sin distorsión: menos preciso que las fotos). Siguiente: pestaña 3 y calcula la posición otra vez."))
+        self.decir(f"Campo de visión: {fov:.0f}°.")
 
     # ---------------------------------------------------------------- pestaña 3: posición
     def _escribir_resultado(self, texto: str) -> None:

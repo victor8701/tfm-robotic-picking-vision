@@ -670,3 +670,20 @@ def test_en_la_pestana_del_tablero_ya_se_ve_si_lo_detecta(app):
     assert bombear(app, lambda: app._esq_vivas is not None)                   # la foto 0 tiene el tablero: se detecta ya en la pestaña 1
     vista = app._vista(app.camara_falsa.bgr, 0)
     assert np.any(np.all(vista == (0, 140, 255), axis=2)) and np.any(np.all(vista == (255, 0, 200), axis=2))
+
+
+def test_el_campo_de_vision_se_calcula_con_la_altura_de_la_camara_desde_la_ventana(app):
+    app.nb.select(1)
+    assert bombear(app, lambda: app.captura.ultimo() is not None)
+    app.v_altura_cam.set("")
+    app._fov_con_la_altura()
+    assert "altura de la cámara" in app._mensaje.get()                          # sin altura: lo pide
+    app.v_altura_cam.set("700")                                                  # la cámara de las fotos está a 700 mm del plano y tiene 62° (el tablero va
+    app._fov_con_la_altura()                                                     # inclinado y unos 0-60 mm por encima: de ahí la holgura)
+    assert abs(float(app.v_fov.get()) - 62.0) < 10.0 and "Campo de visión" in app._mensaje.get()
+    assert app.asistente.origen_intrinsecos.startswith("campo de visión") and "sale de" in app.l_resultado_int.cget("text")
+    app.camara_falsa.poner(np.full_like(app.camara_falsa.bgr, 120))             # sin tablero a la vista: lo dice y no cambia nada
+    assert bombear(app, lambda: bool(app.captura.ultimo() is not None and app.captura.ultimo().mean() < 125))
+    antes = app.v_fov.get()
+    app._fov_con_la_altura()
+    assert "no veo el tablero" in app._mensaje.get() and app.v_fov.get() == antes

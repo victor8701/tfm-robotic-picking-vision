@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from calibracion.camara import (InformeExtrinsecos, InformeIntrinsecos, Toque, calibrar_extrinsecos,  # noqa: E402
                                 calibrar_intrinsecos_con_esquinas, MIN_IMAGENES_INTRINSECOS)
 from vision.camara import ModeloCamara, intrinsecos_por_campo_de_vision  # noqa: E402
-from vision.tablero import Tablero, _orientar, detectar_esquinas  # noqa: E402
+from vision.tablero import Tablero, _orientar, detectar_esquinas, pose_tablero  # noqa: E402
 
 FOTOS_RECOMENDADAS = 15
 SEPARACION_MIN_PX = 25.0          # una foto nueva tiene que mover el tablero al menos esto (media de las esquinas) respecto a las ya guardadas
@@ -298,6 +298,29 @@ class Asistente:
         self.origen_intrinsecos = f"campo de visión de {fov_horizontal_deg:g}°"
         self.intrinsecos_de_fotos = False
         self.modelo = self.informe_posicion = None
+
+    def campo_de_vision_desde_altura(self, bgr: np.ndarray, altura_mm: float) -> float:
+        """Campo de visión horizontal (°) que hace que el tablero de la foto salga a `altura_mm` de la cámara (la distancia de la lente al tablero,
+        medida con una cinta, con la cámara mirando hacia abajo). Sirve cuando no se conoce el de la cámara: un móvil con gran angular tiene 100-120°
+        y una webcam, 60-70°; con un valor equivocado, las medidas de lo que no está en el plano del tablero (la tapa de la caja) salen mal."""
+        if altura_mm <= 0:
+            raise ValueError("la altura de la cámara son milímetros, mayor que 0")
+        esq = self.esquinas_rapidas(bgr)
+        if esq is None:
+            raise ValueError(f"no veo el tablero entero ({self.tablero.columnas}x{self.tablero.filas} esquinas): ponlo entero en la imagen, plano, y repite")
+        ancho = bgr.shape[1]
+        K0 = intrinsecos_por_campo_de_vision((ancho, bgr.shape[0]), 62.0)
+        T, _ = pose_tablero(esq, self.tablero, K0, np.zeros(5))
+        t = self.tablero
+        centro = T @ np.array([(t.columnas - 1) * t.cuadro_mm / 2.0, -(t.filas - 1) * t.cuadro_mm / 2.0, 0.0, 1.0])
+        if centro[2] <= 0:
+            raise ValueError("no se pudo estimar la distancia al tablero")
+        f = K0[0, 0] * altura_mm / centro[2]                      # la distancia estimada crece con f: basta con reescalar
+        fov = float(np.degrees(2.0 * np.arctan(ancho / 2.0 / f)))
+        if not 20.0 <= fov <= 140.0:
+            raise ValueError(f"con {altura_mm:g} mm de altura sale un campo de visión de {fov:.0f}°, que no es posible (entre 20 y 140): revisa la altura "
+                             "(de la lente al tablero, en mm) y que el tablero sea el que tienes puesto (columnas, filas y lado del cuadro)")
+        return fov
 
     def usar_intrinsecos_de(self, ruta) -> None:
         """Reutiliza los intrínsecos de un camara.json anterior (la misma cámara y resolución): si solo has movido la cámara basta repetir la

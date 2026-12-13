@@ -142,7 +142,7 @@ No es una prueba del programa: son las cosas que preparas hoy con las manos (imp
 | | **Cuadro (mm)** | El lado de un cuadro de la hoja **impresa**, medido con regla: unos 25 (A4) o 35 (A3). |
 | 2 Cámara | **Fotos / Calcular** | Unas 15 fotos moviendo e inclinando el tablero; luego «Calcular los intrínsecos» (bueno: error < 0,5 px). |
 | | **Automático** | Guarda sola cada foto cuando el tablero se queda quieto. |
-| | **Campo de visión (°)** | Solo si no haces fotos: lo ancha que ve la cámara en horizontal. Una webcam normal: 62. |
+| | **Campo de visión (°)** | Solo si no haces fotos: lo ancha que ve la cámara en horizontal. Una webcam normal: 62; un móvil con gran angular, 100-120. Si no lo sabes, escribe en **Altura de la cámara** los mm de la lente al tablero (con cinta) y pulsa **Calcular el °**. Con un valor equivocado, la caja sale más grande o más pequeña de lo real. |
 | 3 Posición | **Altura z (mm)** | La altura de la superficie donde está el tablero, sobre el plano de la base del robot. Con el robot, la z que lee el TCP al tocar el tablero; en casa, 220. |
 | | **En casa: Centro X, Y** | Dónde pones el **centro** del tablero, en mm desde la base. Para imitar la recogida: 700 y 0. |
 | | **En casa: Giro (°)** | Cuánto está girado el tablero respecto al eje X del robot (0 si está recto). |
