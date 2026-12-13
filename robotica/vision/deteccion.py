@@ -270,10 +270,12 @@ def ordenar(detecciones: list[Deteccion], centro_nominal=None) -> list[Deteccion
     return sorted(detecciones, key=lambda d: (d.recortada, float(np.linalg.norm(np.asarray(d.centro) - n))))
 
 
-def dibujar(bgr: np.ndarray, detecciones: list[Deteccion], elegida: Deteccion | None = None, color_elegida=None) -> np.ndarray:
+def dibujar(bgr: np.ndarray, detecciones: list[Deteccion], elegida: Deteccion | None = None, color_elegida=None,
+            textos_elegida: tuple[str, str] | None = None) -> np.ndarray:
     """Copia de la imagen con cada caja marcada, como la ve el programa: el contorno (amarillo la elegida, verde las demás, rojo si está
     cortada por el borde), el hilo de extremo a extremo por el centro, el centro (punto verde con sus coordenadas en mm, como en el trabajo
-    de Robótica Industrial) y las medidas."""
+    de Robótica Industrial) y las medidas. `textos_elegida` (medidas, coordenadas) pone otro texto a la elegida (por ejemplo la mediana de varias
+    imágenes, que no baila como la de una sola)."""
     img = bgr.copy()
     for d in detecciones:
         color = (0, 0, 255) if d.recortada else ((color_elegida or (0, 255, 255)) if d is elegida else (0, 220, 0))
@@ -288,6 +290,8 @@ def dibujar(bgr: np.ndarray, detecciones: list[Deteccion], elegida: Deteccion | 
         cv2.circle(img, centro, 6, (0, 255, 0), -1, cv2.LINE_AA)
         medidas = f"{d.largo:.0f}x{d.ancho:.0f}x{d.alto:.0f} giro {d.giro_deg:.0f}"
         coordenadas = f"{d.centro[0]:.0f},{d.centro[1]:.0f} mm"
+        if d is elegida and textos_elegida is not None:
+            medidas, coordenadas = textos_elegida
         for k, texto in enumerate((medidas, coordenadas)):
             pos = (centro[0] + 14, centro[1] - 12 + 24 * k)
             cv2.putText(img, texto, pos, cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 3, cv2.LINE_AA)

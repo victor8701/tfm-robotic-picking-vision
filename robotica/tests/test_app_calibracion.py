@@ -567,3 +567,106 @@ def test_la_ventana_cabe_en_una_pantalla_de_720_px(app):
         app.nb.select(i)
         app.update_idletasks()
         assert app.winfo_reqheight() <= 640, f"la pestaña {i + 1} hace la ventana de {app.winfo_reqheight()} px"
+
+
+# ---------------------------------------------------------------- una sola caja e imagen congelada
+def escena_con_varias_manchas(centro=(730.0, 30.0)):
+    """La caja buena, otra pequeña y entera y otra grande cortada por el borde de la imagen."""
+    from test_asistente_calibracion import camara_de_la_celda
+    from vision.escena import CajaSintetica, escena
+    cajas = [CajaSintetica(200.0, 140.0, 120.0, 20.0, centro), CajaSintetica(80.0, 60.0, 120.0, 0.0, (680.0, -150.0)),
+             CajaSintetica(220.0, 150.0, 120.0, 0.0, (730.0, 320.0))]
+    return escena(camara_de_la_celda(), cajas, z_plano=220.0)
+
+
+def test_con_varias_manchas_solo_se_usa_una_caja_y_se_dice(tmp_path):
+    from calibracion.app_camara import App
+    calibracion_ya_guardada(tmp_path)
+    a = App(CamaraFalsa(escena_con_varias_manchas()))
+    try:
+        a.nb.select(3)
+        assert bombear(a, lambda: a._elegida is not None and lectura_completa(a))
+        assert len(a._dets) == 3 and not a._elegida.recortada
+        assert a._aviso_caja == "1 caja (2 mancha(s) mas ignorada(s))"
+        lectura = a.medidor.lectura()
+        assert abs(lectura.x - 730.0) < 10 and abs(lectura.y - 30.0) < 10 and not lectura.toca_borde      # la cortada por el borde no entra en la medida
+        vista = a._vista(a._ultimo_frame, 3)
+        assert np.any(np.all(vista[:, :a._ultimo_frame.shape[1]] == (0, 255, 255), axis=2)) and not np.any(np.all(vista[:, :a._ultimo_frame.shape[1]] == (0, 0, 255), axis=2))
+    finally:
+        a.cerrar()
+
+
+def test_si_la_unica_caja_toca_el_borde_no_hay_lectura_y_se_dice(tmp_path):
+    from calibracion.app_camara import App
+    from test_asistente_calibracion import camara_de_la_celda
+    from vision.escena import CajaSintetica, escena
+    calibracion_ya_guardada(tmp_path)
+    a = App(CamaraFalsa(escena(camara_de_la_celda(), [CajaSintetica(220.0, 150.0, 120.0, 0.0, (730.0, 320.0))], z_plano=220.0)))
+    try:
+        a.nb.select(4)
+        assert bombear(a, lambda: bool(a._dets))
+        assert a._elegida is None and "toca el borde" in a._aviso_caja and a.medidor.lectura() is None
+    finally:
+        a.cerrar()
+
+
+def test_congelar_la_imagen_deja_fija_la_lectura_y_se_suelta_sola_al_cambiar_de_pestana(tmp_path):
+    from calibracion.app_camara import App
+    calibracion_ya_guardada(tmp_path)
+    camara = CamaraFalsa(escena_con_varias_manchas())
+    a = App(camara)
+    try:
+        assert str(a.b_congelar.cget("state")) == "disabled"                 # en las pestañas 1 a 3 no se congela
+        a.nb.select(3)
+        assert bombear(a, lambda: lectura_completa(a) and str(a.b_congelar.cget("state")) == "normal")
+        assert a.b_congelar.cget("text") == "Congelar imagen"
+        a._congelar_o_soltar()
+        assert a._congelado is not None and a.b_congelar.cget("text") == "Volver al vivo"
+        assert bombear(a, lambda: lectura_completa(a))
+        fija = a.medidor.lectura()
+        camara.poner(escena_con_varias_manchas(centro=(760.0, 80.0)))        # la caja se mueve, pero la imagen está congelada
+        for _ in range(30):
+            a.update()
+            time.sleep(0.01)
+        assert a._ultimo_frame is not None and not np.array_equal(a._ultimo_frame, a._congelado)
+        despues = a.medidor.lectura()
+        assert (despues.x, despues.y, despues.largo, despues.ancho, despues.giro) == (fija.x, fija.y, fija.largo, fija.ancho, fija.giro)
+        assert "IMAGEN CONGELADA" not in a._mensaje.get() and a.l_congelado.cget("text").startswith("Imagen fija")
+        a._congelar_o_soltar()                                                # «Volver al vivo»
+        assert a._congelado is None
+        assert bombear(a, lambda: lectura_completa(a) and abs(a.medidor.lectura().y - 80.0) < 10 and abs(a.medidor.lectura().x - 760.0) < 10)
+        a._congelar_o_soltar()
+        a.nb.select(1)                                                        # en las pestañas 1 a 3 hace falta la imagen en vivo
+        assert bombear(a, lambda: a._congelado is None and str(a.b_congelar.cget("state")) == "disabled")
+    finally:
+        a.cerrar()
+
+
+def test_el_cuentagotas_trabaja_sobre_la_imagen_congelada(tmp_path):
+    from calibracion.app_camara import App
+    calibracion_ya_guardada(tmp_path)
+    camara = CamaraFalsa(escena_con_varias_manchas())
+    a = App(camara)
+    try:
+        a.nb.select(3)
+        assert bombear(a, lambda: a._elegida is not None)
+        a._congelar_o_soltar()
+        congelada = a._congelado.copy()
+        assert bombear(a, lambda: a._elegida is not None)
+        cx, cy = np.mean(a._elegida.esquinas_px, axis=0)
+        camara.poner(np.full_like(congelada, 90))                             # la cámara ve otra cosa, pero el clic cuenta sobre la imagen fija
+        for _ in range(5):
+            a.update()
+        antes = (a.sesion.hsv_bajo, a.sesion.hsv_alto)
+        a._pinchar(pinchazo(round(cx * a._escala), round(cy * a._escala)))
+        assert (a.sesion.hsv_bajo, a.sesion.hsv_alto) != antes and "Cuentagotas" in a._mensaje.get()
+        assert a._frame_de_trabajo() is a._congelado
+    finally:
+        a.cerrar()
+
+
+def test_en_la_pestana_del_tablero_ya_se_ve_si_lo_detecta(app):
+    app.nb.select(0)
+    assert bombear(app, lambda: app._esq_vivas is not None)                   # la foto 0 tiene el tablero: se detecta ya en la pestaña 1
+    vista = app._vista(app.camara_falsa.bgr, 0)
+    assert np.any(np.all(vista == (0, 140, 255), axis=2)) and np.any(np.all(vista == (255, 0, 200), axis=2))

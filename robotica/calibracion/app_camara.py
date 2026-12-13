@@ -62,23 +62,23 @@ COLOR_NIVEL = {"ok": "#007000", "aviso": "#b36b00", "mal": "#b00000"}
 
 TEXTO_TABLERO = (
     "Imprime el tablero (uno de ajedrez) AL 100 %, pégalo en algo plano y rígido y MIDE con una regla el lado de un cuadro. Columnas y Filas son las "
-    "ESQUINAS INTERIORES (cuadros menos uno): este tablero, de 10 x 7 cuadros, se escribe 9 x 6."
+    "ESQUINAS INTERIORES (cuadros menos uno): este tablero, de 10 x 7 cuadros, se escribe 9 x 6. En la imagen verás si lo detecta."
 )
 TEXTO_CAMARA = (
     "La cámara FIJA donde va a trabajar. Con el tablero entero, guarda unas "
     f"{FOTOS_RECOMENDADAS} fotos MOVIÉNDOLO e INCLINÁNDOLO (como una hoja medio levantada), llevándolo a los bordes de la imagen. Luego «Calcular»."
 )
 TEXTO_POSICION = (
-    "Cámara FIJA y el tablero PLANO sobre la superficie de las cajas. En la imagen, (0,0) es el ORIGEN; las COLUMNAS crecen hacia la derecha y las "
-    "FILAS hacia abajo. EN CASA: di dónde pones el centro del tablero. CON EL ROBOT: toca esquinas con el TCP y escribe sus x, y."
+    "Cámara FIJA y el tablero PLANO sobre la superficie de las cajas. La imagen rotula la esquina «0,0 ORIGEN» (junto al cuadrado negro de la hoja) "
+    "y flechas de COLUMNAS y FILAS. EN CASA: di dónde pones el centro del tablero. CON EL ROBOT: toca esquinas con el TCP y escribe sus x, y."
 )
 TEXTO_DETECCION = (
-    "Ajusta el color hasta que la MÁSCARA (a la derecha) sea una mancha blanca limpia sobre la caja. Pincha sobre la caja (cuentagotas) y el rango "
-    "se rellena solo; afina con los deslizadores. Verde: lo que el programa toma por caja; amarillo: la elegida."
+    "Ajusta el color hasta que la MÁSCARA (a la derecha) sea una mancha blanca limpia sobre la caja (cuentagotas: pincha sobre ella). Solo se usa "
+    "UNA caja. «Congelar imagen» deja todo quieto."
 )
 TEXTO_PROBAR = (
-    "Pon la caja en la superficie, mide con una regla su largo y su ancho y escríbelos: sale el error en mm de lo que lee el programa (mediana "
-    "de ~10 imágenes; debe ser < 10 mm). Pincha en la imagen para ver las coordenadas de ese punto. «Guardar todo» deja escrito lo que usa la celda."
+    "Mide con una regla el largo y el ancho de la caja y escríbelos: sale el error en mm (debe ser < 10 mm). «Congelar imagen» deja la lectura "
+    "fija. «Guardar todo» deja escrito lo que usa la celda."
 )
 
 
@@ -199,6 +199,7 @@ class App(tk.Tk):
         self._esq_vivas: np.ndarray | None = None
         self._ventana_ayuda: tk.Toplevel | None = None
         self._imagen_ayuda = None
+        self._hilos: list[threading.Thread] = []
         self._t_deteccion = 0.0
         self._detectando = False
         self._estable = 0
@@ -206,6 +207,9 @@ class App(tk.Tk):
         self._t_ultima_foto = 0.0
         self._guardando = False
         self._dets: list = []
+        self._elegida = None                          # la única caja que se usa (la misma regla que la celda)
+        self._aviso_caja = ""
+        self._congelado: np.ndarray | None = None     # la imagen fija de las pestañas 4 y 5
         self._mascara: np.ndarray | None = None
         self._error_deteccion = ""
         self._sin_caja = 0
@@ -261,8 +265,16 @@ class App(tk.Tk):
         cuerpo.pack(fill="both", expand=True, padx=8, pady=8)
         derecha = ttk.Frame(cuerpo)
         derecha.pack(side="right", fill="y", padx=(10, 0))
-        self.canvas = tk.Canvas(cuerpo, width=ANCHO_MAX, height=ALTO_MAX, bg="#202020", highlightthickness=0)
-        self.canvas.pack(side="left", fill="both", expand=True)       # si se agranda la ventana, la imagen crece con ella (hasta su tamaño real)
+        izquierda = ttk.Frame(cuerpo)
+        izquierda.pack(side="left", fill="both", expand=True)
+        barra = ttk.Frame(izquierda)
+        barra.pack(side="bottom", fill="x", pady=(4, 0))
+        self.b_congelar = ttk.Button(barra, text="Congelar imagen", command=self._congelar_o_soltar, state="disabled")
+        self.b_congelar.pack(side="left")
+        self.l_congelado = ttk.Label(barra, text="", wraplength=600, justify="left")
+        self.l_congelado.pack(side="left", padx=8)
+        self.canvas = tk.Canvas(izquierda, width=ANCHO_MAX, height=ALTO_MAX, bg="#202020", highlightthickness=0)
+        self.canvas.pack(side="top", fill="both", expand=True)        # si se agranda la ventana, la imagen crece con ella (hasta su tamaño real)
         self.canvas.bind("<Button-1>", self._pinchar)
         self.nb = ttk.Notebook(derecha)
         self.nb.pack(fill="both", expand=True)
@@ -471,13 +483,16 @@ class App(tk.Tk):
     def _lanzar(self, trabajo, al_acabar) -> None:
         """Corre `trabajo()` en un hilo; su resultado (o su excepción) llega a `al_acabar(resultado, error)` en el hilo de la ventana."""
         self._pendientes += 1
+        self._hilos = [h for h in self._hilos if h.is_alive()]
 
         def corre():
             try:
                 self._cola.put((al_acabar, trabajo(), None))
             except Exception as e:   # noqa: BLE001 - se enseña en la ventana
                 self._cola.put((al_acabar, None, e))
-        threading.Thread(target=corre, daemon=True).start()
+        hilo = threading.Thread(target=corre, daemon=True)
+        self._hilos.append(hilo)
+        hilo.start()
 
     def _vaciar_cola(self) -> None:
         while True:
@@ -809,7 +824,7 @@ class App(tk.Tk):
         self.decir("Rango de color anterior recuperado.")
 
     def _cuentagotas(self, ev) -> None:
-        frame = self._ultimo_frame
+        frame = self._frame_de_trabajo()
         if frame is None:
             return
         ancho = frame.shape[1]
@@ -899,7 +914,7 @@ class App(tk.Tk):
                 return
             params, modelo = self.sesion.params_deteccion(), self.asistente.modelo
             self._lanzar(lambda: lab.deteccion_en_vivo(frame, params, modelo, z, alto), self._cajas_detectadas)
-        elif pestana in (TAB_CAMARA, TAB_POSICION):
+        elif pestana in (TAB_TABLERO, TAB_CAMARA, TAB_POSICION):
             self._lanzar(lambda: self.asistente.esquinas_rapidas(frame), self._tablero_detectado)
         else:
             self._detectando = False
@@ -907,13 +922,20 @@ class App(tk.Tk):
     def _cajas_detectadas(self, resultado, error) -> None:
         self._detectando = False
         if error is not None:
-            self._dets, self._mascara, self._error_deteccion = [], None, str(error)
+            self._dets, self._elegida, self._aviso_caja, self._mascara, self._error_deteccion = [], None, "", None, str(error)
             return
         self._error_deteccion = ""
         self._mascara, self._dets = resultado
-        if self._dets:
+        self._elegida = lab.caja_elegida(self._dets)                 # una sola: las demás manchas (o las cortadas por el borde) no se usan
+        if self._elegida is not None:
+            self._aviso_caja = "1 caja" + (f" ({len(self._dets) - 1} mancha(s) mas ignorada(s))" if len(self._dets) > 1 else "")
+        elif self._dets:
+            self._aviso_caja = "la caja toca el borde de la imagen: muevela hacia el centro"
+        else:
+            self._aviso_caja = "no veo ninguna caja"
+        if self._elegida is not None:
             self._sin_caja = 0
-            self.medidor.anadir(self._dets[0])
+            self.medidor.anadir(self._elegida)
         else:                                                        # se quitó la caja: pasado un momento, la lectura de antes ya no vale
             self._sin_caja += 1
             if self._sin_caja >= SIN_CAJA_PARA_BORRAR:
@@ -934,7 +956,7 @@ class App(tk.Tk):
 
     def _vista(self, frame: np.ndarray, pestana: int) -> np.ndarray:
         vista = frame.copy()
-        if pestana in (TAB_CAMARA, TAB_POSICION):
+        if pestana in (TAB_TABLERO, TAB_CAMARA, TAB_POSICION):
             t = self.asistente.tablero
             if self._esq_vivas is not None:
                 cv2.drawChessboardCorners(vista, (t.columnas, t.filas), self._esq_vivas.astype(np.float32).reshape(-1, 1, 2), True)
@@ -944,7 +966,7 @@ class App(tk.Tk):
                 segunda, color2 = ascii_cv(aviso_tamano), COLOR_TAMANO[nivel]
             else:
                 texto, color = f"no veo el tablero entero ({t.columnas}x{t.filas} esquinas)", ROJO
-                segunda, color2 = "entero, plano, con luz y bastante grande (un cuarto del ancho como poco)", AMARILLO
+                segunda, color2 = "entero, plano, sin brillos y con cuadros de 12 px o mas (si no, acercalo o usa el A3)", AMARILLO
             for linea, col, y, esc in ((texto, color, 30, 0.9), (segunda, color2, 62, 0.65)):
                 cv2.putText(vista, linea, (12, y), cv2.FONT_HERSHEY_SIMPLEX, esc, (0, 0, 0), 4, cv2.LINE_AA)
                 cv2.putText(vista, linea, (12, y), cv2.FONT_HERSHEY_SIMPLEX, esc, col, 2, cv2.LINE_AA)
@@ -952,11 +974,24 @@ class App(tk.Tk):
             if self.asistente.modelo is None:
                 aviso = ("sin calibrar: se ve la mascara, no las medidas en mm" if pestana == TAB_DETECCION else "calcula antes la posicion (pestana 3)")
                 cv2.putText(vista, aviso, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, ROJO, 2, cv2.LINE_AA)
-            elif self._dets and (pestana == TAB_DETECCION or self.v_marcar.get()):
-                vista = dibujar(vista, self._dets, self._dets[0])
+            elif self._elegida is not None and (pestana == TAB_DETECCION or self.v_marcar.get()):
+                lectura = self.medidor.lectura()
+                textos = None
+                if lectura is not None and lectura.n >= 2:             # los números de la imagen son la mediana: no bailan como los de un solo fotograma
+                    textos = (f"{lectura.largo:.0f}x{lectura.ancho:.0f}x{lectura.alto:.0f} giro {lectura.giro:.0f}", f"{lectura.x:.0f},{lectura.y:.0f} mm")
+                vista = dibujar(vista, [self._elegida], self._elegida, textos_elegida=textos)
+            if self.asistente.modelo is not None and self._aviso_caja:
+                nivel = VERDE if self._elegida is not None else (NARANJA if self._dets else ROJO)
+                for color, grosor in (((0, 0, 0), 4), (nivel, 2)):
+                    cv2.putText(vista, ascii_cv(self._aviso_caja), (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, grosor, cv2.LINE_AA)
+            if self._congelado is not None:
+                texto = "IMAGEN CONGELADA"
+                alto_v = vista.shape[0]
+                cv2.putText(vista, texto, (12, alto_v - 14), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 0), 4, cv2.LINE_AA)
+                cv2.putText(vista, texto, (12, alto_v - 14), cv2.FONT_HERSHEY_SIMPLEX, 0.8, AMARILLO, 2, cv2.LINE_AA)
             if pestana == TAB_DETECCION:
                 mascara = self._mascara if self._mascara is not None else np.zeros(frame.shape[:2], np.uint8)
-                vista = lab.lado_a_lado(vista, mascara, self._dets)
+                vista = lab.lado_a_lado(vista, mascara, self._dets, self._elegida)
         return vista
 
     def _refrescar_estado(self) -> None:
@@ -989,6 +1024,41 @@ class App(tk.Tk):
         for etiqueta in (self.l_lectura, self.l_lectura_det):
             etiqueta.configure(text=texto_lectura, foreground=color_lectura)
 
+    # ---------------------------------------------------------------- imagen fija
+    def _frame_de_trabajo(self) -> np.ndarray | None:
+        """La imagen sobre la que se trabaja: la congelada, si la hay, y si no la última de la cámara."""
+        return self._congelado if self._congelado is not None else self._ultimo_frame
+
+    def _congelar_o_soltar(self) -> None:
+        if self._congelado is not None:
+            self._soltar()
+            return
+        if self._ultimo_frame is None or self._pestana() not in (TAB_DETECCION, TAB_PROBAR):
+            return
+        self._congelado = self._ultimo_frame.copy()
+        self._dets, self._elegida, self._aviso_caja = [], None, ""
+        self.medidor.reiniciar()
+        self._actualizar_boton_congelar(self._pestana())
+        self.decir("Imagen congelada: ya no se mueve nada. Ajusta el color o mira la lectura con calma; «Volver al vivo» la suelta.")
+
+    def _soltar(self) -> None:
+        self._congelado = None
+        self._dets, self._elegida, self._aviso_caja = [], None, ""
+        self.medidor.reiniciar()
+        self._actualizar_boton_congelar(self._pestana())
+
+    def _actualizar_boton_congelar(self, pestana: int) -> None:
+        sirve = pestana in (TAB_DETECCION, TAB_PROBAR)
+        if self._congelado is not None:
+            texto, estado, nota = "Volver al vivo", "normal", "Imagen fija: las medidas no cambian. Pulsa «Volver al vivo» para ver la cámara otra vez."
+        elif sirve:
+            texto, estado, nota = "Congelar imagen", "normal", "Pon la caja, pulsa «Congelar imagen» y la lectura se queda fija."
+        else:
+            texto, estado, nota = "Congelar imagen", "disabled", "(se congela en las pestañas 4 y 5)"
+        if (str(self.b_congelar.cget("text")), str(self.b_congelar.cget("state")), self.l_congelado.cget("text")) != (texto, estado, nota):
+            self.b_congelar.configure(text=texto, state=estado)
+            self.l_congelado.configure(text=nota)
+
     def _tick(self) -> None:
         try:
             self._vaciar_cola()
@@ -1006,6 +1076,11 @@ class App(tk.Tk):
                             self._tam_entregado = tam
                             self._avisar_resolucion(tam)
                         pestana = self._pestana()
+                        if self._congelado is not None and pestana not in (TAB_DETECCION, TAB_PROBAR):
+                            self._soltar()                                   # solo se congela en las pestañas 4 y 5: en las demás hace falta la imagen en vivo
+                        self._actualizar_boton_congelar(pestana)
+                        if self._congelado is not None:
+                            frame = self._congelado
                         self._detectar(frame, pestana)
                         self._mostrar(self._vista(frame, pestana))
                         pedida = "" if self._tam_pedido is None or tuple(self._tam_pedido) == tam else f" (pedida {self._tam_pedido[0]}x{self._tam_pedido[1]})"
@@ -1029,6 +1104,8 @@ class App(tk.Tk):
 
     def cerrar(self) -> None:
         self._guardar_sesion()
+        for h in self._hilos:                                  # una detección a medias al salir (OpenCV en un hilo suelto) tumba el programa al cerrar
+            h.join(timeout=3.0)
         if self.captura is not None:
             self.captura.cerrar()
             self.captura = None

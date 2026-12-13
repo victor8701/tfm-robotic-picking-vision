@@ -64,10 +64,10 @@ El mundo del robot (todo en milímetros, desde el centro de la base del robot): 
 Antes de nada: la cámara FIJA (ya no se toca) y el tablero PLANO, tendido sobre la superficie donde irán las cajas, ENTERO en la imagen.
 
 CÓMO SE NUMERAN LAS ESQUINAS DEL TABLERO. Cada esquina interior tiene dos números: (COLUMNA, FILA). La imagen te lo marca:
- • La esquina (0,0) es el ORIGEN: la de arriba a la izquierda del tablero, tal como lo ves en la imagen. Sale rotulada «0,0 ORIGEN».
- • Las COLUMNAS (flecha naranja) crecen hacia la derecha: de 0 a {c - 1}.
- • Las FILAS (flecha magenta) crecen hacia abajo: de 0 a {f - 1}.
- • Las otras tres esquinas de las puntas son «{c - 1},0» (arriba a la derecha), «0,{f - 1}» (abajo a la izquierda) y «{c - 1},{f - 1}» (abajo a la derecha).
+ • La esquina (0,0) es el ORIGEN: la que tiene fuera el cuadrado NEGRO de la esquina de la hoja. Con la hoja derecha (el texto del pie abajo) es la de arriba a la izquierda; si giras el tablero, la (0,0) se va con él y no cambia de esquina. Sale rotulada «0,0 ORIGEN» en la imagen: fíate de lo que ves rotulado.
+ • Las COLUMNAS (flecha naranja) van a lo largo del lado largo del tablero: de 0 a {c - 1}.
+ • Las FILAS (flecha magenta) van a lo largo del lado corto: de 0 a {f - 1}.
+ • Las otras tres esquinas de las puntas son «{c - 1},0» (al otro extremo de las columnas), «0,{f - 1}» (al otro extremo de las filas) y «{c - 1},{f - 1}» (la opuesta al origen). Con la hoja derecha: arriba a la derecha, abajo a la izquierda y abajo a la derecha.
  Con «Con el robot» marcado, cada una lleva además su número entre corchetes: [1], [2], [3] las que tocas y [v] la que solo comprueba.
 
 OPCIÓN A: «En casa» (sin robot; la calibración sale APROXIMADA)
@@ -93,7 +93,11 @@ Luego pulsa «Calcular la posición de la cámara». En el resultado, «VALIDACI
 def _deteccion(c: int, f: int, cuadro_mm: float) -> str:
     return """DETECCIÓN: enseñar al programa a reconocer la caja
 
-Para qué: el programa encuentra la caja por su COLOR. Aquí ajustas qué colores cuentan como caja. A la derecha ves la MÁSCARA: lo que el programa toma por caja sale en BLANCO. Buscas una mancha blanca limpia sobre la caja y nada más. En verde sale lo que toma por caja; en amarillo, la elegida.
+Para qué: el programa encuentra la caja por su COLOR. Aquí ajustas qué colores cuentan como caja. A la derecha ves la MÁSCARA: lo que el programa toma por caja sale en BLANCO. Buscas una mancha blanca limpia sobre la caja y nada más.
+
+UNA SOLA CAJA. El programa usa una sola caja, igual que la celda: la MAYOR de las que no tocan el borde de la imagen. En la imagen solo se dibuja esa (en amarillo, con sus medidas) y arriba dice «1 caja» y cuántas manchas más ignora. En la máscara, la elegida va con contorno verde y las ignoradas con uno rojo fino. Si elige mal (una mancha que no es la caja), afina el color hasta que solo la caja quede en blanco, o aparta lo que sobra de la imagen. Una caja que toca el borde de la imagen no cuenta: muévela hacia el centro.
+
+IMAGEN FIJA. El botón «Congelar imagen» (debajo de la imagen) la deja quieta: nada baila mientras ajustas el color y la lectura se queda fija. «Volver al vivo» la suelta. Los números que se ven sobre la caja son la MEDIANA de las últimas imágenes, no los de un solo fotograma.
 
 • COLOR DE LA CAJA: «Marrón» y «Negro» traen valores ya preparados. «Otro (a mano)» te deja ajustarlos tú.
 • CUENTAGOTAS: pincha con el ratón sobre la caja, en la imagen, y el rango de color se rellena solo. «Deshacer» quita el último pinchazo.
@@ -114,7 +118,8 @@ def _probar(c: int, f: int, cuadro_mm: float) -> str:
 Para qué: comprobar que el programa mide bien una caja de verdad y guardar la calibración y la detección donde las lee la celda.
 
 • ALTO DE LA CAJA (mm): la altura real de la caja (el mismo número de la pestaña Detección).
-• MARCAR CAJAS: dibuja en la imagen lo que detecta.
+• MARCAR CAJAS: dibuja en la imagen la caja que usa el programa (solo una: la mayor que no toque el borde).
+• CONGELAR IMAGEN (botón debajo de la imagen): deja la imagen fija y la lectura no cambia, para compararla con la regla con calma. «Volver al vivo» la suelta.
 • LARGO y ANCHO (mm): mide con una regla la TAPA de tu caja de prueba y escríbelo. El programa lo compara con lo que mide él y te dice el ERROR en mm. En verde: menos de 10 mm.
 • DÓNDE ESTÁ SU CENTRO (opcional) x, y: si pusiste la caja en un punto cuya posición conoces (mm en la base del robot), escríbela y verás cuánto se equivoca el programa al localizarla.
 • Pinchar en la imagen: da las coordenadas del punto, en mm.

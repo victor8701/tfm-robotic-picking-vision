@@ -28,7 +28,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vision.deteccion import COLORES, PARAMS_POR_DEFECTO, detectar_cajas, mascara_color, ordenar  # noqa: E402
+from vision.deteccion import COLORES, PARAMS_POR_DEFECTO, detectar_cajas, elegir, mascara_color, ordenar  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]                 # robotica/
 RUTA_SESION = RAIZ / "salida_lab" / "app_camara_sesion.json"   # salida_lab/ no se sube a git
@@ -232,11 +232,22 @@ def deteccion_en_vivo(bgr: np.ndarray, params: dict, modelo=None, z_plano: float
     return mascara, cajas
 
 
-def lado_a_lado(vista: np.ndarray, mascara: np.ndarray, cajas=()) -> np.ndarray:
-    """La imagen (con lo que se ve) y la máscara, una junto a la otra, del mismo alto. En la máscara, el contorno de lo que el programa toma por cajas."""
+def caja_elegida(cajas, centro_nominal=None):
+    """La única caja que el programa va a coger: la misma regla que la celda (`celda.percepcion`): se descartan las cortadas por el borde de la
+    imagen y, de las demás, se elige la más cercana al punto de recogida (o la mayor si no se sabe). None si no hay ninguna entera."""
+    return elegir([d for d in cajas if not d.recortada], centro_nominal)
+
+
+def lado_a_lado(vista: np.ndarray, mascara: np.ndarray, cajas=(), elegida=None) -> np.ndarray:
+    """La imagen (con lo que se ve) y la máscara, una junto a la otra, del mismo alto. En la máscara, el contorno de lo que el programa toma por
+    cajas: en verde la elegida y, si se da `elegida`, en gris fino las demás manchas (que se ignoran)."""
     derecha = cv2.cvtColor(mascara, cv2.COLOR_GRAY2BGR)
     for d in cajas:
-        cv2.polylines(derecha, [np.round(d.esquinas_px).astype(np.int32)], True, (0, 220, 0), 2, cv2.LINE_AA)
+        pts = [np.round(d.esquinas_px).astype(np.int32)]
+        if elegida is not None and d is not elegida:
+            cv2.polylines(derecha, pts, True, (0, 0, 200), 1, cv2.LINE_AA)               # roja y fina: se ve, pero no se usa
+        else:
+            cv2.polylines(derecha, pts, True, (0, 220, 0), 2, cv2.LINE_AA)
     cv2.putText(derecha, "mascara", (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 200, 255), 2, cv2.LINE_AA)
     if derecha.shape[:2] != vista.shape[:2]:
         derecha = cv2.resize(derecha, (vista.shape[1], vista.shape[0]), interpolation=cv2.INTER_NEAREST)
