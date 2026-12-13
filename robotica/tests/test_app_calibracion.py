@@ -485,3 +485,85 @@ def test_si_se_quita_la_caja_la_lectura_se_borra(tmp_path):
         assert bombear(a, lambda: "No veo ninguna caja" in a.l_lectura.cget("text"))
     finally:
         a.cerrar()
+
+
+# ---------------------------------------------------------------- leyenda, aviso de tamaño y ayuda
+def _hijos(widget):
+    for h in widget.winfo_children():
+        yield h
+        yield from _hijos(h)
+
+
+def test_la_imagen_en_vivo_dibuja_la_leyenda_del_tablero_y_avisa_de_su_tamano(app, fotos):
+    app.nb.select(1)
+    assert bombear(app, lambda: app._esq_vivas is not None)
+    frame = app.camara_falsa.bgr
+    for pestana in (1, 2):
+        vista = app._vista(frame, pestana)
+        assert np.any(np.all(vista == (0, 140, 255), axis=2)) and np.any(np.all(vista == (255, 0, 200), axis=2))     # flechas de columnas y de filas
+    sin = app._esq_vivas
+    app._esq_vivas = None
+    vacia = app._vista(frame, 1)
+    assert not np.any(np.all(vacia == (255, 0, 200), axis=2))                                                         # sin tablero no hay leyenda
+    assert np.any(np.all(vacia == (0, 0, 255), axis=2)) and np.any(np.all(vacia == (0, 255, 255), axis=2))           # sí el aviso en rojo y el consejo en amarillo
+    app._esq_vivas = sin
+
+
+def test_la_ayuda_se_abre_para_cada_pestana_con_los_numeros_del_tablero(app):
+    for i in range(5):
+        app.nb.select(i)
+        app.update()
+        app._ayuda(app.nb.index("current"))
+        app.update()
+        v = app._ventana_ayuda
+        assert v.winfo_exists() and v.title().startswith("Ayuda: ")
+        texto = "\n".join(h.get("1.0", "end") for h in _hijos(v) if isinstance(h, tk.Text))
+        assert len(texto) > 600
+        hay_dibujo = any(h.winfo_class() == "TLabel" and str(h.cget("image")) for h in _hijos(v))
+        assert hay_dibujo == (i in (0, 2))                                       # el dibujo de filas y columnas, en el tablero y en la posición
+    app._ayuda(2)
+    assert "(0,0) es el ORIGEN" in "\n".join(h.get("1.0", "end") for h in _hijos(app._ventana_ayuda) if isinstance(h, tk.Text))
+    app._ventana_ayuda.destroy()
+
+
+def test_el_boton_de_ayuda_esta_a_la_vista_y_abre_la_de_la_pestana_actual(app):
+    botones = [h for h in _hijos(app) if h.winfo_class() == "TButton" and "ayuda" in str(h.cget("text"))]
+    assert len(botones) == 1
+    app.nb.select(2)
+    app.update()
+    botones[0].invoke()
+    app.update()
+    assert app._ventana_ayuda.title() == "Ayuda: Posición"
+    app._ventana_ayuda.destroy()
+
+
+def test_la_posicion_empieza_con_las_esquinas_vacias_y_avisa_en_vez_de_calcular_con_numeros_inventados(app):
+    assert bombear(app, lambda: app.captura.ultimo() is not None)
+    app.nb.select(2)
+    app.v_modo.set("robot")
+    assert "0,0:" in app.t_toques.get("1.0", "end") and "700" not in app.t_toques.get("1.0", "end")
+    app._calcular_posicion()
+    assert "línea" in app._mensaje.get()
+
+
+def test_el_papel_del_tablero_se_dice_y_se_guarda_en_pdf(app, tmp_path, monkeypatch):
+    from tkinter import filedialog
+    assert "A4" in app.l_papel.cget("text")
+    app.v_cuadro.set("35")
+    assert app._aplicar_tablero()
+    assert "A3" in app.l_papel.cget("text")
+    ruta = tmp_path / "mi_tablero.pdf"
+    monkeypatch.setattr(filedialog, "asksaveasfilename", lambda **kw: str(ruta))
+    app._guardar_tablero_para_imprimir()
+    assert ruta.read_bytes().startswith(b"%PDF-1.4") and "A3" in app._mensaje.get()
+    app.v_cuadro.set("80")
+    app._aplicar_tablero()
+    assert "no cabe" in app.l_papel.cget("text")
+
+
+def test_la_ventana_cabe_en_una_pantalla_de_720_px(app):
+    app.update()
+    for i in range(5):
+        app.nb.select(i)
+        app.update_idletasks()
+        assert app.winfo_reqheight() <= 640, f"la pestaña {i + 1} hace la ventana de {app.winfo_reqheight()} px"

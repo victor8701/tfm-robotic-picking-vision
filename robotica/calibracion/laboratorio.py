@@ -112,6 +112,12 @@ _LECTURA = {
 }
 
 
+TOQUES_EJEMPLO_ANTIGUO = "0,0:700,-100\n8,0:700,100\n0,5:550,-100\nv 8,5:550,100"     # números inventados que traía la ventana antes
+TOQUES_PLANTILLA = ("# Una esquina por línea: columna,fila:x,y   (x e y en mm, en la base del robot). Ejemplo: 0,0:612.5,-103.2\n"
+                    "# Lo que empieza por # no cuenta. Con «v » delante, esa esquina solo comprueba el resultado.\n"
+                    "0,0:\n8,0:\n0,5:\nv 8,5:")
+
+
 @dataclass
 class Sesion:
     """Lo que la app recuerda de una vez para otra. Los valores por defecto son los de la celda (webcam a 1280x720, cartón marrón)."""
@@ -125,7 +131,7 @@ class Sesion:
     centro_x: float = 700.0                       # en casa: el centro del tablero en la base del robot (la recogida es 700, 0)
     centro_y: float = 0.0
     giro_tablero: float = 0.0
-    toques: str = "0,0:700,-100\n8,0:700,100\n0,5:550,-100\nv 8,5:550,100"
+    toques: str = TOQUES_PLANTILLA
     z_superficie: float = 220.0                   # altura de la superficie de recogida en la base (la del tablero y de las cajas)
     alto_caja: float = 120.0                      # alto de la caja (alto_mm de la detección)
     largo_caja: float | None = None               # medidas reales de la caja de prueba (mm), para el error
@@ -157,6 +163,8 @@ class Sesion:
                     setattr(s, campo.name, _LECTURA[campo.name](datos[campo.name]))
                 except (TypeError, ValueError, KeyError, IndexError):
                     pass
+        if s.toques.strip() == TOQUES_EJEMPLO_ANTIGUO:      # el ejemplo antiguo parecía unos datos de verdad
+            s.toques = TOQUES_PLANTILLA
         return s
 
     def guardar(self, ruta=None) -> Path:

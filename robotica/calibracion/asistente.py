@@ -15,6 +15,7 @@ Con giro 0 el tablero está «derecho»: +u es +x de la base y +v es +y (hacia a
 from __future__ import annotations
 
 import sys
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -41,6 +42,115 @@ def _de_fotos(info: dict) -> bool:
     if "intrinsecos_de_fotos" in info:
         return bool(info["intrinsecos_de_fotos"])
     return info.get("intrinsecos") == "fotos"
+
+
+COLOR_COLUMNAS = (0, 140, 255)     # BGR: naranja
+COLOR_FILAS = (255, 0, 200)        # magenta
+COLOR_ESQUINA = (0, 255, 255)      # amarillo
+ROLES_ESQUINAS = ("1", "2", "3", "v")                  # el orden de las líneas del cuadro de esquinas; la v es la que solo comprueba
+
+
+def ascii_cv(texto: str) -> str:
+    """El texto sin tildes ni «ñ»: la letra de OpenCV (Hershey) no sabe dibujarlas y saldrían «??»."""
+    return unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
+
+
+def _texto_con_borde(img: np.ndarray, texto: str, origen: tuple[int, int], color, escala: float) -> None:
+    cv2.putText(img, texto, origen, cv2.FONT_HERSHEY_SIMPLEX, escala, (0, 0, 0), 5, cv2.LINE_AA)
+    cv2.putText(img, texto, origen, cv2.FONT_HERSHEY_SIMPLEX, escala, color, 2, cv2.LINE_AA)
+
+
+def etiquetas_esquinas(tablero: Tablero, numerar: bool = False) -> list[tuple[tuple[int, int], str]]:
+    """Las cuatro esquinas de las puntas, ((columna, fila), texto): (0,0) es el ORIGEN y `numerar` añade en qué orden tocarlas con el robot."""
+    uc, uf = tablero.columnas - 1, tablero.filas - 1
+    etiquetas = []
+    for (c, f), rol in zip(((0, 0), (uc, 0), (0, uf), (uc, uf)), ROLES_ESQUINAS):
+        texto = f"{c},{f}" + (" ORIGEN" if (c, f) == (0, 0) else "") + (f" [{rol}]" if numerar else "")
+        etiquetas.append(((c, f), texto))
+    return etiquetas
+
+
+def dibujar_leyenda(vista: np.ndarray, esquinas, tablero: Tablero, numerar: bool = False) -> None:
+    """Dibuja sobre `vista` (BGR, se modifica) la leyenda del tablero detectado: las flechas de las COLUMNAS y de las FILAS desde el origen
+    (0,0), y las cuatro esquinas de las puntas con su «columna,fila». Con `numerar`, además, el número [1] [2] [3] de las que se tocan con el robot y la [v] que solo valida."""
+    alto, ancho = vista.shape[:2]
+    escala = max(0.5, min(1.0, ancho / 1280.0 * 0.8))
+    e = np.asarray(esquinas, dtype=np.float64).reshape(tablero.filas, tablero.columnas, 2)
+    uc, uf = tablero.columnas - 1, tablero.filas - 1
+
+    def punto(c: int, f: int) -> tuple[int, int]:
+        return int(round(e[f, c, 0])), int(round(e[f, c, 1]))
+
+    centro = e.reshape(-1, 2).mean(axis=0)
+    origen, fin_c, fin_f = punto(0, 0), punto(uc, 0), punto(0, uf)
+    cv2.arrowedLine(vista, origen, fin_c, COLOR_COLUMNAS, 3, cv2.LINE_AA, tipLength=0.05)
+    cv2.arrowedLine(vista, origen, fin_f, COLOR_FILAS, 3, cv2.LINE_AA, tipLength=0.05)
+
+    def hacia(p: tuple[float, float], destino: np.ndarray) -> np.ndarray:
+        """Vector unitario desde p hacia `destino` (o hacia fuera del tablero si se da el centro con signo contrario)."""
+        d = np.asarray(destino, dtype=np.float64) - np.asarray(p, dtype=np.float64)
+        n = float(np.linalg.norm(d))
+        return d / n if n > 1e-6 else np.zeros(2)
+
+    def poner(texto: str, p, color, u: np.ndarray, separacion: float) -> None:
+        """Escribe `texto` junto a `p`, hacia donde apunta `u`: el borde del texto que mira a p queda a `separacion` de él (nunca encima)."""
+        (tw, th), _ = cv2.getTextSize(texto, cv2.FONT_HERSHEY_SIMPLEX, escala, 2)
+        q = np.asarray(p, dtype=np.float64) + u * separacion
+        x = q[0] if u[0] > 0.45 else q[0] - tw if u[0] < -0.45 else q[0] - tw / 2
+        arriba = q[1] if u[1] > 0.45 else q[1] - th if u[1] < -0.45 else q[1] - th / 2
+        x = int(min(max(x, 4), ancho - tw - 4))
+        y = int(min(max(arriba + th, th + 4), alto - 6))
+        _texto_con_borde(vista, texto, (x, y), color, escala)
+
+    medio_c = ((origen[0] + fin_c[0]) / 2, (origen[1] + fin_c[1]) / 2)
+    medio_f = ((origen[0] + fin_f[0]) / 2, (origen[1] + fin_f[1]) / 2)
+    # los nombres de los ejes, por dentro del tablero (a partir de su flecha); las esquinas de las puntas, por fuera
+    poner(f"COLUMNAS 0 > {uc}", medio_c, COLOR_COLUMNAS, hacia(medio_c, centro), 14 * escala)
+    poner(f"FILAS 0 > {uf}", medio_f, COLOR_FILAS, hacia(medio_f, centro), 14 * escala)
+    for (c, f), texto in etiquetas_esquinas(tablero, numerar):
+        pc = punto(c, f)
+        cv2.circle(vista, pc, 8, COLOR_ESQUINA, 2, cv2.LINE_AA)
+        poner(texto, pc, COLOR_ESQUINA, -hacia(pc, centro), 14 * escala)
+
+
+def diagrama_tablero(tablero: Tablero, ancho: int = 600, alto: int = 330) -> np.ndarray:
+    """Dibujo (BGR) de un tablero con sus cuadros y sus esquinas interiores: cuáles son las filas y las columnas, cuál es la (0,0) y cuáles las
+    últimas. Es el de la ayuda de la ventana."""
+    img = np.full((alto, ancho, 3), 255, np.uint8)
+    nc, nf = tablero.columnas + 1, tablero.filas + 1                 # cuadros
+    lado = int(min((ancho - 190) / nc, (alto - 120) / nf))
+    ox, oy = 100, 70
+    for fi in range(nf):
+        for ci in range(nc):
+            x, y = ox + ci * lado, oy + fi * lado
+            cv2.rectangle(img, (x, y), (x + lado, y + lado), (0, 0, 0) if (fi + ci) % 2 == 0 else (255, 255, 255), -1)
+            cv2.rectangle(img, (x, y), (x + lado, y + lado), (160, 160, 160), 1)
+
+    def esquina(c: int, f: int) -> tuple[int, int]:
+        return ox + (c + 1) * lado, oy + (f + 1) * lado
+
+    for f in range(tablero.filas):
+        for c in range(tablero.columnas):
+            cv2.circle(img, esquina(c, f), 3, (60, 60, 230), -1, cv2.LINE_AA)           # rojo: esquina interior
+    uc, uf = tablero.columnas - 1, tablero.filas - 1
+    cv2.arrowedLine(img, (ox, oy - 26), (ox + nc * lado, oy - 26), COLOR_COLUMNAS, 3, cv2.LINE_AA, tipLength=0.03)
+    cv2.putText(img, f"COLUMNAS 0 > {uc}", (ox, oy - 36), cv2.FONT_HERSHEY_SIMPLEX, 0.6, COLOR_COLUMNAS, 2, cv2.LINE_AA)
+    cv2.arrowedLine(img, (ox - 26, oy), (ox - 26, oy + nf * lado), COLOR_FILAS, 3, cv2.LINE_AA, tipLength=0.03)
+    cv2.putText(img, f"FILAS", (6, oy + nf * lado // 2 - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.6, COLOR_FILAS, 2, cv2.LINE_AA)
+    cv2.putText(img, f"0 > {uf}", (6, oy + nf * lado // 2 + 14), cv2.FONT_HERSHEY_SIMPLEX, 0.6, COLOR_FILAS, 2, cv2.LINE_AA)
+    puestos = (((0, 0), (12, 24)), ((uc, 0), (-12, 24)), ((0, uf), (12, -12)), ((uc, uf), (-12, -12)))
+    for ((c, f), (dx, dy)), (_, texto) in zip(puestos, etiquetas_esquinas(tablero)):
+        p = esquina(c, f)
+        cv2.circle(img, p, 9, (0, 170, 255), 2, cv2.LINE_AA)
+        (tw, th), _ = cv2.getTextSize(texto, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 2)
+        x = p[0] + dx - (tw if dx < 0 else 0)
+        y = p[1] + dy
+        cv2.rectangle(img, (x - 3, y - th - 3), (x + tw + 3, y + 5), (255, 255, 255), -1)
+        cv2.putText(img, texto, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 120, 220), 2, cv2.LINE_AA)
+    pie = oy + nf * lado + 26
+    cv2.putText(img, "Esquina interior = punto rojo = donde se tocan 4 cuadros", (ox, pie), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (60, 60, 230), 1, cv2.LINE_AA)
+    cv2.putText(img, f"{nc} x {nf} cuadros -> {tablero.columnas} x {tablero.filas} esquinas interiores", (ox, pie + 22), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (40, 40, 40), 1, cv2.LINE_AA)
+    return img
 
 
 @dataclass(frozen=True)
@@ -84,16 +194,25 @@ class Asistente:
 
     # ---------------------------------------------------------------- detección en vivo
     def esquinas_rapidas(self, bgr: np.ndarray) -> np.ndarray | None:
-        """Esquinas del tablero (en píxeles de `bgr`) con una detección rápida y poco precisa, para dibujarlas en vivo; None si no lo ve entero."""
+        """Esquinas del tablero (en píxeles de `bgr`) con una detección rápida, para dibujarlas en vivo; None si no lo ve entero.
+
+        Primero la clásica con la imagen reducida (3 ms, vale si el tablero ocupa más de un cuarto del ancho). Si falla, el detector de
+        sectores sin modo exhaustivo con la imagen entera (~0,1 s, aguanta tableros pequeños o lejanos: cuadros de 9 px) que además
+        sale pronto cuando no hay tablero. El preciso (`detectar_esquinas`, hasta varios segundos sin tablero) solo se usa al guardar fotos."""
         alto, ancho = bgr.shape[:2]
         k = min(1.0, ANCHO_RAPIDO_PX / ancho)
+        patron = (self.tablero.columnas, self.tablero.filas)
         chica = cv2.resize(bgr, (round(ancho * k), round(alto * k)), interpolation=cv2.INTER_AREA) if k < 1.0 else bgr
         gris = cv2.cvtColor(chica, cv2.COLOR_BGR2GRAY)
-        ok, esq = cv2.findChessboardCorners(gris, (self.tablero.columnas, self.tablero.filas),
-                                            flags=cv2.CALIB_CB_ADAPTIVE_THRESH | cv2.CALIB_CB_NORMALIZE_IMAGE | cv2.CALIB_CB_FAST_CHECK)
-        if not ok:
-            return None
-        return _orientar(esq.reshape(-1, 2).astype(np.float64) / k, self.tablero)
+        ok, esq = cv2.findChessboardCorners(gris, patron, flags=cv2.CALIB_CB_ADAPTIVE_THRESH | cv2.CALIB_CB_NORMALIZE_IMAGE | cv2.CALIB_CB_FAST_CHECK)
+        if ok:
+            return _orientar(esq.reshape(-1, 2).astype(np.float64) / k, self.tablero)
+        if hasattr(cv2, "findChessboardCornersSB"):
+            entera = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) if bgr.ndim == 3 else bgr
+            ok, esq = cv2.findChessboardCornersSB(entera, patron, flags=0)
+            if ok:
+                return _orientar(esq.reshape(-1, 2).astype(np.float64), self.tablero)
+        return None
 
     # ---------------------------------------------------------------- intrínsecos
     @property

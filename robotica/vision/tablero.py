@@ -92,6 +92,28 @@ def _orientar(esq: np.ndarray, tablero: Tablero) -> np.ndarray:
     return esq
 
 
+CUADRO_PX_BIEN = 20.0     # a partir de aquí el tablero se ve de sobra
+CUADRO_PX_JUSTO = 12.0    # por debajo, la posición de las esquinas pierde precisión (y con luz mala puede no detectarse)
+
+
+def tamano_cuadro_px(esquinas_px, tablero: Tablero) -> float:
+    """Lado medio de un cuadro del tablero tal como se ve en la imagen, en píxeles (distancia media entre esquinas vecinas)."""
+    e = np.asarray(esquinas_px, dtype=np.float64).reshape(tablero.filas, tablero.columnas, 2)
+    horizontales = np.linalg.norm(e[:, 1:] - e[:, :-1], axis=2)
+    verticales = np.linalg.norm(e[1:] - e[:-1], axis=2)
+    return float(np.mean(np.concatenate([horizontales.ravel(), verticales.ravel()])))
+
+
+def calidad_tamano(cuadro_px: float) -> tuple[str, str]:
+    """(nivel, texto) según lo grande que se ve el tablero: «ok», «aviso» o «mal». Sirve para avisar de que está demasiado lejos."""
+    if cuadro_px >= CUADRO_PX_BIEN:
+        return "ok", f"cuadros de {cuadro_px:.0f} px: tamaño bien"
+    if cuadro_px >= CUADRO_PX_JUSTO:
+        return "aviso", f"cuadros de {cuadro_px:.0f} px: justo; si puedes, acerca el tablero o la cámara"
+    return "mal", (f"cuadros de solo {cuadro_px:.0f} px: demasiado lejos; acércalo, imprime un tablero mayor (A3) "
+                   "o sube la resolución de la cámara")
+
+
 def pose_tablero(esquinas_px, tablero: Tablero, K, dist) -> tuple[np.ndarray, float]:
     """Pose T_cam_tablero (4x4, mm) del marco del tablero en la cámara y error de reproyección medio (px)."""
     obj = np.hstack([tablero.puntos_plano(), np.zeros((tablero.n_esquinas, 1))])

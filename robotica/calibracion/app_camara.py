@@ -40,10 +40,12 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from calibracion import laboratorio as lab  # noqa: E402
-from calibracion.asistente import FOTOS_RECOMENDADAS, Asistente  # noqa: E402
-from calibracion.camara import Toque, guardar_tablero  # noqa: E402
+from calibracion.asistente import FOTOS_RECOMENDADAS, Asistente, ascii_cv, diagrama_tablero, dibujar_leyenda  # noqa: E402
+from calibracion.ayuda import TITULOS as TITULOS_AYUDA, texto_ayuda  # noqa: E402
+from calibracion.camara import Toque, guardar_hoja, medidas_hoja, papel_para  # noqa: E402
 from vision.deteccion import dibujar  # noqa: E402
 from vision.proveedores import abrir_camara_usb  # noqa: E402
+from vision.tablero import calidad_tamano, tamano_cuadro_px  # noqa: E402
 
 TICK_MS = 40
 PERIODO_DETECCION_S = 0.15
@@ -52,26 +54,23 @@ ESTABLE_VECES = 6                # ...durante este número de detecciones seguid
 ESPERA_TRAS_FOTO_S = 1.5
 SIN_CAJA_PARA_BORRAR = 8         # detecciones seguidas sin ver ninguna caja (~1,2 s) tras las que se olvida la lectura anterior
 ANCHO_MAX, ALTO_MAX = 800, 450   # tamaño mínimo de la imagen en la ventana (800x450 es un 16:9 justo); si se agranda la ventana, crece
-VERDE, ROJO, AMARILLO = (0, 200, 0), (0, 0, 255), (0, 255, 255)
+VERDE, ROJO, AMARILLO, NARANJA = (0, 200, 0), (0, 0, 255), (0, 255, 255), (0, 140, 255)
+COLOR_TAMANO = {"ok": VERDE, "aviso": NARANJA, "mal": ROJO}
 PESTANAS = ("1  Tablero", "2  Cámara", "3  Posición", "4  Detección", "5  Probar y guardar")
 TAB_TABLERO, TAB_CAMARA, TAB_POSICION, TAB_DETECCION, TAB_PROBAR = range(5)
 COLOR_NIVEL = {"ok": "#007000", "aviso": "#b36b00", "mal": "#b00000"}
 
 TEXTO_TABLERO = (
-    "El tablero es un tablero de ajedrez que se IMPRIME. Pulsa «Guardar tablero para imprimir», imprímelo AL 100 % (sin «ajustar a la página») y "
-    "pégalo sobre algo plano y rígido (cartón, una tabla). Después MIDE con una regla el lado de un cuadro de tu impresión y escríbelo en mm: "
-    "de ese número depende toda la escala. Columnas y Filas son las ESQUINAS INTERIORES (los puntos donde se tocan cuatro cuadros), es decir, "
-    "los cuadros menos uno: el tablero de este proyecto tiene 10 x 7 cuadros y se escribe 9 x 6."
+    "Imprime el tablero (uno de ajedrez) AL 100 %, pégalo en algo plano y rígido y MIDE con una regla el lado de un cuadro. Columnas y Filas son las "
+    "ESQUINAS INTERIORES (cuadros menos uno): este tablero, de 10 x 7 cuadros, se escribe 9 x 6."
 )
 TEXTO_CAMARA = (
-    "La cámara FIJA donde va a trabajar. Muestra el tablero entero y, con Espacio o el botón, guarda fotos MOVIÉNDOLO e INCLINÁNDOLO "
-    f"(como una hoja medio levantada): unas {FOTOS_RECOMENDADAS}, llevándolo a los bordes y a las esquinas de la imagen. En «Automático» "
-    "guarda sola cada foto cuando el tablero se queda quieto. Luego «Calcular»."
+    "La cámara FIJA donde va a trabajar. Con el tablero entero, guarda unas "
+    f"{FOTOS_RECOMENDADAS} fotos MOVIÉNDOLO e INCLINÁNDOLO (como una hoja medio levantada), llevándolo a los bordes de la imagen. Luego «Calcular»."
 )
 TEXTO_POSICION = (
-    "Cámara FIJA como va a trabajar y el tablero PLANO sobre la superficie de las cajas, entero en la imagen. EN CASA: di qué punto del robot es "
-    "su centro (la recogida es 700, 0) y su giro (0 = derecho). CON EL ROBOT: toca esquinas con el TCP y escribe «columna,fila:x,y» (una por línea; "
-    "con «v » delante, la esquina solo valida)."
+    "Cámara FIJA y el tablero PLANO sobre la superficie de las cajas. En la imagen, (0,0) es el ORIGEN; las COLUMNAS crecen hacia la derecha y las "
+    "FILAS hacia abajo. EN CASA: di dónde pones el centro del tablero. CON EL ROBOT: toca esquinas con el TCP y escribe sus x, y."
 )
 TEXTO_DETECCION = (
     "Ajusta el color hasta que la MÁSCARA (a la derecha) sea una mancha blanca limpia sobre la caja. Pincha sobre la caja (cuentagotas) y el rango "
@@ -198,6 +197,8 @@ class App(tk.Tk):
         self._cola: queue.Queue = queue.Queue()
         self._pendientes = 0
         self._esq_vivas: np.ndarray | None = None
+        self._ventana_ayuda: tk.Toplevel | None = None
+        self._imagen_ayuda = None
         self._t_deteccion = 0.0
         self._detectando = False
         self._estable = 0
@@ -250,9 +251,10 @@ class App(tk.Tk):
 
         estado = ttk.Frame(self)
         estado.pack(fill="x", padx=8, pady=(6, 0))
-        self.l_estado = ttk.Label(estado, text="", font=("TkDefaultFont", 10, "bold"), wraplength=1100, justify="left")
+        ttk.Button(estado, text="¿Qué escribo en esta pestaña?\n(ayuda para tontos)", command=lambda: self._ayuda(self.nb.index("current"))).pack(side="right", padx=(8, 0))
+        self.l_estado = ttk.Label(estado, text="", font=("TkDefaultFont", 10, "bold"), wraplength=980, justify="left")
         self.l_estado.pack(anchor="w")
-        self.l_siguiente = ttk.Label(estado, text="", wraplength=1100, justify="left")
+        self.l_siguiente = ttk.Label(estado, text="", wraplength=980, justify="left")
         self.l_siguiente.pack(anchor="w")
 
         cuerpo = ttk.Frame(self)
@@ -276,6 +278,36 @@ class App(tk.Tk):
         self.l_mensaje = ttk.Label(self, textvariable=self._mensaje, anchor="w", relief="sunken", padding=4)
         self.l_mensaje.pack(fill="x", side="bottom")
 
+    def _ayuda(self, pestana: int) -> None:
+        """Ventana con la explicación, para quien no sabe nada, de cada valor de la pestaña (y el dibujo de filas y columnas)."""
+        if self._ventana_ayuda is not None:
+            try:
+                self._ventana_ayuda.destroy()
+            except tk.TclError:
+                pass
+        t = self.asistente.tablero
+        v = tk.Toplevel(self)
+        v.title(f"Ayuda: {TITULOS_AYUDA[pestana]}")
+        v.transient(self)
+        v.geometry("+40+30")
+        self._ventana_ayuda = v
+        marco = ttk.Frame(v, padding=8)
+        marco.pack(fill="both", expand=True)
+        con_dibujo = pestana in (TAB_TABLERO, TAB_POSICION)
+        if con_dibujo:
+            self._imagen_ayuda = tk.PhotoImage(data=a_ppm(diagrama_tablero(t)), format="PPM")
+            ttk.Label(marco, image=self._imagen_ayuda).pack(pady=(0, 6))
+        cuerpo = ttk.Frame(marco)
+        cuerpo.pack(fill="both", expand=True)
+        texto = tk.Text(cuerpo, width=92, height=13 if con_dibujo else 24, wrap="word", font=("TkDefaultFont", 10), padx=6, pady=4)
+        barra = ttk.Scrollbar(cuerpo, orient="vertical", command=texto.yview)
+        texto.configure(yscrollcommand=barra.set)
+        texto.pack(side="left", fill="both", expand=True)
+        barra.pack(side="right", fill="y")
+        texto.insert("1.0", texto_ayuda(pestana, t.columnas, t.filas, t.cuadro_mm))
+        texto.configure(state="disabled")
+        ttk.Button(marco, text="Cerrar", command=v.destroy).pack(pady=(8, 0))
+
     @staticmethod
     def _texto(padre, texto: str) -> None:
         ttk.Label(padre, text=texto, wraplength=330, justify="left").pack(anchor="w", pady=(0, 8))
@@ -292,7 +324,10 @@ class App(tk.Tk):
         ttk.Button(p, text="Aplicar el tablero", command=self._aplicar_tablero).pack(anchor="w", pady=6)
         ttk.Button(p, text="Guardar tablero para imprimir…", command=self._guardar_tablero_para_imprimir).pack(anchor="w")
         self.l_aviso_tablero = ttk.Label(p, text="", wraplength=330, foreground="#b00000")
-        self.l_aviso_tablero.pack(anchor="w", pady=6)
+        self.l_aviso_tablero.pack(anchor="w", pady=(6, 2))
+        self.l_papel = ttk.Label(p, text="", wraplength=330, justify="left")
+        self.l_papel.pack(anchor="w")
+        self._texto_papel()
 
     def _pestana_camara(self, p) -> None:
         self._texto(p, TEXTO_CAMARA)
@@ -326,20 +361,24 @@ class App(tk.Tk):
     def _pestana_posicion(self, p) -> None:
         s = self.sesion
         self._texto(p, TEXTO_POSICION)
+        self.v_cx, self.v_cy, self.v_giro, self.v_z = (tk.StringVar(value=_g(v)) for v in (s.centro_x, s.centro_y, s.giro_tablero, s.z_superficie))
+        fila_z = ttk.Frame(p)
+        fila_z.pack(anchor="w", pady=(0, 4))
+        ttk.Label(fila_z, text="Altura z de la superficie (mm):").pack(side="left")
+        ttk.Entry(fila_z, textvariable=self.v_z, width=7).pack(side="left", padx=4)
         self.v_modo = tk.StringVar(value=s.modo_posicion)
         ttk.Radiobutton(p, text="En casa (decido dónde está el tablero)", variable=self.v_modo, value="casa").pack(anchor="w")
         fila = ttk.Frame(p)
-        fila.pack(anchor="w", pady=4)
-        self.v_cx, self.v_cy, self.v_giro, self.v_z = (tk.StringVar(value=_g(v)) for v in (s.centro_x, s.centro_y, s.giro_tablero, s.z_superficie))
-        for texto, var in (("Centro X", self.v_cx), ("Y", self.v_cy), ("Giro °", self.v_giro), ("Altura z", self.v_z)):
+        fila.pack(anchor="w", pady=2)
+        for texto, var in (("Centro X", self.v_cx), ("Y", self.v_cy), ("Giro °", self.v_giro)):
             ttk.Label(fila, text=texto).pack(side="left")
             ttk.Entry(fila, textvariable=var, width=6).pack(side="left", padx=(2, 8))
-        ttk.Radiobutton(p, text="Con el robot (esquinas tocadas)", variable=self.v_modo, value="robot").pack(anchor="w", pady=(8, 0))
-        self.t_toques = tk.Text(p, width=36, height=4)
+        ttk.Radiobutton(p, text="Con el robot (esquinas tocadas)", variable=self.v_modo, value="robot").pack(anchor="w", pady=(4, 0))
+        self.t_toques = tk.Text(p, width=36, height=6)
         self.t_toques.pack(anchor="w")
         self.t_toques.insert("1.0", s.toques)
-        ttk.Button(p, text="Calcular la posición de la cámara", command=self._calcular_posicion).pack(anchor="w", pady=8)
-        self.t_resultado_pos = tk.Text(p, width=36, height=6, state="disabled", wrap="word")
+        ttk.Button(p, text="Calcular la posición de la cámara", command=self._calcular_posicion).pack(anchor="w", pady=4)
+        self.t_resultado_pos = tk.Text(p, width=36, height=4, state="disabled", wrap="word")
         self.t_resultado_pos.pack(anchor="w")
 
     def _pestana_deteccion(self, p) -> None:
@@ -593,17 +632,34 @@ class App(tk.Tk):
             self.decir(f"Tablero no válido: {e}", True)
             return False
         self.l_aviso_tablero.configure(text=self.asistente.aviso_tablero)
+        self._texto_papel()
         self.decir(f"Tablero de {self.asistente.tablero.columnas}x{self.asistente.tablero.filas} esquinas, cuadro de {self.asistente.tablero.cuadro_mm:g} mm.")
         self._actualizar_fotos()
         return True
 
+    def _texto_papel(self) -> None:
+        """Cuánto mide el tablero con su margen y en qué hoja cabe (a escala real)."""
+        tab = self.asistente.tablero
+        ancho, alto = medidas_hoja(tab)
+        papel = papel_para(tab)
+        if papel is None:
+            texto, color = f"Con este tablero la hoja mediría {ancho:.0f} x {alto:.0f} mm: no cabe ni en un A3. Usa un cuadro menor o menos esquinas.", "#b00000"
+        else:
+            texto, color = f"Hoja a imprimir: {papel} apaisada ({ancho:.0f} x {alto:.0f} mm de tablero con margen).", "#000000"
+        self.l_papel.configure(text=texto, foreground=color)
+
     def _guardar_tablero_para_imprimir(self) -> None:
         if not self._aplicar_tablero():
             return
-        ruta = filedialog.asksaveasfilename(title="Guardar el tablero", defaultextension=".png", initialfile="tablero.png", filetypes=[("PNG", "*.png")])
+        papel = papel_para(self.asistente.tablero)
+        if papel is None:
+            self.decir("Este tablero no cabe ni en una hoja A3: usa un cuadro menor o menos esquinas.", True)
+            return
+        ruta = filedialog.asksaveasfilename(title="Guardar el tablero", defaultextension=".pdf", initialfile=f"tablero_{papel}.pdf",
+                                            filetypes=[("PDF (el mejor para imprimir)", "*.pdf"), ("PNG", "*.png")])
         if ruta:
-            guardar_tablero(self.asistente.tablero, ruta)
-            self.decir(f"Tablero guardado en {ruta}: imprímelo al 100 % y mide un cuadro con una regla.")
+            guardar_hoja(self.asistente.tablero, ruta, papel)
+            self.decir(f"Tablero guardado en {ruta} (hoja {papel} apaisada): imprímelo al 100 % y mide un cuadro con una regla.")
 
     # ---------------------------------------------------------------- pestaña 2: intrínsecos
     def _actualizar_fotos(self) -> None:
@@ -882,11 +938,16 @@ class App(tk.Tk):
             t = self.asistente.tablero
             if self._esq_vivas is not None:
                 cv2.drawChessboardCorners(vista, (t.columnas, t.filas), self._esq_vivas.astype(np.float32).reshape(-1, 1, 2), True)
+                dibujar_leyenda(vista, self._esq_vivas, t, numerar=(pestana == TAB_POSICION and self.v_modo.get() == "robot"))
+                nivel, aviso_tamano = calidad_tamano(tamano_cuadro_px(self._esq_vivas, t))
                 texto, color = "tablero detectado" + (" (quieto)" if self._estable >= ESTABLE_VECES else ""), VERDE
+                segunda, color2 = ascii_cv(aviso_tamano), COLOR_TAMANO[nivel]
             else:
                 texto, color = f"no veo el tablero entero ({t.columnas}x{t.filas} esquinas)", ROJO
-            cv2.putText(vista, texto, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 0), 4, cv2.LINE_AA)
-            cv2.putText(vista, texto, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, color, 2, cv2.LINE_AA)
+                segunda, color2 = "entero, plano, con luz y bastante grande (un cuarto del ancho como poco)", AMARILLO
+            for linea, col, y, esc in ((texto, color, 30, 0.9), (segunda, color2, 62, 0.65)):
+                cv2.putText(vista, linea, (12, y), cv2.FONT_HERSHEY_SIMPLEX, esc, (0, 0, 0), 4, cv2.LINE_AA)
+                cv2.putText(vista, linea, (12, y), cv2.FONT_HERSHEY_SIMPLEX, esc, col, 2, cv2.LINE_AA)
         elif pestana in (TAB_DETECCION, TAB_PROBAR):
             if self.asistente.modelo is None:
                 aviso = ("sin calibrar: se ve la mascara, no las medidas en mm" if pestana == TAB_DETECCION else "calcula antes la posicion (pestana 3)")
