@@ -9,7 +9,8 @@ Lleva la cuenta de lo que hace falta para dejar un `camara.json` (el que usa la 
      (`toques_en_casa`): «el centro del tablero es el punto (700, 0) del robot y el tablero está derecho», y de ahí sale dónde está la cámara.
   3. `guardar` deja el JSON.
 
-Marco del tablero: esquina (0, 0) arriba a la izquierda tal como se ve; las columnas crecen hacia la derecha (+u) y las filas hacia abajo (−v).
+Marco del tablero: esquina (0, 0) junto al cuadrado negro de la esquina de la hoja (arriba a la izquierda con la hoja derecha; si se gira, se va con
+ella); las columnas crecen a lo largo del lado largo (+u) y las filas a lo largo del corto (−v).
 Con giro 0 el tablero está «derecho»: +u es +x de la base y +v es +y (hacia arriba en la imagen).
 """
 from __future__ import annotations
@@ -206,12 +207,12 @@ class Asistente:
         gris = cv2.cvtColor(chica, cv2.COLOR_BGR2GRAY)
         ok, esq = cv2.findChessboardCorners(gris, patron, flags=cv2.CALIB_CB_ADAPTIVE_THRESH | cv2.CALIB_CB_NORMALIZE_IMAGE | cv2.CALIB_CB_FAST_CHECK)
         if ok:
-            return _orientar(esq.reshape(-1, 2).astype(np.float64) / k, self.tablero)
+            return _orientar(esq.reshape(-1, 2).astype(np.float64) / k, self.tablero, gris if k >= 1.0 else cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY))
         if hasattr(cv2, "findChessboardCornersSB"):
             entera = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) if bgr.ndim == 3 else bgr
             ok, esq = cv2.findChessboardCornersSB(entera, patron, flags=0)
             if ok:
-                return _orientar(esq.reshape(-1, 2).astype(np.float64), self.tablero)
+                return _orientar(esq.reshape(-1, 2).astype(np.float64), self.tablero, entera)
         return None
 
     # ---------------------------------------------------------------- intrínsecos

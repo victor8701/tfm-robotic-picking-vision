@@ -46,7 +46,7 @@ cd C:\
 ```
 
 4. **Pestañas 1 a 3 (calibrar «en casa»):** tablero (**Columnas 9, Filas 6**: son las esquinas interiores, no los cuadros), fotos del tablero (unas 15, en distintas posiciones) y posición (centro del tablero = 700, 0). Arriba pondrá **APROXIMADA**: es lo normal en casa. **Si dudas de qué escribir en una casilla, pulsa «¿Qué escribo en esta pestaña?» (arriba a la derecha):** lo explica todo, con el dibujo del tablero.
-   - En la imagen en vivo, cuando el programa ve el tablero, lo marca: **flecha naranja = COLUMNAS** (0 a 8, hacia la derecha), **flecha magenta = FILAS** (0 a 5, hacia abajo) y **«0,0 ORIGEN» = la esquina de arriba a la izquierda**.
+   - En la imagen en vivo, cuando el programa ve el tablero, lo marca: **flecha naranja = COLUMNAS** (0 a 8, a lo largo del lado largo), **flecha magenta = FILAS** (0 a 5, a lo largo del lado corto) y **«0,0 ORIGEN» = la esquina junto al cuadrado negro de la esquina de la hoja** (arriba a la izquierda con la hoja derecha; si giras el tablero, la 0,0 se va con él).
    - Debajo del aviso de «tablero detectado» dice el tamaño de los cuadros en píxeles: **verde** (20 px o más) bien, **naranja** (12 a 20) justo, **rojo** (menos de 12) demasiado lejos. Si sale rojo: acerca el tablero, usa el A3 o sube la resolución a 1920x1080.
 5. **Pestaña 4 Detección:** pon la caja con su cuerda sobre la mesa. Ajusta el color (marrón, negro o cuentagotas) hasta que la máscara sea una **mancha blanca limpia**. La cuerda **no** debe cambiar el contorno ni el centro.
 6. **Pestaña 5:** teclea el largo y el ancho reales de la caja. El error tiene que salir **en verde (< 10 mm)**. Mueve y gira la caja en 3 sitios y mira que se mantiene.
@@ -133,7 +133,7 @@ No es una prueba del programa: son las cosas que preparas hoy con las manos (imp
 
 (Lo mismo, con más detalle y con el dibujo del tablero, sale en la propia ventana con el botón **«¿Qué escribo en esta pestaña?»**, arriba a la derecha.)
 
-**Cómo se numeran las esquinas del tablero.** Cada esquina interior (punto donde se tocan cuatro cuadros) es `columna,fila`. La **(0,0) es la de arriba a la izquierda** tal como se ve en la imagen. Las **columnas** (flecha naranja) crecen hacia la **derecha**, de 0 a 8; las **filas** (flecha magenta) crecen hacia **abajo**, de 0 a 5. Las otras puntas son `8,0` (arriba derecha), `0,5` (abajo izquierda) y `8,5` (abajo derecha).
+**Cómo se numeran las esquinas del tablero.** Cada esquina interior (punto donde se tocan cuatro cuadros) es `columna,fila`. La **(0,0) es la que tiene fuera el cuadrado negro de la esquina de la hoja**: con la hoja derecha (el texto del pie abajo), la de arriba a la izquierda, y si giras el tablero se va con él (nunca cambia de esquina). La imagen la rotula **«0,0 ORIGEN»**: fíate de lo rotulado. Las **columnas** (flecha naranja) van a lo largo del lado largo, de 0 a 8; las **filas** (flecha magenta), a lo largo del lado corto, de 0 a 5. Las otras puntas son `8,0`, `0,5` y `8,5` (la opuesta al origen); con la hoja derecha, arriba a la derecha, abajo a la izquierda y abajo a la derecha.
 
 | Pestaña | Casilla | Qué escribo |
 |---|---|---|
@@ -220,7 +220,7 @@ Luego **Valores de la visita** y *Altura de agarre* = **Cuerda** (Prueba B, paso
 1. Fija la webcam **cenital sobre la marca de recogida**, a altura conocida y sin que se mueva (después de calibrar no se toca). Cámara y soporte a ≥ 900 mm de la base o fuera del recorrido del brazo.
 2. Doble clic en `robotica\scripts\app_camara.bat` (o el comando de la Prueba A). Arriba dice si la calibración es **APROXIMADA** o **MEDIDA**.
 3. **Pestaña 3 Posición → «Con el robot»** (marca esa opción; la imagen rotula las esquinas **[1] [2] [3] [v]**). Con el tablero **A3 tendido en la superficie de recogida** y entero en la imagen:
-   1. Mueve el robot en manual y despacio hasta que la **punta del TCP toque la esquina [1] «0,0 ORIGEN»** (arriba a la izquierda en la imagen). Lee en el FlexPendant la posición X, Y del TCP (en «Base») y escribe en el cuadro: `0,0:X,Y` (por ejemplo `0,0:612.5,-103.2`, con punto decimal).
+   1. Mueve el robot en manual y despacio hasta que la **punta del TCP toque la esquina [1] «0,0 ORIGEN»** (la que rotula la imagen; con la hoja derecha, arriba a la izquierda). Lee en el FlexPendant la posición X, Y del TCP (en «Base») y escribe en el cuadro: `0,0:X,Y` (por ejemplo `0,0:612.5,-103.2`, con punto decimal).
    2. Lo mismo con la **[2]** (`8,0:X,Y`, arriba a la derecha) y la **[3]** (`0,5:X,Y`, abajo a la izquierda).
    3. La **[v]** (`v 8,5:X,Y`, abajo a la derecha) lleva una **v** delante: no entra en el cálculo, solo comprueba el resultado.
    4. **Altura z:** la z que lee el TCP cuando toca el tablero (la altura de la superficie sobre el plano de la base).

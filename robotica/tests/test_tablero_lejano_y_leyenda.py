@@ -9,7 +9,7 @@ from calibracion.asistente import (Asistente, diagrama_tablero, dibujar_leyenda,
 from calibracion.ayuda import TITULOS, texto_ayuda
 from calibracion.camara import PAPELES_MM, guardar_hoja, hoja_tablero, imagen_tablero, medidas_hoja, papel_para
 from calibracion.laboratorio import TOQUES_EJEMPLO_ANTIGUO, TOQUES_PLANTILLA, Sesion
-from vision.tablero import Tablero, calidad_tamano, tamano_cuadro_px
+from vision.tablero import Tablero, _orientar, calidad_tamano, tamano_cuadro_px
 
 TABLERO = Tablero(9, 6, 25.0)
 
@@ -140,3 +140,37 @@ def test_el_pdf_trae_la_pagina_a_tamano_real_y_el_png_sus_puntos_por_pulgada(tmp
     assert png.shape == (2480, 3508)
     with pytest.raises(ValueError, match="no cabe"):
         guardar_hoja(Tablero(9, 6, 60.0), tmp_path / "grande.pdf")
+
+
+# ---------------------------------------------------------------- la esquina (0,0) no salta al girar el tablero
+def _giro_de_la_esquina_0(giro_deg: float) -> float:
+    """Ángulo (°) de la esquina 0 respecto al centro del tablero, más el giro que se le ha dado a la imagen: si la (0,0) es siempre la misma
+    esquina física, esto es constante."""
+    imagen = escena_con_tablero(300)
+    gris = cv2.cvtColor(imagen, cv2.COLOR_BGR2GRAY)
+    h, w = gris.shape
+    M = cv2.getRotationMatrix2D((650.0, 330.0), giro_deg, 1.0)
+    girada = cv2.warpAffine(gris, M, (w, h), borderValue=int(np.median(gris)))
+    e = Asistente(9, 6, 25.0).esquinas_rapidas(cv2.cvtColor(girada, cv2.COLOR_GRAY2BGR))
+    assert e is not None, f"no detecta el tablero girado {giro_deg}°"
+    v = e[0] - e.mean(axis=0)
+    return (float(np.degrees(np.arctan2(v[1], v[0]))) + giro_deg + 180.0) % 360.0 - 180.0
+
+
+def test_la_esquina_0_0_es_siempre_la_misma_esquina_fisica_se_gire_como_se_gire_el_tablero():
+    """Antes se decidía por el ángulo en la imagen y saltaba de una esquina a la contraria cerca de 90° y de 180°: las esquinas tocadas con el robot
+    dejaban de ser las que se calculaban."""
+    angulos = list(range(-180, 181, 30)) + [-92, -88, 88, 90, 92, 178, 182]
+    valores = np.array([_giro_de_la_esquina_0(a) for a in angulos])
+    desvio = (valores - valores[0] + 180.0) % 360.0 - 180.0
+    assert float(np.max(np.abs(desvio))) < 2.0, dict(zip(angulos, valores.round(1)))
+
+
+def test_sin_dibujo_que_distinga_el_origen_vale_la_regla_antigua_y_no_falla():
+    t = Tablero(8, 6, 25.0)                                          # las dos cuentas pares: el dibujo es igual al girarlo 180°
+    e = np.array([[100.0 + 20 * c, 100.0 + 20 * f] for f in range(6) for c in range(8)])
+    gris = np.full((400, 400), 128, np.uint8)
+    assert np.array_equal(_orientar(e, t, gris), e) and np.array_equal(_orientar(e[::-1].copy(), t, gris), e)
+    t = Tablero(9, 6, 25.0)                                          # sin contraste (todo gris): tampoco hay dibujo que mirar
+    e = np.array([[100.0 + 20 * c, 100.0 + 20 * f] for f in range(6) for c in range(9)])
+    assert np.array_equal(_orientar(e, t, gris), e) and np.array_equal(_orientar(e, t, None), e)

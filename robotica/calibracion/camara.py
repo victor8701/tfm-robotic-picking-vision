@@ -15,7 +15,7 @@ Deja un JSON (`camara.json`) con los intrínsecos de la cámara y su pose en la 
   3. Posición de la cámara en la base: con la cámara FIJA donde va a trabajar, el tablero tendido boca arriba sobre la cinta (a la
      altura de la superficie donde apoyan las cajas) y entero en la imagen, una foto. Con el TCP de la pinza (o una punta) se tocan dos
      o más esquinas del tablero y se anotan sus coordenadas x, y en la base del robot (FlexPendant, Cartesiano, Base). Cada esquina
-     se nombra por su columna y su fila (0, 0 es la de arriba a la izquierda en la foto; el programa guarda una foto anotada con los
+     se nombra por su columna y su fila (0, 0 es la del cuadrado negro de la esquina de la hoja: arriba a la izquierda con la hoja derecha; el programa guarda una foto anotada con los
      índices). Con tres o más puntos se comprueba que la medida es coherente; conviene tocar además dos o tres esquinas sin usar
      para validar (`--valida`).
          python3 -m calibracion.camara extrinsecos foto_cinta.png --intrinsecos intrinsecos.json --tablero 9x6 --cuadro 25 \\

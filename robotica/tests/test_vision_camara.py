@@ -74,10 +74,12 @@ def test_el_tablero_se_lee_de_texto_y_valida_sus_medidas():
     assert p[0].tolist() == [0.0, 0.0] and p[t.indice(8, 0)].tolist() == [200.0, 0.0] and p[t.indice(0, 5)].tolist() == [0.0, -125.0]
 
 
-def test_el_tablero_se_detecta_con_las_esquinas_en_orden_aunque_este_girado_en_la_imagen():
+def test_el_tablero_se_detecta_con_las_esquinas_en_el_orden_del_marco_gire_como_gire():
+    """La esquina (0, 0) es la física (la del cuadrado negro fuera), no la de arriba a la izquierda de la imagen: sale en el orden del marco del
+    tablero con cualquier giro, también más allá de 90° (antes, a partir de 90° salían al revés y la esquina saltaba cerca de 90° y de 180°)."""
     tab = Tablero(9, 6, 25.0)
     cam = camara_cenital(tam=(960, 720), altura_mm=700.0, centro_xy=(100.0, -60.0))
-    for giro in (20.0, 150.0, -170.0):   # incluso casi al revés: la fila 0 queda siempre arriba
+    for giro in (20.0, 88.0, 92.0, 150.0, 178.0, -170.0, -92.0):
         a = np.radians(giro)
         R = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
         from nucleo.geometria import desde_matriz
@@ -86,12 +88,7 @@ def test_el_tablero_se_detecta_con_las_esquinas_en_orden_aunque_este_girado_en_l
         esq = detectar_esquinas(img, tab)
         assert esq is not None, giro
         verdad = cam.base_a_pixel(T.aplicar(np.hstack([tab.puntos_plano(), np.zeros((54, 1))])))
-        # la detección puede salir en el orden de la imagen (fila 0 arriba) o en el del marco girado: se acepta el que coincide
-        # con el del marco solo si el giro es menor de 90°; con giros mayores el marco real queda "al revés" en la imagen
-        if abs(giro) < 90:
-            assert np.abs(esq - verdad).max() < 1.0, giro
-        else:
-            assert np.abs(esq - verdad[::-1]).max() < 1.0, giro
+        assert np.abs(esq - verdad).max() < 1.0, giro
 
 
 def test_sin_tablero_no_hay_esquinas_ni_modelo():

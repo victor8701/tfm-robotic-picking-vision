@@ -4,7 +4,8 @@ Sirve para calibrar la cámara (intrínsecos y posición en la base, `calibracio
 dar escala y marco de referencia a una foto (`vision.probar_en_casa`).
 
 Marco del tablero: origen en la esquina interior (columna 0, fila 0), u hacia la derecha y v hacia arriba tal como se ve el
-tablero de frente (en la imagen, la fila 0 está arriba y las filas crecen hacia abajo), z hacia el observador. Es un marco
+tablero de frente (con el tablero derecho en la imagen, la fila 0 está arriba y las filas crecen hacia abajo; si se gira, la esquina (0, 0)
+se va con él: es siempre la misma esquina física, la que tiene fuera el cuadrado negro), z hacia el observador. Es un marco
 directo con z hacia arriba, como el de la base del robot: un tablero tendido boca arriba sobre la cinta pasa a la base con un
 giro y una traslación en el plano.
 
@@ -63,7 +64,7 @@ class Tablero:
 def detectar_esquinas(bgr: np.ndarray, tablero: Tablero) -> np.ndarray | None:
     """Esquinas interiores del tablero en píxeles (N, 2), con precisión de subpíxel, o None si no lo encuentra.
 
-    Salen siempre por filas y de izquierda a derecha (fila 0 arriba) mientras el tablero no esté girado más de 90° en la imagen."""
+    Salen siempre en el orden del marco del tablero (por filas; la esquina 0 es la (0, 0) física, junto al cuadrado negro) gire como gire en la imagen."""
     gris = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) if bgr.ndim == 3 else bgr
     patron = (tablero.columnas, tablero.filas)
     esq = None
@@ -79,11 +80,51 @@ def detectar_esquinas(bgr: np.ndarray, tablero: Tablero) -> np.ndarray | None:
             return None
         criterio = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 40, 0.001)
         esq = cv2.cornerSubPix(gris, c, (11, 11), (-1, -1), criterio).reshape(-1, 2).astype(np.float64)
-    return _orientar(esq, tablero)
+    return _orientar(esq, tablero, gris)
 
 
-def _orientar(esq: np.ndarray, tablero: Tablero) -> np.ndarray:
-    """Que la fila 0 quede arriba y las columnas crezcan hacia la derecha (OpenCV puede devolver el tablero al revés)."""
+UMBRAL_CUADRO_OSCURO = 25      # niveles de gris que tienen que separar el cuadrado de fuera del origen (negro) del de fuera de la última esquina (blanco)
+
+
+def _por_el_dibujo(esq: np.ndarray, tablero: Tablero, gris: np.ndarray) -> bool | None:
+    """¿La esquina 0 es la del origen? El tablero impreso tiene un cuadrado NEGRO fuera de la esquina (0, 0) y uno BLANCO fuera de la última (con
+    una cuenta par y la otra impar, el dibujo no es igual al girarlo 180°). True si es así, False si está al revés, None si no se distingue
+    (tablero con las dos cuentas de la misma paridad, poco contraste o cuadrados fuera de la imagen)."""
+    if not tablero.origen_inequivoco or gris is None:
+        return None
+    c = tablero.columnas
+    e = esq.reshape(tablero.filas, c, 2)
+    lado = float(np.mean(np.linalg.norm(e[:, 1:] - e[:, :-1], axis=2)))
+    r = max(1, int(round(0.2 * lado)))
+    alto, ancho = gris.shape[:2]
+
+    def tono(p: np.ndarray) -> float | None:
+        x, y = int(round(p[0])), int(round(p[1]))
+        if x - r < 0 or y - r < 0 or x + r >= ancho or y + r >= alto:
+            return None
+        return float(np.mean(gris[y - r:y + r + 1, x - r:x + r + 1]))
+
+    a_der, a_abajo = e[0, 1] - e[0, 0], e[1, 0] - e[0, 0]
+    b_der, b_abajo = e[-1, -1] - e[-1, -2], e[-1, -1] - e[-2, -1]
+    inicio = tono(e[0, 0] - (a_der + a_abajo) / 2.0)                  # el cuadrado que queda fuera, en diagonal, de la esquina 0
+    final = tono(e[-1, -1] + (b_der + b_abajo) / 2.0)                 # y el de la última esquina
+    if inicio is None or final is None or abs(final - inicio) < UMBRAL_CUADRO_OSCURO:
+        return None
+    return inicio < final
+
+
+def _orientar(esq: np.ndarray, tablero: Tablero, gris: np.ndarray | None = None) -> np.ndarray:
+    """Pone las esquinas en el orden del tablero (OpenCV puede devolverlas al revés).
+
+    Con la imagen en gris, la esquina (0, 0) es SIEMPRE la misma esquina física del tablero, giren como lo giren: la que tiene fuera el cuadrado
+    negro (ver `_por_el_dibujo`). Así no salta de esquina si el tablero se mueve unos grados (con la regla de los ángulos sí saltaba cerca de
+    90° y de 180°, y las esquinas que se tocaron con el robot dejaban de ser las que se calculan). Sin imagen o si el dibujo no se distingue,
+    vale la regla antigua: que la fila 0 quede arriba y las columnas crezcan hacia la derecha."""
+    origen = _por_el_dibujo(esq, tablero, gris)
+    if origen is True:
+        return esq
+    if origen is False:
+        return esq[::-1].copy()
     c = tablero.columnas
     a_lo_largo = esq[c - 1] - esq[0]
     hacia_abajo = esq[(tablero.filas - 1) * c] - esq[0]
