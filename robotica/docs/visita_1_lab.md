@@ -111,6 +111,16 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Controlad
 6. **App:** copia la carpeta `flexpendant\CajaPinza` a `HOME\WebApps\CajaPinza` del controlador (RobotStudio → Controlador → transferencia de archivos / File Transfer; si no la encuentras, pídele al técnico que la copie o usa el pendrive). La app aparece **al reiniciar**.
 7. **Reinicia el controlador** (reinicio normal). La configuración de comunicación solo se aplica al reiniciar.
 
+**Ficheros listos para cargar, en local.** RobotStudio a veces no abre bien las rutas `\\wsl.localhost\...`; usa esta copia: `C:\Users\Viktor\Desktop\TFM_RAPID\lab_carga\` (`SIO_EGMsensor.cfg`, `EIO.cfg`, `SYS.cfg`, `MOD_CajaPinza.mod` y la carpeta `CajaPinza`). Es una copia de `salida_lab\` hecha el 21-dic con `ipPC = "192.168.125.6"`: **si repites el script o cambias los nombres de la pinza, vuelve a copiar o edita directamente esta**.
+
+**Si RobotStudio no te deja cargar parámetros** (por orden de probabilidad):
+1. **Falta el permiso de escritura.** Pestaña Controlador → **Request Write Access** y acepta en el FlexPendant. Sin él, «Cargar parámetros» sale en gris o da «acceso denegado».
+2. **Menú equivocado.** Se carga con clic derecho en el *tema*: `SIO_EGMsensor.cfg` en Configuración → **Comunicación**; `EIO.cfg` en Configuración → **I/O System**; `SYS.cfg` en Configuración → **Controller**.
+3. **El usuario no tiene permiso de configuración** (UAS): entra con otro usuario o pídeselo al técnico.
+4. **Robot en automático:** ponlo en manual.
+5. **Sin ninguna de las anteriores:** desde el **FlexPendant**: Panel de control → Configuración → menú de archivo → *Cargar parámetros*, con el `.cfg` en un pendrive o en `HOME`. O pídele al técnico que lo cargue.
+6. **Solo para `SIO_EGMsensor.cfg`**, a mano (son 4 valores): Comunicación → UDP Unicast Device → Añadir: Name `EGMsensor`, Type `UDPUC`, Remote Address `192.168.125.6`, Remote Port Number `6511`.
+
 ### Qué se carga, qué cambia el script y dónde se guardan los parámetros
 
 - **El código RAPID hay que cargarlo en el controlador real** (paso 5 de arriba: `salida_lab\MOD_CajaPinza.mod` en `T_ROB1` y en `T_COM`). Sin eso el robot no tiene el programa. Es el mismo código que corre en tu controlador virtual: solo cambian los valores de los ajustes en vivo.
