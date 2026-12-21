@@ -78,6 +78,15 @@ Cómo saber cuál es: (1) **pregúntaselo al técnico**, que es lo más seguro; 
 - [ ] **Haz la copia de seguridad del controlador** (RobotStudio → Controlador → Backup → Create Backup) antes de cargar nada.
 - [ ] **Cómo se abre y cierra la pinza real:** qué salida digital la gobierna y qué entrada confirma que está cerrada. Anota los nombres.
 
+**Cómo averiguar las señales de la pinza.** El módulo la maneja con **una salida digital** (`PinzaCerrar`: 1 cierra, 0 abre) y espera **una entrada digital** de confirmación (`PinzaCerrada`: 1 cuando está cerrada, 0 al abrir). Esos dos nombres son de la simulación: hay que poner los reales.
+
+1. **Pregunta al técnico:** «¿Qué salida digital cierra y abre la pinza? ¿Qué entrada confirma que está cerrada? ¿Es de nivel (1 cierra, 0 abre) o tiene dos salidas, pulsos, bus de campo o un add-in del fabricante?»
+2. **Míralas en el controlador.** FlexPendant → menú → **Entrada/Salida**: lista las señales con su nombre y valor (mira las salidas digitales `DO` y las entradas `DI`). O RobotStudio → Controlador → Configuración → **I/O System → Signal**: da el tipo y el dispositivo al que están conectadas. Busca nombres de pinza o de la herramienta (gripper, pinza, tool…).
+3. **Pruébalas con cuidado:** robot parado, nada entre los dedos y las manos fuera. En la app, tarjeta **Pinza → Señales…**: escribe el nombre de la salida candidata y pulsa **Cerrar / Abrir** (RAPID parado). Si la pinza se mueve, es esa; la entrada que cambia al cerrar es la confirmación.
+4. **Reemplaza en el módulo** (Bloque 3, paso 2): `PinzaCerrar` por la salida real (4 apariciones) y `PinzaCerrada` por la entrada real (7), con «Reemplazar todo». La primera tiene que ser un `DO` y la segunda un `DI`.
+5. **Si no hay entrada de confirmación:** «Confirmación de la pinza = No esperar». Pero el módulo **no carga si nombra una señal que no existe** en el controlador: deja `PinzaCerrada` y carga `rapid\cfg\EIO\EIO.cfg` en modo «Load parameters if no duplicates», que crea las virtuales que falten.
+6. **Si la pinza no se maneja así** (dos salidas, pulsos, o instrucciones/add-in del fabricante), cambiar nombres no basta: hay que adaptar dos sitios del módulo (cerrar, hacia la línea 787, y abrir, hacia la 817). Anota cómo se maneja y se adapta.
+
 **Seguir si:** hay EGM y se sabe cómo se cierra la pinza. **Si no hay EGM:** parar el ciclo aquí; con el Bloque 1 y el 5 ya hay parte de visión.
 
 ## Bloque 3. Cargar el programa
