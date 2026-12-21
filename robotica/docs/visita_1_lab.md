@@ -101,6 +101,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Controlad
 6. **App:** copia la carpeta `flexpendant\CajaPinza` a `HOME\WebApps\CajaPinza` del controlador (RobotStudio → Controlador → transferencia de archivos / File Transfer; si no la encuentras, pídele al técnico que la copie o usa el pendrive). La app aparece **al reiniciar**.
 7. **Reinicia el controlador** (reinicio normal). La configuración de comunicación solo se aplica al reiniciar.
 
+### Qué se carga, qué cambia el script y dónde se guardan los parámetros
+
+- **El código RAPID hay que cargarlo en el controlador real** (paso 5 de arriba: `salida_lab\MOD_CajaPinza.mod` en `T_ROB1` y en `T_COM`). Sin eso el robot no tiene el programa. Es el mismo código que corre en tu controlador virtual: solo cambian los valores de los ajustes en vivo.
+- **El script de las IP no carga nada ni toca el código.** Genera `salida_lab\MOD_CajaPinza.mod` copiando `rapid\MOD_CajaPinza.mod` y cambiando **una sola línea**: `PERS string ipPC := "<IP de tu portátil>"`. El original del repositorio no se modifica.
+- **Cada vez que ejecutas el script, esa copia se regenera entera, sin copia de seguridad.** Si ya habías cambiado a mano los nombres de las señales de la pinza en `salida_lab\MOD_CajaPinza.mod`, **se pierden: hazlo después de la última ejecución**. Si cambia la IP del portátil, repite el script y **vuelve a cargar** el módulo.
+- **Al cargar el módulo, todos los ajustes vuelven a los valores del fichero** (velocidad 100, altura de la cinta 220, la mesa de la simulación…). Por eso los parámetros se ponen **después** de cargarlo (Bloque 4), y si tienes que recargar el módulo, hay que volver a poner los ajustes.
+- **Los `.csv` de parámetros se guardan en el controlador, no en tu portátil.** «Guardar en fichero» (también desde el FlexPendant físico) escribe en `$HOME/parametros/<nombre>.csv` **de la carpeta HOME del controlador real**. Para tenerlo en el portátil: RobotStudio → Controlador → **File Transfer** (transferencia de archivos) → `HOME\parametros` → copiarlo; o, desde el FlexPendant, copiarlo a un USB. Hazlo **antes de irte**: la copia de seguridad del controlador suele incluir HOME, pero no cuentes con ello.
+- **Para cargar un `.csv` preparado en el portátil:** cópialo a `HOME\parametros` del controlador (File Transfer o USB) y en la app, Parámetros → **Cargar de fichero**. El formato es `parametro;valor;unidad;descripcion` y se puede editar en Excel. **Revisa lo que dice antes de aceptar**: enseña cuántos ajustes cambian y avisa de los protegidos.
+
 ## Bloque 4. Parámetros y medir la celda
 
 Con el robot en **manual**, la pinza hacia abajo sobre cada punto y **RAPID parado**, usa en la app el botón **Tomar posición del robot** de cada sección (lee el TCP y lo escribe tras confirmar). Todo en mm respecto a la **base del robot**: X delante, Y a la izquierda, Z arriba.
