@@ -135,7 +135,7 @@
     // puente_egm/config.celda.json). test_flexpendant.py comprueba que siguen siendo las mismas.
     const PC = Object.freeze({
         inicio: [600, -6.5, 543], zCinta: 220, zSeguro: 485, margen: 65, tcp: 147,
-        puente: {x: [-600, 800], y: [-600, 800], z: [0, 800]}
+        puente: {x: [-1500, 1500], y: [-1500, 1500], z: [0, 800]}
     });
 
     // ---- Ventana Parametros: ajustes de puesta en marcha (PERS de MOD_CajaPinza.mod; el PC los pide a RAPID con los
@@ -267,10 +267,10 @@
                 {clave: 'zMinima', nombre: 'Suelo del TCP', unidad: 'mm', min: 0, max: 1500, protegido: true,
                     advertencia: 'El PC rechaza cualquier punto por debajo de esta altura.',
                     ayuda: '0 = automático: el menor de la altura de la cinta y la de la mesa.'},
-                {clave: 'seguroX', nombre: 'Punto de espera X', unidad: 'mm', min: -600, max: 800, protegido: true,
+                {clave: 'seguroX', nombre: 'Punto de espera X', unidad: 'mm', min: -1500, max: 1500, protegido: true,
                     advertencia: 'Punto de espera donde empieza cada sesión EGM: el robot va allí al empezar la tanda.',
                     ayuda: 'Punto (TCP) sobre la cinta donde empieza cada caja y adonde vuelve el robot.'},
-                {clave: 'seguroY', nombre: 'Punto de espera Y', unidad: 'mm', min: -600, max: 800, protegido: true,
+                {clave: 'seguroY', nombre: 'Punto de espera Y', unidad: 'mm', min: -1500, max: 1500, protegido: true,
                     advertencia: 'Punto de espera donde empieza cada sesión EGM: el robot va allí al empezar la tanda.',
                     ayuda: 'y del punto de espera.'},
                 {clave: 'seguroZ', nombre: 'Punto de espera Z', unidad: 'mm', min: 0, max: 800, protegido: true,

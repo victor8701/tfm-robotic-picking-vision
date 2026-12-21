@@ -7,8 +7,8 @@ from pathlib import Path
 
 # Limites del espacio de trabajo del puente. Deben coincidir con espacio_mm de
 # puente_egm/config.celda.json (la recogida esta a 700 mm de la base: x pasa de 600).
-LIMITE_X_MM = (-600.0, 800.0)
-LIMITE_Y_MM = (-600.0, 800.0)
+LIMITE_X_MM = (-1500.0, 1500.0)
+LIMITE_Y_MM = (-1500.0, 1500.0)
 LIMITE_Z_MM = (0.0, 800.0)
 # Velocidad a la que el puente mueve la referencia (paso_mm 0.4 por ciclo de 4 ms en config.celda.json) y giro
 # correspondiente (giro_rad 0.0025 por ciclo). El PC solo puede ir mas despacio: para ir mas rapido hay que cambiar el

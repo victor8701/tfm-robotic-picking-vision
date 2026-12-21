@@ -299,7 +299,10 @@ test('el limite del EGM, el alcance y el espacio del puente descartan huecos', (
     assert.equal(L.puntoPermitido({x: -60, y: 482, z: 420}, lim), true);
     assert.equal(L.puntoPermitido({x: -300, y: 482, z: 420}, lim), false);          // a 1031 mm del inicio del EGM
     assert.equal(L.puntoPermitido({x: -60, y: 800, z: 420}, {egmMaxPos: 1500, alcanceMax: 790}), false);   // radio 802 > 790
-    assert.equal(L.puntoPermitido({x: -650, y: 300, z: 420}, {egmMaxPos: 1500, alcanceMax: 790}), false);  // fuera del puente (x < -600)
+    // el espacio del puente ya no recorta la mesa (x e y de -1500 a 1500): manda el alcance y, en el EGM, el controlador
+    assert.equal(L.puntoPermitido({x: -650, y: 300, z: 420}, {egmMaxPos: 1500, alcanceMax: 790}), true);
+    assert.equal(L.puntoPermitido({x: -1400, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), true);
+    assert.equal(L.puntoPermitido({x: -1600, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), false); // fuera del puente (x < -1500)
     assert.equal(L.puntoPermitido({x: 100, y: 300, z: 700}, {egmMaxPos: 1500, alcanceMax: 790}), false);   // brida a 847 > 800
 });
 
@@ -345,7 +348,7 @@ test('la mesa de la simulacion (mesa_marron en -700, 350) deja 4 sitios con el l
     assert.deepEqual(centros(con(1000).destinos), [[-300, 290], [-60, 290], [-230, 530], [10, 530]]);
     assert.equal(con(1500).capacidad, 8);
     assert.deepEqual(centros(con(1500).destinos),
-        [[-600, 290], [-360, 290], [-120, 290], [120, 290], [-580, 530], [-340, 530], [-100, 530], [140, 530]]);
+        [[-730, 290], [-490, 290], [-250, 290], [-10, 290], [-580, 530], [-340, 530], [-100, 530], [140, 530]]);
     // diez cajas de tamaños distintos caben todas con el limite por defecto
     const mezcla = [[200, 200, 200], [160, 120, 150], [120, 120, 100], [180, 140, 200], [140, 100, 120],
         [200, 120, 150], [150, 150, 100], [120, 100, 200], [180, 180, 150], [100, 100, 100]].map(([largo, ancho, alto]) => ({largo, ancho, alto}));
@@ -358,7 +361,7 @@ test('la zona antigua de la mesa (mesa_marron en -1120, 342) con el limite 1000 
     assert.equal(con(1000).capacidad, 2);
     assert.deepEqual(centros(con(1000).destinos), [[-260, 482], [-70, 722]]);
     assert.equal(con(1500).capacidad, 5);
-    assert.deepEqual(centros(con(1500).destinos), [[-600, 482], [-360, 482], [-120, 482], [-320, 722], [-80, 722]]);
+    assert.deepEqual(centros(con(1500).destinos), [[-620, 482], [-380, 482], [-140, 482], [-320, 722], [-80, 722]]);
 });
 
 test('las cajas se reparten en filas segun llegan, con medidas distintas, de x menor a mayor', () => {
