@@ -2,33 +2,33 @@
  "16dd989d": {
   "referente": "bycalitos",
   "tipo": "x",
-  "ultima": "2026-12-21T09:24:48+00:00",
-  "error": "ValueError: la cuenta no existe en X (o es privada): ¿está bien escrita?"
+  "ultima": "2026-12-21T13:26:13+00:00",
+  "error": "HTTPError: HTTP Error 500: Internal Server Error"
  },
  "6b340b4c": {
   "referente": "Shoda Monkas",
   "tipo": "x",
-  "ultima": "2026-12-21T09:25:33+00:00",
-  "error": "ValueError: la cuenta no existe en X (o es privada): ¿está bien escrita?"
+  "ultima": "2026-12-21T13:26:42+00:00",
+  "error": "HTTPError: HTTP Error 500: Internal Server Error"
  },
  "11bce170": {
   "referente": "Hoke",
   "tipo": "x",
-  "ultima": "2026-12-21T09:25:42+00:00",
+  "ultima": "2026-12-21T13:26:45+00:00",
   "error": "HTTPError: HTTP Error 500: Internal Server Error"
  },
  "4bb8e92d": {
   "referente": "Quevedo",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:26:59+00:00",
-  "nuevas": 27,
-  "buenas": 9,
-  "articulos": 12
+  "ultima": "2026-12-21T13:26:58+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 4
  },
  "98c88ff0": {
   "referente": "Morad",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:27:06+00:00",
+  "ultima": "2026-12-21T13:27:06+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 1
@@ -36,7 +36,7 @@
  "d1d918fe": {
   "referente": "Beny Jr",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:27:12+00:00",
+  "ultima": "2026-12-21T13:27:12+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -44,7 +44,7 @@
  "83f9d812": {
   "referente": "Israel B",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:27:19+00:00",
+  "ultima": "2026-12-21T13:27:20+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 1
@@ -52,7 +52,7 @@
  "268ed0bb": {
   "referente": "Hoke",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:27:33+00:00",
+  "ultima": "2026-12-21T13:27:35+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 1
@@ -60,7 +60,7 @@
  "de1fdd76": {
   "referente": "Cruz Cafuné",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:27:38+00:00",
+  "ultima": "2026-12-21T13:27:40+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 1
@@ -68,13 +68,13 @@
  "b816de84": {
   "referente": "orslok",
   "tipo": "x",
-  "ultima": "2026-12-21T09:27:56+00:00",
+  "ultima": "2026-12-21T13:27:43+00:00",
   "error": "HTTPError: HTTP Error 500: Internal Server Error"
  },
  "549a718b": {
   "referente": "orslok",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:28:02+00:00",
+  "ultima": "2026-12-21T13:27:49+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -82,7 +82,7 @@
  "ec0017f7": {
   "referente": "Rojuu",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:28:09+00:00",
+  "ultima": "2026-12-21T13:27:55+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -90,41 +90,41 @@
  "4c1153e7": {
   "referente": "SoyUnaPringada",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:28:18+00:00",
-  "nuevas": 5,
-  "buenas": 2,
-  "articulos": 1
+  "ultima": "2026-12-21T13:28:01+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 0
  },
  "c6ec5b6d": {
   "referente": "Travis Scott",
   "tipo": "x",
-  "ultima": "2026-12-21T09:28:21+00:00",
-  "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  "ultima": "2026-12-21T13:28:30+00:00",
+  "error": "ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos"
  },
  "81193b11": {
   "referente": "Playboi Carti",
   "tipo": "x",
-  "ultima": "2026-12-21T09:29:04+00:00",
+  "ultima": "2026-12-21T13:29:10+00:00",
   "error": "ValueError: la cuenta no existe en X (o es privada): ¿está bien escrita?"
  },
  "327c021e": {
   "referente": "Kid Cudi",
   "tipo": "x",
-  "ultima": "2026-12-21T09:29:48+00:00",
+  "ultima": "2026-12-21T13:29:50+00:00",
   "error": "ValueError: la cuenta no existe en X (o es privada): ¿está bien escrita?"
  },
  "7f37dbf8": {
   "referente": "Travis Scott",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:29:56+00:00",
+  "ultima": "2026-12-21T13:30:00+00:00",
   "nuevas": 0,
   "buenas": 0,
-  "articulos": 1
+  "articulos": 2
  },
  "7023eaee": {
   "referente": "Playboi Carti",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:30:03+00:00",
+  "ultima": "2026-12-21T13:30:07+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 1
@@ -132,7 +132,7 @@
  "cf686772": {
   "referente": "Kid Cudi",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:30:09+00:00",
+  "ultima": "2026-12-21T13:30:13+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -140,7 +140,7 @@
  "44d21106": {
   "referente": "A$AP Rocky",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:30:15+00:00",
+  "ultima": "2026-12-21T13:30:20+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -148,13 +148,13 @@
  "ec48da0e": {
   "referente": "r/streetwear",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:30:17+00:00",
+  "ultima": "2026-12-21T13:30:21+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "59f68648": {
   "referente": "Painthisice",
   "tipo": "x",
-  "ultima": "2026-12-21T09:30:35+00:00",
+  "ultima": "2026-12-21T13:30:29+00:00",
   "nuevas": 0,
   "buenas": 0,
   "ultima_foto_hace_dias": 65
@@ -162,7 +162,7 @@
  "277f99bf": {
   "referente": "TechwearClub",
   "tipo": "x",
-  "ultima": "2026-12-21T09:30:38+00:00",
+  "ultima": "2026-12-21T13:30:31+00:00",
   "nuevas": 0,
   "buenas": 0,
   "ultima_foto_hace_dias": 2025
@@ -170,13 +170,13 @@
  "2715000d": {
   "referente": "r/techwearclothing",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:31:10+00:00",
+  "ultima": "2026-12-21T13:31:03+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "2fb48b29": {
   "referente": "Lil Peep",
   "tipo": "x",
-  "ultima": "2026-12-21T09:31:12+00:00",
+  "ultima": "2026-12-21T13:31:05+00:00",
   "nuevas": 0,
   "buenas": 0,
   "ultima_foto_hace_dias": 458
@@ -184,7 +184,7 @@
  "82d9aa3c": {
   "referente": "Lil Peep",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:31:18+00:00",
+  "ultima": "2026-12-21T13:31:12+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -192,7 +192,7 @@
  "72c3b965": {
   "referente": "Lil Xan",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:31:26+00:00",
+  "ultima": "2026-12-21T13:31:19+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 1
@@ -200,115 +200,123 @@
  "4d332f85": {
   "referente": "Reina Letizia",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:33:29+00:00",
-  "nuevas": 104,
-  "buenas": 64,
-  "articulos": 15
+  "ultima": "2026-12-21T13:32:10+00:00",
+  "nuevas": 27,
+  "buenas": 8,
+  "articulos": 7
  },
  "3ae9db30": {
   "referente": "prensa: \"lujo silencioso\" moda",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:33:49+00:00",
-  "nuevas": 19,
-  "buenas": 5,
-  "articulos": 2
+  "ultima": "2026-12-21T13:32:15+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 1
  },
  "8643d863": {
   "referente": "Jacob Elordi",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:34:21+00:00",
-  "nuevas": 42,
-  "buenas": 33,
-  "articulos": 6
+  "ultima": "2026-12-21T13:32:33+00:00",
+  "nuevas": 15,
+  "buenas": 9,
+  "articulos": 5
  },
  "bc8fed99": {
   "referente": "dieworkwear",
   "tipo": "x",
-  "ultima": "2026-12-21T09:34:25+00:00",
-  "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  "ultima": "2026-12-21T13:32:46+00:00",
+  "nuevas": 46,
+  "buenas": 37,
+  "ultima_foto_hace_dias": 0
  },
  "0d4ccc9e": {
   "referente": "Gwyneth Paltrow",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:34:41+00:00",
+  "ultima": "2026-12-21T13:32:59+00:00",
   "nuevas": 0,
   "buenas": 0,
-  "articulos": 7
+  "articulos": 4
  },
  "dd69e3f8": {
   "referente": "prensa: \"quiet luxury\" fashion",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:34:52+00:00",
+  "ultima": "2026-12-21T13:33:08+00:00",
   "nuevas": 0,
   "buenas": 0,
-  "articulos": 5
+  "articulos": 3
  },
  "452fda9d": {
   "referente": "Tamara Falcó",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:35:38+00:00",
-  "nuevas": 28,
-  "buenas": 24,
-  "articulos": 8
+  "ultima": "2026-12-21T13:33:30+00:00",
+  "nuevas": 22,
+  "buenas": 9,
+  "articulos": 5
  },
  "c593262e": {
   "referente": "prensa: \"Barbour\" chaqueta moda",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:35:51+00:00",
-  "nuevas": 5,
-  "buenas": 4,
-  "articulos": 2
+  "ultima": "2026-12-21T13:33:35+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 1
  },
  "fae5fe58": {
   "referente": "envido6",
   "tipo": "x",
-  "ultima": "2026-12-21T09:35:54+00:00",
-  "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  "ultima": "2026-12-21T13:33:38+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "ultima_foto_hace_dias": 61
  },
  "eaeac6a6": {
   "referente": "prensa: estilo cayetano moda",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:35:58+00:00",
-  "nuevas": 0,
-  "buenas": 0,
-  "articulos": 0
+  "ultima": "2026-12-21T13:33:56+00:00",
+  "nuevas": 25,
+  "buenas": 13,
+  "articulos": 3
  },
  "eaced6ac": {
   "referente": "r/Barbour",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:36:00+00:00",
+  "ultima": "2026-12-21T13:33:58+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "433c7093": {
   "referente": "r/preppy",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:37:32+00:00",
+  "ultima": "2026-12-21T13:34:00+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "6807fbcc": {
   "referente": "RalphLauren",
   "tipo": "x",
-  "ultima": "2026-12-21T09:38:04+00:00",
-  "error": "ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos"
+  "ultima": "2026-12-21T13:34:05+00:00",
+  "nuevas": 11,
+  "buenas": 9,
+  "ultima_foto_hace_dias": 1
  },
  "4ecce98b": {
   "referente": "HackettLondon",
   "tipo": "x",
-  "ultima": "2026-12-21T09:38:40+00:00",
-  "error": "ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos"
+  "ultima": "2026-12-21T13:34:09+00:00",
+  "nuevas": 4,
+  "buenas": 2,
+  "ultima_foto_hace_dias": 3
  },
  "9dd39e0b": {
   "referente": "prensa: \"Barbour\" jacket style",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:38:43+00:00",
+  "ultima": "2026-12-21T13:34:15+00:00",
   "nuevas": 0,
   "buenas": 0,
-  "articulos": 0
+  "articulos": 1
  },
  "a2a2f9a3": {
   "referente": "prensa: \"preppy\" outfit trend",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:38:49+00:00",
+  "ultima": "2026-12-21T13:34:20+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 1
@@ -316,35 +324,35 @@
  "aaba5d7e": {
   "referente": "Ralph Lauren",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:39:02+00:00",
-  "nuevas": 7,
-  "buenas": 6,
-  "articulos": 1
+  "ultima": "2026-12-21T13:34:27+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 0
  },
  "faa31d42": {
   "referente": "Georgina Rodríguez",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:40:36+00:00",
-  "nuevas": 95,
-  "buenas": 46,
-  "articulos": 16
+  "ultima": "2026-12-21T13:34:39+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 4
  },
  "ffb2f5e0": {
   "referente": "r/LouisVuitton",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:40:38+00:00",
+  "ultima": "2026-12-21T13:35:11+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "efca87c3": {
   "referente": "r/IndianFashionAddicts",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:41:10+00:00",
+  "ultima": "2026-12-21T13:36:44+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "b083f82d": {
   "referente": "Cardi B",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:41:19+00:00",
+  "ultima": "2026-12-21T13:36:54+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 2
@@ -352,65 +360,67 @@
  "7c718f9b": {
   "referente": "DSQUARED2",
   "tipo": "x",
-  "ultima": "2026-12-21T09:41:23+00:00",
+  "ultima": "2026-12-21T13:36:56+00:00",
   "error": "HTTPError: HTTP Error 500: Internal Server Error"
  },
  "f9104d71": {
   "referente": "r/Gucci",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:42:55+00:00",
+  "ultima": "2026-12-21T13:37:28+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "641fcb92": {
   "referente": "Balmain",
   "tipo": "x",
-  "ultima": "2026-12-21T09:43:27+00:00",
-  "error": "ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos"
+  "ultima": "2026-12-21T13:38:08+00:00",
+  "error": "ValueError: la cuenta no existe en X (o es privada): ¿está bien escrita?"
  },
  "1973657e": {
   "referente": "DolceGabbana",
   "tipo": "x",
-  "ultima": "2026-12-21T09:44:11+00:00",
-  "error": "ValueError: la cuenta no existe en X (o es privada): ¿está bien escrita?"
+  "ultima": "2026-12-21T13:38:38+00:00",
+  "error": "ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos"
  },
  "0aeea8ad": {
   "referente": "Dior",
   "tipo": "x",
-  "ultima": "2026-12-21T09:44:54+00:00",
-  "error": "ValueError: la cuenta no existe en X (o es privada): ¿está bien escrita?"
+  "ultima": "2026-12-21T13:39:11+00:00",
+  "error": "ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos"
  },
  "7b9ca7e4": {
   "referente": "gucci",
   "tipo": "x",
-  "ultima": "2026-12-21T09:44:57+00:00",
-  "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  "ultima": "2026-12-21T13:39:25+00:00",
+  "nuevas": 16,
+  "buenas": 12,
+  "ultima_foto_hace_dias": 3
  },
  "5065e9cc": {
   "referente": "Versace",
   "tipo": "x",
-  "ultima": "2026-12-21T09:45:28+00:00",
-  "error": "ValueError: el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos"
+  "ultima": "2026-12-21T13:39:28+00:00",
+  "error": "HTTPError: HTTP Error 500: Internal Server Error"
  },
  "ef3da092": {
   "referente": "Philipp Plein",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:45:38+00:00",
+  "ultima": "2026-12-21T13:39:34+00:00",
   "nuevas": 0,
   "buenas": 0,
-  "articulos": 1
+  "articulos": 0
  },
  "1220241f": {
   "referente": "prensa: estilo boho chic moda",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:45:56+00:00",
-  "nuevas": 7,
-  "buenas": 3,
-  "articulos": 3
+  "ultima": "2026-12-21T13:39:41+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 2
  },
  "e487261f": {
   "referente": "prensa: moda hippie chic",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:46:00+00:00",
+  "ultima": "2026-12-21T13:39:45+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -418,13 +428,13 @@
  "2fb0ba95": {
   "referente": "r/cottagecore",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:46:02+00:00",
+  "ultima": "2026-12-21T13:39:47+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "bd4af4bc": {
   "referente": "prensa: \"boho chic\" fashion",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:46:06+00:00",
+  "ultima": "2026-12-21T13:39:51+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -432,13 +442,13 @@
  "899bbf38": {
   "referente": "r/bohemian",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:47:38+00:00",
+  "ultima": "2026-12-21T13:40:23+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "75e5cfef": {
   "referente": "Sienna Miller",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:47:48+00:00",
+  "ultima": "2026-12-21T13:40:34+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 3
@@ -446,21 +456,21 @@
  "38a865e8": {
   "referente": "r/LookeAR",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:48:20+00:00",
+  "ultima": "2026-12-21T13:41:06+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "f7a4b689": {
   "referente": "prensa: looks básicos tendencia moda",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:49:32+00:00",
-  "nuevas": 44,
-  "buenas": 41,
-  "articulos": 5
+  "ultima": "2026-12-21T13:41:11+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "articulos": 1
  },
  "f84b7f77": {
   "referente": "prensa: \"normcore\" moda",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:49:36+00:00",
+  "ultima": "2026-12-21T13:41:15+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -468,25 +478,25 @@
  "56f28c36": {
   "referente": "r/OUTFITS",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:49:38+00:00",
+  "ultima": "2026-12-21T13:42:47+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "7da17e21": {
   "referente": "r/reddeadfashion",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:50:09+00:00",
+  "ultima": "2026-12-21T13:43:19+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "8e6771dc": {
   "referente": "r/EverydayOutfitStyle",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:51:41+00:00",
+  "ultima": "2026-12-21T13:44:51+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "7672dc8d": {
   "referente": "prensa: \"normcore\" outfit",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:51:45+00:00",
+  "ultima": "2026-12-21T13:44:55+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -494,21 +504,21 @@
  "9935cbce": {
   "referente": "r/femalefashionadvice",
   "tipo": "reddit",
-  "ultima": "2026-12-21T09:52:17+00:00",
+  "ultima": "2026-12-21T13:45:27+00:00",
   "error": "ValueError: Reddit no devolvió datos (límite de peticiones, privada o inexistente)"
  },
  "0eaca544": {
   "referente": "prensa: everyday outfit trends",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:52:55+00:00",
-  "nuevas": 5,
-  "buenas": 5,
-  "articulos": 4
+  "ultima": "2026-12-21T13:45:59+00:00",
+  "nuevas": 48,
+  "buenas": 37,
+  "articulos": 5
  },
  "affdc20c": {
   "referente": "prensa: \"basics\" fashion trend outfit",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:52:59+00:00",
+  "ultima": "2026-12-21T13:46:03+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -516,7 +526,7 @@
  "3d3ce9cd": {
   "referente": "prensa: streetwear España tendencia",
   "tipo": "noticias",
-  "ultima": "2026-12-21T09:53:03+00:00",
+  "ultima": "2026-12-21T13:46:07+00:00",
   "nuevas": 0,
   "buenas": 0,
   "articulos": 0
@@ -524,53 +534,53 @@
  "ae31d5a8": {
   "referente": "abercrombie",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:55:20+00:00",
-  "nuevas": 7,
-  "buenas": 7,
+  "ultima": "2026-12-21T13:48:02+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "fe7d4e47": {
   "referente": "britishcountryheritage",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:55:26+00:00",
-  "nuevas": 7,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:04+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "064ef6b9": {
   "referente": "gucci",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:55:30+00:00",
-  "nuevas": 4,
-  "buenas": 4,
+  "ultima": "2026-12-21T13:48:05+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "1eef067b": {
   "referente": "hottopic",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:55:37+00:00",
+  "ultima": "2026-12-21T13:48:08+00:00",
   "nuevas": 8,
-  "buenas": 5,
+  "buenas": 6,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "418bfa16": {
   "referente": "killstar",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:55:45+00:00",
-  "nuevas": 8,
-  "buenas": 7,
+  "ultima": "2026-12-21T13:48:11+00:00",
+  "nuevas": 3,
+  "buenas": 3,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "6be16abd": {
   "referente": "loewe",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:55:47+00:00",
-  "nuevas": 1,
+  "ultima": "2026-12-21T13:48:12+00:00",
+  "nuevas": 0,
   "buenas": 0,
   "publicaciones": 6,
   "sin_foto": 0
@@ -578,26 +588,26 @@
  "948d127e": {
   "referente": "massimodutti",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:55:54+00:00",
-  "nuevas": 6,
-  "buenas": 4,
+  "ultima": "2026-12-21T13:48:14+00:00",
+  "nuevas": 1,
+  "buenas": 1,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "57b6a244": {
   "referente": "ralphlauren",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:02+00:00",
-  "nuevas": 8,
-  "buenas": 5,
+  "ultima": "2026-12-21T13:48:17+00:00",
+  "nuevas": 4,
+  "buenas": 3,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "5c64cce7": {
   "referente": "stussy",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:04+00:00",
-  "nuevas": 1,
+  "ultima": "2026-12-21T13:48:18+00:00",
+  "nuevas": 0,
   "buenas": 0,
   "publicaciones": 4,
   "sin_foto": 0
@@ -605,44 +615,44 @@
  "fdd74cf2": {
   "referente": "thehippieshake",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:10+00:00",
-  "nuevas": 7,
-  "buenas": 6,
+  "ultima": "2026-12-21T13:48:20+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "3d4a9965": {
   "referente": "zara",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:17+00:00",
-  "nuevas": 8,
-  "buenas": 6,
+  "ultima": "2026-12-21T13:48:22+00:00",
+  "nuevas": 3,
+  "buenas": 2,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "40644d63": {
   "referente": "adrianoromanini_",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:21+00:00",
-  "nuevas": 5,
-  "buenas": 5,
+  "ultima": "2026-12-21T13:48:24+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "dfb89c25": {
   "referente": "allen_issy",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:25+00:00",
-  "nuevas": 3,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:48:25+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "ec4e3946": {
   "referente": "anaboyer",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:28+00:00",
-  "nuevas": 1,
+  "ultima": "2026-12-21T13:48:27+00:00",
+  "nuevas": 0,
   "buenas": 0,
   "publicaciones": 3,
   "sin_foto": 0
@@ -650,7 +660,7 @@
  "c8c7ac5d": {
   "referente": "asaprocky",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:29+00:00",
+  "ultima": "2026-12-21T13:48:29+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 1,
@@ -659,7 +669,7 @@
  "dfcf8ddf": {
   "referente": "balenciaga",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:31+00:00",
+  "ultima": "2026-12-21T13:48:30+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 20,
@@ -668,79 +678,79 @@
  "88e96b43": {
   "referente": "blackcraftcult",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:34+00:00",
-  "nuevas": 2,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:32+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "67105b47": {
   "referente": "boxlunchgifts",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:41+00:00",
-  "nuevas": 8,
-  "buenas": 4,
+  "ultima": "2026-12-21T13:48:34+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "226d4f84": {
   "referente": "brooksbrothers",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:44+00:00",
-  "nuevas": 2,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:35+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 17,
   "sin_foto": 0
  },
  "50a30486": {
   "referente": "budrys.jr",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:51+00:00",
-  "nuevas": 8,
-  "buenas": 8,
+  "ultima": "2026-12-21T13:48:37+00:00",
+  "nuevas": 1,
+  "buenas": 1,
   "publicaciones": 20,
   "sin_foto": 1
  },
  "ce44e30d": {
   "referente": "bycalitos",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:53+00:00",
-  "nuevas": 1,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:39+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 10,
   "sin_foto": 0
  },
  "213d459c": {
   "referente": "carlotagrandeb",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:56:58+00:00",
-  "nuevas": 6,
-  "buenas": 4,
+  "ultima": "2026-12-21T13:48:41+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "b1177979": {
   "referente": "conniemcleann",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:02+00:00",
-  "nuevas": 1,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:42+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 14,
   "sin_foto": 0
  },
  "06afaedf": {
   "referente": "cortefiel_official",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:05+00:00",
-  "nuevas": 3,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:48:44+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "b0dbd470": {
   "referente": "cyber_techwear",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:07+00:00",
+  "ultima": "2026-12-21T13:48:46+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 1,
@@ -749,34 +759,34 @@
  "15f43bbe": {
   "referente": "desigual",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:11+00:00",
-  "nuevas": 3,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:48:47+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 17,
   "sin_foto": 0
  },
  "d4e0fac7": {
   "referente": "devonbroughton",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:17+00:00",
-  "nuevas": 8,
-  "buenas": 8,
-  "publicaciones": 8,
+  "ultima": "2026-12-21T13:48:49+00:00",
+  "nuevas": 0,
+  "buenas": 0,
+  "publicaciones": 5,
   "sin_foto": 0
  },
  "d704a7dc": {
   "referente": "dollskill",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:21+00:00",
-  "nuevas": 4,
-  "buenas": 4,
+  "ultima": "2026-12-21T13:48:50+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "8e1c9d14": {
   "referente": "emquedabe",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:22+00:00",
+  "ultima": "2026-12-21T13:48:52+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 5,
@@ -785,79 +795,79 @@
  "4f1d26cf": {
   "referente": "fabric_ofthe_universe",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:25+00:00",
-  "nuevas": 1,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:54+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 4,
   "sin_foto": 0
  },
  "06ce99e3": {
   "referente": "florianmacek",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:28+00:00",
-  "nuevas": 1,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:55+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 16,
   "sin_foto": 0
  },
  "474a398a": {
   "referente": "georginagio",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:31+00:00",
-  "nuevas": 2,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:48:57+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 16,
   "sin_foto": 0
  },
  "6c9cf8dc": {
   "referente": "hackettlondon",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:34+00:00",
-  "nuevas": 2,
-  "buenas": 2,
+  "ultima": "2026-12-21T13:48:59+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "030f7853": {
   "referente": "irmastyle",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:38+00:00",
-  "nuevas": 3,
-  "buenas": 3,
-  "publicaciones": 16,
+  "ultima": "2026-12-21T13:49:01+00:00",
+  "nuevas": 1,
+  "buenas": 1,
+  "publicaciones": 17,
   "sin_foto": 0
  },
  "6db27c61": {
   "referente": "joshuacoppen",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:43+00:00",
-  "nuevas": 5,
-  "buenas": 5,
+  "ultima": "2026-12-21T13:49:02+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "66f1c0ba": {
   "referente": "keanuwohl",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:49+00:00",
-  "nuevas": 6,
-  "buenas": 6,
+  "ultima": "2026-12-21T13:49:04+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "2f82a649": {
   "referente": "kidcudi",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:54+00:00",
-  "nuevas": 5,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:49:06+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "593c4b63": {
   "referente": "lasmolinas",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:57:56+00:00",
+  "ultima": "2026-12-21T13:49:07+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 1,
@@ -866,16 +876,16 @@
  "a3c1f0b0": {
   "referente": "lillieemariie",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:02+00:00",
-  "nuevas": 8,
-  "buenas": 7,
+  "ultima": "2026-12-21T13:49:11+00:00",
+  "nuevas": 6,
+  "buenas": 6,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "2bd8e52f": {
   "referente": "lilpeep",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:04+00:00",
+  "ultima": "2026-12-21T13:49:12+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 3,
@@ -884,88 +894,88 @@
  "f252f7da": {
   "referente": "mararuizj",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:08+00:00",
-  "nuevas": 3,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:49:14+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 14,
   "sin_foto": 0
  },
  "081f97f7": {
   "referente": "marinamcerezo",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:12+00:00",
-  "nuevas": 4,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:49:16+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "7a863a38": {
   "referente": "melissamacchiavello",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:17+00:00",
-  "nuevas": 4,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:49:17+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 1
  },
  "bae13de5": {
   "referente": "moritz_hau",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:20+00:00",
-  "nuevas": 2,
-  "buenas": 2,
+  "ultima": "2026-12-21T13:49:19+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "273e2c60": {
   "referente": "nayarjc",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:26+00:00",
-  "nuevas": 7,
-  "buenas": 5,
+  "ultima": "2026-12-21T13:49:21+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 14,
   "sin_foto": 0
  },
  "2edb94a7": {
   "referente": "nudeproject",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:32+00:00",
+  "ultima": "2026-12-21T13:49:23+00:00",
   "nuevas": 8,
-  "buenas": 4,
+  "buenas": 5,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "ccef4c2c": {
   "referente": "oliverbrynnum",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:37+00:00",
-  "nuevas": 6,
-  "buenas": 6,
+  "ultima": "2026-12-21T13:49:25+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 17,
   "sin_foto": 0
  },
  "e5b8784a": {
   "referente": "oxfordandchino",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:42+00:00",
-  "nuevas": 3,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:49:27+00:00",
+  "nuevas": 1,
+  "buenas": 1,
   "publicaciones": 16,
   "sin_foto": 0
  },
  "43516d58": {
   "referente": "pedrodelhierro_official",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:47+00:00",
-  "nuevas": 5,
-  "buenas": 5,
+  "ultima": "2026-12-21T13:49:29+00:00",
+  "nuevas": 1,
+  "buenas": 1,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "9f1b93b9": {
   "referente": "playboicarti",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:49+00:00",
+  "ultima": "2026-12-21T13:49:31+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 0,
@@ -974,7 +984,7 @@
  "a9898907": {
   "referente": "pleatsandpatina",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:50+00:00",
+  "ultima": "2026-12-21T13:49:33+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 0,
@@ -983,34 +993,34 @@
  "cb97731b": {
   "referente": "raquelcanas",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:58:57+00:00",
-  "nuevas": 8,
-  "buenas": 7,
+  "ultima": "2026-12-21T13:49:35+00:00",
+  "nuevas": 1,
+  "buenas": 1,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "3166d433": {
   "referente": "rebecamomeg",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:03+00:00",
-  "nuevas": 8,
-  "buenas": 8,
+  "ultima": "2026-12-21T13:49:38+00:00",
+  "nuevas": 5,
+  "buenas": 5,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "7ff7dd76": {
   "referente": "reformedprep",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:06+00:00",
-  "nuevas": 1,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:49:39+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 6,
   "sin_foto": 0
  },
  "fc8d6e0c": {
   "referente": "rojuu",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:07+00:00",
+  "ultima": "2026-12-21T13:49:41+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 3,
@@ -1019,16 +1029,16 @@
  "7775b5c9": {
   "referente": "scalperscompany",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:11+00:00",
-  "nuevas": 3,
-  "buenas": 2,
+  "ultima": "2026-12-21T13:49:43+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "c7c2614d": {
   "referente": "shodamonkas",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:12+00:00",
+  "ultima": "2026-12-21T13:49:44+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 3,
@@ -1037,7 +1047,7 @@
  "66f98000": {
   "referente": "sophieseddonvintage",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:14+00:00",
+  "ultima": "2026-12-21T13:49:46+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 4,
@@ -1046,16 +1056,16 @@
  "edd09e63": {
   "referente": "tamara_falco",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:18+00:00",
-  "nuevas": 4,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:49:47+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 11,
   "sin_foto": 0
  },
  "40d458a8": {
   "referente": "theoccasionalprep",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:20+00:00",
+  "ultima": "2026-12-21T13:49:49+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 0,
@@ -1064,7 +1074,7 @@
  "af34db6e": {
   "referente": "therake",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:22+00:00",
+  "ultima": "2026-12-21T13:49:51+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 15,
@@ -1073,16 +1083,16 @@
  "7e3eaaf5": {
   "referente": "tim.conlin",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:26+00:00",
-  "nuevas": 5,
-  "buenas": 5,
+  "ultima": "2026-12-21T13:49:53+00:00",
+  "nuevas": 1,
+  "buenas": 1,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "ad5cdfee": {
   "referente": "travisscott",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:28+00:00",
+  "ultima": "2026-12-21T13:49:54+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 2,
@@ -1091,16 +1101,16 @@
  "6615cc86": {
   "referente": "vickymartinberrocal",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:32+00:00",
-  "nuevas": 4,
-  "buenas": 3,
+  "ultima": "2026-12-21T13:49:56+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "b68c4dca": {
   "referente": "yugen.techwear",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:34+00:00",
+  "ultima": "2026-12-21T13:49:58+00:00",
   "nuevas": 0,
   "buenas": 0,
   "publicaciones": 0,
@@ -1109,26 +1119,26 @@
  "d7d18cea": {
   "referente": "coldculture",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:36+00:00",
-  "nuevas": 1,
-  "buenas": 1,
+  "ultima": "2026-12-21T13:49:59+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 18,
   "sin_foto": 0
  },
  "80579c17": {
   "referente": "scuffers.co",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:40+00:00",
-  "nuevas": 3,
-  "buenas": 2,
+  "ultima": "2026-12-21T13:50:01+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "301630d3": {
   "referente": "twojeys",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:43+00:00",
-  "nuevas": 1,
+  "ultima": "2026-12-21T13:50:02+00:00",
+  "nuevas": 0,
   "buenas": 0,
   "publicaciones": 16,
   "sin_foto": 0
@@ -1136,27 +1146,27 @@
  "7c4bf5b2": {
   "referente": "lucasbojanich",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:47+00:00",
-  "nuevas": 4,
-  "buenas": 2,
+  "ultima": "2026-12-21T13:50:04+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "93f33510": {
   "referente": "carlomaranon",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:53+00:00",
-  "nuevas": 5,
-  "buenas": 4,
+  "ultima": "2026-12-21T13:50:06+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  },
  "f62b2800": {
   "referente": "sofiahamela",
   "tipo": "instagram",
-  "ultima": "2026-12-21T09:59:58+00:00",
-  "nuevas": 4,
-  "buenas": 4,
+  "ultima": "2026-12-21T13:50:07+00:00",
+  "nuevas": 0,
+  "buenas": 0,
   "publicaciones": 20,
   "sin_foto": 0
  }

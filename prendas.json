@@ -248293,5 +248293,7911 @@
     }
    }
   ]
+ },
+ "ig_18435090187156013": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.852,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     5.8,
+     405.2,
+     550.5,
+     1022.4
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.562,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     82.7,
+     806.3,
+     468.0,
+     1022.3
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_17936601588164325": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.879,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     134.0,
+     534.8,
+     268.6,
+     680.6
+    ],
+    "tipo_clip": "Chaleco sin mangas",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.573,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     175.4,
+     664.3,
+     237.9,
+     841.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18123434659795236": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.539,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     324.5,
+     373.8,
+     622.4,
+     864.9
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "gráfico / dibujo",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.427,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     374.0,
+     200.5,
+     604.9,
+     410.0
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camiseta manga larga",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.862,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     438.5,
+     856.6,
+     511.5,
+     989.7
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18137194171761670": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.416,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     101.5,
+     243.7,
+     393.3,
+     488.9
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.812,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     190.6,
+     432.9,
+     400.8,
+     772.3
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.985,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     227.8,
+     786.9,
+     343.6,
+     933.4
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18041142032886174": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.866,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     128.8,
+     377.7,
+     445.1,
+     843.9
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "otro",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.625,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "rosa",
+    "visible": true,
+    "caja": [
+     182.1,
+     679.5,
+     407.3,
+     1023.5
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18174779398513588": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.69,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     253.3,
+     555.0,
+     469.4,
+     742.7
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camiseta manga larga",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.498,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     251.0,
+     553.8,
+     484.5,
+     744.7
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_17961905838339493": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.28,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     57.9,
+     122.1,
+     287.8,
+     380.1
+    ],
+    "tipo_clip": "Chaleco sin mangas",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.748,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     85.3,
+     344.3,
+     300.5,
+     539.7
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18109001426647743": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.392,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     112.8,
+     402.8,
+     1016.2,
+     969.7
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18113510221945973": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.39,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     3.2,
+     379.7,
+     576.0,
+     1017.8
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18106042376645094": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.607,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     0.7,
+     524.6,
+     336.8,
+     1020.8
+    ],
+    "tipo_clip": "Polo",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.828,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     0.2,
+     529.8,
+     334.5,
+     1023.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18165603277441827": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.912,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     220.5,
+     538.1,
+     295.8,
+     850.0
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Hoodie",
+    "p_tipo": 0.219,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     217.7,
+     370.6,
+     317.9,
+     550.7
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Hoodie",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatillas deportivas",
+    "p_tipo": 0.456,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     250.8,
+     833.0,
+     303.8,
+     875.0
+    ],
+    "tipo_clip": "Zapatillas casual/lifestyle",
+    "vlm": {
+     "tipo": "Zapatillas deportivas",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18226617127354457": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.243,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     158.0,
+     385.2,
+     486.7,
+     757.7
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.524,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     106.3,
+     714.9,
+     383.8,
+     1023.5
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18131803235298246": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.327,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     49.1,
+     375.8,
+     485.1,
+     790.4
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.803,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     2.5,
+     694.4,
+     391.9,
+     1023.0
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "pana",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18131128510925273": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.915,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     312.1,
+     391.2,
+     502.5,
+     959.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.37,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     295.3,
+     144.9,
+     531.6,
+     509.8
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.871,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     286.1,
+     813.6,
+     510.3,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "pr_f637e5fb98": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.64,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     206.2,
+     73.2,
+     458.3,
+     360.1
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.563,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     260.7,
+     309.8,
+     455.3,
+     574.7
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_f8af182719": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.903,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     60.2,
+     491.3,
+     272.5,
+     957.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.482,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     6.6,
+     178.5,
+     251.4,
+     580.5
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.98,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     58.8,
+     942.6,
+     298.5,
+     1011.2
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_dbd1bb1970": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.593,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     217.0,
+     269.8,
+     918.3,
+     1022.6
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_ffee89ec4e": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.259,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     275.6,
+     186.2,
+     720.5,
+     538.0
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.314,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     276.0,
+     186.5,
+     721.1,
+     538.0
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_fcb794c8fc": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.824,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     600.6,
+     314.7,
+     953.9,
+     655.3
+    ],
+    "tipo_clip": "Zapatos de tacón",
+    "vlm": {
+     "tipo": "Zapatos de tacón",
+     "estampado": "otro",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133895074832412701_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.917,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     98.6,
+     215.3,
+     708.2,
+     1023.8
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.922,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     96.2,
+     221.2,
+     709.1,
+     1022.8
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134695257132666973_4": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.695,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.4,
+     1.9,
+     818.1,
+     929.0
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "texto / logo",
+     "tejido": "pana",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.472,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     64.1,
+     690.6,
+     815.2,
+     1022.3
+    ],
+    "tipo_clip": "Short",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "texto / logo",
+     "tejido": "pana",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_9": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.505,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     383.6,
+     273.9,
+     684.8,
+     567.1
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.707,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     518.8,
+     819.7,
+     629.4,
+     918.0
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.937,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     448.4,
+     540.1,
+     611.6,
+     867.0
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133993228512977146_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.268,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     272.7,
+     185.9,
+     526.1,
+     552.8
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.956,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     296.4,
+     453.0,
+     487.9,
+     925.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.735,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     329.1,
+     888.3,
+     525.7,
+     969.2
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18663412651057526": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.314,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     69.0,
+     319.5,
+     431.9,
+     797.5
+    ],
+    "tipo_clip": "Camiseta manga corta",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18085167515740043": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.991,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     179.9,
+     211.0,
+     431.8,
+     926.3
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "liso",
+     "tejido": "tul / encaje",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18007714742804002": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.836,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     1.5,
+     84.8,
+     574.5,
+     1021.8
+    ],
+    "tipo_clip": "Chaleco sin mangas",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_17927270106455300": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.288,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     1.7,
+     311.2,
+     418.3,
+     739.1
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "cuadros",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18117462212577489": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.71,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     1.5,
+     1.3,
+     576.0,
+     1023.9
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "cuadros",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18115118750268299": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.936,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     176.0,
+     727.1,
+     298.2,
+     1023.5
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.593,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     190.1,
+     555.3,
+     333.7,
+     801.8
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18094783376509322": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.829,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     270.9,
+     144.7,
+     395.2,
+     284.1
+    ],
+    "tipo_clip": "Legging/Malla",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "gráfico / dibujo",
+     "tejido": "denim (vaquero)",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.225,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     264.9,
+     95.7,
+     390.6,
+     231.1
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "otro",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.708,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     344.5,
+     267.1,
+     415.1,
+     358.2
+    ],
+    "tipo_clip": "Zapatos de tacón",
+    "vlm": {
+     "tipo": "Zapatos de tacón",
+     "estampado": "cuadros",
+     "tejido": "punto",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_b1397dd866": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.513,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     30.5,
+     64.8,
+     287.7,
+     319.6
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.97,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     115.5,
+     260.9,
+     254.9,
+     574.0
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.986,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     64.9,
+     278.1,
+     149.4,
+     562.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos planos de vestir",
+    "p_tipo": 0.854,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "azul",
+    "visible": false,
+    "caja": [
+     70.1,
+     517.0,
+     241.2,
+     575.1
+    ]
+   }
+  ]
+ },
+ "pr_f23f7b5b67": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.298,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     97.9,
+     151.0,
+     390.5,
+     567.5
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "cuadros",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.991,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     142.0,
+     466.0,
+     341.0,
+     961.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "cuadros",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.933,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     152.9,
+     947.7,
+     341.2,
+     1011.2
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_9cd044b02e": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.813,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     318.9,
+     356.3,
+     628.4,
+     1020.9
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "otro",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.711,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     322.2,
+     753.2,
+     628.2,
+     1022.3
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "otro",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_fb495381c6": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.361,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     23.0,
+     222.8,
+     563.0,
+     695.5
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "rayas",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_f3d19f3204": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Mono",
+    "p_tipo": 0.933,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     270.3,
+     203.7,
+     421.5,
+     529.0
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Mono",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.696,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     256.5,
+     834.0,
+     391.7,
+     969.2
+    ],
+    "tipo_clip": "Zapatos de tacón",
+    "vlm": {
+     "tipo": "Zapatos de tacón",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133895074832412701_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.449,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     130.3,
+     232.8,
+     636.0,
+     933.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.301,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "camel",
+    "visible": false,
+    "caja": [
+     335.6,
+     918.4,
+     537.7,
+     1022.6
+    ]
+   }
+  ]
+ },
+ "tw_2134695257132666973_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.617,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     2.0,
+     444.0,
+     817.4,
+     1021.2
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_8": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.557,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     0.0,
+     277.4,
+     383.2,
+     565.9
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.966,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     136.4,
+     542.6,
+     318.7,
+     854.9
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.907,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     87.9,
+     868.9,
+     335.2,
+     910.8
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133993228512977146_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.235,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     251.4,
+     174.5,
+     515.9,
+     569.1
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.941,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     243.5,
+     477.8,
+     456.4,
+     894.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18138040883313016": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.605,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.0,
+     453.0,
+     577.0,
+     907.3
+    ],
+    "tipo_clip": "Sudadera",
+    "vlm": {
+     "tipo": "Sudadera",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.619,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.3,
+     446.3,
+     576.1,
+     906.9
+    ],
+    "tipo_clip": "Short",
+    "vlm": {
+     "tipo": "Sudadera",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18127010860820616": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.726,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     102.1,
+     269.8,
+     458.3,
+     690.8
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Camiseta manga larga",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.496,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     185.4,
+     585.6,
+     424.9,
+     719.0
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Short",
+     "estampado": "texto / logo",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18115037723525619": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.874,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     1.1,
+     643.2,
+     572.9,
+     1023.0
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "otro",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18100714703150115": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.631,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     115.3,
+     545.3,
+     448.4,
+     1023.2
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.356,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     114.7,
+     543.7,
+     449.6,
+     872.6
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18096065195229660": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.505,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     0.0,
+     206.7,
+     817.6,
+     941.4
+    ],
+    "tipo_clip": "Jersey",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18139913140588896": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.368,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     218.4,
+     292.6,
+     474.8,
+     627.9
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "cuadros",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.784,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     207.5,
+     552.0,
+     394.4,
+     953.3
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.68,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     130.7,
+     889.3,
+     281.9,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "pr_a6b3b7e62c": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.315,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     318.7,
+     183.8,
+     503.1,
+     333.3
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.184,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     407.5,
+     121.7,
+     545.7,
+     252.7
+    ],
+    "tipo_clip": "Jersey",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.633,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     320.5,
+     301.6,
+     484.2,
+     448.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_4376ef50a9": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.347,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     28.4,
+     144.4,
+     297.4,
+     548.8
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.937,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     57.1,
+     453.4,
+     252.3,
+     936.7
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.915,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     53.4,
+     926.2,
+     260.4,
+     992.8
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_973997ee58": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.955,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     275.6,
+     228.4,
+     733.4,
+     1022.9
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "cuadros",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.871,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     305.2,
+     664.9,
+     636.8,
+     1023.3
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "cuadros",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_ceb9f6e145": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.953,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     187.2,
+     112.3,
+     389.6,
+     593.4
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.916,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     234.6,
+     331.9,
+     405.9,
+     689.7
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_bdd89cb87e": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.382,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     206.1,
+     164.0,
+     438.8,
+     537.6
+    ],
+    "tipo_clip": "Jersey",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "otro",
+     "tejido": "técnico / impermeable",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.596,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     236.5,
+     411.7,
+     346.5,
+     639.5
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Legging/Malla",
+     "estampado": "otro",
+     "tejido": "técnico / impermeable",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134695257132666973_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.438,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     109.4,
+     221.8,
+     818.2,
+     976.9
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "texto / logo",
+     "tejido": "pana",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.779,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     0.0,
+     796.7,
+     816.4,
+     1023.1
+    ]
+   }
+  ]
+ },
+ "tw_2134935793932308908_7": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.964,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     356.1,
+     292.6,
+     724.3,
+     696.2
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.743,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     452.5,
+     557.2,
+     665.1,
+     883.4
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Legging/Malla",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.382,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     418.2,
+     846.3,
+     729.2,
+     947.7
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133985969607176530_1": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.276,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     188.7,
+     184.3,
+     393.7,
+     528.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.928,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     240.1,
+     454.1,
+     376.3,
+     862.7
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.691,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     241.5,
+     814.6,
+     386.7,
+     926.2
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18447720220183595": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.404,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     423.8,
+     676.5,
+     519.4,
+     763.8
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.767,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     400.0,
+     756.2,
+     462.6,
+     869.5
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "rayas",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatillas deportivas",
+    "p_tipo": 0.41,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     423.0,
+     879.1,
+     529.5,
+     923.1
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Zapatillas deportivas",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18129390616933049": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.636,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     1.1,
+     595.7,
+     571.0,
+     1022.7
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "otro",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18136490197685612": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.321,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     262.3,
+     557.1,
+     419.2,
+     721.5
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "gráfico / dibujo",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_17960877609270505": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.991,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     175.7,
+     271.1,
+     430.5,
+     1024.0
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "otro",
+     "tejido": "tul / encaje",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_c0cbcb6d7c": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.33,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     1.0,
+     220.2,
+     471.0,
+     503.1
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.62,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     0.2,
+     214.6,
+     472.1,
+     503.6
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_1c57d72bab": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.565,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "gris",
+    "visible": false,
+    "caja": [
+     332.2,
+     447.3,
+     657.8,
+     537.2
+    ]
+   }
+  ]
+ },
+ "pr_89619785a6": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.821,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     151.1,
+     243.9,
+     414.6,
+     769.9
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Camiseta manga larga",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.769,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     215.0,
+     459.3,
+     380.8,
+     874.4
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.933,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     220.5,
+     791.0,
+     340.6,
+     969.2
+    ],
+    "tipo_clip": "Sandalias",
+    "vlm": {
+     "tipo": "Sandalias",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_422743b397": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.892,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     275.7,
+     187.2,
+     719.4,
+     715.2
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_b39ae723d0": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.351,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     23.9,
+     338.7,
+     638.8,
+     637.9
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "cuadros",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134695257132666973_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.899,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     108.6,
+     250.7,
+     740.8,
+     972.4
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.452,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     236.8,
+     832.9,
+     594.3,
+     1023.2
+    ]
+   }
+  ]
+ },
+ "tw_2134935793932308908_5": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.479,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     13.2,
+     198.9,
+     764.6,
+     1022.6
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camiseta manga larga",
+    "p_tipo": 0.243,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.8,
+     1.2,
+     494.4,
+     397.2
+    ],
+    "tipo_clip": "Jersey",
+    "vlm": {
+     "tipo": "Camiseta manga larga",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133978138241863887_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.951,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     321.3,
+     208.1,
+     492.8,
+     840.5
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "otro",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.793,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     342.9,
+     870.9,
+     524.9,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "ig_18473999509187884": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "ig_17888485587529645": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.797,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     69.9,
+     237.7,
+     502.9,
+     1023.8
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.974,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     69.0,
+     244.2,
+     501.6,
+     1020.8
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18039888092910425": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Sudadera",
+    "p_tipo": 0.455,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     109.6,
+     420.5,
+     477.3,
+     771.2
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Sudadera",
+     "estampado": "liso",
+     "tejido": "felpa / polar",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.477,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     185.0,
+     721.8,
+     413.0,
+     1023.5
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "felpa / polar",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18109723721456207": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.862,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.3,
+     501.2,
+     576.1,
+     862.7
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "gráfico / dibujo",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_bcc6e8b827": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.41,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     10.6,
+     34.7,
+     631.0,
+     502.4
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.333,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "verde",
+    "visible": false,
+    "caja": [
+     480.1,
+     435.3,
+     640.2,
+     502.7
+    ]
+   }
+  ]
+ },
+ "pr_1392c207f6": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.935,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     328.0,
+     472.5,
+     650.8,
+     767.5
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "otro",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_31e43c5c6b": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.459,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     36.3,
+     378.6,
+     224.2,
+     649.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.879,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     78.1,
+     567.4,
+     183.5,
+     910.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.916,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     66.9,
+     856.6,
+     195.2,
+     993.8
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_fd8bdf4688": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.725,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     255.4,
+     273.6,
+     685.5,
+     575.1
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.838,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     250.9,
+     268.3,
+     690.8,
+     575.6
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_b2ea1962c3": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.249,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     0.8,
+     458.0,
+     502.1,
+     774.0
+    ],
+    "tipo_clip": "Camiseta manga corta",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.588,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     0.3,
+     443.8,
+     503.6,
+     775.1
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134333944510419035_2": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "tw_2134935793932308908_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.501,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     1.8,
+     0.0,
+     1024.0,
+     946.4
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133970838659764505_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.877,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     271.8,
+     418.9,
+     633.6,
+     948.3
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.307,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     210.8,
+     161.4,
+     569.2,
+     530.2
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.321,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     211.3,
+     161.4,
+     566.8,
+     530.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.96,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     252.3,
+     895.5,
+     389.0,
+     1013.2
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18143133850629341": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.807,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     248.5,
+     179.3,
+     816.9,
+     851.7
+    ],
+    "tipo_clip": "Camiseta manga corta",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.728,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     0.0,
+     412.1,
+     585.9,
+     1022.4
+    ],
+    "tipo_clip": "Camiseta manga corta",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "ig_18104302316550200": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.73,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     28.6,
+     293.7,
+     539.7,
+     1024.0
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_687800deaa": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.353,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     465.6,
+     125.6,
+     895.3,
+     502.2
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_d7e8078f66": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.317,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     2.0,
+     35.2,
+     206.9,
+     457.2
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.931,
+    "cat": "calzado",
+    "deteccion": "footwear (x4)",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     0.3,
+     788.0,
+     181.3,
+     939.5
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.903,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     0.3,
+     508.4,
+     296.7,
+     826.8
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_31c73fd230": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.304,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     237.9,
+     325.7,
+     851.9,
+     1019.5
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.555,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     344.8,
+     913.5,
+     689.5,
+     1023.5
+    ]
+   }
+  ]
+ },
+ "pr_fb58fe2408": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.565,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     74.3,
+     157.0,
+     363.0,
+     672.5
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.648,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     79.2,
+     152.2,
+     363.4,
+     665.2
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_a8302c0132": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.999,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     306.0,
+     295.1,
+     777.3,
+     639.4
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.544,
+    "cat": "ropa_superior",
+    "deteccion": "vest",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     465.7,
+     294.1,
+     604.4,
+     468.8
+    ],
+    "tipo_clip": "Camiseta de tirantes",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133611321258389610_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.45,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     0.5,
+     483.6,
+     817.2,
+     1021.8
+    ],
+    "tipo_clip": "Jersey",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_16": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.764,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     0.0,
+     1.0,
+     934.3,
+     868.5
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.843,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     0.0,
+     0.0,
+     937.0,
+     807.2
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.662,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     30.2,
+     674.3,
+     781.0,
+     1023.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133963037300457990_1": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.939,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     403.8,
+     470.8,
+     633.6,
+     888.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.356,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     384.7,
+     234.4,
+     593.2,
+     536.7
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.449,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     408.2,
+     868.9,
+     647.0,
+     949.8
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_5f7263efbf": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.525,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     55.5,
+     166.8,
+     558.9,
+     502.7
+    ],
+    "tipo_clip": "Jersey",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_c81b951898": {
+  "n_personas": 3,
+  "prendas": []
+ },
+ "pr_0a79249516": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.45,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     327.0,
+     187.9,
+     842.6,
+     574.5
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "otro",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_f9e9417d5c": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.985,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     175.7,
+     297.8,
+     317.7,
+     578.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.606,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     179.7,
+     133.1,
+     311.0,
+     328.5
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_6fde06cfd8": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.256,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     375.2,
+     323.9,
+     683.0,
+     1019.2
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.756,
+    "cat": "ropa_inferior",
+    "deteccion": "pants (grounding)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     259.8,
+     550.4,
+     681.9,
+     1022.2
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133611321258389610_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.496,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     83.7,
+     180.9,
+     723.3,
+     900.2
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_15": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "tw_2133955719263392114_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.493,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     166.6,
+     234.6,
+     595.7,
+     1022.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.704,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     258.0,
+     469.3,
+     506.6,
+     1022.9
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_59911b71e8": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.779,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     158.6,
+     139.2,
+     423.2,
+     501.9
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_b87518f0e0": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Zapatillas casual/lifestyle",
+    "p_tipo": 0.36,
+    "cat": "calzado",
+    "deteccion": "footwear (x5)",
+    "color": "navy",
+    "visible": false,
+    "caja": [
+     18.9,
+     467.7,
+     667.1,
+     576.1
+    ]
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.983,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     172.1,
+     294.0,
+     355.0,
+     572.9
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.948,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     29.6,
+     276.4,
+     185.2,
+     576.0
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.415,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     140.0,
+     69.6,
+     301.0,
+     347.6
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.421,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     875.6,
+     0.9,
+     1023.7,
+     275.9
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "otro",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.758,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     331.0,
+     114.3,
+     435.7,
+     431.6
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.332,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     87.7,
+     99.6,
+     186.9,
+     338.1
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.5,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     621.6,
+     135.1,
+     717.4,
+     257.7
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_bbb2d66a83": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.397,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     159.3,
+     293.5,
+     580.2,
+     847.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.539,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     230.3,
+     731.5,
+     473.2,
+     1023.4
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_6a5b77c0c2": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.974,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     221.6,
+     302.2,
+     356.2,
+     626.9
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.436,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     209.4,
+     96.9,
+     373.1,
+     336.0
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "gráfico / dibujo",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_0a7fb487c6": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.471,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     466.5,
+     177.7,
+     1022.8,
+     574.8
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133611321258389610_1": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.388,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     381.3,
+     227.8,
+     775.1,
+     733.2
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.789,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     461.0,
+     627.2,
+     818.3,
+     1023.4
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_14": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.778,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     90.4,
+     134.4,
+     667.1,
+     868.9
+    ],
+    "tipo_clip": "Americana",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133955719263392114_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.354,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     230.5,
+     172.9,
+     575.6,
+     538.7
+    ],
+    "tipo_clip": "Polo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.956,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     319.5,
+     464.8,
+     545.9,
+     925.0
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.623,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     295.3,
+     932.4,
+     624.8,
+     1019.4
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "otro",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_4866f6706f": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.536,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     683.8,
+     409.4,
+     838.3,
+     480.3
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_3c5a03f6bf": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.491,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     292.6,
+     276.1,
+     803.9,
+     574.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_6956e551ec": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.556,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "lavanda",
+    "visible": true,
+    "caja": [
+     114.0,
+     134.1,
+     354.5,
+     414.6
+    ],
+    "tipo_clip": "Camiseta manga corta",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.514,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     140.2,
+     384.2,
+     295.7,
+     586.8
+    ],
+    "tipo_clip": "Short",
+    "vlm": {
+     "tipo": "Short",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.825,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     277.5,
+     365.7,
+     340.7,
+     493.4
+    ],
+    "tipo_clip": "Short",
+    "vlm": {
+     "tipo": "Short",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_ea3c08dc7a": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.529,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     1.0,
+     0.0,
+     195.8,
+     144.5
+    ],
+    "tipo_clip": "Short",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.885,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     354.8,
+     181.5,
+     478.7,
+     375.9
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de tacón",
+     "estampado": "otro",
+     "tejido": "punto",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2132603340068430174_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.663,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     176.5,
+     208.9,
+     710.6,
+     863.6
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.611,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     71.7,
+     777.7,
+     392.7,
+     937.5
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_13": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.584,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     76.4,
+     20.2,
+     924.2,
+     992.1
+    ],
+    "tipo_clip": "Camiseta manga corta",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133895291007013020_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.66,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     168.0,
+     245.6,
+     578.0,
+     761.6
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Bolso",
+    "p_tipo": 0.411,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     199.4,
+     568.4,
+     510.5,
+     1023.7
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Bolso",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_2d9ea394d6": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Hoodie",
+    "p_tipo": 0.365,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     112.7,
+     73.8,
+     308.2,
+     267.2
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Hoodie",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.896,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     158.5,
+     255.1,
+     279.8,
+     551.4
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_afc069979d": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Vestido",
+    "p_tipo": 0.923,
+    "cat": "cuerpo_entero",
+    "deteccion": "short_sleeved_dress",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     52.0,
+     0.8,
+     479.5,
+     371.9
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Vestido",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.509,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "rojo",
+    "visible": false,
+    "caja": [
+     193.0,
+     451.8,
+     322.0,
+     601.1
+    ]
+   }
+  ]
+ },
+ "tw_2134935793932308908_12": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.245,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     0.9,
+     8.9,
+     878.0,
+     869.8
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2133895291007013020_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.466,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     280.7,
+     173.9,
+     532.6,
+     610.4
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.514,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     468.9,
+     773.6,
+     739.2,
+     983.6
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de tacón",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_aabddfbeb4": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.83,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     144.9,
+     96.5,
+     304.8,
+     470.9
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.49,
+    "cat": "ropa_inferior",
+    "deteccion": "shorts",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     174.8,
+     225.5,
+     263.9,
+     278.0
+    ],
+    "tipo_clip": "Short",
+    "vlm": {
+     "tipo": "Short",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_95e7478253": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.456,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     401.1,
+     313.9,
+     621.8,
+     601.4
+    ],
+    "tipo_clip": "Legging/Malla",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.452,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     439.6,
+     155.4,
+     586.4,
+     350.8
+    ],
+    "tipo_clip": "Chaleco sin mangas",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_11": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.938,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     218.3,
+     78.4,
+     665.1,
+     934.3
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2132842222622233068_1": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "pr_90ee1bec5d": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Top",
+    "p_tipo": 0.376,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     173.2,
+     228.4,
+     316.6,
+     493.2
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Top",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "corta / cropped",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.993,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     206.8,
+     323.4,
+     285.3,
+     540.9
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_79e088cd89": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.724,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     441.7,
+     123.2,
+     625.9,
+     366.6
+    ],
+    "tipo_clip": "Jersey",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "rayas",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.53,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     480.0,
+     294.4,
+     606.1,
+     536.5
+    ],
+    "tipo_clip": "Legging/Malla",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "gráfico / dibujo",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_10": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.928,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     72.6,
+     526.0,
+     374.1,
+     812.2
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "cuadros",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.262,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     186.3,
+     356.9,
+     405.7,
+     587.6
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.448,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     95.6,
+     854.5,
+     442.0,
+     895.5
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2132113480216113449_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.935,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     185.2,
+     176.8,
+     503.4,
+     653.4
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.743,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     282.4,
+     441.8,
+     456.4,
+     850.9
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.684,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     253.8,
+     849.4,
+     435.8,
+     975.4
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Zapatos de tacón",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_4d2648883f": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.956,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     0.3,
+     240.2,
+     393.6,
+     558.0
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_489b7f6b29": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.52,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     266.3,
+     229.5,
+     740.2,
+     600.4
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "rayas",
+     "tejido": "técnico / impermeable",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134935793932308908_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta de tirantes",
+    "p_tipo": 0.866,
+    "cat": "cuerpo_entero",
+    "deteccion": "sling_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     328.1,
+     273.9,
+     732.2,
+     1023.0
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Camiseta de tirantes",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.869,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     268.1,
+     263.0,
+     712.7,
+     697.9
+    ],
+    "tipo_clip": "Chaleco sin mangas",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_3994bb0ff5": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.469,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     504.3,
+     82.1,
+     881.4,
+     501.6
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Jersey",
+    "p_tipo": 0.243,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     444.3,
+     1.4,
+     885.4,
+     166.0
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Jersey",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134702877876830386_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Zapatos de vestir",
+    "p_tipo": 0.921,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     103.4,
+     0.2,
+     511.7,
+     355.5
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de vestir",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_38766d3a84": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.739,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     343.5,
+     151.2,
+     679.2,
+     477.4
+    ],
+    "tipo_clip": "Camiseta manga corta",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.933,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "rojo",
+    "visible": true,
+    "caja": [
+     382.6,
+     465.7,
+     653.5,
+     601.5
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "rayas",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134571435465265307_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.77,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     0.6,
+     26.5,
+     592.9,
+     914.9
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.439,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     23.9,
+     629.9,
+     541.0,
+     999.7
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_358fd6192e": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.388,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     168.5,
+     97.6,
+     386.9,
+     326.9
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "otro",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.519,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     223.2,
+     232.3,
+     348.8,
+     537.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "otro",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.371,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     245.2,
+     533.7,
+     304.6,
+     595.7
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "otro",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134571435465265307_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Camiseta manga corta",
+    "p_tipo": 0.361,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     2.2,
+     317.0,
+     749.2,
+     989.8
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Camiseta manga corta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_1ffc359950": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.311,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     444.6,
+     132.3,
+     704.4,
+     411.0
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.733,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     520.9,
+     379.1,
+     672.5,
+     599.0
+    ],
+    "tipo_clip": "Falda",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "otro",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_9": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.778,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     138.8,
+     263.1,
+     607.8,
+     919.4
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "corta / cropped",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_04ce0b6656": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.744,
+    "cat": "cuerpo_entero",
+    "deteccion": "vest_dress",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     451.5,
+     84.0,
+     601.2,
+     509.2
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Falda",
+    "p_tipo": 0.709,
+    "cat": "ropa_inferior",
+    "deteccion": "skirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     464.6,
+     244.4,
+     595.9,
+     509.8
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Falda",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.514,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     464.4,
+     503.0,
+     588.3,
+     587.9
+    ],
+    "tipo_clip": "Botas",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_8": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Hoodie",
+    "p_tipo": 0.308,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     82.8,
+     40.7,
+     709.3,
+     1013.4
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Hoodie",
+     "estampado": "texto / logo",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Short",
+    "p_tipo": 0.595,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "blanco",
+    "visible": false,
+    "caja": [
+     268.5,
+     890.2,
+     556.4,
+     1023.6
+    ]
+   }
+  ]
+ },
+ "pr_004a661539": {
+  "n_personas": 2,
+  "prendas": [
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.584,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     140.3,
+     143.2,
+     509.6,
+     587.0
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "rayas",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Camisa",
+    "p_tipo": 0.748,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "azul",
+    "visible": true,
+    "caja": [
+     234.7,
+     444.6,
+     467.6,
+     599.6
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Camisa",
+     "estampado": "rayas",
+     "tejido": "algodón",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_7": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.433,
+    "cat": "ropa_superior",
+    "deteccion": "short_sleeved_shirt",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     1.8,
+     50.5,
+     818.3,
+     1022.3
+    ],
+    "tipo_clip": "Camiseta manga larga",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "gráfico / dibujo",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_ef211896b2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.472,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "navy",
+    "visible": true,
+    "caja": [
+     193.4,
+     48.5,
+     800.6,
+     933.8
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_6": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.911,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "blanco",
+    "visible": true,
+    "caja": [
+     2.5,
+     104.4,
+     798.8,
+     927.8
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "gráfico / dibujo",
+     "tejido": "técnico / impermeable",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_ec5012a3e1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.651,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     331.2,
+     56.3,
+     651.2,
+     913.8
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_5": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "pr_e977070ac2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.475,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     111.4,
+     94.7,
+     878.9,
+     873.2
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "felpa / polar",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_4": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "pr_dcd57cba86": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.985,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     302.3,
+     42.1,
+     687.8,
+     943.7
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_3": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.746,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     4.6,
+     2.3,
+     648.2,
+     793.8
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_c199f88b9c": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.947,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     269.0,
+     53.3,
+     710.6,
+     931.7
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "cuadros",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_2": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.707,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     37.4,
+     161.6,
+     785.1,
+     871.9
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "corta / cropped",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_bd1020c451": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.581,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     216.5,
+     42.4,
+     759.7,
+     929.1
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_19": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.94,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     260.5,
+     369.3,
+     759.3,
+     825.1
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_a12f423a3b": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.972,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     129.8,
+     64.5,
+     376.1,
+     505.9
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_18": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.975,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     224.4,
+     0.9,
+     698.8,
+     962.2
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.737,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     327.7,
+     548.8,
+     574.2,
+     1018.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.74,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": false,
+    "caja": [
+     254.6,
+     809.5,
+     538.8,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "pr_99fc2b9b19": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.666,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     284.1,
+     53.8,
+     709.8,
+     926.8
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_17": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.647,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     0.0,
+     6.0,
+     765.9,
+     1022.1
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_940aaebf93": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.813,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     352.2,
+     151.4,
+     619.5,
+     774.8
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "terciopelo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Sandalias",
+    "p_tipo": 0.546,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "verde",
+    "visible": true,
+    "caja": [
+     411.1,
+     770.8,
+     546.4,
+     963.8
+    ],
+    "tipo_clip": "Zapatos de tacón",
+    "vlm": {
+     "tipo": "Sandalias",
+     "estampado": "gráfico / dibujo",
+     "tejido": "no se distingue",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_16": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.658,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     107.8,
+     110.2,
+     703.4,
+     1022.9
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_93b56be397": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.992,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     355.9,
+     149.6,
+     637.4,
+     744.3
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Zapatos de tacón",
+    "p_tipo": 0.767,
+    "cat": "calzado",
+    "deteccion": "footwear (x2)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     455.2,
+     789.4,
+     544.4,
+     964.8
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Zapatos de tacón",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "no aplica",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_15": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.409,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     98.6,
+     49.4,
+     683.9,
+     984.6
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.925,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "gris",
+    "visible": true,
+    "caja": [
+     225.9,
+     642.5,
+     532.7,
+     1023.6
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.502,
+    "cat": "calzado",
+    "deteccion": "footwear (x1)",
+    "color": "negro",
+    "visible": false,
+    "caja": [
+     389.0,
+     960.0,
+     456.6,
+     1022.5
+    ]
+   }
+  ]
+ },
+ "pr_908e09f4c8": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.709,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     239.4,
+     47.3,
+     761.2,
+     936.8
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "felpa / polar",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_14": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.714,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     67.6,
+     91.8,
+     724.2,
+     1003.0
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Pantalón",
+    "p_tipo": 0.808,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     159.7,
+     698.8,
+     606.6,
+     1023.3
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Pantalón",
+     "estampado": "liso",
+     "tejido": "denim (vaquero)",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_7b88be7b61": {
+  "n_personas": 3,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.84,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     325.9,
+     170.3,
+     681.0,
+     674.0
+    ],
+    "tipo_clip": "Mono",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Legging/Malla",
+    "p_tipo": 0.81,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     399.6,
+     464.2,
+     553.0,
+     883.4
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Legging/Malla",
+     "estampado": "liso",
+     "tejido": "punto",
+     "forma": "ajustada",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   },
+   {
+    "tipo": "Botas",
+    "p_tipo": 0.832,
+    "cat": "calzado",
+    "deteccion": "footwear (x3)",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     461.1,
+     816.8,
+     525.8,
+     958.9
+    ],
+    "tipo_clip": "Zapatos planos de vestir",
+    "vlm": {
+     "tipo": "Botas",
+     "estampado": "liso",
+     "tejido": "cuero / vinilo",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_13": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Hoodie",
+    "p_tipo": 0.658,
+    "cat": "ropa_inferior",
+    "deteccion": "trousers",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     248.4,
+     241.7,
+     488.0,
+     816.1
+    ],
+    "tipo_clip": "Pantalón",
+    "vlm": {
+     "tipo": "Hoodie",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "oversized / baggy",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_6aa6c26823": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.92,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     230.4,
+     52.1,
+     747.4,
+     928.7
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_12": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "pr_67142a0f06": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.924,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     289.4,
+     49.0,
+     691.9,
+     939.9
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_11": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaleco sin mangas",
+    "p_tipo": 0.641,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     121.6,
+     327.0,
+     452.3,
+     962.5
+    ],
+    "tipo_clip": "Chaleco sin mangas",
+    "vlm": {
+     "tipo": "Chaleco sin mangas",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_3fa684be1e": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.91,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     221.9,
+     45.5,
+     754.9,
+     946.6
+    ],
+    "tipo_clip": "Abrigo",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_10": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.751,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     137.1,
+     238.4,
+     601.5,
+     905.2
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_3e6cc222fe": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Chaqueta",
+    "p_tipo": 0.495,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "beige",
+    "visible": true,
+    "caja": [
+     98.9,
+     127.6,
+     878.5,
+     855.0
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Chaqueta",
+     "estampado": "liso",
+     "tejido": "felpa / polar",
+     "forma": "corta / cropped",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134478016587899206_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Plumas",
+    "p_tipo": 0.615,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     24.8,
+     152.9,
+     798.6,
+     849.0
+    ],
+    "tipo_clip": "Plumas",
+    "vlm": {
+     "tipo": "Plumas",
+     "estampado": "liso",
+     "tejido": "técnico / impermeable",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "pr_31e2568367": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.555,
+    "cat": "cuerpo_entero",
+    "deteccion": "long_sleeved_dress",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     282.6,
+     44.5,
+     709.5,
+     942.4
+    ],
+    "tipo_clip": "Vestido",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "no se distingue",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134444200762720724_2": {
+  "n_personas": 1,
+  "prendas": []
+ },
+ "pr_1b153ec934": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Abrigo",
+    "p_tipo": 0.43,
+    "cat": "ropa_superior",
+    "deteccion": "long_sleeved_shirt",
+    "color": "negro",
+    "visible": true,
+    "caja": [
+     211.5,
+     53.4,
+     772.6,
+     922.3
+    ],
+    "tipo_clip": "Chaqueta",
+    "vlm": {
+     "tipo": "Abrigo",
+     "estampado": "liso",
+     "tejido": "seda / satén",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
+ },
+ "tw_2134444200762720724_1": {
+  "n_personas": 1,
+  "prendas": [
+   {
+    "tipo": "Americana",
+    "p_tipo": 0.558,
+    "cat": "abrigo",
+    "deteccion": "long_sleeved_outwear",
+    "color": "camel",
+    "visible": true,
+    "caja": [
+     0.0,
+     244.7,
+     538.4,
+     719.1
+    ],
+    "tipo_clip": "Camisa",
+    "vlm": {
+     "tipo": "Americana",
+     "estampado": "liso",
+     "tejido": "algodón",
+     "forma": "regular",
+     "modelo": "qwen3vl8b",
+     "config": "semanal_pista",
+     "fecha": "2026-12-21T15:14:59+00:00"
+    }
+   }
+  ]
  }
 }
