@@ -176,6 +176,22 @@ Revisados el 21-dic-2026 sobre `PM_2026_12_13.csv` (`$HOME/parametros/` del cont
 
 **Para el PC también:** la sección `camara` de `celda\config_celda_lab.json` (cámara USB índice 1, 1920×1080, `alto_mm`, color) la deja **Guardar todo** del Bloque 1. Los valores de la celda del JSON solo son de arranque: manda RAPID, que es lo de la tabla.
 
+### Alturas: todo en el sistema Base del robot (no desde el suelo)
+
+Todas las alturas (`zCinta`, `mesaZ`, `zMinima`, la `z_superficie` de la cámara) son la **z del sistema Base del robot**: z = 0 es el plano donde está atornillada la base. **No** es la altura desde el suelo ni la que sale en el sistema *World*. Si la base está sobre la misma mesa donde está la caja y donde se deposita, esa superficie vale **≈ 0**. En la simulación no es así (cinta 220, mesa 320), y esos valores no valen aquí.
+
+| Dónde | Qué | Valor |
+|---|---|---|
+| App → Parámetros → Recogida → *Altura de la cinta* (`zCinta`) | superficie donde está la caja | la medida (≈ 0) |
+| App → Parámetros → Mesa de depósito → *Altura de la mesa* (`mesaZ`) | superficie donde se suelta | la medida (≈ 0). Con 320 suelta cada caja desde 32 cm |
+| App de la cámara → pestaña 3 → *altura de la superficie* (`z_superficie`) | plano donde está el tablero | **el mismo valor que `zCinta`** |
+| `config_celda_lab.json`: `z_cinta` y `z_mesa` | — | **no cuentan**: RAPID los pisa al arrancar el PC |
+| `config_celda_lab.json`: `z_seguro` (485) | altura de viaje | sí cuenta; vale si queda por encima de la caja con margen |
+
+**Si `z_superficie` de la cámara y `zCinta` no coinciden, las X/Y de la cámara salen corridas**: la cámara se calibra con el tablero a `z_superficie` y el PC busca la tapa a `zCinta + alto`. El 21-dic estaba `z_superficie = 715` con `zCinta = 0` (715 es la altura de la mesa desde el suelo o la z en *World*): hay que recalcular la posición (pestaña 3) con la misma z.
+
+**Cómo medirla:** FlexPendant → movimiento manual, sistema de coordenadas **Base**, velocidad mínima y a mano; con la pinza cerrada, apoya los dedos en la mesa donde irá la caja y lee la z. Si solo tienes `tool0` activa (brida), z de la mesa = z de la brida − `tcpZ` (147), con la pinza vertical. Al arrancar, el PC escribe `ALTURAS: z_cinta … z_mesa … alto de la caja … El TCP agarra a z = …`: comprueba que ese último número es la altura física a la que quieres los dedos.
+
 ### Medir la celda
 
 Antes de la tabla, comprueba que **Largo de la pinza (TCP z)** es el real. Luego:
