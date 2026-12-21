@@ -61,7 +61,18 @@ ipconfig
 ping 192.168.125.1
 ```
 
-  (`192.168.125.1` es el puerto de servicio; si te dan otra IP, úsala.) Si no hay ping: cable, IP fija sin poner o firewall.
+  Cambia `192.168.125.1` por **la IP del controlador** (ver el recuadro de abajo). Si no hay ping: cable, IP fija sin poner o firewall (algunos controladores no contestan al ping).
+
+**La IP del controlador. `192.168.125.1` es solo la del puerto de servicio; no es «la IP del robot».** El controlador tiene una IP por cada puerto de red y la que vale es la de **la red a la que va tu cable**:
+
+| Tu cable va a… | IP del controlador | Tu portátil |
+|---|---|---|
+| El puerto **SERVICE** del controlador | `192.168.125.1` (fija, de ABB) | Recibe sola una `192.168.125.x` (DHCP): míralo en `ipconfig` |
+| La red del laboratorio (puerto WAN o un switch) | **La que haya puesto el laboratorio**, otra | Hace falta una IP fija en esa red |
+
+Cómo saber cuál es: (1) **pregúntaselo al técnico**, que es lo más seguro; (2) si `ipconfig` te da una `192.168.125.x` en el adaptador del cable, estás en el puerto de servicio y es `192.168.125.1`; (3) RobotStudio → Controlador → Añadir controlador **lista los controladores que ve, con su IP**; (4) en el FlexPendant, en la información del sistema / red; (5) si no la sabes: en el Bloque 3 da tu IP con `-Ip <IP del portátil>` en lugar de `-Controlador`; el puente no filtra por origen y su consola dice `primer datagrama de X:Y`, donde **X es la IP del controlador**.
+
+**Para qué se usa:** para el ping, para que RobotStudio lo encuentre, para que `configurar_lab.ps1` elija el adaptador correcto y para que el puente **acepte solo los datagramas EGM que vienen de esa IP** (si no coincide, el puente los marca `ignorado` y no pasa nada). **No** la usa RAPID para hablar con el PC: T_COM se conecta a la IP **del portátil**.
 - [ ] Conecta RobotStudio al controlador (pestaña Controlador → añadir controlador; los menús pueden variar un poco, pregunta al técnico). Anota **versión de RobotWare** y **modelo del GoFa**.
 - [ ] **Opción EGM instalada** (689-1 en la hoja de visita, 3124-1 en RobotWare 7): confirmarlo con el técnico. Es lo que decide si hay ciclo o solo parte de visión.
 - [ ] **Haz la copia de seguridad del controlador** (RobotStudio → Controlador → Backup → Create Backup) antes de cargar nada.
@@ -79,6 +90,8 @@ Es la parte con más riesgo: es un controlador ajeno.
 cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica
 powershell -ExecutionPolicy Bypass -File .\scripts\configurar_lab.ps1 -Controlador 192.168.125.1
 ```
+
+   (**Cambia `192.168.125.1` por la IP del controlador que anotaste en el Bloque 2.** Si no la tienes: `-Ip <IP del portátil>` en lugar de `-Controlador`.)
 
    Escribe en `salida_lab\` (`MOD_CajaPinza.mod`, `config.celda.json`, `SIO_EGMsensor.cfg`). Las reglas del cortafuegos necesitan **PowerShell como administrador**: si no lo eres, repite el mismo comando en una de administrador. **Deja `ip_control` del puente en `127.0.0.1`** (lo pone el script): el PC lo busca ahí. **No ejecutes** el apartado 0 de `comandos.md` (lo cambia por la IP de WSL y el PC deja de ver el puente).
 2. **Señales de la pinza.** El ciclo usa **`PinzaCerrar`** (salida) y **`PinzaCerrada`** (entrada), escritas en el módulo. Antes de cargarlo, abre `salida_lab\MOD_CajaPinza.mod` con el Bloc de notas y **busca y reemplaza** esos dos nombres por los de las señales reales (el original del repositorio no se toca). Si la pinza no da confirmación: en la app, Parámetros → *Pinza y agarre* → «Confirmación de la pinza» = **No esperar**. La caja `Señales…` de la tarjeta Pinza solo cambia qué señal mueven los botones **Cerrar/Abrir de la app**, no lo que usa RAPID.
