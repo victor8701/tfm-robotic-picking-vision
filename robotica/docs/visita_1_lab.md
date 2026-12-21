@@ -130,7 +130,7 @@ Revisados el 21-dic-2026 sobre `PM_2026_12_13.csv` (`$HOME/parametros/` del cont
 |---|---|---|
 | Velocidad máxima `velocidad` | 30 mm/s | No: es la del primer ciclo. Súbela solo después de una caja buena. |
 | Posición de la caja `recogidaModo` · Altura de agarre `agarreModo` · Holgura al soltar `holguraSuelta` | Cámara · Cuerda · 10 mm | Están bien (es lo que pone «Valores de la visita» más la Cuerda). |
-| Zona permitida ± X / ± Y `recogidaTolX/Y` | 50 / 50 mm | Si sale «fuera de la zona permitida», **acerca la caja a la marca** antes que ensanchar. |
+| Zona permitida ± X / ± Y `recogidaTolX/Y` | 50 / 50 mm | **Por defecto solo avisa y el PC va igualmente** (ver «Protección» en el Bloque 6). Si sale «fuera de la zona permitida», **acerca la caja a la marca** antes que ensanchar. |
 | Corrección cámara X / Y / giro `camaraOffset*` | 0 | Déjalos en 0 hasta medir con el flexómetro el error del centro (Bloque 5). Si es fijo, se corrige aquí. |
 | Máximo esperando a la cámara `tMaxCamara` | 5 s | Si el PC dice «no ve ninguna caja entera en 5 s» y la caja está bien, pon 10. |
 | Límite del EGM `egmMaxPos` | 1500 mm | **Sin comprobar** que el controlador real lo acepta. Si falla al abrir el EGM (`EGMActPose`), pon **1000** (la mesa tiene que quedar cerca del punto de espera). |
@@ -198,6 +198,36 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 4. **Primer descenso a 30 mm/s, mano en el paro:** míralo hasta la cuerda **sin cerrar**. Si los dedos no pasan a ambos lados de la cuerda, corrige «Cuerda sobre la tapa» o el giro de la pinza.
 5. **Cerrar, subir 10 cm y comprobar que la caja cuelga bien.** Llevarla a la mesa, soltar (a 10 mm de holgura) y volver a la espera.
 
+### Si el primer descenso no cae donde toca
+
+**Qué hace el PC** (para saber qué tocar). Va al punto **(X, Y) = centro de la tapa que mide la cámara + «Corrección cámara X/Y»**. Baja en vertical: primero a `z_aprox = altura de la cinta + (alto de la caja + cuerda) + 65 mm`, **se detiene un instante** ahí, y luego baja a `z_agarre = altura de la cinta + alto de la caja + cuerda sobre la tapa`. El alto de la caja es el **`alto_mm` de la ventana de la cámara** (pestaña 4, «Guardar todo»), no un campo de la app. El PC lo escribe al arrancar: busca la línea `ALTURAS: … El TCP agarra a z = … mm`.
+
+**Antes del primer ciclo** (robot en manual, sin EGM): lleva la punta de los dedos a **tocar la superficie de la cinta** y mira que la z que lee es la «Altura de la cinta» (si los dedos están en el aire o aplastan, `tcpZ` o `zCinta` están mal). Luego pon el TCP **en el punto de la cuerda donde quieres que cierren los dedos** y lee la z en «Base»: tiene que ser igual a `z_agarre`.
+
+**Altura: se pasa o no llega.**
+
+| Qué ves | Qué tocar |
+|---|---|
+| Los dedos **bajan demasiado** (tocan la tapa o la aplastan) | **Cuerda sobre la tapa**: **súbela** los mm que se pasa (1 mm de cuerda = 1 mm de z). |
+| Cierran **por encima de la cuerda** (no llegan) | **Cuerda sobre la tapa**: **bájala** los mm que faltan. |
+| El fallo es el **mismo al soltar** (la caja queda más alta o más baja de lo esperado) | El error está en `tcpZ` (largo de la pinza) o en `alto_mm`, no solo en la cuerda: el agarre y el depósito usan los dos la misma altura `h = alto + cuerda`. Corrígelos en su sitio. |
+| Solo falla en la **recogida**, no al soltar | `zCinta` (la superficie de recogida está mal medida; cámbiala también en la pestaña 3 de la ventana de la cámara). |
+
+**Alcance: el brazo no llega.** El PC lo comprueba **antes de mover nada** y no se mueve, con un mensaje como `punto [...] a N mm del eje del robot (alcance maximo 790)`, `fuera de la ventana EGM` o `a N mm del inicio del EGM (maximo …, egmMaxPos)`. Qué hacer: **acerca la marca a la base** (Recogida X/Y y vuelve a medir la cámara, Bloque 5). `alcanceMax` está en el módulo y es el alcance cómodo del GoFa: **no lo subas** sin saber el alcance real. `egmMaxPos` sí se puede subir (Parámetros → Movimiento y seguridad), hasta lo que acepte el controlador. Si es el propio controlador quien para el brazo (límite de ejes, singularidad) antes de llegar, el punto no es alcanzable: acércalo.
+
+**X o Y incorrectos** (los dedos bajan al lado de la cuerda):
+
+| Qué ves | Qué tocar |
+|---|---|
+| **Siempre el mismo error**, en cualquier sitio (p. ej. siempre 12 mm de más en X) | **Corrección cámara X / Y** (Recogida): **nuevo = valor actual − error**, donde el error es *dónde fue el TCP − dónde estaba la cuerda*, en la base. Ejemplo: el TCP queda 12 mm más a +X y 5 mm más a −Y que la cuerda → X = −12, Y = +5. |
+| **El error cambia con la posición** o crece hacia los bordes de la imagen | No es un desplazamiento: es la calibración. Repite el Bloque 5 (tablero **plano**, cámara **sin moverse**, error de validación < 2 mm) y comprueba el campo de visión. |
+| Falla **solo con una caja** | La cuerda no está en el centro de la tapa: el PC va al centro. No hay parámetro para una cuerda descentrada: **recéntrala**. |
+| Baja bien en X, Y pero los dedos **no abrazan la cuerda** (orientación) | **Giro de la pinza** (Pinza y agarre) o **Corrección cámara giro**. |
+
+**Protección.** Por defecto, **la zona permitida de la recogida (±50 mm) solo avisa y el PC va igualmente** (`celda.recogida_estricta` es `false`): fue una decisión tomada con el controlador virtual, donde RobotStudio protege al robot. **En el robot real te recomiendo** ponerlo en `true` en `celda\config_celda_lab.json`, dentro de la sección `celda`: `"recogida_estricta": true`. Así, si la cámara pone la caja a más de ±50 mm de la marca (calibración mala, caja en otro sitio), el PC **no se mueve**. No protege de un error de 30 mm **dentro** de la zona: eso lo para tu mano.
+
+**Cómo hacer el primer descenso sin riesgo:** velocidad **15 mm/s** si quieres más tiempo; pon «Cuerda sobre la tapa» **unos 30 mm más** de lo que mediste (el robot se queda por encima) y mira primero en el punto de aproximación (65 mm sobre la cuerda, donde se detiene un instante) si los dedos están **centrados sobre la cuerda**. Si lo están, baja la cuerda de 10 en 10 mm por intento hasta que los dedos la abracen. Si no, para (el paro de emergencia o soltar el pulsador de habilitación; **ABORTAR** de la app no es un paro de emergencia) y corrige X/Y con la tabla.
+
 **Si RAPID se queda en «Midiendo la caja» y el PC se ha cerrado** con «RAPID contestó 'ok' a 'adelante' pero el EGM no ha arrancado en 30 s»: el `adelante` llegó cuando T_ROB1 no lo esperaba (un intento anterior dejó `cajaLista` en TRUE). **Reset y Play**, pulsa **INICIAR TANDA** (limpia los indicadores) y **solo entonces** lanza el PC.
 
 **Parar:** **ABORTAR** en la app (no es un paro de emergencia) o `Ctrl+C` en cada ventana. Cada tanda nueva necesita **Reset** y **Play**.
@@ -213,7 +243,7 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 | `el EGM no ha arrancado en 30 s` | `T_ROB1` ya se había parado, o el `adelante` llegó antes de tiempo: **Reset**, **Play**, **INICIAR TANDA** y luego el PC |
 | App en gris o la pestaña Mesa no sale | Versión vieja de la app: copia `flexpendant\CajaPinza` y reinicia el controlador |
 | `no veo ninguna caja entera` | Caja entera en la imagen, color correcto, `alto_mm` = alto de la caja; ¿el brazo en espera la tapa? |
-| `fuera de la zona permitida` | Acerca la caja a la marca o amplía la zona en la app |
+| `fuera de la zona permitida … Voy igualmente` | **No se para** (salvo `recogida_estricta: true`): la caja está más lejos de la marca que ±X/±Y. Acércala o corrige la calibración |
 | La caja sale un 5–10 % más grande o pequeña | Campo de visión mal (pestaña 2: «Calcular el °» con la altura de la cámara, o las fotos) o `alto_mm` mal |
 | La pinza no cierra o RAPID para por `fallo_pinza` | Revisa los nombres de señal (Bloque 3, paso 2) o «Confirmación de la pinza» = No esperar |
 | Mide mal | La cámara se ha movido: calibra otra vez |
