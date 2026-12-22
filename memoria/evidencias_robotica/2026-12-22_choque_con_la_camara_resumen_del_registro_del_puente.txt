@@ -1,0 +1,17 @@
+# Choque del robot con la camara, 22-dic-2026 (la hora del portatil: hacia las 18:00:24).
+# Resumen, un dato por segundo, de registros\puente.csv (ultima ejecucion del puente: 8073 filas, t = 103,2 a 135,5 s). Posiciones de la BRIDA en mm,
+# sistema Base. El fichero completo (684 KB) se queda en el portatil de Windows: ...\PuenteEgm\bin\Release\net8.0\registros\puente.csv
+# real = donde esta el robot; ref = lo que el PC ordena (por EGM); desv = distancia entre las dos; v = velocidad real del robot.
+#
+#  t_s   estado    real (x, y, z)                  ref (x, y, z)                   desv   v mm/s
+ 103.20 esperando (  798.1,  342.6,  418.4)  (  798.1,  342.6,  418.4)     0.0     0.0
+ 104.20 activo    (  819.8,  335.9,  461.5)  (  826.8,  334.0,  474.9)    15.3    48.6
+ 105.20 activo    (  847.4,  327.6,  515.9)  (  858.0,  324.7,  536.3)    23.2    61.5
+ 106.20 activo    (  855.0,  325.4,  531.5)  (  889.5,  315.3,  598.1)    75.6    17.5
+ 107.21 activo    (  855.0,  325.4,  531.5)  (  906.7,  310.1,  632.0)   114.0     0.0
+ ...    (el robot sigue exactamente en (855,0; 325,4; 531,5) y la referencia exactamente en (906,7; 310,1; 632,0) durante 28 s: desv = 114,0 mm)
+ 135.48 activo    (  855.0,  325.4,  531.5)  (  906.7,  310.1,  632.0)   114.0     0.0
+#
+# Lectura: el PC planifico una recta de la espera (798, 343, 418) al punto de aproximacion sobre la caja (907, 310, 632) a unos 60 mm/s; el robot
+# la siguio con 15-25 mm de retraso y se paro en (855,0; 325,4; 531,5), 114 mm antes. El puente no paro por desviacion (limite de 2000 mm desde el
+# commit 6a8d973) y siguio mandando la misma referencia. El obstaculo (la camara o su soporte) estaba en ese punto, a z de punta de dedos ~ 385 mm.
