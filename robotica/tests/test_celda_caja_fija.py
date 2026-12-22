@@ -97,6 +97,8 @@ def test_un_ciclo_sin_camara_agarra_donde_dice_la_app_aunque_este_lejos_de_800(t
     assert (x, y) == pytest.approx((858.0, 242.0), abs=3.0)
     salida = capsys.readouterr().out
     assert "SIN CAMARA: la caja es la fija del JSON (375 x 240 x 130 mm" in salida
+    # y dice a donde va a ir ANTES de mover nada (el 21-dic la camara la mando a (367, 40) y solo lo decia un aviso suelto)
+    assert "caja 1 de 1 (375 x 240 x 130 mm, giro 0 grados, recoge en (858, 242), a 891 mm de la base) -> mesa (" in salida
 
 
 def test_con_el_alcance_de_rapid_por_defecto_el_pc_se_niega_antes_de_mover(tmp_path):

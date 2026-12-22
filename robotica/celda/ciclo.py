@@ -291,7 +291,7 @@ class Celda:
                      f"(+-{cfg.recogida_tol[0]:g}, +-{cfg.recogida_tol[1]:g} mm, recogidaTolX/Y)")
             if cfg.recogida_estricta:
                 raise RuntimeError(fuera + ": no me muevo")
-            print(f"Celda: {fuera}. Voy igualmente (recogida_estricta = false).")
+            print(f"Celda: !!! {fuera}. Voy igualmente (recogida_estricta = false): la camara puede estar mal calibrada !!!")
         return replace(caja, centro=(x, y), giro_deg=envolver_giro(caja.giro_deg + cfg.camara_offset_giro))
 
     def _comprobar_caja(self, caja, n: int) -> None:
@@ -488,8 +488,10 @@ class Celda:
         except (RuntimeError, ValueError, IndexError, FileNotFoundError) as e:
             self._parar_en_rapid(str(e))
             raise
+        donde = "" if caja.centro is None else (f", recoge en ({caja.centro[0]:.0f}, {caja.centro[1]:.0f}), a "
+                                                f"{(caja.centro[0] ** 2 + caja.centro[1] ** 2) ** 0.5:.0f} mm de la base")
         print(f"Celda: caja {i + 1} {total} ({caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm, giro {caja.giro_deg:.0f} "
-              f"grados) -> mesa ({destino.x:.0f}, {destino.y:.0f})" + ("" if destino.por_arriba else ", entrando de lado"))
+              f"grados{donde}) -> mesa ({destino.x:.0f}, {destino.y:.0f})" + ("" if destino.por_arriba else ", entrando de lado"))
         self._informar(evento="caja", n=i + 1, total=None if self._hasta_llenar else self._total_cajas(), largo=caja.largo,
                        ancho=caja.ancho, alto=caja.alto, giro=caja.giro_deg,
                        x=None if caja.centro is None else caja.centro[0], y=None if caja.centro is None else caja.centro[1],
