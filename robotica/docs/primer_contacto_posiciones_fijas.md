@@ -1,5 +1,7 @@
 # Primer contacto sin cámara: la caja en un punto conocido
 
+> **Para el día del laboratorio, el paso a paso está en [manual_hoy_22dic.md](manual_hoy_22dic.md).** Esta guía explica de dónde salen las posiciones y qué se aprendió el 21-dic.
+
 **Para qué:** que el robot real coja una caja y la deje **sin cámara**. El 21-dic la cámara, calibrada «en casa», puso la caja a 640 mm de donde estaba y el robot fue **exactamente** a ese punto equivocado (el seguimiento del puente fue de 0,04 mm). Hasta calibrar la cámara tocando esquinas (Bloque 5 de [visita_1_lab.md](visita_1_lab.md)), la caja va en un punto que tú conoces.
 
 ## Las posiciones (sistema **Base** del robot, mm)
@@ -23,12 +25,12 @@ Nada que instalar. El PC ya trae `celda/config_celda_lab_fija.json` (como `confi
 
 La app del FlexPendant cambió (el **alcance máximo** ahora se escribe): **vuelve a cargar la carpeta `CajaPinza`** como en el Bloque 3 (la app que sirve el controlador es una copia) y reinicia la app. Está lista en `Desktop\TFM_RAPID\lab_carga\CajaPinza`.
 
-El fichero de parámetros está en el repositorio, `docs/ejemplos/primer_contacto_posiciones_fijas.csv`, y copiado en `Desktop\TFM_RAPID\lab_carga\primer_contacto_posiciones_fijas.csv`.
+El fichero de parámetros, `primer_contacto_posiciones_fijas.csv`, va **dentro de la carpeta de la app** (`CajaPinza\datos\parametros`): al copiar la app al controlador ya está donde la app lo busca. Todo lo que la app guarda después (ficheros de ajustes, `ultimos_ajustes.csv`, historial de tandas) va a esa misma carpeta, `HOME\WebApps\CajaPinza\datos`, y se vuelve con ella.
 
 ## En el laboratorio
 
 1. **Etiqueta del robot** (arriba): 1.52 → sigue; 0.95 → para y avísame.
-2. **Parámetros.** Copia el `.csv` a `HOME\parametros` del controlador (File Transfer o USB). En la app: **Parámetros → Cargar de fichero → primer_contacto_posiciones_fijas** y revisa lo que dice antes de aceptar. Pone: posición de la caja **Fija**, recogida (858, 242), **confirmación de la pinza «No esperar»**, pausas de 1,5 s al agarrar y al soltar, holgura 10 mm, **velocidad 30 mm/s**, **alcance 1300** y la zona de depósito. **No uses el botón «Valores de la visita»**: pone la posición en *Cámara*.
+2. **Parámetros.** En la app: **Parámetros → Cargar de fichero → primer_contacto_posiciones_fijas** y revisa lo que dice antes de aceptar. Pone: posición de la caja **Fija**, recogida (858, 242), **confirmación de la pinza «No esperar»**, pausas de 1,5 s al agarrar y al soltar, holgura 10 mm, **velocidad 30 mm/s**, **alcance 1300** y la zona de depósito. **No uses el botón «Valores de la visita»**: pone la posición en *Cámara*.
 3. **Pon la caja.** Con su centro en (858, 242), el **lado largo (375 mm) en la dirección X de la base** (giro 0) y la cuerda en el centro de la tapa. Marca el punto en la mesa con cinta. Si los dedos no pasan a los dos lados de la cuerda, no muevas la caja: **Giro de la pinza** = 90 (Pinza y agarre).
 4. **Mide las alturas** (robot en **Manual**, mano en el dispositivo de habilitación, antes de pulsar INICIAR TANDA: con la tanda en marcha la app no deja tomar posiciones):
    - **Recogida:** con el *jog* baja la punta de los dedos hasta **tocar la superficie donde apoya la caja**, junto a la marca. Botón **Tomar posición del robot → Recogida X, Y y altura de la cinta**. Apunta la z. **Vuelve a escribir Recogida X = 858 e Y = 242** (el botón las cambia por donde has tocado).

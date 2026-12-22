@@ -1,5 +1,5 @@
 {
-  "_nota": "Celda del LABORATORIO SIN CAMARA (primer contacto, 22-dic-2026): como config_celda_lab.json pero la caja es la de percepcion.caja_fija (375 x 240 x 130 mm, giro 0) y la posicion la pone la app del FlexPendant (Recogida X, Y con Posicion de la caja = Fija: 858, 242), asi que no se abre ninguna camara y no hay calibracion que se pueda equivocar. Las alturas y la mesa de deposito tambien las manda la app (parametros del fichero docs/ejemplos/primer_contacto_posiciones_fijas.csv). Guia: docs/primer_contacto_posiciones_fijas.md. Uso: python -m celda.ciclo celda/config_celda_lab_fija.json",
+  "_nota": "Celda del LABORATORIO SIN CAMARA (primer contacto, 22-dic-2026): como config_celda_lab.json pero la caja es la de percepcion.caja_fija (375 x 240 x 130 mm, giro 0) y la posicion la pone la app del FlexPendant (Recogida X, Y con Posicion de la caja = Fija: 858, 242), asi que no se abre ninguna camara y no hay calibracion que se pueda equivocar. Las alturas y la mesa de deposito tambien las manda la app (parametros del fichero flexpendant/CajaPinza/datos/parametros/primer_contacto_posiciones_fijas.csv). Guia: docs/manual_hoy_22dic.md. Uso: python -m celda.ciclo celda/config_celda_lab_fija.json",
   "modo_simulacion": false,
   "n_cajas": 1,
   "percepcion": {
