@@ -29,6 +29,7 @@ cd robotica
 python3 -m pytest -q
 ```
 
+- Las pruebas **no abren ventanas** (`tests/conftest.py` quita la pantalla y OpenCV pinta fuera de pantalla; las de Tk se saltan solas). Para verlas a propósito: `TFM_VER_VENTANAS=1 python3 -m pytest -q`.
 - Requisitos: Python 3.10 o superior, numpy, opencv, protobuf y pytest (`requirements.txt`).
 - Las pruebas del puente necesitan el ejecutable compilado: `dotnet build -c Release puente_egm/PuenteEgm`.
   Sin .NET 8 se saltan.
