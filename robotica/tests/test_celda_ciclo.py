@@ -955,9 +955,20 @@ def test_seguir_llenando_otra_mesa_se_para_antes_de_mover_y_lo_dice_a_rapid(tmp_
     assert puente.objetivos == []
 
 
-def test_por_defecto_una_caja_fuera_de_la_zona_permitida_avisa_y_se_mueve_igualmente(tmp_path, capsys):
+def test_por_defecto_una_caja_fuera_de_la_zona_permitida_no_se_mueve(tmp_path):
+    # Lo que dice la app («si la camara pone la caja mas lejos que esto, el PC no se mueve») es lo que hace el PC sin tocar nada.
     puente = PuenteFalso()
-    cfg = _cfg(tmp_path, puente, modo_simulacion=False)                      # recogida_estricta = False
+    cfg = _cfg(tmp_path, puente, modo_simulacion=False)
+    assert cfg.recogida_estricta is True
+    ajustes = _ajustes(recogida="recogida:1:500.0:100.0:30.0:30.0:0.0:0.0:0.0:5.0")
+    mensajes, errores, excepcion = _ejecutar(cfg, puente, _FuenteReal(centro=(560.0, 100.0)), 1, modo="real", ajustes=ajustes)
+    assert isinstance(excepcion, RuntimeError) and "fuera de la zona permitida" in str(excepcion) and "no me muevo" in str(excepcion)
+    assert "adelante" not in mensajes and puente.objetivos == []
+
+
+def test_con_recogida_estricta_false_una_caja_fuera_de_la_zona_permitida_avisa_y_se_mueve_igualmente(tmp_path, capsys):
+    puente = PuenteFalso()
+    cfg = _cfg(tmp_path, puente, modo_simulacion=False, recogida_estricta=False)
     ajustes = _ajustes(recogida="recogida:1:500.0:100.0:30.0:30.0:0.0:0.0:0.0:5.0")
     _, errores, excepcion = _ejecutar(cfg, puente, _FuenteReal(centro=(560.0, 100.0)), 1, modo="real", ajustes=ajustes)
     assert excepcion is None and errores == []

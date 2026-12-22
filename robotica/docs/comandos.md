@@ -241,7 +241,7 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 - Consola: `Celda: caja 1 de N (largo x ancho x alto mm, giro …) -> mesa (x, y)` y `'adelante' dado a los X s de dar RAPID la caja (ajustes …, medida …, reparto …)`. Ese X y sus fases son lo que le ha costado decidir. Después el robot se mueve.
 - `Celda: tiro la respuesta atrasada …` es normal tras un Reset: es lo que RAPID contestó tarde a una pregunta anterior.
 - `Celda: medida sin estabilizar …` : no ha podido juntar 3 medidas seguidas con la caja quieta en `tMaxCamara` y usa la mediana de las que tiene (fotos del móvil muy lentas o caja que se mueve).
-- `fuera de la zona permitida` ya no para el PC: solo avisa (RobotStudio y el puente protegen al robot). Para que pare, `celda.recogida_estricta: true` en el JSON.
+- `fuera de la zona permitida … no me muevo`: el PC se para (por defecto desde el 22-dic-2026). Para que solo avise y vaya igualmente, `celda.recogida_estricta: false` en el JSON.
 
 ---
 

@@ -126,7 +126,7 @@ def linea_parametros(cfg) -> str:
         caja = f"caja FIJA en ({_n(cfg.centro_recogida[0])}, {_n(cfg.centro_recogida[1])})"
     else:
         caja = (f"caja por CAMARA, esperada en ({_n(cfg.centro_recogida[0])}, {_n(cfg.centro_recogida[1])}) +-({_n(cfg.recogida_tol[0])}, "
-                f"{_n(cfg.recogida_tol[1])}) mm, " + ("si queda fuera NO me muevo" if cfg.recogida_estricta else "si queda fuera VOY IGUALMENTE"))
+                f"{_n(cfg.recogida_tol[1])}) mm, " + ("si queda fuera NO me muevo" if cfg.recogida_estricta else "!!! si queda fuera VOY IGUALMENTE !!!"))
     cuerda = f"cuerda +{_n(cfg.cuerda_altura)} mm" if cfg.cuerda_altura is not None else "agarre por paredes"
     return (f"PARAMETROS A VIGILAR: {caja} | z_cinta {_n(cfg.z_cinta)} mm | z_mesa {_n(cfg.z_mesa)} mm | largo de la pinza {_n(cfg.largo_herramienta_mm)} mm "
             f"| {cuerda} | holgura al soltar {_n(cfg.holgura_suelta)} mm | velocidad {_n(cfg.velocidad)} mm/s | alcance maximo {_n(cfg.alcance_max)} mm")

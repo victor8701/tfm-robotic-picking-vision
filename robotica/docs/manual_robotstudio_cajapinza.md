@@ -586,7 +586,7 @@ Las he escrito sin poder probarlas en RobotStudio. Si fallan, dime el mensaje ex
 | `calibracion.camara`: error con `--toca 0,0:600.0,-120.0` en PowerShell | Los valores con coma van entre comillas: `--toca "0,0:600.0,-120.0"` |
 | `calibracion.camara extrinsecos`: criterio «repetir» o aviso de tablero reflejado | Un punto tocado mal o un índice cruzado: mira `tablero_detectado.png` (índices de las esquinas) y repite el toque |
 | El PC se para: «la cámara no ve ninguna caja entera en N s (tMaxCamara)» | Caja fuera de la imagen, cortada por el borde o de otro color; el tiempo es el de la app (Parámetros → Tiempos) |
-| La celda avisa «fuera de la zona permitida … Voy igualmente» | La caja está más lejos del punto de recogida que la zona ±X ±Y de la app. Va igualmente; si quieres que pare, pon `"recogida_estricta": true` en `celda` del JSON |
+| La celda dice «fuera de la zona permitida … no me muevo» | La caja está más lejos del punto de recogida que la zona ±X ±Y de la app: el PC no se mueve (por defecto). Acerca la caja o corrige la calibración; con `"recogida_estricta": false` en `celda` del JSON avisaría («Voy igualmente») y se movería |
 | «falta la seccion 'camara' en config_celda.json» | La app está en Real y la configuración del PC no tiene sección `camara` (Paso 11) |
 | El PC dice «punto fuera del espacio del puente» | Se está usando `config.json` en vez de `config.celda.json` (el espacio llega a x = 800) |
 | Al empezar el EGM el robot va a un sitio inalcanzable (errores 50375 y 50366) y el PC se rompe | `semantica` del puente en `desplazamiento`: tiene que ser `absoluta` (la consola del puente debe decir `semantica=absoluta`) |

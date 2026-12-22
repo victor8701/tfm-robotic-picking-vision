@@ -60,9 +60,10 @@ class Config:
     radio_base: float = 300.0
     # Puntos de paso: el PC manda el siguiente cuando la brida esta a esta distancia (mm), sin esperar a que llegue.
     tolerancia_paso: float = 30.0
-    # Zona permitida de la recogida (recogidaTolX/Y de la app): False = si la camara pone la caja fuera, el PC avisa y va igualmente
-    # (RobotStudio y el puente ya protegen al robot); True = no se mueve.
-    recogida_estricta: bool = False
+    # Zona permitida de la recogida (recogidaTolX/Y de la app): True (por defecto, como dice la app) = si la camara pone la caja fuera, el PC
+    # no se mueve; False = avisa y va igualmente. El 21-dic-2026, con False y una camara mal calibrada, el robot fue a 640 mm de la caja: el
+    # robot esta protegido por ABB, pero ABB no sabe donde esta la caja.
+    recogida_estricta: bool = True
     # Fichero donde se guarda lo que hay en la mesa (celda.memoria), para «seguir llenando». None = no se guarda.
     estado_mesa: str | None = None
     # Limites que RAPID manda con el mensaje 'mesa' (PERS egmMaxPos y alcanceMax de MOD_CajaPinza.mod); estos
@@ -182,7 +183,7 @@ def cargar(ruta) -> Config:
         radio_base=float(c.get("radio_base", 300.0)),
         tolerancia_paso=float(k.get("tolerancia_paso_mm", 30.0)),
         estado_mesa=str(Path(ruta).resolve().parent / "estado_mesa.json"),
-        recogida_estricta=bool(c.get("recogida_estricta", False)),
+        recogida_estricta=bool(c.get("recogida_estricta", True)),
         cuerda_altura=None if c.get("cuerda_altura_mm") is None else float(c["cuerda_altura_mm"]),
         camara=_resolver_camara(d.get("camara"), Path(ruta).resolve().parent),
         caja_fija=_leer_caja_fija(d["percepcion"], bool(d["modo_simulacion"])),

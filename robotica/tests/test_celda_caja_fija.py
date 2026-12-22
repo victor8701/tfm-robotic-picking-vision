@@ -164,9 +164,10 @@ def test_el_pc_dice_los_parametros_a_vigilar_con_lo_que_dio_rapid():
 
 def test_con_camara_la_linea_de_parametros_dice_si_el_pc_se_mueve_cuando_la_caja_queda_fuera_de_la_zona():
     from test_celda_lab import cfg_lab
-    ve_igualmente = avisos.linea_parametros(cfg_lab(recogida_modo="camara", centro_recogida=(950.0, 300.0), recogida_tol=(50.0, 50.0)))
-    assert "caja por CAMARA, esperada en (950, 300) +-(50, 50) mm, si queda fuera VOY IGUALMENTE" in ve_igualmente
-    estricta = avisos.linea_parametros(cfg_lab(recogida_modo="camara", centro_recogida=(950.0, 300.0), recogida_estricta=True))
+    ve_igualmente = avisos.linea_parametros(cfg_lab(recogida_modo="camara", centro_recogida=(950.0, 300.0), recogida_tol=(50.0, 50.0),
+                                                    recogida_estricta=False))
+    assert "caja por CAMARA, esperada en (950, 300) +-(50, 50) mm, !!! si queda fuera VOY IGUALMENTE !!!" in ve_igualmente
+    estricta = avisos.linea_parametros(cfg_lab(recogida_modo="camara", centro_recogida=(950.0, 300.0)))      # por defecto
     assert "si queda fuera NO me muevo" in estricta
 
 
@@ -176,3 +177,13 @@ def test_un_ciclo_sin_camara_escribe_los_parametros_a_vigilar_antes_de_mover(tmp
     salida = capsys.readouterr().out
     assert "Celda: PARAMETROS A VIGILAR: caja FIJA en (858, 242) | z_cinta 300 mm" in salida      # z_cinta de la prueba (la da el RAPID falso)
     assert salida.index("PARAMETROS A VIGILAR") < salida.index("'adelante' dado a los")
+
+
+def test_el_json_sin_recogida_estricta_es_estricto_y_se_puede_desactivar(tmp_path):
+    # Sin la clave, el PC hace lo que dice la app: si la camara pone la caja fuera de la zona permitida, no se mueve. Quien quiera lo de antes lo pide.
+    assert cargar(_json(tmp_path)).recogida_estricta is True
+    d = json.loads(_json(tmp_path).read_text(encoding="utf-8"))
+    d["celda"]["recogida_estricta"] = False
+    ruta = tmp_path / "permisivo.json"
+    ruta.write_text(json.dumps(d), encoding="utf-8")
+    assert cargar(ruta).recogida_estricta is False

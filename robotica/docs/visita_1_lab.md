@@ -275,7 +275,7 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 | Falla **solo con una caja** | La cuerda no está en el centro de la tapa: el PC va al centro. No hay parámetro para una cuerda descentrada: **recéntrala**. |
 | Baja bien en X, Y pero los dedos **no abrazan la cuerda** (orientación) | **Giro de la pinza** (Pinza y agarre) o **Corrección cámara giro**. |
 
-**Protección.** Por defecto, **la zona permitida de la recogida (±50 mm) solo avisa y el PC va igualmente** (`celda.recogida_estricta` es `false`): fue una decisión tomada con el controlador virtual, donde RobotStudio protege al robot. **En el robot real te recomiendo** ponerlo en `true` en `celda\config_celda_lab.json`, dentro de la sección `celda`: `"recogida_estricta": true`. Así, si la cámara pone la caja a más de ±50 mm de la marca (calibración mala, caja en otro sitio), el PC **no se mueve**. No protege de un error de 30 mm **dentro** de la zona: eso lo para tu mano.
+**Protección.** Desde el 22-dic-2026, **si la cámara pone la caja fuera de la zona permitida de la recogida (±50 mm de la marca), el PC no se mueve** (`celda.recogida_estricta` es `true` por defecto; antes era `false`, el PC solo avisaba y el 21-dic el robot fue a 640 mm de la caja con una calibración mala). Para volver a «avisar y seguir», `"recogida_estricta": false` en la sección `celda` del JSON. No protege de un error de 30 mm **dentro** de la zona: eso lo para tu mano.
 
 **Cómo hacer el primer descenso sin riesgo:** velocidad **15 mm/s** si quieres más tiempo; pon «Cuerda sobre la tapa» **unos 30 mm más** de lo que mediste (el robot se queda por encima) y mira primero en el punto de aproximación (65 mm sobre la cuerda, donde se detiene un instante) si los dedos están **centrados sobre la cuerda**. Si lo están, baja la cuerda de 10 en 10 mm por intento hasta que los dedos la abracen. Si no, para (el paro de emergencia o soltar el pulsador de habilitación; **ABORTAR** de la app no es un paro de emergencia) y corrige X/Y con la tabla.
 
@@ -294,7 +294,7 @@ cd \\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\roboti
 | `el EGM no ha arrancado en 30 s` | `T_ROB1` ya se había parado, o el `adelante` llegó antes de tiempo: **Reset**, **Play**, **INICIAR TANDA** y luego el PC |
 | App en gris o la pestaña Mesa no sale | Versión vieja de la app: copia `flexpendant\CajaPinza` y reinicia el controlador |
 | `no veo ninguna caja entera` | Caja entera en la imagen, color correcto, `alto_mm` = alto de la caja; ¿el brazo en espera la tapa? |
-| `fuera de la zona permitida … Voy igualmente` | **No se para** (salvo `recogida_estricta: true`): la caja está más lejos de la marca que ±X/±Y. Acércala o corrige la calibración |
+| `fuera de la zona permitida … no me muevo` | **El PC se para** (por defecto): la caja está más lejos de la marca que ±X/±Y. Acércala o corrige la calibración; **no subas la zona para que pase**. Con `recogida_estricta: false` saldría «Voy igualmente» y se movería |
 | La caja sale un 5–10 % más grande o pequeña | Campo de visión mal (pestaña 2: «Calcular el °» con la altura de la cámara, o las fotos) o `alto_mm` mal |
 | La pinza no cierra o RAPID para por `fallo_pinza` | Revisa los nombres de señal (Bloque 3, paso 2) o «Confirmación de la pinza» = No esperar |
 | Mide mal | La cámara se ha movido: calibra otra vez |

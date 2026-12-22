@@ -25,7 +25,7 @@
 - Comparado con las filas de antes, en tandas al azar caben entre un 17 % y un 47 % más (mesa por defecto).
 
 ## Sin frenos propios
-RobotStudio y el puente ya protegen al robot, así que el PC no se para por la zona permitida de la recogida ni por una medida que no se estabiliza: avisa y sigue. Se pueden activar con `celda.recogida_estricta` y `camara.medida.estricta` en el JSON. Lo que sí sigue comprobando es lo que el puente rechazaría igualmente (espacio del puente, alcance, ventana del EGM).
+RobotStudio y el puente ya protegen al robot, pero **no saben dónde está la caja**: por eso el PC **sí se para** si la cámara pone la caja fuera de la zona permitida de la recogida (`celda.recogida_estricta`, `true` por defecto desde el 22-dic-2026; con `false` solo avisa y va igualmente). Una medida que no se estabiliza sigue sin parar el PC (avisa y sigue; `camara.medida.estricta` lo activa). Lo que sí sigue comprobando es lo que el puente rechazaría igualmente (espacio del puente, alcance, ventana del EGM).
 
 ## Tanda
 - `modoTanda` 0 = número fijo; 1 = hasta llenar (máximo 100).

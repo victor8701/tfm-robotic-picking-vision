@@ -168,9 +168,30 @@ Referencia (no son verdad aquí, solo orientan): trabajo antiguo, recogida ≈ *
 4. Del PC: copia `registros\puente.csv` (carpeta `net8.0\registros` del puente) y **pega la consola** del PC en un fichero de texto.
 5. Si lo vas a **volver a copiar la app** al controlador otro día, **trae antes esta carpeta**: sustituirla sin traerla borra lo guardado.
 
+## 10. Si quieres usar la cámara hoy (después del primer ciclo en Fija)
+
+**Respuesta corta: puede funcionar, pero no con la calibración de ayer.** Esa no tiene «un error de unos cm»: puso la caja a **64 cm** (367, 40 en vez de 950, 300) y la midió **1,44 veces más grande**, porque su focal (9102 px) y su distorsión (k2 = −765) son absurdas y se calculó en casa, sin tocar nada con el robot. Con ella el robot vuelve a ir a (367, 40). Lo que sí funciona hoy es **calibrar de nuevo en el laboratorio** (unos 45 min). Se recomienda hacer **antes un ciclo en Fija**: así sabes que robot, pinza y alturas están bien y, si falla la cámara, sabes que es de la cámara.
+
+1. **Cámara fija** sobre la marca, mirando recto hacia abajo, y **no la muevas** hasta acabar. Abre la ventana: `cd C:\` y `\\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica\scripts\app_camara.bat`. Resolución **1280 × 720**, la misma con la que trabajará el PC.
+2. **Lente nueva (pestaña 2, «Cámara»):** unas **15 fotos** del tablero A3 moviéndolo e inclinándolo → «Calcular los intrínsecos». **No uses «Usar los intrínsecos de un camara.json anterior» con el de ayer.** Tiene que salir un error **menor de 0,5 px** y una **focal razonable** (con 1280 × 720 suele estar entre 600 y 1200 px; si sale 9000, las fotos no valen: repítelas).
+3. **Posición medida (pestaña 3, «Con el robot»):** con el A3 **plano** sobre la superficie de recogida, toca con la **punta de los dedos** las esquinas **[1], [2] y [3]** y escribe `0,0:X,Y`, `8,0:X,Y`, `0,5:X,Y` con la X, Y que lees (modo **Ir a punto → Leer posición**, o el FlexPendant, en Base). La **z** es la **altura de la cinta** del paso 6. «Calcular la posición de la cámara»: error de validación **< 2 mm** (aceptable < 5 mm) y la calibración pasa a **MEDIDA**.
+4. **Comprobar (pestañas 4 y 5):** quita el tablero y pon la caja con la cuerda **sobre la marca**: el error de tamaño en verde (< 10 mm) y el **centro** que da la ventana tiene que coincidir con **(858, 242) a 10 mm o menos** (compruébalo con el flexómetro desde la base). **Si no coincide, no sigas.**
+5. **En la app:** *Posición de la caja* = **Cámara**; *Recogida X, Y* = **858, 242** (el sitio donde esperas la caja); *Zona permitida ± X, Y* = **50 mm** (si aceptas más error, **80 como mucho**).
+6. **PC** (el de cámara, no el `_fija`): `& "C:\Program Files\Python311\python.exe" -m celda.ciclo celda\config_celda_lab.json`. La consola tiene que decir `caja por CAMARA, esperada en (858, 242) +-(50, 50) mm, si queda fuera NO me muevo` y, al medir, `recoge en (x, y)` con **x e y casi 858 y 242**.
+
+**Si la cámara se equivoca unos cm**
+- **Un desplazamiento fijo** (siempre 2 cm a la izquierda): se corrige con *Corrección cámara X, Y* (Parámetros → Recogida). Pon los dedos sobre el centro real de la cuerda, lee la posición (modo **Ir a punto → Leer posición**), compárala con el `recoge en` de la consola y escribe la diferencia.
+- **Un error que cambia según dónde pongas la caja:** no se corrige: hay que recalibrar (pasos 2 y 3).
+- **La cuerda es fina:** con más de 1 o 2 cm de error los dedos no pasan a los dos lados.
+- **«fuera de la zona permitida … no me muevo»:** la cámara o la calibración están mal. **No subas la zona para que pase**: vuelve al paso 3.
+
+*(Desde el 22-dic el PC se niega por defecto a moverse si la caja queda fuera de la zona permitida; antes solo avisaba y por eso ayer fue a (367, 40).)*
+
+---
+
 ## Lo que NO se hace hoy
 
-- No se usa la cámara ni se recalibra.
+- No se usa la cámara con el `camara_lab.json` de ayer ni sin recalibrarla tocando esquinas (sección 10).
 - No «Valores de la visita» ni «Reemplazar todo» en el editor de RAPID.
 - No se sube la velocidad de 30 mm/s hasta tener un ciclo entero bien.
 
