@@ -41,7 +41,7 @@ def test_una_calibracion_normal_no_da_dudas():
 def test_la_calibracion_del_21_de_diciembre_da_las_dudas_que_nadie_vio():
     dudas = del_21_de_diciembre().dudas()
     assert len(dudas) == 3
-    assert "la focal (9102 px) no es creible para una imagen de 1280 px de ancho" in dudas[0] and "640 y 1920 px" in dudas[0]
+    assert "la focal (9102 px) no es creible para una imagen de 1280 px de ancho" in dudas[0] and "384 y 1920 px" in dudas[0]
     assert "la distorsion (k1 = 6.75, k2 = -764.80) es absurda" in dudas[1]
     assert "la camara queda a 5746 mm del plano de la cinta" in dudas[2]
     assert all(d.isascii() for d in dudas)

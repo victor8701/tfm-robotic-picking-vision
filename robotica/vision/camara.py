@@ -67,8 +67,8 @@ class ModeloCamara:
         K = np.asarray(self.K, dtype=float)
         d = np.asarray(self.dist, dtype=float).reshape(-1)
         fx, fy, cx, cy = K[0, 0], K[1, 1], K[0, 2], K[1, 2]
-        if not 0.35 * ancho <= fx <= 4.0 * ancho:
-            dudas.append(f"la focal ({fx:.0f} px) no es creible para una imagen de {ancho} px de ancho (lo normal esta entre {0.5 * ancho:.0f} y "
+        if not 0.2 * ancho <= fx <= 4.0 * ancho:   # 0,2 = gran angular de unos 135 grados
+            dudas.append(f"la focal ({fx:.0f} px) no es creible para una imagen de {ancho} px de ancho (lo normal esta entre {0.3 * ancho:.0f} y "
                          f"{1.5 * ancho:.0f} px)")
         if fy <= 0 or not 0.8 <= fx / fy <= 1.25:
             dudas.append(f"fx ({fx:.0f} px) y fy ({fy:.0f} px) deberian ser casi iguales")

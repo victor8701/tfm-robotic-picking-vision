@@ -45,7 +45,7 @@ def comprobar(ruta_config) -> tuple[int, list[str]]:
         lineas.append(f"!!! Imagen calibrada {modelo.tam[0]}x{modelo.tam[1]} y configurada en el JSON {int(configurada[0])}x{int(configurada[1])}: NO COINCIDEN !!!")
     else:
         lineas.append(f"Imagen {modelo.tam[0]}x{modelo.tam[1]}" + (" (la del JSON)" if configurada is not None else ""))
-    lineas.append(f"Focal fx {K[0, 0]:.0f} px, fy {K[1, 1]:.0f} px (con esta imagen suele estar entre {0.5 * modelo.tam[0]:.0f} y {1.5 * modelo.tam[0]:.0f}); "
+    lineas.append(f"Focal fx {K[0, 0]:.0f} px, fy {K[1, 1]:.0f} px (con esta imagen suele estar entre {0.3 * modelo.tam[0]:.0f} y {1.5 * modelo.tam[0]:.0f}); "
                   f"distorsion k1 {d[0]:.3f}, k2 {d[1]:.3f}" if len(d) >= 2 else f"Focal fx {K[0, 0]:.0f} px, fy {K[1, 1]:.0f} px")
     altura = modelo.altura_sobre_el_plano()
     if altura is not None:
