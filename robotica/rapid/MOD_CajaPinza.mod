@@ -724,6 +724,8 @@ MODULE MOD_CajaPinza
         irMensaje := "";
         irOrden := 2;
         AplicarSeguro;
+        ! Los traslados largos cambian de cuadrante: sin esto MoveL falla por configuracion de ejes
+        ConfL \Off;
         v := velocidad;
         IF v < 5 THEN
             v := 5;
@@ -739,9 +741,11 @@ MODULE MOD_CajaPinza
         ELSE
             MoveL destino, vIr, fine, herrPinza \WObj:=wobj0;
         ENDIF
+        ConfL \On;
         irOrden := 3;
         RETURN;
     ERROR
+        ConfL \On;
         irMensaje := "Error " + NumToStr(ERRNO, 0) + " al mover: mira el Event Log";
         irOrden := 4;
         RETURN;

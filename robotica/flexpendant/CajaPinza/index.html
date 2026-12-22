@@ -152,6 +152,16 @@
                 <!-- Modo Ir a punto: lleva el TCP de la pinza a unas coordenadas X, Y, Z (base del robot); lo que se deja vacio se queda como esta -->
                 <div class="solo-ir">
                     <div class="motivo">Lleva las puntas de los dedos (el TCP de la pinza) a las coordenadas que escribas, en el sistema <b>Base</b> del robot. Lo que dejes <b>vacío</b> se queda como está y la orientación no cambia. Solo vale con RAPID en marcha y esperando INICIAR TANDA (tras Play); va a la <b>Velocidad máxima</b> de Parámetros. Si el punto no se alcanza, lo para el controlador de ABB.</div>
+                    <div class="fila"><b>Puntos característicos</b></div>
+                    <div class="motivo">El robot sube, cruza en horizontal por encima de las cajas y baja, quedándose a la <b>distancia de seguridad</b> de la superficie o de la cámara. Las superficies salen de Parámetros; la cámara, de estos tres campos.</div>
+                    <div class="param-fichero ir-campos">
+                        <div id="in-irMargen" class="campo-mesa"></div>
+                        <div id="in-camX" class="campo-mesa"></div>
+                        <div id="in-camY" class="campo-mesa"></div>
+                        <div id="in-camZ" class="campo-mesa"></div>
+                    </div>
+                    <div id="ir-puntos" class="fila ir-puntos"></div>
+                    <div class="fila"><b>Punto libre</b></div>
                     <div class="fila">
                         <span><b>Ahora:</b> <span id="ir-actual">sin leer</span></span>
                         <button id="ir-leer" class="chip-boton" type="button">Leer posición</button>

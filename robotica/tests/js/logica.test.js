@@ -364,6 +364,29 @@ test('la zona antigua de la mesa (mesa_marron en -1120, 342) con el limite 1000 
     assert.deepEqual(centros(con(1500).destinos), [[-620, 482], [-380, 482], [-320, 722]]);
 });
 
+test('puntos caracteristicos: a la distancia de seguridad, por arriba, sin pasar junto a la base y con la esquina que se mide', () => {
+    const e = estado({mesaX0: -175.4, mesaY0: -403.9, mesaLargo: 1500, mesaAncho: 900, mesaZ: 16, zCinta: 16, cajaAlto: 130, recogidaX: 810, recogidaY: 340,
+        alcanceMax: 950, tcpZ: 147, mesaGiro: 0, velocidad: 30, irModo: 0, seguroX: 550, seguroY: 100, seguroZ: 300});
+    const a = L.ajustesPuntosPorDefecto();
+    assert.equal(a.margen, 150);
+    const plan = L.planPunto('esquina1', {x: 820, y: 350, z: 146}, e, a);
+    assert.equal(plan.ok, true);
+    assert.deepEqual(plan.destino, {x: -175.4, y: -403.9, z: 166});
+    assert.deepEqual(plan.tramos[0], {x: 820, y: 350, z: 296});          // primero sube en vertical
+    assert.ok(plan.tramos.length > 3);                                   // rodea la base
+    plan.tramos.slice(1, -1).reduce((antes, t) => {
+        for (let k = 0; k <= 100; k++) {
+            assert.ok(Math.hypot(antes.x + (t.x - antes.x) * k / 100, antes.y + (t.y - antes.y) * k / 100) >= 300);
+        }
+        assert.equal(t.z, 296);
+        return t;
+    }, plan.tramos[0]);
+    assert.match(L.planPunto('esquina3', {x: 820, y: 350, z: 146}, e, a).motivo, /alcance/);
+    assert.match(L.planPunto('camara', {x: 820, y: 350, z: 146}, e, a).motivo, /posición de la cámara/);
+    const cam = Object.assign({}, a, {camX: 600, camY: 300, camZ: 970});
+    assert.equal(L.planPunto('camara', {x: 550, y: 100, z: 300}, e, cam).destino.z, 970 - 147 - 180 - 150);
+});
+
 test('las cajas se reparten en filas segun llegan, con medidas distintas, de x menor a mayor', () => {
     const mesa = {x0: -300, y0: 100, largo: 700, ancho: 500, z: 150, hueco: 20};
     const lim = {egmMaxPos: 1500, alcanceMax: 790};

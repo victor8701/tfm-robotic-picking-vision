@@ -1236,6 +1236,75 @@
         }
     }
 
+    // ---- puntos caracteristicos: margen y posicion de la camara se guardan en datos/puntos.csv
+    let ajustesPuntos = L.ajustesPuntosPorDefecto();
+    const CAMPOS_PUNTOS = {margen: 'irMargen', camX: 'camX', camY: 'camY', camZ: 'camZ'};
+
+    function mostrarAjustesPuntos() {
+        Object.keys(CAMPOS_PUNTOS).forEach(function (k) {
+            const campo = ui[CAMPOS_PUNTOS[k]];
+            if (campo) { campo.text = ajustesPuntos[k] === null ? '' : String(ajustesPuntos[k]); }
+        });
+    }
+
+    async function cargarPuntos() {
+        try {
+            const f = await rws.FileSystem.getFile(DIR_DATOS + '/puntos.csv');
+            ajustesPuntos = L.desdeCsvPuntos(await f.getContents());
+        } catch (err) { /* todavia no se ha guardado: valores por defecto */ }
+        mostrarAjustesPuntos();
+    }
+
+    async function cambiarAjustePunto() {
+        const filas = Object.keys(CAMPOS_PUNTOS).map(function (k) { return k + ';' + ui[CAMPOS_PUNTOS[k]].text; });
+        ajustesPuntos = L.desdeCsvPuntos(filas.join('\n'));
+        mostrarAjustesPuntos();
+        try {
+            await asegurarCarpeta(DIR_DATOS);
+            const f = rws.FileSystem.createFileObject(DIR_DATOS + '/puntos.csv');
+            f.setContents(L.textoCsvPuntos(ajustesPuntos));
+            await f.save(true);
+        } catch (err) { avisoIr('No he podido guardar el margen y la cámara: ' + textoError(err), 'error'); }
+    }
+
+    async function alPulsarPunto(id) {
+        if (irOcupado) { return; }
+        const puede = L.puedeIrAPunto(estado);
+        if (!puede.ok) { avisoIr(puede.motivo, 'error'); return; }
+        irOcupado = true;
+        pedirPintar();
+        let actual = null;
+        try {
+            actual = await leerTcpActual();
+        } catch (err) {
+            irOcupado = false;
+            avisoIr('No he podido leer la posición del robot: ' + textoError(err), 'error');
+            pedirPintar();
+            return;
+        }
+        mostrarActualIr(actual);
+        const plan = L.planPunto(id, actual, estado, ajustesPuntos);
+        if (!plan.ok) { irOcupado = false; avisoIr(plan.motivo, 'error'); pedirPintar(); return; }
+        const P = FPComponents.Popup_A;
+        P.confirm('Ir a un punto', plan.lineas, function (accion) {
+            if (accion !== P.OK) { irOcupado = false; avisoIr('No se ha movido nada.', ''); pedirPintar(); return; }
+            ejecutarPunto(plan);
+        }, P.STYLE ? P.STYLE.WARNING : null);
+    }
+
+    // Un tramo detras de otro: el siguiente solo se pide si el anterior ha llegado.
+    async function ejecutarPunto(plan) {
+        let desde = actualIr;
+        for (let i = 0; i < plan.tramos.length; i++) {
+            const t = plan.tramos[i];
+            const distancia = desde ? Math.hypot(t.x - desde.x, t.y - desde.y, t.z - desde.z) : null;
+            irOcupado = true;
+            await ejecutarIr({destino: t, modo: 0, velocidad: plan.velocidad, distancia: distancia});
+            if (estado.irOrden !== L.IR_ORDEN.LLEGADO) { return; }
+            desde = t;
+        }
+    }
+
     async function alPulsarIrAPunto() {
         if (irOcupado) { return; }
         const puede = L.puedeIrAPunto(estado);
@@ -1303,6 +1372,7 @@
     function pintarIr() {
         if (!ui.irIr) { return; }
         const v = L.vistaIrAPunto(estado);
+        L.PUNTOS.forEach(function (p) { const b = $('ir-p-' + p.id); if (b) { b.disabled = !v.puede || irOcupado; } });
         ui.irIr.enabled = v.puede && !irOcupado;
         ui.irIr.highlight = v.puede && !irOcupado;
         clase('ir-recta', 'activo', v.recta);
@@ -1411,6 +1481,7 @@
         modoIr = true;
         pedirPintar();
         leerPosicionIr();
+        cargarPuntos();
     }
 
     function cambiarModo(simulacion) {
@@ -1598,6 +1669,27 @@
             c.text = '';
             c.attachToId('in-ir' + eje);
             ui['ir' + eje] = c;
+        });
+        [['irMargen', 'Distancia de seguridad (mm)'], ['camX', 'Cámara X (mm)'], ['camY', 'Cámara Y (mm)'], ['camZ', 'Cámara Z (mm)']].forEach(function (d) {
+            const c = new P.Input_A();
+            c.desc = d[1];
+            c.label = d[1];
+            c.variant = FP_COMPONENTS_KEYBOARD_NUM;
+            c.regex = /^-?\d{0,4}(\.\d?)?$/;
+            c.validator = function (texto) { return L.leerCoordenada(texto).ok; };
+            c.text = '';
+            c.attachToId('in-' + d[0]);
+            c.onchange = function () { cambiarAjustePunto(); };
+            ui[d[0]] = c;
+        });
+        L.PUNTOS.forEach(function (p) {
+            const b = document.createElement('button');
+            b.id = 'ir-p-' + p.id;
+            b.type = 'button';
+            b.className = 'chip-boton';
+            b.textContent = p.nombre;
+            b.addEventListener('click', function () { alPulsarPunto(p.id); });
+            $('ir-puntos').appendChild(b);
         });
         ui.irIr = new P.Button_A();
         ui.irIr.text = '▶  IR AL PUNTO';

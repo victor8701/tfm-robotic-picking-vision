@@ -1422,6 +1422,26 @@ test('Ir a punto: lee la posicion, deja vacio lo que se mantiene, pide confirmac
     } finally { app.cerrar(); }
 });
 
+test('Ir a punto: un punto caracteristico pide confirmacion, va por tramos hasta la distancia de seguridad y guarda el margen', async () => {
+    const app = await abrir({duracionIr: 20});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('modo-ir');
+        await hasta(() => app.w.document.body.getAttribute('data-ir') === 'si', 'modo Ir a punto');
+        const ui = app.w.CajaPinzaPrueba.ui;
+        ui.irMargen.text = '120';
+        ui.irMargen.onchange('120');
+        app.pulsar('ir-p-esquina1');   // (-100, 342): al alcance
+        await hasta(() => app.popup().length > 0, 'confirmacion');
+        assert.match(app.popup().join(' | '), /Margen de seguridad: 120 mm/);
+        app.pulsarPopup('OK');
+        await hasta(() => app.texto('ir-estado') === 'Ha llegado al punto.' && app.fpHabilitado('btn-ir'), 'llega');
+        assert.equal(parseFloat(app.sim.valor('irZ')), parseFloat(app.sim.valor('mesaZ')) + 120);
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
 test('Ir a punto: por articulaciones y las tres coordenadas, sin hacer falta saber donde esta', async () => {
     const app = await abrir({falloRobtarget: 'sin lectura'});
     try {

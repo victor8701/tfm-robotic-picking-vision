@@ -1162,6 +1162,138 @@
         return {ok: true, destino: destino, mantiene: mantiene, modo: recta ? 0 : 1, velocidad: velocidad, distancia: distancia, lineas: lineas};
     }
 
+    // ---- Puntos caracteristicos de «Ir a punto»: siempre a una distancia de seguridad (margen) de la superficie o de la camara, y por un camino
+    // en tres tramos (sube en vertical, se mueve en horizontal por encima de las cajas y baja o sube). Todo sale de los PERS; de la camara, que
+    // RAPID no conoce, la posicion se escribe en la app.
+    const MARGEN_PUNTOS = Object.freeze({min: 20, max: 500, defecto: 150});
+    const RADIO_BASE_PUNTOS = 350;       // al cruzar, ningun tramo pasa a menos de esto del eje del robot (radioBase de RAPID es 300)
+    const ALTO_SOBRE_BRIDA = 180;        // lo que la muneca sube por encima de la brida con la pinza hacia abajo (mm); la pinza (tcpZ) va aparte
+    const PUNTOS = Object.freeze([
+        {id: 'recogida', nombre: 'Sobre la caja (recogida)'},
+        {id: 'mesa', nombre: 'Altura de la mesa (sin moverse en X, Y)'},
+        {id: 'centro', nombre: 'Centro de la zona de entrega'},
+        {id: 'esquina1', nombre: 'Entrega: esquina cercana (la que mides)'},
+        {id: 'esquina2', nombre: 'Entrega: esquina lejana en X'},
+        {id: 'esquina3', nombre: 'Entrega: esquina opuesta'},
+        {id: 'esquina4', nombre: 'Entrega: esquina lejana en Y'},
+        {id: 'espera', nombre: 'Punto de espera'},
+        {id: 'camara', nombre: 'Bajo la cámara'}
+    ]);
+    const CLAVES_PUNTOS = Object.freeze(['margen', 'camX', 'camY', 'camZ']);
+
+    function ajustesPuntosPorDefecto() { return {margen: MARGEN_PUNTOS.defecto, camX: null, camY: null, camZ: null}; }
+
+    function textoCsvPuntos(a) {
+        return 'clave;valor\r\n' + CLAVES_PUNTOS.map(function (k) { return k + ';' + (a[k] === null ? '' : a[k]); }).join('\r\n') + '\r\n';
+    }
+
+    function desdeCsvPuntos(texto) {
+        const a = ajustesPuntosPorDefecto();
+        String(texto || '').split(/\r?\n/).forEach(function (linea) {
+            const p = linea.split(';');
+            const c = leerCoordenada(p[1]);
+            if (CLAVES_PUNTOS.indexOf(p[0]) >= 0 && c.ok && !c.vacio) { a[p[0]] = c.valor; }
+        });
+        a.margen = Math.min(MARGEN_PUNTOS.max, Math.max(MARGEN_PUNTOS.min, a.margen));
+        return a;
+    }
+
+    // La Z mas alta a la que puede subir la punta de los dedos sin que la muneca se acerque a la camara a menos del margen (null: sin camara).
+    function techoCamara(e, a) {
+        return a.camZ === null ? null : a.camZ - e.tcpZ - ALTO_SOBRE_BRIDA - a.margen;
+    }
+
+    // Coordenadas del punto {x, y, z}; x e y a null = no se mueve en horizontal. {motivo} si no se puede calcular.
+    function coordenadasPunto(id, e, a) {
+        const m = a.margen;
+        if (id === 'recogida') { return {x: e.recogidaX, y: e.recogidaY, z: e.zCinta + e.cajaAlto + m}; }
+        if (id === 'mesa') { return {x: null, y: null, z: e.mesaZ + m}; }
+        if (id === 'espera') { return {x: e.seguroX, y: e.seguroY, z: e.seguroZ}; }
+        if (id === 'camara') {
+            if (a.camX === null || a.camY === null || a.camZ === null) { return {motivo: 'Escribe antes la posición de la cámara (X, Y, Z).'}; }
+            return {x: a.camX, y: a.camY, z: techoCamara(e, a)};
+        }
+        const g = e.mesaGiro * Math.PI / 180;
+        // (u, v) de la esquina que se mide (la cercana al robot); las demas se cuentan desde ella, alejandose
+        const u0 = e.mesaX0 * Math.cos(g) + e.mesaY0 * Math.sin(g) < -1e-6 ? 1 : 0;
+        const v0 = -e.mesaX0 * Math.sin(g) + e.mesaY0 * Math.cos(g) < -1e-6 ? 1 : 0;
+        const frac = {centro: [0.5, 0.5], esquina1: [u0, v0], esquina2: [1 - u0, v0], esquina3: [1 - u0, 1 - v0], esquina4: [u0, 1 - v0]}[id];
+        if (!frac) { return {motivo: 'Punto desconocido.'}; }
+        const u = frac[0] * e.mesaLargo;
+        const v = frac[1] * e.mesaAncho;
+        const o = origenMesa(e);
+        return {x: o.x + u * Math.cos(g) - v * Math.sin(g), y: o.y + u * Math.sin(g) + v * Math.cos(g), z: e.mesaZ + m};
+    }
+
+    // Puntos intermedios para cruzar de a a b sin meterse en la zona de la base: un arco alrededor del eje del robot, sin pasar por
+    // detras (se gira por la diferencia de angulos tal cual). Lista vacia si la recta ya pasa lejos.
+    function rodearBase(a, b) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const l2 = dx * dx + dy * dy;
+        const s = l2 > 0 ? Math.min(1, Math.max(0, -(a.x * dx + a.y * dy) / l2)) : 0;
+        const r0 = Math.hypot(a.x, a.y), r1 = Math.hypot(b.x, b.y);
+        if (Math.hypot(a.x + s * dx, a.y + s * dy) >= Math.min(RADIO_BASE_PUNTOS, r0 - 1, r1 - 1)) { return []; }
+        const a0 = Math.atan2(a.y, a.x), giro = Math.atan2(b.y, b.x) - a0;
+        const n = Math.max(2, Math.ceil(Math.abs(giro) / (40 * Math.PI / 180)));
+        const minimo = RADIO_BASE_PUNTOS / Math.cos(Math.abs(giro) / n / 2);
+        const puntos = [];
+        for (let k = 1; k < n; k++) {
+            const r = Math.max(minimo, r0 + (r1 - r0) * k / n);
+            puntos.push({x: Math.round(r * Math.cos(a0 + giro * k / n) * 10) / 10, y: Math.round(r * Math.sin(a0 + giro * k / n) * 10) / 10, z: a.z});
+        }
+        return puntos;
+    }
+
+    // El movimiento hasta un punto caracteristico desde la posicion de ahora. {ok, motivo} o {ok, tramos [{x, y, z}], velocidad, lineas}.
+    function planPunto(id, actual, e, a) {
+        const punto = PUNTOS.filter(function (p) { return p.id === id; })[0];
+        if (!actual || !IR_EJES.every(function (eje) { return Number.isFinite(actual[eje]); })) {
+            return {ok: false, motivo: 'No sé dónde está el robot ahora: pulsa «Leer posición».'};
+        }
+        const c = coordenadasPunto(id, e, a);
+        if (c.motivo) { return {ok: false, motivo: c.motivo}; }
+        const red = function (v) { return Math.round(v * 10) / 10; };
+        const destino = {x: red(c.x === null ? actual.x : c.x), y: red(c.y === null ? actual.y : c.y), z: red(c.z)};
+        const radio = Math.hypot(destino.x, destino.y);
+        if (c.x !== null && radio > e.alcanceMax) {
+            return {ok: false, motivo: punto.nombre + ': está a ' + Math.round(radio) + ' mm de la base y el alcance máximo es ' + e.alcanceMax + ' mm.'};
+        }
+        const zViaje = Math.max(e.mesaZ, e.zCinta) + e.cajaAlto + a.margen;
+        const techo = techoCamara(e, a);
+        if (techo !== null && destino.z > techo) {
+            return {ok: false, motivo: punto.nombre + ': Z = ' + mm1Ir(destino.z) + ' mm se acerca a la cámara más que el margen (máximo ' + mm1Ir(techo) + ' mm).'};
+        }
+        const horizontal = Math.hypot(destino.x - actual.x, destino.y - actual.y);
+        let tramos = [destino];
+        if (horizontal >= 1) {
+            if (techo !== null && zViaje > techo) {
+                return {ok: false, motivo: 'La cámara está demasiado baja para cruzar por encima de las cajas con ' + a.margen + ' mm de margen: baja el margen.'};
+            }
+            let z1 = Math.max(actual.z, zViaje, destino.z);
+            if (techo !== null) { z1 = Math.min(z1, techo); }
+            z1 = red(z1);
+            const sube = {x: red(actual.x), y: red(actual.y), z: z1}, llega = {x: destino.x, y: destino.y, z: z1};
+            tramos = [sube].concat(rodearBase(sube, llega), [llega, destino]);
+        }
+        let antes = actual;
+        tramos = tramos.filter(function (t) {
+            const d = Math.hypot(t.x - antes.x, t.y - antes.y, t.z - antes.z);
+            if (d < 0.5) { return false; }
+            antes = t;
+            return true;
+        });
+        if (tramos.length === 0) { return {ok: false, motivo: 'El robot ya está en ese punto.'}; }
+        const velocidad = velocidadIr(e);
+        const lineas = [punto.nombre + ': X = ' + mm1Ir(destino.x) + ', Y = ' + mm1Ir(destino.y) + ', Z = ' + mm1Ir(destino.z) + ' mm (punta de los dedos).',
+            'Margen de seguridad: ' + a.margen + ' mm. ' + tramos.length + (tramos.length === 1 ? ' tramo recto' : ' tramos rectos') + ' a ' + velocidad + ' mm/s'
+                + (horizontal >= 1 && tramos.length > 1 ? ': cruza a Z = ' + mm1Ir(Math.max.apply(null, tramos.map(function (t) { return t.z; }))) + ' y termina en Z = ' + mm1Ir(destino.z) + '.' : '.')];
+        if ((id === 'mesa' || id === 'centro' || id.indexOf('esquina') === 0) && a.margen < e.cajaAlto) {
+            lineas.push('OJO: si ahí hay una caja (' + e.cajaAlto + ' mm de alto), con este margen chocará.');
+        }
+        lineas.push('Mano en el paro y en el dispositivo de habilitación. ¿Mover el robot?');
+        return {ok: true, destino: destino, tramos: tramos, modo: 0, velocidad: velocidad, lineas: lineas};
+    }
+
     // Lo que ensena la pestana: si se puede, por que no y como va la ultima orden.
     function vistaIrAPunto(e) {
         const puede = puedeIrAPunto(e);
@@ -1608,7 +1740,8 @@
         AJUSTES: AJUSTES, valoresPorDefecto: valoresPorDefecto, cambiosHacia: cambiosHacia, aCsv: aCsv, desdeCsv: desdeCsv,
         textoUltimosAjustes: textoUltimosAjustes,
         IR_ORDEN: IR_ORDEN, IR_VELOCIDAD: IR_VELOCIDAD, leerCoordenada: leerCoordenada, velocidadIr: velocidadIr,
-        puedeIrAPunto: puedeIrAPunto, planIrAPunto: planIrAPunto, vistaIrAPunto: vistaIrAPunto, textoMm: textoMm,
+        puedeIrAPunto: puedeIrAPunto, planIrAPunto: planIrAPunto, PUNTOS: PUNTOS, MARGEN_PUNTOS: MARGEN_PUNTOS, planPunto: planPunto,
+        ajustesPuntosPorDefecto: ajustesPuntosPorDefecto, textoCsvPuntos: textoCsvPuntos, desdeCsvPuntos: desdeCsvPuntos, vistaIrAPunto: vistaIrAPunto, textoMm: textoMm,
         nombreFicheroValido: nombreFicheroValido, carpetasDe: carpetasDe, opcionesCarpeta: opcionesCarpeta,
         CABECERA_HISTORIAL: CABECERA_HISTORIAL,
         nuevoResumen: nuevoResumen, marcarIncidencia: marcarIncidencia, cerrarResumen: cerrarResumen,
