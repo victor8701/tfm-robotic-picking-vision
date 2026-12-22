@@ -1544,3 +1544,63 @@ test('Ir a punto: la app ya no tiene pestana para eso y el modo se ve con RAPID 
         await hasta(() => /RAPID está parado: pulsa Play/.test(app.texto('ir-motivo')), 'dice por que');
     } finally { app.cerrar(); }
 });
+
+// ---------------------------------------------------------------- Usar X, Y o Z del robot, junto a cada ajuste que se mide con la pinza
+test('Usar X, Y o Z del robot: cada ajuste que se mide con la pinza tiene su boton y rellena solo ese campo tras confirmar', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        for (const [clave, eje] of Object.entries(L.TOMAR_CAMPO)) {
+            assert.ok(app.$('rob-' + clave), 'falta el boton de ' + clave);
+            assert.equal(app.texto('rob-' + clave), 'Usar ' + eje.toUpperCase() + ' del robot', clave);
+        }
+        app.pulsar('tab-parametros');
+        app.pulsar('rob-zCinta');
+        await hasta(() => app.popup().length > 0, 'confirmacion');
+        const texto = app.popup().join(' | ');
+        assert.match(texto, /x = 600 · y = -6,5 · z = 543,4 mm/);
+        assert.match(texto, /Se escribirá en el ajuste «Altura de la cinta»: Altura de la cinta: 220 → 543\.4 mm/);
+        assert.match(texto, /largo de la pinza \(tcpZ\) es el real/);
+        app.pulsarPopup('Cancel');
+        await dormir(120);
+        assert.equal(app.sim.valor('zCinta'), '220');                                     // cancelado: no cambia nada
+        app.pulsar('rob-zCinta');
+        await hasta(() => app.popup().length > 0, 'confirmacion otra vez');
+        app.pulsarPopup('OK');
+        await hasta(() => app.sim.valor('zCinta') === '543.4', 'zCinta escrita en RAPID');
+        assert.deepEqual([app.sim.valor('recogidaX'), app.sim.valor('recogidaY')], ['700', '0']);   // los otros dos de la recogida, intactos
+        await hasta(() => /^Tomada: x = 600 · y = -6,5 · z = 543,4 mm\.$/.test(app.texto('robtxt-zCinta')), 'dice lo que tomo');
+        // un eje distinto en otro campo, y los de la mesa estan en su pestana
+        app.pulsar('rob-recogidaY');
+        await hasta(() => app.popup().length > 0, 'confirmacion de Y');
+        app.pulsarPopup('OK');
+        await hasta(() => app.sim.valor('recogidaY') === '-6.5', 'recogidaY');
+        assert.equal(app.sim.valor('recogidaX'), '700');
+        app.pulsar('tab-mesa');
+        app.pulsar('rob-mesaZ');
+        await hasta(() => app.popup().length > 0, 'confirmacion de la mesa');
+        app.pulsarPopup('OK');
+        await hasta(() => app.sim.valor('mesaZ') === '543.4', 'mesaZ');
+        assert.deepEqual([app.sim.valor('mesaX0'), app.sim.valor('mesaY0')], ['-1120', '342']);       // la esquina, intacta
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('Usar X, Y o Z del robot: no vale con la tanda en marcha ni con la lectura rota, y lo dice', async () => {
+    const app = await abrir({falloRobtarget: 'sin lectura'});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('rob-seguroZ');
+        await hasta(() => app.popup().length > 0, 'aviso de error');
+        assert.match(app.popup().join(' '), /No he podido leer la posición del robot/);
+        assert.equal(app.sim.valor('seguroZ'), '543');                                    // nada escrito
+        app.pulsarPopup('OK');
+        app.pulsarFp('btn-iniciar');
+        await hasta(() => app.popup().length > 0, 'confirmacion de la tanda');
+        app.pulsarPopup('OK');
+        await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'tanda en marcha');
+        for (const clave of Object.keys(L.TOMAR_CAMPO)) { assert.equal(app.$('rob-' + clave).disabled, true, clave); }
+    } finally { app.cerrar(); }
+});

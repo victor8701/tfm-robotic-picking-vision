@@ -411,3 +411,7 @@ body[data-ir="si"] .solo-tanda { display: none !important; }
 body[data-ir="no"] .solo-ir { display: none !important; }
 body[data-ir="si"] .barra-acciones { display: none !important; }
 .ir-campos .campo-mesa { width: 220px; }
+
+/* ---- Usar X, Y o Z del robot, junto a cada ajuste que se mide con la pinza ---- */
+.fila-robot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.boton-robot { min-height: 36px; font-size: 14px; padding: 0 10px; }

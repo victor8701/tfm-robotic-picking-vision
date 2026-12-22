@@ -1132,6 +1132,12 @@
             b.disabled = !libre || tomando;
             poner('tomar-' + g + '-motivo', libre ? (ultimoTomar[g] || '') : (perfil === 'tecnico' ? 'Bloqueado mientras la tanda está en marcha.' : ''));
         });
+        Object.keys(L.TOMAR_CAMPO).forEach(function (clave) {
+            const b = $('rob-' + clave);
+            if (!b) { return; }
+            b.disabled = !libre || tomando;
+            poner('robtxt-' + clave, libre ? (ultimoTomar['campo-' + clave] || '') : '');
+        });
     }
 
     async function leerRobtarget() {
@@ -1140,7 +1146,17 @@
         return obj.state[0];
     }
 
+    // Un grupo de tres campos de una vez (botones «Tomar posicion del robot») o un solo campo (boton «Usar X/Y/Z del robot» junto a el): el mismo
+    // camino, la misma confirmacion con los numeros delante.
     async function tomarPosicion(grupo) {
+        return tomarDelRobot(function (rt) { return L.propuestaPosicion(estado, grupo, rt); }, function (texto) { ultimoTomar[grupo] = texto; });
+    }
+
+    async function tomarCampo(clave) {
+        return tomarDelRobot(function (rt) { return L.propuestaCampo(estado, clave, rt); }, function (texto) { ultimoTomar['campo-' + clave] = texto; });
+    }
+
+    async function tomarDelRobot(proponer, anotar) {
         if (perfil !== 'tecnico' || !ajustesEditables() || tomando) { return; }
         tomando = true;
         pedirPintar();
@@ -1156,7 +1172,7 @@
         tomando = false;
         pedirPintar();
         const P = FPComponents.Popup_A;
-        const r = L.propuestaPosicion(estado, grupo, rt);
+        const r = proponer(rt);
         if (r.cambios.length === 0 && r.fuera.length === 0) {
             P.message('Tomar posición del robot', [r.motivo || 'No he podido leer la posición.'], null, P.STYLE ? P.STYLE.DANGER : null);
             return;
@@ -1173,9 +1189,9 @@
         lineas.push('Comprueba antes que el largo de la pinza (tcpZ) es el real. ¿Escribirlo?');
         P.confirm('Tomar posición del robot', lineas, function (accion) {
             if (accion !== P.OK) { return; }
-            if (!ajustesEditables()) { ultimoTomar[grupo] = 'La tanda ha empezado: no se ha cambiado nada.'; pedirPintar(); return; }
+            if (!ajustesEditables()) { anotar('La tanda ha empezado: no se ha cambiado nada.'); pedirPintar(); return; }
             r.cambios.forEach(function (c) { ajustar(c.clave, c.ahora); });
-            ultimoTomar[grupo] = 'Tomada: ' + r.texto + '.';
+            anotar('Tomada: ' + r.texto + '.');
             pedirPintar();
         }, P.STYLE ? P.STYLE.WARNING : null);
     }
@@ -1491,6 +1507,27 @@
         };
         L.CAMPOS.forEach(crearCampo);
         L.CAMPOS_PARAMETROS.forEach(crearCampo);
+
+        // «Usar X, Y o Z del robot» junto a cada ajuste que se mide con la pinza: lee la posicion del TCP y la pone en ESE campo (los demas no se tocan)
+        Object.keys(L.TOMAR_CAMPO).forEach(function (clave) {
+            const cont = $('in-' + clave);
+            if (!cont) { return; }
+            const fila = document.createElement('div');
+            fila.className = 'fila-robot';
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.id = 'rob-' + clave;
+            b.className = 'chip-boton boton-robot';
+            b.textContent = 'Usar ' + L.TOMAR_CAMPO[clave].toUpperCase() + ' del robot';
+            b.title = 'Pone en este campo la ' + L.TOMAR_CAMPO[clave].toUpperCase() + ' de la punta de los dedos ahora (sistema Base)';
+            b.addEventListener('click', function () { tomarCampo(clave); });
+            const texto = document.createElement('span');
+            texto.id = 'robtxt-' + clave;
+            texto.className = 'motivo';
+            fila.appendChild(b);
+            fila.appendChild(texto);
+            cont.parentNode.insertBefore(fila, cont.nextSibling);
+        });
 
         // nombre del fichero de ajustes (teclado de letras de ABB) y botones de la ventana Parametros
         ui.nombreFichero = new P.Input_A();

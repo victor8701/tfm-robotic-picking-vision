@@ -1235,3 +1235,28 @@ test('ultimos_ajustes.csv: los ajustes de ahora con comentarios delante que la a
     const ahora = Object.fromEntries(r.cambios.map((c) => [c.clave, c.ahora]));
     assert.deepEqual([ahora.tAgarre, ahora.recogidaX, ahora.confirmarPinza], [1.5, 858, false]);
 });
+
+// ---------------------------------------------------------------- Usar la posicion del robot en un solo campo
+test('Usar la posicion del robot en un campo: cada ajuste toma su eje del TCP y no se toca ningun otro', () => {
+    const e = L.estadoInicial();
+    const rt = {x: '599.990248680115', y: '-6.50586187839508', z: '690.360188484192', q1: '8.4839848568663e-05', q2: '6.20855371380458e-06', q3: '1', q4: '4.8297756620741e-06'};
+    const esperado = {recogidaX: 600, recogidaY: -6.5, zCinta: 543.4, mesaX0: 600, mesaY0: -6.5, mesaZ: 543.4, seguroX: 600, seguroY: -6.5, seguroZ: 543.4};
+    assert.deepEqual(Object.keys(L.TOMAR_CAMPO).sort(), Object.keys(esperado).sort());
+    for (const clave of Object.keys(esperado)) {
+        const r = L.propuestaCampo(e, clave, rt);
+        assert.equal(r.ok, true, clave);
+        assert.deepEqual(r.cambios.map((c) => c.clave), [clave], clave);                  // un solo campo
+        assert.equal(r.cambios[0].ahora, esperado[clave], clave);
+        assert.match(r.destino, /^el ajuste «.+»$/, clave);
+    }
+    // lo que no se mide con la pinza, no
+    assert.deepEqual([L.propuestaCampo(e, 'velocidad', rt).ok, L.propuestaCampo(e, 'tcpZ', rt).ok], [false, false]);
+    // fuera del margen del campo no se escribe, y sin lectura tampoco
+    const muyAlto = L.propuestaCampo(e, 'zCinta', Object.assign({}, rt, {z: '5000'}));
+    assert.deepEqual([muyAlto.ok, muyAlto.cambios.length, muyAlto.fuera.map((f) => f.clave)], [false, 0, ['zCinta']]);
+    assert.match(L.propuestaCampo(e, 'zCinta', null).motivo, /no ha dado la posición/);
+    // los tres botones de grupo siguen tomando los mismos ejes que los de cada campo
+    for (const g of Object.values(L.TOMAR_POSICION)) {
+        for (const c of g.campos) { assert.equal(L.TOMAR_CAMPO[c.clave], c.eje, c.clave); }
+    }
+});

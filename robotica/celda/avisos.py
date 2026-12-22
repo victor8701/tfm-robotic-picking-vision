@@ -118,6 +118,20 @@ def avisos_de_ajustes(cfg, fuente, cuerda_de_rapid: bool = False) -> list[str]:
     return linea_agarre(cfg, cuerda_de_rapid) + lineas_calibracion(fuente)
 
 
+def linea_parametros(cfg) -> str:
+    """Los parametros con los que el PC va a mover el robot, tal como los dio RAPID: los que hay que mirar antes de dar CAJA EN POSICION.
+    Un valor mal puesto (la altura de la cinta, la posicion de la caja, el largo de la pinza...) lleva el robot a un sitio equivocado sin
+    que nada avise, asi que se dicen todos juntos. Lo de la pinza (confirmacion y pausas) es de RAPID y se mira en la app."""
+    if cfg.recogida_modo == "fija":
+        caja = f"caja FIJA en ({_n(cfg.centro_recogida[0])}, {_n(cfg.centro_recogida[1])})"
+    else:
+        caja = (f"caja por CAMARA, esperada en ({_n(cfg.centro_recogida[0])}, {_n(cfg.centro_recogida[1])}) +-({_n(cfg.recogida_tol[0])}, "
+                f"{_n(cfg.recogida_tol[1])}) mm, " + ("si queda fuera NO me muevo" if cfg.recogida_estricta else "si queda fuera VOY IGUALMENTE"))
+    cuerda = f"cuerda +{_n(cfg.cuerda_altura)} mm" if cfg.cuerda_altura is not None else "agarre por paredes"
+    return (f"PARAMETROS A VIGILAR: {caja} | z_cinta {_n(cfg.z_cinta)} mm | z_mesa {_n(cfg.z_mesa)} mm | largo de la pinza {_n(cfg.largo_herramienta_mm)} mm "
+            f"| {cuerda} | holgura al soltar {_n(cfg.holgura_suelta)} mm | velocidad {_n(cfg.velocidad)} mm/s | alcance maximo {_n(cfg.alcance_max)} mm")
+
+
 def avisos_de_caja(cfg, fuente, caja) -> list[str]:
-    """Lo que se sabe con la primera caja medida (la camara ya ha entregado imagen): la resolucion y las alturas."""
-    return [linea_resolucion(cfg, fuente), linea_alturas(cfg, caja)]
+    """Lo que se sabe con la primera caja medida (la camara ya ha entregado imagen): la resolucion, las alturas y los parametros a vigilar."""
+    return [linea_resolucion(cfg, fuente), linea_alturas(cfg, caja), linea_parametros(cfg)]

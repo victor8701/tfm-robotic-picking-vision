@@ -149,3 +149,30 @@ def test_con_los_valores_del_primer_contacto_el_pc_deja_la_caja_en_el_pale_antig
     assert puntos[0].puntos[-1].t[2] == pytest.approx(0.0 + 130.0 + 20.0)       # agarra a z = zCinta + alto + cuerda
     assert puntos[1].puntos[-1].t[2] == pytest.approx(0.0 + 130.0 + 20.0 + 10.0)  # y suelta a z = mesaZ + alto + cuerda + holgura
     assert (csv["recogidaX"] ** 2 + csv["recogidaY"] ** 2) ** 0.5 > 790.0
+
+
+# ---------------------------------------------------------------- lo que el PC dice que hay que vigilar
+def test_el_pc_dice_los_parametros_a_vigilar_con_lo_que_dio_rapid():
+    from test_celda_lab import cfg_lab
+    cfg = cfg_lab(centro_recogida=(858.0, 242.0), z_cinta=0.0, z_mesa=0.0, cuerda_altura=20.0, holgura_suelta=10.0, velocidad=30.0, alcance_max=1300.0)
+    linea = avisos.linea_parametros(cfg)
+    assert linea == ("PARAMETROS A VIGILAR: caja FIJA en (858, 242) | z_cinta 0 mm | z_mesa 0 mm | largo de la pinza 147 mm | cuerda +20 mm "
+                     "| holgura al soltar 10 mm | velocidad 30 mm/s | alcance maximo 1300 mm")
+    assert linea.isascii()
+    assert avisos.linea_parametros(cfg_lab(cuerda_altura=None)).count("agarre por paredes") == 1
+
+
+def test_con_camara_la_linea_de_parametros_dice_si_el_pc_se_mueve_cuando_la_caja_queda_fuera_de_la_zona():
+    from test_celda_lab import cfg_lab
+    ve_igualmente = avisos.linea_parametros(cfg_lab(recogida_modo="camara", centro_recogida=(950.0, 300.0), recogida_tol=(50.0, 50.0)))
+    assert "caja por CAMARA, esperada en (950, 300) +-(50, 50) mm, si queda fuera VOY IGUALMENTE" in ve_igualmente
+    estricta = avisos.linea_parametros(cfg_lab(recogida_modo="camara", centro_recogida=(950.0, 300.0), recogida_estricta=True))
+    assert "si queda fuera NO me muevo" in estricta
+
+
+def test_un_ciclo_sin_camara_escribe_los_parametros_a_vigilar_antes_de_mover(tmp_path, capsys):
+    mensajes, errores, excepcion, _ = _ciclo(tmp_path)
+    assert excepcion is None and errores == []
+    salida = capsys.readouterr().out
+    assert "Celda: PARAMETROS A VIGILAR: caja FIJA en (858, 242) | z_cinta 300 mm" in salida      # z_cinta de la prueba (la da el RAPID falso)
+    assert salida.index("PARAMETROS A VIGILAR") < salida.index("'adelante' dado a los")

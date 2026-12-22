@@ -1005,8 +1005,27 @@
     // escribe (suele ser una lectura mala): {ok, tcp, cambios, fuera, destino, texto, aviso}.
     function propuestaPosicion(e, grupo, rt) {
         const g = TOMAR_POSICION[grupo];
-        const tcp = tcpDeRobtarget(rt, e.tcpZ);
         if (!g) { return {ok: false, motivo: 'Grupo desconocido.', cambios: [], fuera: []}; }
+        return proponerCampos(e, g, rt);
+    }
+
+    // Los ajustes que se pueden rellenar con la posicion del robot de uno en uno (boton «Usar X/Y/Z del robot» junto a cada campo): cada uno toma un
+    // eje del TCP de la pinza en la base. Son los que se miden con la propia pinza (donde esta la caja, la mesa y el punto de espera).
+    const TOMAR_CAMPO = Object.freeze({
+        recogidaX: 'x', recogidaY: 'y', zCinta: 'z',
+        mesaX0: 'x', mesaY0: 'y', mesaZ: 'z',
+        seguroX: 'x', seguroY: 'y', seguroZ: 'z'
+    });
+
+    function propuestaCampo(e, clave, rt) {
+        const eje = TOMAR_CAMPO[clave];
+        if (!eje) { return {ok: false, motivo: 'Este ajuste no se toma de la posición del robot.', cambios: [], fuera: []}; }
+        const campo = CAMPOS.concat(CAMPOS_PARAMETROS).filter(function (k) { return k.clave === clave; })[0];
+        return proponerCampos(e, {destino: 'el ajuste «' + campo.nombre + '»', campos: [{eje: eje, clave: clave}]}, rt);
+    }
+
+    function proponerCampos(e, g, rt) {
+        const tcp = tcpDeRobtarget(rt, e.tcpZ);
         if (tcp === null) { return {ok: false, motivo: 'RWS no ha dado la posición del robot.', cambios: [], fuera: []}; }
         const campos = CAMPOS.concat(CAMPOS_PARAMETROS);
         const cambios = [];
@@ -1571,6 +1590,7 @@
         SENALES_PINZA: SENALES_PINZA, nombreSenalValido: nombreSenalValido, ordenesPinza: ordenesPinza,
         empezarPruebaPinza: empezarPruebaPinza, cumpleDepende: cumpleDepende,
         TOMAR_POSICION: TOMAR_POSICION, tcpDeRobtarget: tcpDeRobtarget, propuestaPosicion: propuestaPosicion,
+        TOMAR_CAMPO: TOMAR_CAMPO, propuestaCampo: propuestaCampo,
         urlRobtarget: urlRobtarget, MECHUNIT: MECHUNIT,
         VALORES_VISITA: VALORES_VISITA, cambiosVisita: cambiosVisita,
         AJUSTES: AJUSTES, valoresPorDefecto: valoresPorDefecto, cambiosHacia: cambiosHacia, aCsv: aCsv, desdeCsv: desdeCsv,
