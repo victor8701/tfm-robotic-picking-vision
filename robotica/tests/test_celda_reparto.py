@@ -137,3 +137,11 @@ def test_lo_guardado_de_la_mesa_vuelve_y_no_vale_para_otra_mesa(tmp_path):
     f.write_text("{roto", encoding="utf-8")
     with pytest.raises(ValueError, match="no entiendo"):
         memoria.cargar(f, mesa)
+
+
+def test_el_signo_del_largo_y_del_ancho_dice_hacia_donde_sigue_la_mesa_desde_la_esquina_que_se_mide():
+    m = Mesa.desde_esquina(-175.4, -403.9, -1500.0, 900.0, 17.6, 40.0)
+    assert (round(m.x0, 1), round(m.y0, 1), m.largo, m.ancho) == (-1675.4, -403.9, 1500.0, 900.0)
+    assert Mesa.desde_esquina(100.0, 200.0, 500.0, 400.0, 0.0, 20.0) == Mesa(100.0, 200.0, 500.0, 400.0, 0.0, 20.0)
+    girada = Mesa.desde_esquina(0.0, 0.0, -100.0, -50.0, 0.0, 20.0, giro=90.0)
+    assert (round(girada.x0, 1), round(girada.y0, 1)) == (50.0, -100.0)

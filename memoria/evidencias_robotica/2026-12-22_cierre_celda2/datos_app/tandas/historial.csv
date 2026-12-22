@@ -1,0 +1,21 @@
+fecha;modo;pedidas;colocadas;resultado;duracion_s;tiempo_medio_s;pinza_cerrar;pinza_abrir;sin_confirmacion;sin_lectura;motivo
+2026-12-22 19:54:55;simulacion;1;0;abortada;117;;0;0;0;0;RAPID volvió al principio
+2026-12-22 19:59:40;real;1;0;abortada;58;;0;0;0;0;RAPID volvió al principio
+2026-12-22 20:00:14;real;1;0;abortada;29;;0;0;0;0;parada desde la app
+2026-12-22 20:00:15;real;1;0;abortada;;;0;0;0;0;RAPID volvió al principio
+2026-12-22 20:11:04;real;1;1;terminada;46;46;0;0;0;0;
+2026-12-22 20:13:24;real;1;1;terminada;42;42;0;0;0;0;
+2026-12-22 20:17:18;real;1;0;error;9;;0;0;0;0;La camara pone la caja en (823, 360), a (+123, +360) mm del punto de r
+2026-12-22 20:20:29;real;1;0;error;;;0;0;0;0;La camara pone la caja en (823, 359), a (+123, +359) mm del punto de r
+2026-12-22 20:22:58;real;1;0;error;25;;0;0;0;0;El PC no ha dirigido la caja 1: paro. Revisa el PC.
+2026-12-22 20:24:02;real;1;1;terminada;;;0;0;0;0;
+2026-12-22 20:28:03;real;1;1;terminada;75;75;0;0;0;0;
+2026-12-22 20:33:34;real;1;1;terminada;78;78;0;0;0;0;
+2026-12-22 20:45:48;real;1;1;terminada;81;81;0;0;0;0;
+2026-12-22 21:07:17;real;2;0;abortada;188;;0;0;0;0;RAPID volvió al principio
+2026-12-22 21:08:24;real;2;0;abortada;65;;0;0;0;0;RAPID volvió al principio
+2026-12-22 21:09:48;real;2;0;error;8;;0;0;0;0;
+2026-12-22 21:10:26;real;2;0;abortada;;;0;0;0;0;parada desde la app
+2026-12-22 21:11:51;real;2;0;error;6;;0;0;0;0;La camara pone la caja en (728, 363), a (-82, +23) mm del punto de rec
+2026-12-22 21:18:07;real;2;0;abortada;175;;0;0;0;0;RAPID volvió al principio
+2026-12-22 21:21:22;real;2;0;abortada;187;;0;0;0;0;RAPID volvió al principio

@@ -116,14 +116,12 @@ class Mesa:
     ancho_dedo: float = 0.0
 
     @classmethod
-    def desde_esquina_cercana(cls, x, y, largo, ancho, z, hueco, giro=0.0, junta=15.0, ancho_dedo=0.0) -> "Mesa":
-        """La mesa a partir de la esquina que se mide en la celda: la MAS CERCANA al robot (mesaX0, mesaY0 de la app). Desde
-        ella la zona crece alejandose de la base: en cada lado de la mesa, hacia el signo que tiene esa esquina (0 = hacia +).
-        Con giro 0: x = -155 crece hacia -x, y = 330 crece hacia +y."""
+    def desde_esquina(cls, x, y, largo, ancho, z, hueco, giro=0.0, junta=15.0, ancho_dedo=0.0) -> "Mesa":
+        """La mesa a partir de la esquina que se mide en la celda (mesaX0, mesaY0 de la app) y del sentido en el que sigue:
+        un largo positivo crece hacia +x y uno negativo hacia -x; el ancho, igual en y (con giro 0)."""
         c, s = math.cos(math.radians(giro)), math.sin(math.radians(giro))
-        du = largo if x * c + y * s < -1e-6 else 0.0
-        dv = ancho if -x * s + y * c < -1e-6 else 0.0
-        return cls(x - du * c + dv * s, y - du * s - dv * c, largo, ancho, z, hueco, giro, junta, ancho_dedo)
+        du, dv = max(-largo, 0.0), max(-ancho, 0.0)
+        return cls(x - du * c + dv * s, y - du * s - dv * c, abs(largo), abs(ancho), z, hueco, giro, junta, ancho_dedo)
 
     def a_base(self, u, v):
         """(x, y) en la base de un punto de la mesa. Vale con numeros y con matrices de numpy."""

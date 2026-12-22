@@ -199,14 +199,14 @@ class Celda:
             x0, y0, largo, ancho, z, hueco, egm_max, alcance = (float(v) for v in partes[1:])
         except ValueError:
             raise RuntimeError(f"RAPID respondio {r!r} a 'mesa' (se esperaba {esperado})") from None
-        if largo <= 0.0 or ancho <= 0.0 or hueco < 0.0 or egm_max <= 100.0 or alcance <= 0.0:
+        if largo == 0.0 or ancho == 0.0 or hueco < 0.0 or egm_max <= 100.0 or alcance <= 0.0:
             raise RuntimeError(f"Medidas de la mesa no validas en RAPID: {r!r}")
         giro, junta, ancho_dedo, radio_base = self._numeros(
             "reparto", "reparto", "reparto:<mesaGiro>:<mesaJunta>:<anchoDedo>:<radioBase>", 4)
         if junta < 0.0 or ancho_dedo < 0.0 or radio_base < 0.0:
             raise RuntimeError("Ajustes del reparto no validos en RAPID: mesaJunta, anchoDedo y radioBase no pueden ser negativos")
-        # (x0, y0) de RAPID es la esquina mas cercana al robot: la mesa crece alejandose de el
-        self._mesa = Mesa.desde_esquina_cercana(x0, y0, largo, ancho, z, hueco, giro, junta, ancho_dedo)
+        # (x0, y0) es la esquina que se mide; el signo de largo y ancho dice hacia donde sigue la mesa
+        self._mesa = Mesa.desde_esquina(x0, y0, largo, ancho, z, hueco, giro, junta, ancho_dedo)
         self.cfg = replace(self.cfg, desviacion_egm_max=egm_max, alcance_max=alcance, ventana_semiancho=egm_max - 100.0,
                            z_mesa=z, radio_base=radio_base)
 

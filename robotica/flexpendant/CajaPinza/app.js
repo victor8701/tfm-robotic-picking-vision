@@ -659,8 +659,15 @@
         });
     }
 
+    const SENTIDOS = [['sent-x-mas', 'mesaLargo', 1, 'x'], ['sent-x-menos', 'mesaLargo', -1, 'x'], ['sent-y-mas', 'mesaAncho', 1, 'y'],
+        ['sent-y-menos', 'mesaAncho', -1, 'y']];
+
     function pintarMesa(v) {
         const m = v.mesa;
+        SENTIDOS.forEach(function (d) {
+            clase(d[0], 'elegido', m.sentido[d[3]] === d[2]);
+            $(d[0]).disabled = !m.editable;
+        });
         m.campos.forEach(function (c) {
             const campo = ui.campos && ui.campos[c.clave];
             if (campo) {
@@ -1561,12 +1568,13 @@
             campo.regex = c.decimales === 2 ? /^-?\d{1,4}(\.\d{1,2})?$/ : /^-?\d{1,4}(\.\d)?$/;
             campo.validator = function (texto) {
                 const v = parseFloat(texto);
-                return Number.isFinite(v) && v >= c.min && v <= c.max;
+                const n = c.clave === 'mesaLargo' || c.clave === 'mesaAncho' ? Math.abs(v) : v;   // el signo es el sentido
+                return Number.isFinite(n) && n >= c.min && n <= c.max;
             };
             campo.text = String(estado[c.clave]);
             campo.onchange = function (texto) {
                 if (!ajustesEditables()) { pedirPintar(); return; }
-                const valor = L.limitarCampoMesa(c.clave, texto);
+                const valor = L.valorConSentido(c.clave, texto, estado[c.clave]);
                 if (!c.protegido) { ajustar(c.clave, valor); return; }
                 // un ajuste protegido (limite del EGM, velocidad, alturas...): se pide confirmacion
                 const t = L.textoConfirmacion(c, valor, estado[c.clave]);
@@ -1578,6 +1586,13 @@
             ui.campos[c.clave] = campo;
         };
         L.CAMPOS.forEach(crearCampo);
+        // hacia donde sigue la mesa desde la esquina: el signo del largo (X) y del ancho (Y)
+        SENTIDOS.forEach(function (d) {
+            $(d[0]).addEventListener('click', function () {
+                if (!ajustesEditables()) { pedirPintar(); return; }
+                ajustar(d[1], d[2] * Math.abs(estado[d[1]]));
+            });
+        });
         L.CAMPOS_PARAMETROS.forEach(crearCampo);
 
         // «Usar X, Y o Z del robot» junto a cada ajuste que se mide con la pinza: lee la posicion del TCP y la pone en ESE campo (los demas no se tocan)

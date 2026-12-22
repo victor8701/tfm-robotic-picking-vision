@@ -144,14 +144,14 @@ MODULE MOD_CajaPinza
 
     ! ---- Mesa de deposito (la ajusta la app; el PC la pide con 'mesa') ----
     ! Zona de la mesa donde se dejan las cajas, en mm respecto a la base del robot: (mesaX0, mesaY0) es la
-    ! esquina MAS CERCANA al robot: mesaLargo (en x) y mesaAncho (en y) crecen alejandose de la base. mesaZ es la superficie.
+    ! esquina que se mide: mesaLargo (en x) y mesaAncho (en y) dicen cuanto sigue, y su signo hacia donde. mesaZ es la superficie.
     ! mesaHueco separa las cajas entre si y del borde (mayor que el grosor de las mordazas). Por defecto,
     ! la mesa de la simulacion (mesa_marron colocada en x de -900 a 300, y de 150 a 1150, superficie a 320:
     ! Set Position -700, 350, 500 mm en RobotStudio; en la base antigua era -1120, 342). El PC deja
     ! todas las cajas ordenadas en una cuadricula, sin girar, y salta los huecos a los que el robot no llega.
-    PERS num mesaX0 := -100;
+    PERS num mesaX0 := -900;
     PERS num mesaY0 := 150;
-    PERS num mesaLargo := 800;
+    PERS num mesaLargo := 1200;
     PERS num mesaAncho := 1000;
     PERS num mesaZ := 320;
     PERS num mesaHueco := 40;
@@ -176,8 +176,8 @@ MODULE MOD_CajaPinza
     PERS num recogidaModo := 0;
     PERS num recogidaX := 700;
     PERS num recogidaY := 0;
-    PERS num recogidaTolX := 50;
-    PERS num recogidaTolY := 50;
+    PERS num recogidaTolX := 200;
+    PERS num recogidaTolY := 200;
     PERS num camaraOffsetX := 0;
     PERS num camaraOffsetY := 0;
     PERS num camaraOffsetGiro := 0;

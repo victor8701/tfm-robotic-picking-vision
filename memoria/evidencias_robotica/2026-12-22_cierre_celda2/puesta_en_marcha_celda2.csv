@@ -1,0 +1,53 @@
+# Celda 2, puesta en marcha: como quedo el 22-dic-2026, con zona de recogida 200. ELEGIR el sentido de la mesa antes de mover.
+# Senales de la pinza en la app (no cambian lo que usa RAPID): cerrar = PinzaCerrar, abrir = , confirmacion = PinzaCerrada
+parametro;valor;unidad;descripcion
+recogidaModo;1;;Recogida: Posición de la caja
+recogidaX;810;mm;Recogida: Recogida X
+recogidaY;340;mm;Recogida: Recogida Y
+recogidaTolX;200;mm;Recogida: Zona permitida ± X
+recogidaTolY;200;mm;Recogida: Zona permitida ± Y
+camaraOffsetX;0;mm;Recogida: Corrección cámara X
+camaraOffsetY;0;mm;Recogida: Corrección cámara Y
+camaraOffsetGiro;0;°;Recogida: Corrección cámara giro
+zCinta;16;mm;Recogida: Altura de la cinta
+giroPinza;0;°;Pinza y agarre: Giro de la pinza
+agarreModo;2;;Pinza y agarre: Altura de agarre
+agarrePorcentaje;50;%;Pinza y agarre: Agarre (porcentaje)
+agarreHundimiento;0;mm;Pinza y agarre: Agarre bajo la tapa (o cuerda)
+agarreMinimo;10;mm;Pinza y agarre: Agarre mínimo
+solapeMinimo;10;mm;Pinza y agarre: Alto mínimo agarrable
+aperturaPinza;0;mm;Pinza y agarre: Apertura de la pinza
+grosorDedo;0;mm;Pinza y agarre: Grosor del dedo
+tcpZ;147;mm;Pinza y agarre: Largo de la pinza (TCP z)
+margenAproximacion;65;mm;Pinza y agarre: Margen de aproximación
+holguraSuelta;10;mm;Pinza y agarre: Holgura al soltar
+confirmarPinza;0;;Pinza y agarre: Confirmación de la pinza
+pinzaMasa;0.5;kg;Carga de la pinza: Masa de la pinza
+pinzaCdgX;0;mm;Carga de la pinza: Centro de gravedad X
+pinzaCdgY;0;mm;Carga de la pinza: Centro de gravedad Y
+pinzaCdgZ;50;mm;Carga de la pinza: Centro de gravedad Z
+tAntesAgarrar;0;s;Tiempos: Pausa antes de agarrar
+tAgarre;1.5;s;Tiempos: Pausa al agarrar
+tSuelta;1.5;s;Tiempos: Pausa al soltar
+tMaxPinza;3;s;Tiempos: Máximo esperando a la pinza
+tMaxCaja;40;s;Tiempos: Máximo esperando a la caja
+tMaxCamara;5;s;Tiempos: Máximo esperando a la cámara
+tiempoConv;5;s;Tiempos: Quieto antes de cerrar el EGM
+velocidad;30;mm/s;Movimiento y seguridad: Velocidad máxima
+zMinima;0;mm;Movimiento y seguridad: Suelo del TCP
+seguroX;550;mm;Movimiento y seguridad: Punto de espera X
+seguroY;100;mm;Movimiento y seguridad: Punto de espera Y
+seguroZ;300;mm;Movimiento y seguridad: Punto de espera Z
+egmMaxPos;1500;mm;Movimiento y seguridad: Límite del EGM
+alcanceMax;950;mm;Movimiento y seguridad: Alcance máximo
+mesaX0;-175.4;mm;Mesa de depósito: Esquina X mínima
+mesaY0;-403.9;mm;Mesa de depósito: Esquina Y mínima
+mesaLargo;1500;mm;Mesa de depósito: Largo (en X)
+mesaAncho;900;mm;Mesa de depósito: Ancho (en Y)
+mesaZ;17.6;mm;Mesa de depósito: Altura de la mesa
+mesaHueco;40;mm;Mesa de depósito: Hueco para las mordazas
+mesaGiro;0;°;Mesa de depósito: Giro de la zona
+mesaJunta;15;mm;Mesa de depósito: Junta entre cajas
+cajaLargo;380;mm;Caja de referencia: Largo máximo
+cajaAncho;240;mm;Caja de referencia: Ancho máximo
+cajaAlto;130;mm;Caja de referencia: Alto máximo

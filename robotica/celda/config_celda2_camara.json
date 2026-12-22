@@ -1,5 +1,5 @@
 {
-  "_nota": "Celda 2 (GoFa 0,95 m) CON CAMARA, 22-dic-2026. Lente a 955 mm de la mesa (medida). alto_mm de la caja SIN CONFIRMAR: medirlo.",
+  "_nota": "Celda 2 (GoFa 0,95 m) CON CAMARA, 22-dic-2026. Lente a 955 mm de la mesa (medida). alto_mm de la caja SIN CONFIRMAR: medirlo. recogida_estricta=false (pedido de Victor): si la caja cae fuera de la zona, el PC avisa y va igualmente.",
   "modo_simulacion": false,
   "n_cajas": 1,
   "percepcion": {
@@ -37,7 +37,8 @@
       500.0
     ],
     "cuerda_altura_mm": 40.0,
-    "_cuerda_altura_mm": "PENDIENTE de medir: provisional, 40 mm sobre la tapa."
+    "_cuerda_altura_mm": "PENDIENTE de medir: provisional, 40 mm sobre la tapa.",
+    "recogida_estricta": false
   },
   "control": {
     "periodo_s": 0.04,

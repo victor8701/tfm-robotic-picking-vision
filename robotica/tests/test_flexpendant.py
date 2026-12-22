@@ -265,10 +265,9 @@ def test_los_valores_por_defecto_de_la_mesa_y_los_limites_son_los_de_rapid_y_el_
     assert cfg.ventana_semiancho == por_defecto["egmMaxPos"] - 100.0   # 1400 con el limite de 1500
     assert "\\MaxPosDeviation:=egmMaxPos" in MODULO                 # el EGM usa el mismo valor que el PC
     # la zona por defecto es la mesa_marron de la estacion colocada en (-700, 350, 500) mm del mundo:
-    # x de -900 a 300 e y de 150 a 1150 respecto a la base (que esta en 200, 200, 200 mm). Se da la esquina mas cercana al robot, asi que
-    # la zona es la parte de x negativa de esa mesa: de -900 a -100
-    assert por_defecto["mesaX0"] - por_defecto["mesaLargo"] == -900 and por_defecto["mesaY0"] + por_defecto["mesaAncho"] == 1150
-    assert (por_defecto["mesaX0"] - por_defecto["mesaLargo"] + 200, por_defecto["mesaY0"] + 200) == (-700, 350)
+    # x de -900 a 300 e y de 150 a 1150 respecto a la base (que esta en 200, 200, 200 mm)
+    assert por_defecto["mesaX0"] + por_defecto["mesaLargo"] == 300 and por_defecto["mesaY0"] + por_defecto["mesaAncho"] == 1150
+    assert (por_defecto["mesaX0"] + 200, por_defecto["mesaY0"] + 200) == (-700, 350)
 
 
 @requiere_node

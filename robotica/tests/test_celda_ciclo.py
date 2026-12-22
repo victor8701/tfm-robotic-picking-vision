@@ -69,7 +69,7 @@ class PuenteFalso:
 
 
 # Zona de la mesa que "tiene" la app en los tests: x0, y0, largo, ancho, z, hueco, egmMaxPos, alcanceMax
-MESA_PRUEBA = "0.0:100.0:500.0:500.0:150.0:20.0:1000:790"
+MESA_PRUEBA = "-100.0:100.0:500.0:500.0:150.0:20.0:1000:790"
 # Ajustes de puesta en marcha que "tiene" la app (los de la configuracion de prueba: recogida en (400, 0), z_cinta 300,
 # margen 150, TCP 147 y punto seguro (600, -6.5, 740)): recogida, agarre y celda
 AJUSTES_PRUEBA = {
@@ -949,7 +949,7 @@ def test_seguir_llenando_otra_mesa_se_para_antes_de_mover_y_lo_dice_a_rapid(tmp_
     _ejecutar(_cfg(tmp_path, puente, estado_mesa=estado), puente, _csv_de(tmp_path, 1), 1)
     puente = PuenteFalso()
     mensajes, _, excepcion = _ejecutar(_cfg(tmp_path, puente, estado_mesa=estado), puente, _csv_de(tmp_path, 1), 1,
-                                       ajustes=_ajustes(tanda="tanda:0:1"), mesa=MESA_PRUEBA.replace("0.0:100.0", "50.0:100.0"))
+                                       ajustes=_ajustes(tanda="tanda:0:1"), mesa=MESA_PRUEBA.replace("-100.0:100.0", "-150.0:100.0"))
     assert isinstance(excepcion, RuntimeError) and "la mesa ha cambiado" in str(excepcion)
     assert mensajes[-2].startswith("parar:No puedo seguir llenando") and "adelante" not in mensajes
     assert puente.objetivos == []

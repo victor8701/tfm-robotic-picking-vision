@@ -44,10 +44,10 @@ async function hasta(condicion, descripcion, ms = 4000) {
 // Abre la app con un RAPID simulado. escala pequena = el programa simulado va rapido.
 async function abrir(opciones, simExistente) {
     // simExistente: un RAPID simulado ya creado (para cerrar la app y abrirla otra vez con las mismas PERS)
-    // Las pruebas con numeros de sitios (2, 5...) son de la zona antigua de la mesa (mesa_marron en -1120, 342), dada por su esquina cercana (-100, 342);
-    // las de los valores por defecto actuales pasan valores: {mesaX0: '-100', mesaY0: '150'}.
+    // Las pruebas con numeros de sitios (2, 5...) son de la zona antigua de la mesa (mesa_marron en -1120, 342);
+    // las de los valores por defecto actuales pasan valores: {mesaX0: '-900', mesaY0: '150'}.
     const o = Object.assign({escala: 0.01, ejecucion: 'stopped', egmMaxPos: 1500}, opciones || {});
-    o.valores = Object.assign({mesaX0: '-100', mesaY0: '342', mesaLargo: '1020'}, o.valores);
+    o.valores = Object.assign({mesaX0: '-1120', mesaY0: '342'}, o.valores);
     const sim = simExistente || Demo.crear(L, o);
     const consola = new VirtualConsole();
     const errores = [];
@@ -409,11 +409,11 @@ test('pestana Mesa: los campos escriben las PERS de la mesa y el dibujo y la cap
         app.pulsar('tab-mesa');
         assert.equal(app.$('vista-mesa').hidden, false);
         assert.equal(app.$('vista-tanda').hidden, true);
-        assert.match(app.texto('mesa-resumen'), /Caben 3 cajas de 200 × 200 × 200 mm/);
-        assert.equal(app.$('svg-mesa').querySelectorAll('rect.hueco').length, 3);
+        assert.match(app.texto('mesa-resumen'), /Caben 5 cajas de 200 × 200 × 200 mm/);
+        assert.equal(app.$('svg-mesa').querySelectorAll('rect.hueco').length, 5);
         assert.ok(app.$('svg-mesa').querySelectorAll('rect.mesa-rojo').length > 0);   // lo que el robot no alcanza
-        assert.match(app.$('svg-mesa').textContent, /largo 1020 mm \(x\)/);
-        assert.equal(app.w.document.querySelector('#in-mesaLargo .fp-components-input-container p').textContent, '1020');
+        assert.match(app.$('svg-mesa').textContent, /largo 1200 mm \(x\)/);
+        assert.equal(app.w.document.querySelector('#in-mesaLargo .fp-components-input-container p').textContent, '1200');
 
         // se escribe como lo haria el teclado numerico de ABB
         const ui = app.w.CajaPinzaPrueba.ui;
@@ -431,7 +431,7 @@ test('pestana Mesa: los campos escriben las PERS de la mesa y el dibujo y la cap
         await hasta(() => app.texto('mesa-resumen').includes('150 × 100 × 120 mm'), 'resumen con la caja de referencia');
 
         app.pulsar('mesa-sim');   // vuelve a las medidas de la simulacion
-        await hasta(() => app.sim.valor('mesaLargo') === '800' && app.sim.valor('mesaHueco') === '40' && app.sim.valor('mesaX0') === '-100' && app.sim.valor('mesaY0') === '150', 'medidas de la simulacion');
+        await hasta(() => app.sim.valor('mesaLargo') === '1200' && app.sim.valor('mesaHueco') === '40' && app.sim.valor('mesaX0') === '-900' && app.sim.valor('mesaY0') === '150', 'medidas de la simulacion');
         assert.deepEqual(app.errores, []);
     } finally { app.cerrar(); }
 });
@@ -474,7 +474,7 @@ test('el limite del EGM se cambia desde la app, pero pide confirmacion', async (
         await hasta(() => app.popup().length > 0, 'popup otra vez');
         app.pulsarPopup('OK');
         await hasta(() => app.sim.valor('egmMaxPos') === '1500', 'egmMaxPos escrito');
-        await hasta(() => /Caben 3 cajas/.test(app.texto('mesa-resumen')), 'mas sitio con el limite nuevo');
+        await hasta(() => /Caben 5 cajas/.test(app.texto('mesa-resumen')), 'mas sitio con el limite nuevo');
     } finally { app.cerrar(); }
 });
 
@@ -542,7 +542,7 @@ test('las medidas de la caja en curso se ven en la orientacion', async () => {
 });
 
 test('si la tanda no cabe en la mesa, INICIAR queda bloqueado y lo explica', async () => {
-    const app = await abrir({egmMaxPos: 1000, valores: {cajasVariables: 'FALSE'}});   // limite de RAPID por defecto: cabe 1 caja
+    const app = await abrir({egmMaxPos: 1000, valores: {cajasVariables: 'FALSE'}});   // limite de RAPID por defecto: caben 2 cajas iguales
     try {
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
@@ -550,17 +550,17 @@ test('si la tanda no cabe en la mesa, INICIAR queda bloqueado y lo explica', asy
         await hasta(() => app.sim.valor('nCajas') === '3', '3 cajas');
         // tecnico: aviso con opcion de iniciar igualmente (la confirmacion lo repite)
         await hasta(() => app.fpHabilitado('btn-iniciar') === true, 'el tecnico puede iniciar');
-        assert.match(app.texto('avisos'), /caben? 1 cajas? y la tanda tiene 3\. Puedes iniciar igualmente/);
+        assert.match(app.texto('avisos'), /caben 2 cajas y la tanda tiene 3\. Puedes iniciar igualmente/);
         app.pulsarFp('btn-iniciar');
         await hasta(() => app.popup().length > 0, 'popup');
-        assert.match(app.popup().join(' '), /estimación de la app dice que en la mesa caben? 1 cajas? y la tanda tiene 3/);
+        assert.match(app.popup().join(' '), /estimación de la app dice que en la mesa caben 2 cajas y la tanda tiene 3/);
         app.pulsarPopup('Cancel');
         await dormir(100);
         assert.equal(app.sim.valor('hmiIniciar'), 'FALSE');
-        assert.match(app.texto('nota-capacidad'), /admite 1 cajas?/);
+        assert.match(app.texto('nota-capacidad'), /admite 2 cajas/);
         assert.equal(app.$('nota-capacidad').classList.contains('mala'), true);
-        app.pulsar('c-menos'); app.pulsar('c-menos');               // con 1 caja ya cabe: desaparece el aviso
-        await hasta(() => !/Puedes iniciar igualmente/.test(app.texto('avisos')), 'sin aviso con 1 caja');
+        app.pulsar('c-menos');                                      // con 2 cajas ya caben: desaparece el aviso
+        await hasta(() => !/Puedes iniciar igualmente/.test(app.texto('avisos')), 'sin aviso con 2 cajas');
         assert.equal(app.fpHabilitado('btn-iniciar'), true);
     } finally { app.cerrar(); }
 });
@@ -631,13 +631,13 @@ test('los ajustes se guardan en RAPID: abrir la app no los toca y al volver a ab
     } finally { app2.cerrar(); }
 });
 
-test('con los valores por defecto de RAPID la mesa de la simulacion da sitio a 5 cajas y el limite es 1500', async () => {
-    const app = await abrir({egmMaxPos: 1500, valores: {mesaX0: '-100', mesaY0: '150', mesaLargo: '800'}});
+test('con los valores por defecto de RAPID la mesa de la simulacion da sitio a 8 cajas y el limite es 1500', async () => {
+    const app = await abrir({egmMaxPos: 1500, valores: {mesaX0: '-900', mesaY0: '150'}});
     try {
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
         app.pulsar('tab-mesa');
-        await hasta(() => /Caben 5 cajas de 200 × 200 × 200 mm/.test(app.texto('mesa-resumen')), 'caben 5');
+        await hasta(() => /Caben 8 cajas de 200 × 200 × 200 mm/.test(app.texto('mesa-resumen')), 'caben 8');
         assert.equal(app.sim.valor('egmMaxPos'), '1500');
     } finally { app.cerrar(); }
 });
@@ -1216,7 +1216,7 @@ test('tomar posicion: un valor que no cabe en el campo no se escribe, y un fallo
         await confirmar(app, 'tomar-mesa', /Posición fuera de margen.*mesaZ|No cabe en: .*Altura de la mesa = -520 \(admite -500 a 800\).*No se ha escrito nada/s);
         await dormir(100);
         assert.equal(app.sim.valor('mesaZ'), mesaZ);
-        assert.equal(app.sim.valor('mesaX0'), '-100');
+        assert.equal(app.sim.valor('mesaX0'), '-1120');
         // un fallo al leer la posicion
         app.sim.ponerRobtarget({z: '690'});
         const falla = await abrir({falloRobtarget: 'HTTP 400: tool herrPinza no existe'});
@@ -1432,7 +1432,7 @@ test('Ir a punto: un punto caracteristico pide confirmacion, va por tramos hasta
         const ui = app.w.CajaPinzaPrueba.ui;
         ui.irMargen.text = '120';
         ui.irMargen.onchange('120');
-        app.pulsar('ir-p-esquina1');   // (-100, 342): al alcance
+        app.pulsar('ir-p-mesa');
         await hasta(() => app.popup().length > 0, 'confirmacion');
         assert.match(app.popup().join(' | '), /Margen de seguridad: 120 mm/);
         app.pulsarPopup('OK');
@@ -1602,7 +1602,7 @@ test('Usar X, Y o Z del robot: cada ajuste que se mide con la pinza tiene su bot
         await hasta(() => app.popup().length > 0, 'confirmacion de la mesa');
         app.pulsarPopup('OK');
         await hasta(() => app.sim.valor('mesaZ') === '543.4', 'mesaZ');
-        assert.deepEqual([app.sim.valor('mesaX0'), app.sim.valor('mesaY0')], ['-100', '342']);       // la esquina, intacta
+        assert.deepEqual([app.sim.valor('mesaX0'), app.sim.valor('mesaY0')], ['-1120', '342']);       // la esquina, intacta
         assert.deepEqual(app.errores, []);
     } finally { app.cerrar(); }
 });

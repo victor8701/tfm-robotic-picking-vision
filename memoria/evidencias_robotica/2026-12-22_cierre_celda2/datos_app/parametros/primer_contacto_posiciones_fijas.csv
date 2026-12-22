@@ -1,0 +1,20 @@
+# Primer contacto SIN camara (22-dic-2026). Posiciones del trabajo de Robotica Industrial, en el sistema BASE del robot (wobj0), en mm.
+# Cargar: ya viaja dentro de la carpeta de la app (datos/parametros). En la app: Parametros -> Cargar de fichero -> primer_contacto_posiciones_fijas (revisar lo que dice antes de aceptar).
+# Solo lleva lo que CAMBIA respecto a lo que dejo la app el 21-dic (PM_2026_12_21): no toca ni la pinza (tcpZ, agarre por cuerda), ni la caja de
+# referencia, ni el punto de espera, ni el hueco y la junta de la mesa, ni las ALTURAS (zCinta, mesaZ): esas se miden en la mesa real.
+# Convive con PM_correcciones_22dic.csv (coinciden en confirmarPinza, holguraSuelta, velocidad, tAgarre, tSuelta y recogidaModo).
+# Guia paso a paso: docs/manual_hoy_22dic.md
+parametro;valor;unidad;descripcion
+recogidaModo;0;;Posicion de la caja: Fija (sin camara). NO usar el boton Valores de la visita: lo pone en Camara
+recogidaX;858;mm;Centro de la zona donde estaban los cubos (media de los 4 puntos medidos el 8-may-2026)
+recogidaY;242;mm;Centro de la zona donde estaban los cubos
+confirmarPinza;0;;No esperar: no hay sensor de pinza cerrada
+tAgarre;1.5;s;Pausa al agarrar: sin sensor, es lo que da tiempo a cerrar la pinza antes de subir
+tSuelta;1.5;s;Pausa al soltar: da tiempo a abrir antes de subir
+holguraSuelta;10;mm;Soltar 10 mm por encima de la mesa
+velocidad;30;mm/s;Primeras pruebas: lento
+alcanceMax;1300;mm;El que para el robot es ABB, no el PC (en el trabajo antiguo la brida llego a 1004 mm)
+mesaX0;-152.5;mm;Zona de deposito = el pale del trabajo antiguo (esquina X minima)
+mesaY0;357.5;mm;Esquina Y minima
+mesaLargo;460;mm;Largo en X (con 460 la estimacion de la app tambien dice que cabe la caja)
+mesaAncho;330;mm;Ancho en Y

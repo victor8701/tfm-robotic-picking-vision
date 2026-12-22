@@ -78,7 +78,7 @@ class Config:
     # centro_recogida para todas; 'camara': el que mide la camara mas camara_offset, dentro de +-recogida_tol de
     # centro_recogida. t_max_camara: espera maxima a una deteccion antes de parar.
     recogida_modo: str = "fija"
-    recogida_tol: tuple[float, float] = (50.0, 50.0)
+    recogida_tol: tuple[float, float] = (200.0, 200.0)
     camara_offset: tuple[float, float] = (0.0, 0.0)
     camara_offset_giro: float = 0.0
     t_max_camara: float = 5.0

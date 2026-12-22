@@ -11,9 +11,9 @@ function estado(cambios) {
     return Object.assign(L.estadoInicial(), {
         rws: true, ejecucion: 'running', usarHmi: true, pcConectado: true, nCajas: 5, semilla: 1234, indiceFijo: 0,
         egmMaxPos: 1500,
-        // La zona antigua de la mesa (mesa_marron en -1120, 342), dada por su esquina mas cercana al robot (-100, 342):
-        // los numeros de estas pruebas (1 o 3 sitios) son de esa zona. Los valores por defecto actuales se prueban aparte.
-        mesaX0: -100, mesaY0: 342, mesaLargo: 1020
+        // La zona de la mesa de la simulacion antes de colocarla donde esta ahora (mesa_marron en -1120, 342):
+        // los numeros de estas pruebas (2 o 5 sitios) son de esa zona. Los valores por defecto actuales se prueban aparte.
+        mesaX0: -1120, mesaY0: 342
     }, cambios);
 }
 
@@ -308,12 +308,12 @@ test('el limite del EGM, el alcance y el espacio del puente descartan huecos', (
 
 test('INICIAR se bloquea si la tanda no cabe en la mesa y dice cuantas caben', () => {
     const v = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 5}));
-    assert.equal(v.mesa.capacidad, 1);
+    assert.equal(v.mesa.capacidad, 2);
     assert.equal(v.botones.iniciar.habilitado, false);
-    assert.match(v.botones.iniciar.motivo, /caben? 1 cajas? y la tanda tiene 5/);
+    assert.match(v.botones.iniciar.motivo, /caben 2 cajas y la tanda tiene 5/);
     assert.equal(v.ajustes.nCajas.sobra, true);
-    assert.match(v.ajustes.nCajas.nota, /admite 1 cajas?/);
-    const ok = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 1}));
+    assert.match(v.ajustes.nCajas.nota, /admite 2 cajas/);
+    const ok = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 2}));
     assert.equal(ok.botones.iniciar.habilitado, true);
 });
 
@@ -339,33 +339,33 @@ test('los valores por defecto de la mesa son los de la mesa de la simulacion', (
 
 const centros = (destinos) => destinos.map((d) => [Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10]);
 
-test('la mesa de la simulacion (mesa_marron en -700, 350) deja 1 sitio con el limite 1000 y 5 con el 1500 por defecto', () => {
+test('la mesa de la simulacion (mesa_marron en -700, 350) deja 4 sitios con el limite 1000 y 8 con el 1500 por defecto', () => {
     const e = L.estadoInicial();
     assert.equal(e.egmMaxPos, 1500);
-    assert.deepEqual([e.mesaX0, e.mesaY0], [-100, 150]);
+    assert.deepEqual([e.mesaX0, e.mesaY0], [-900, 150]);
     const con = (egm) => L.estimarMesa(L.mesaDeEstado(e), L.cajaDeReferencia(e), {egmMaxPos: egm, alcanceMax: 790});
-    assert.equal(con(1000).capacidad, 1);
-    assert.deepEqual(centros(con(1000).destinos), [[-300, 290]]);
-    assert.equal(con(1500).capacidad, 5);
+    assert.equal(con(1000).capacidad, 4);
+    assert.deepEqual(centros(con(1000).destinos), [[-300, 290], [-60, 290], [-230, 530], [10, 530]]);
+    assert.equal(con(1500).capacidad, 8);
     assert.deepEqual(centros(con(1500).destinos),
-        [[-730, 290], [-490, 290], [-250, 290], [-580, 530], [-340, 530]]);
-    // seis cajas de tamaños distintos caben todas con el limite por defecto
+        [[-730, 290], [-490, 290], [-250, 290], [-10, 290], [-580, 530], [-340, 530], [-100, 530], [140, 530]]);
+    // diez cajas de tamaños distintos caben todas con el limite por defecto
     const mezcla = [[200, 200, 200], [160, 120, 150], [120, 120, 100], [180, 140, 200], [140, 100, 120],
-        [200, 120, 150]].map(([largo, ancho, alto]) => ({largo, ancho, alto}));
+        [200, 120, 150], [150, 150, 100], [120, 100, 200], [180, 180, 150], [100, 100, 100]].map(([largo, ancho, alto]) => ({largo, ancho, alto}));
     assert.equal(L.repartir(L.mesaDeEstado(e), mezcla, {egmMaxPos: 1500, alcanceMax: 790}).sinSitio, null);
 });
 
-test('la zona antigua de la mesa (mesa_marron en -1120, 342) con el limite 1000 deja 1 sitio, con 1500 deja 3', () => {
+test('la zona antigua de la mesa (mesa_marron en -1120, 342) con el limite 1000 deja 2 sitios, con 1500 deja 5', () => {
     const e = estado({});
     const con = (egm) => L.estimarMesa(L.mesaDeEstado(e), L.cajaDeReferencia(e), {egmMaxPos: egm, alcanceMax: 790});
-    assert.equal(con(1000).capacidad, 1);
-    assert.deepEqual(centros(con(1000).destinos), [[-260, 482]]);
-    assert.equal(con(1500).capacidad, 3);
-    assert.deepEqual(centros(con(1500).destinos), [[-620, 482], [-380, 482], [-320, 722]]);
+    assert.equal(con(1000).capacidad, 2);
+    assert.deepEqual(centros(con(1000).destinos), [[-260, 482], [-70, 722]]);
+    assert.equal(con(1500).capacidad, 5);
+    assert.deepEqual(centros(con(1500).destinos), [[-620, 482], [-380, 482], [-140, 482], [-320, 722], [-80, 722]]);
 });
 
 test('puntos caracteristicos: a la distancia de seguridad, por arriba, sin pasar junto a la base y con la esquina que se mide', () => {
-    const e = estado({mesaX0: -175.4, mesaY0: -403.9, mesaLargo: 1500, mesaAncho: 900, mesaZ: 16, zCinta: 16, cajaAlto: 130, recogidaX: 810, recogidaY: 340,
+    const e = estado({mesaX0: -175.4, mesaY0: -403.9, mesaLargo: -1500, mesaAncho: -900, mesaZ: 16, zCinta: 16, cajaAlto: 130, recogidaX: 810, recogidaY: 340,
         alcanceMax: 950, tcpZ: 147, mesaGiro: 0, velocidad: 30, irModo: 0, seguroX: 550, seguroY: 100, seguroZ: 300});
     const a = L.ajustesPuntosPorDefecto();
     assert.equal(a.margen, 150);
@@ -425,24 +425,24 @@ test('los puntos de un destino: entrada por +x fuera de la zona, sobre el hueco,
 
 test('la vista de la mesa cuenta sitios, marca los hechos y el actual y dibuja la zona inalcanzable', () => {
     const v = L.calcularVista(estado({fase: F.AGARRADA, cajaNum: 1, nCajas: 3}));
-    assert.equal(v.mesa.capacidad, 3);
-    assert.deepEqual(v.mesa.huecos.map((h) => h.estado), ['hecha', 'actual', 'prevista']);
-    assert.match(v.mesa.resumen, /Caben 3 cajas de 200 × 200 × 200 mm\. La tanda \(3\) cabe\./);
+    assert.equal(v.mesa.capacidad, 5);
+    assert.deepEqual(v.mesa.huecos.map((h) => h.estado), ['hecha', 'actual', 'prevista', 'libre', 'libre']);
+    assert.match(v.mesa.resumen, /Caben 5 cajas de 200 × 200 × 200 mm\. La tanda \(3\) cabe\./);
     assert.deepEqual(v.mesa.campos.map((c) => c.clave),
         ['mesaX0', 'mesaY0', 'mesaLargo', 'mesaAncho', 'mesaZ', 'mesaHueco', 'mesaGiro', 'mesaJunta', 'cajaLargo', 'cajaAncho', 'cajaAlto']);
     assert.deepEqual([...new Set(v.mesa.campos.map((c) => c.grupo))], ['zona', 'caja']);   // el limite del EGM esta en Parametros
-    assert.equal(v.mesa.geometria.huecos.length, 3);
+    assert.equal(v.mesa.geometria.huecos.length, 5);
     assert.ok(v.mesa.geometria.zona.w > 0 && v.mesa.geometria.inalcanzable.length > 0);
 });
 
 test('INICIAR se bloquea si la tanda no cabe (cajas iguales) y dice cuantas caben', () => {
     const v = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 5}));
-    assert.equal(v.mesa.capacidad, 1);
+    assert.equal(v.mesa.capacidad, 2);
     assert.equal(v.botones.iniciar.habilitado, false);
-    assert.match(v.botones.iniciar.motivo, /caben? 1 cajas? y la tanda tiene 5/);
+    assert.match(v.botones.iniciar.motivo, /caben 2 cajas y la tanda tiene 5/);
     assert.equal(v.ajustes.nCajas.sobra, true);
-    assert.match(v.ajustes.nCajas.nota, /admite 1 cajas?/);
-    assert.equal(L.calcularVista(sim({egmMaxPos: 1000, nCajas: 1})).botones.iniciar.habilitado, true);
+    assert.match(v.ajustes.nCajas.nota, /admite 2 cajas/);
+    assert.equal(L.calcularVista(sim({egmMaxPos: 1000, nCajas: 2})).botones.iniciar.habilitado, true);
 });
 
 test('con cajas de tamanos distintos o en real, la estimacion no bloquea: el PC comprueba cada caja', () => {
@@ -671,7 +671,7 @@ test('los ajustes que se reponen, guardan y cargan son los de Parametros, la mes
     assert.deepEqual(Object.keys(defecto), claves);
     for (const c of claves) { assert.equal(defecto[c], e[c], c); }
     assert.equal(defecto.egmMaxPos, 1500);
-    assert.deepEqual([defecto.mesaX0, defecto.mesaY0], [-100, 150]);
+    assert.deepEqual([defecto.mesaX0, defecto.mesaY0], [-900, 150]);
 });
 
 test('cambiosHacia dice que ajustes cambian, de que a que y cuales son protegidos', () => {
@@ -962,11 +962,11 @@ test('el tecnico puede iniciar aunque la estimacion diga que no caben (con aviso
     assert.equal(operario.botones.iniciar.habilitado, false);
     const tecnico = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 5, perfil: 'tecnico'}));
     assert.equal(tecnico.botones.iniciar.habilitado, true);
-    assert.match(tecnico.botones.iniciar.avisoSitio, /estimación de la app dice que en la mesa caben? 1 cajas? y la tanda tiene 5/);
+    assert.match(tecnico.botones.iniciar.avisoSitio, /estimación de la app dice que en la mesa caben 2 cajas y la tanda tiene 5/);
     const aviso = tecnico.avisos.find((a) => /Puedes iniciar igualmente/.test(a.texto));
     assert.ok(aviso && aviso.solo === 'tecnico');
     // si cabe, ni aviso ni texto
-    const cabe = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 1, perfil: 'tecnico'}));
+    const cabe = L.calcularVista(sim({egmMaxPos: 1000, nCajas: 2, perfil: 'tecnico'}));
     assert.equal(cabe.botones.iniciar.avisoSitio, '');
     assert.equal(cabe.avisos.some((a) => /Puedes iniciar igualmente/.test(a.texto)), false);
 });
@@ -1282,4 +1282,16 @@ test('Usar la posicion del robot en un campo: cada ajuste toma su eje del TCP y 
     for (const g of Object.values(L.TOMAR_POSICION)) {
         for (const c of g.campos) { assert.equal(L.TOMAR_CAMPO[c.clave], c.eje, c.clave); }
     }
+});
+
+test('el signo del largo y del ancho dice hacia donde sigue la mesa desde la esquina, y se conserva al escribir un numero', () => {
+    const e = estado({mesaX0: -100, mesaY0: -400, mesaLargo: -500, mesaAncho: 300, mesaGiro: 0});
+    const m = L.mesaDeEstado(e);
+    assert.deepEqual([m.x0, m.y0, m.largo, m.ancho], [-600, -400, 500, 300]);
+    assert.equal(L.valorConSentido('mesaLargo', '700', -500), -700);
+    assert.equal(L.valorConSentido('mesaLargo', '+700', -500), 700);
+    assert.equal(L.valorConSentido('mesaAncho', '-9999', 300), -4000);
+    assert.equal(L.valorConSentido('mesaX0', '700', -500), 700);
+    const csv = L.desdeCsv('parametro;valor\r\nmesaLargo;-1500\r\n', estado({}));
+    assert.deepEqual(csv.cambios.map((c) => [c.clave, c.ahora]), [['mesaLargo', -1500]]);
 });

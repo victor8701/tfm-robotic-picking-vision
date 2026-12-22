@@ -118,14 +118,15 @@
     });
 
     // Mesa de deposito. Valores por defecto de MOD_CajaPinza.mod: la mesa de la simulacion (mesa_marron).
-    const MESA_SIM = Object.freeze({mesaX0: -100, mesaY0: 150, mesaLargo: 800, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40, mesaGiro: 0, mesaJunta: 15});
+    const MESA_SIM = Object.freeze({mesaX0: -900, mesaY0: 150, mesaLargo: 1200, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40, mesaGiro: 0, mesaJunta: 15});
+    const CON_SENTIDO = Object.freeze(['mesaLargo', 'mesaAncho']);   // admiten signo: hacia donde sigue la mesa
     // Campos numericos de la pestana Mesa: grupo, nombre, margenes que acepta la app y ayuda. unidad: mm si no se dice.
     // mesaZ admite negativos (mesa por debajo del plano de la base): el PC lo comprueba contra el suelo del TCP.
     const CAMPOS = Object.freeze([
-        {grupo: 'zona', clave: 'mesaX0',    nombre: 'Esquina cercana X',  min: -3000, max: 3000, ayuda: 'x de la esquina más cercana al robot'},
-        {grupo: 'zona', clave: 'mesaY0',    nombre: 'Esquina cercana Y',  min: -3000, max: 3000, ayuda: 'y de la esquina más cercana al robot'},
-        {grupo: 'zona', clave: 'mesaLargo', nombre: 'Largo (en X)',       min: 50,    max: 4000, ayuda: 'hacia +x desde la esquina (con giro 0)'},
-        {grupo: 'zona', clave: 'mesaAncho', nombre: 'Ancho (en Y)',       min: 50,    max: 4000, ayuda: 'hacia +y desde la esquina (con giro 0)'},
+        {grupo: 'zona', clave: 'mesaX0',    nombre: 'Esquina X',          min: -3000, max: 3000, ayuda: 'x de la esquina que mides'},
+        {grupo: 'zona', clave: 'mesaY0',    nombre: 'Esquina Y',          min: -3000, max: 3000, ayuda: 'y de la esquina que mides'},
+        {grupo: 'zona', clave: 'mesaLargo', nombre: 'Largo (en X)',       min: 50,    max: 4000, ayuda: 'desde la esquina; el sentido se elige debajo'},
+        {grupo: 'zona', clave: 'mesaAncho', nombre: 'Ancho (en Y)',       min: 50,    max: 4000, ayuda: 'desde la esquina; el sentido se elige debajo'},
         {grupo: 'zona', clave: 'mesaZ',     nombre: 'Altura de la mesa',  min: -500,  max: 800,  ayuda: 'z de la superficie (negativa si está bajo el plano de la base)'},
         {grupo: 'zona', clave: 'mesaHueco', nombre: 'Hueco para las mordazas', min: 0, max: 300, ayuda: 'por fuera de las caras que agarra la pinza'},
         {grupo: 'zona', clave: 'mesaGiro',  nombre: 'Giro de la zona',    unidad: '°', min: -180, max: 180, ayuda: 'antihorario, sobre la esquina; 0 = largo en +x'},
@@ -402,7 +403,7 @@
                     ignorados.push({linea: i + 1, texto: clave, motivo: 'modo no válido (' + a.opciones.map(function (o) { return o.valor + ' = ' + o.texto; }).join(', ') + ')'});
                     return;
                 }
-            } else if (v < a.min || v > a.max) {
+            } else if ((CON_SENTIDO.indexOf(a.clave) >= 0 ? Math.abs(v) : v) < a.min || (CON_SENTIDO.indexOf(a.clave) >= 0 ? Math.abs(v) : v) > a.max) {
                 ignorados.push({linea: i + 1, texto: clave, motivo: 'fuera de margen (' + a.min + ' a ' + a.max + ')'});
                 return;
             }
@@ -533,7 +534,7 @@
             // fallo (texto si no se pudo escribir) y sinContar (cambios de PinzaCerrar que son de esta orden y no cuentan como de la tanda)
             pruebaPinza: {orden: null, t0: 0, tConf: null, fallo: '', sinContar: 0},
             // Puesta en marcha (ventana Parametros): los valores por defecto de MOD_CajaPinza.mod
-            recogidaModo: 0, recogidaX: 700, recogidaY: 0, recogidaTolX: 50, recogidaTolY: 50,
+            recogidaModo: 0, recogidaX: 700, recogidaY: 0, recogidaTolX: 200, recogidaTolY: 200,
             camaraOffsetX: 0, camaraOffsetY: 0, camaraOffsetGiro: 0, tMaxCamara: 5, zCinta: 220,
             giroPinza: 0, agarreModo: 0, agarrePorcentaje: 50, agarreHundimiento: 30, agarreMinimo: 10, solapeMinimo: 10,
             aperturaPinza: 0, grosorDedo: 0, tcpZ: 147, margenAproximacion: 65, holguraSuelta: 0, confirmarPinza: true,
@@ -773,19 +774,19 @@
     // ---- Mesa de deposito: el mismo reparto y los mismos limites que el PC (celda/planificacion.py) ----
     const PASO_BUSQUEDA = 10;   // PASO_BUSQUEDA_MM del PC
 
-    // La esquina que se mide (mesaX0, mesaY0) es la mas cercana al robot: la zona crece alejandose de la base. Devuelve la
-    // esquina desde la que se cuenta (u, v), como Mesa.desde_esquina_cercana del PC.
+    // La mesa se da por la esquina que se mide (mesaX0, mesaY0) y sigue hacia donde diga el signo del largo y del ancho. Devuelve la
+    // esquina de x e y menores (con giro 0), desde la que se cuenta (u, v), como Mesa.desde_esquina del PC.
     function origenMesa(e) {
         const g = (e.mesaGiro || 0) * Math.PI / 180;
         const c = Math.cos(g), s = Math.sin(g);
-        const du = e.mesaX0 * c + e.mesaY0 * s < -1e-6 ? e.mesaLargo : 0;
-        const dv = -e.mesaX0 * s + e.mesaY0 * c < -1e-6 ? e.mesaAncho : 0;
+        const du = Math.max(-e.mesaLargo, 0);
+        const dv = Math.max(-e.mesaAncho, 0);
         return {x: e.mesaX0 - du * c + dv * s, y: e.mesaY0 - du * s - dv * c};
     }
 
     function mesaDeEstado(e) {
         const o = origenMesa(e);
-        return {esquina: {x: e.mesaX0, y: e.mesaY0}, x0: o.x, y0: o.y, largo: e.mesaLargo, ancho: e.mesaAncho, z: e.mesaZ, hueco: e.mesaHueco};
+        return {esquina: {x: e.mesaX0, y: e.mesaY0}, x0: o.x, y0: o.y, largo: Math.abs(e.mesaLargo), ancho: Math.abs(e.mesaAncho), z: e.mesaZ, hueco: e.mesaHueco};
     }
 
     function cajaDeReferencia(e) {
@@ -948,8 +949,16 @@
     function limitarCampoMesa(clave, valor) {
         const c = CAMPOS.concat(CAMPOS_PARAMETROS).filter(function (k) { return k.clave === clave; })[0];
         const factor = Math.pow(10, c && c.decimales ? c.decimales : 1);
-        const v = Math.round(aNum(valor, 0) * factor) / factor;
-        return c ? Math.max(c.min, Math.min(c.max, v)) : v;
+        let v = Math.round(aNum(valor, 0) * factor) / factor;
+        const signo = CON_SENTIDO.indexOf(clave) >= 0 && v < 0 ? -1 : 1;   // en largo y ancho el signo es el sentido
+        v = v * signo;
+        return c ? signo * Math.max(c.min, Math.min(c.max, v)) : v;
+    }
+
+    // Lo que se escribe en un campo de la mesa. En largo y ancho, un numero sin signo conserva el sentido que ya tenian.
+    function valorConSentido(clave, texto, actual) {
+        const v = limitarCampoMesa(clave, texto);
+        return CON_SENTIDO.indexOf(clave) >= 0 && actual < 0 && !/^\s*[+-]/.test(String(texto)) ? -v : v;
     }
 
     // Dibujo de la mesa vista desde arriba: x a la derecha e y hacia arriba, con la base del robot de referencia.
@@ -1172,7 +1181,7 @@
         {id: 'recogida', nombre: 'Sobre la caja (recogida)'},
         {id: 'mesa', nombre: 'Altura de la mesa (sin moverse en X, Y)'},
         {id: 'centro', nombre: 'Centro de la zona de entrega'},
-        {id: 'esquina1', nombre: 'Entrega: esquina cercana (la que mides)'},
+        {id: 'esquina1', nombre: 'Entrega: esquina que mides'},
         {id: 'esquina2', nombre: 'Entrega: esquina lejana en X'},
         {id: 'esquina3', nombre: 'Entrega: esquina opuesta'},
         {id: 'esquina4', nombre: 'Entrega: esquina lejana en Y'},
@@ -1214,13 +1223,13 @@
             return {x: a.camX, y: a.camY, z: techoCamara(e, a)};
         }
         const g = e.mesaGiro * Math.PI / 180;
-        // (u, v) de la esquina que se mide (la cercana al robot); las demas se cuentan desde ella, alejandose
-        const u0 = e.mesaX0 * Math.cos(g) + e.mesaY0 * Math.sin(g) < -1e-6 ? 1 : 0;
-        const v0 = -e.mesaX0 * Math.sin(g) + e.mesaY0 * Math.cos(g) < -1e-6 ? 1 : 0;
+        // (u, v) de la esquina que se mide; las demas se cuentan desde ella, hacia donde sigue la mesa
+        const u0 = e.mesaLargo < 0 ? 1 : 0;
+        const v0 = e.mesaAncho < 0 ? 1 : 0;
         const frac = {centro: [0.5, 0.5], esquina1: [u0, v0], esquina2: [1 - u0, v0], esquina3: [1 - u0, 1 - v0], esquina4: [u0, 1 - v0]}[id];
         if (!frac) { return {motivo: 'Punto desconocido.'}; }
-        const u = frac[0] * e.mesaLargo;
-        const v = frac[1] * e.mesaAncho;
+        const u = frac[0] * Math.abs(e.mesaLargo);
+        const v = frac[1] * Math.abs(e.mesaAncho);
         const o = origenMesa(e);
         return {x: o.x + u * Math.cos(g) - v * Math.sin(g), y: o.y + u * Math.sin(g) + v * Math.cos(g), z: e.mesaZ + m};
     }
@@ -1609,9 +1618,10 @@
             parametros: vistaParametros(e, editable),
             mesa: {
                 campos: CAMPOS.map(function (c) {
-                    return {grupo: c.grupo, clave: c.clave, nombre: c.nombre, valor: e[c.clave], min: c.min, max: c.max, ayuda: c.ayuda};
+                    return {grupo: c.grupo, clave: c.clave, nombre: c.nombre, valor: CON_SENTIDO.indexOf(c.clave) >= 0 ? Math.abs(e[c.clave]) : e[c.clave], min: c.min, max: c.max, ayuda: c.ayuda};
                 }),
                 editable: editable,
+                sentido: {x: e.mesaLargo < 0 ? -1 : 1, y: e.mesaAncho < 0 ? -1 : 1},
                 cajasVariables: e.cajasVariables,
                 capacidad: capacidad,
                 resumen: resumenMesa,
@@ -1728,7 +1738,7 @@
         MESA_SIM: MESA_SIM, CAMPOS: CAMPOS, CAMPOS_MESA: CAMPOS_MESA, CAJA_SIM: CAJA_SIM, PC: PC,
         mesaDeEstado: mesaDeEstado, cajaDeReferencia: cajaDeReferencia, puntosDestino: puntosDestino,
         puntoPermitido: puntoPermitido, nuevoReparto: nuevoReparto, colocar: colocar, repartir: repartir,
-        estimarMesa: estimarMesa, limitarCampoMesa: limitarCampoMesa, geometriaMesa: geometriaMesa,
+        estimarMesa: estimarMesa, limitarCampoMesa: limitarCampoMesa, valorConSentido: valorConSentido, geometriaMesa: geometriaMesa,
         PARAMETROS: PARAMETROS, CAMPOS_PARAMETROS: CAMPOS_PARAMETROS, textoConfirmacion: textoConfirmacion,
         limitesDeEstado: limitesDeEstado, alturaAgarre: alturaAgarre, textoValorAjuste: textoValorAjuste,
         SENALES_PINZA: SENALES_PINZA, nombreSenalValido: nombreSenalValido, ordenesPinza: ordenesPinza,
