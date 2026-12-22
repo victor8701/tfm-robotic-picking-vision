@@ -737,6 +737,7 @@ def main(argv: list[str]) -> None:
     elif indice is not None:
         print(f"Cámara USB: índice {indice}")
     fuente = crear_fuente(cfg)
+    print(avisos.linea_configuracion(args[0], cfg, fuente))
     visor = crear_visor(fuente, cfg)   # ventana en tiempo real si camara.visor = true (el ciclo pasa a un hilo; la ventana, al principal)
     puente = ClientePuente(cfg.puente_host, cfg.puente_puerto, timeout_s=2.0)
     rapid = crear_rapid(cfg)

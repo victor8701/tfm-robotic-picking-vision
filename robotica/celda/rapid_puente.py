@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ros2" / "robotica_
 from robotica_bimanual.cliente_puente import ClientePuente  # noqa: E402
 
 PAUSA_S = 0.2
+AVISO_CADA_S = 30.0   # mientras espera a RAPID, cada cuanto recuerda que sigue esperando y por que
 
 
 def _explicar(error: str) -> str:
@@ -33,6 +34,7 @@ class RapidPorPuente:
         fin = time.monotonic() + self._espera_s
         ultimo_fallo = ""
         avisado = False
+        ultimo_aviso_rapid = None
         while True:
             try:
                 r = self._c.rapid_estado()
@@ -41,6 +43,15 @@ class RapidPorPuente:
                 if r.get("conectado"):
                     return
                 ultimo_fallo = "el puente esta en marcha pero RAPID aun no se ha conectado (T_COM)"
+                ahora = time.monotonic()
+                if ultimo_aviso_rapid is None:   # sin esto, parece que el PC se ha colgado: el puente esta bien y falta que RAPID se conecte
+                    print(f"El puente esta en marcha. Falta que RAPID (T_COM) se conecte a el: Reset y Play en T_ROB1 y en T_COM (espero hasta "
+                          f"{self._espera_s:g} s).")
+                    ultimo_aviso_rapid = ahora
+                elif ahora - ultimo_aviso_rapid >= AVISO_CADA_S:
+                    print(f"Sigo esperando a RAPID (T_COM), quedan {max(0.0, fin - ahora):.0f} s. Si no conecta: T_COM tiene que estar en marcha (Event "
+                          "Log), ipPC tiene que ser la IP de este portatil y el cortafuegos de Windows tiene que dejar entrar al puente.")
+                    ultimo_aviso_rapid = ahora
             except OSError as e:
                 ultimo_fallo = f"no llego al puente EGM en {self._puente}: {e}"
                 if not avisado:   # una vez, para que se vea por que se queda esperando

@@ -132,6 +132,22 @@ def linea_alturas(cfg, caja) -> str:
             f"z = {_n(cfg.z_mesa + h + cfg.holgura_suelta)} mm")
 
 
+def linea_configuracion(ruta, cfg, fuente) -> str:
+    """Lo primero que escribe el PC: que configuracion ha cargado y si va con camara, sin camara (caja fija) o en simulacion. Sin esto, lanzar la
+    configuracion sin camara cuando se queria probar la camara solo se nota porque «no se abre»."""
+    if getattr(fuente, "es_fija", False):
+        modo = ("SIN CAMARA: la caja es siempre la fija del JSON y no se abre ninguna camara (para usar la camara, la configuracion tiene que llevar "
+                "la seccion 'camara' en vez de percepcion.caja_fija)")
+    elif cfg.modo_simulacion:
+        modo = "SIMULACION: las cajas salen de caja.csv"
+    else:
+        cam = cfg.camara or {}
+        origen = cam.get("origen") or {}
+        modo = (f"CON CAMARA ({_ascii(origen.get('tipo', 'origen sin indicar'))}" + (f", indice {origen['indice']}" if "indice" in origen else "")
+                + (f"; calibracion {_ascii(cam['calibracion'])}" if cam.get("calibracion") else "") + ")")
+    return f"Configuracion: {_ascii(ruta)} -> {modo}"
+
+
 def avisos_de_ajustes(cfg, fuente, cuerda_de_rapid: bool = False) -> list[str]:
     """Lo que se sabe en cuanto RAPID ha dado los ajustes: el agarre y la calibracion de la camara."""
     return linea_agarre(cfg, cuerda_de_rapid) + lineas_calibracion(fuente)
