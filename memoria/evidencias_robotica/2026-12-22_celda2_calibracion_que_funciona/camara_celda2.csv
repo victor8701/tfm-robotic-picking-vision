@@ -30,7 +30,7 @@ tSuelta;1.5;s;Tiempos: Pausa al soltar
 tMaxPinza;3;s;Tiempos: Máximo esperando a la pinza
 tMaxCaja;40;s;Tiempos: Máximo esperando a la caja
 tMaxCamara;5;s;Tiempos: Máximo esperando a la cámara
-tiempoConv;1;s;Tiempos: Quieto antes de cerrar el EGM
+tiempoConv;4;s;Tiempos: Quieto antes de cerrar el EGM
 velocidad;30;mm/s;Movimiento y seguridad: Velocidad máxima
 zMinima;0;mm;Movimiento y seguridad: Suelo del TCP
 seguroX;550;mm;Movimiento y seguridad: Punto de espera X
