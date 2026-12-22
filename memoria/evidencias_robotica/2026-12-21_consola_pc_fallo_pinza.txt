@@ -1,0 +1,9 @@
+# Final de la consola del PC en el siguiente intento, 21-dic-2026 a las 21:18 (hora del portatil): RAPID contesta fallo_pinza porque esta pinza no tiene sensor de pinza cerrada (PinzaCerrada).
+# La cabecera del texto pegado se perdio: solo queda la cola del traceback.
+
+^^^^^^^^^^^^^
+  File "\\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica\celda\ciclo.py", line 502, in _caja
+    self._pedir("cerrar", "cerrada")
+  File "\\wsl.localhost\Ubuntu-22.04\home\ubuntu22\repos\tfm-robotica-bimanual\robotica\celda\ciclo.py", line 662, in _pedir
+    raise RuntimeError(f"RAPID: {r} ({motivo}) al ejecutar '{orden}'")
+RuntimeError: RAPID: fallo_pinza (la pinza no confirmo el agarre: PinzaCerrada no subio a 1) al ejecutar 'cerrar'

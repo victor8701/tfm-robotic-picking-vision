@@ -57,23 +57,36 @@ Los valores que ya tenía el robot (alturas, posiciones, `confirmarPinza`...) **
 2. **Reinicia el controlador** (reinicio normal). La app sale de nuevo al arrancar.
 3. En el FlexPendant, abre **Celda de cajas**. En la pestaña **Tanda**, en *Ajustes de la tanda*, la fila **Modo** debe tener **tres** botones: **Simulación · Real · Ir a punto**. Si solo ves dos, la app que sirve el controlador sigue siendo la vieja: no se copió bien (paso 3.1).
 
-## 4. Poner los parámetros (5 min)
+## 4. Poner y vigilar los parámetros (15 min)
+
+**Cargar**
 
 1. Pon **Play** en `T_ROB1` y `T_COM` (Manual, dispositivo de habilitación a medio recorrido). La app dice **«Listo para empezar»**.
 2. Pestaña **Parámetros** → **Cargar de fichero** → toca `primer_contacto_posiciones_fijas` → **Cargar de fichero** → lee lo que dice y acepta.
-3. Comprueba (Parámetros):
-
-| Dónde | Debe poner |
-|---|---|
-| Recogida | Posición de la caja **Fija**; Recogida X **858**, Y **242** |
-| Pinza y agarre | Confirmación de la pinza **No esperar**; pausas **1,5 s** (agarrar y soltar); holgura al soltar **10**; Altura de agarre **Cuerda**, «Cuerda sobre la tapa» **20** |
-| Movimiento y seguridad | Velocidad máxima **30**; **Alcance máximo 1300** |
-| Mesa de depósito | Esquina **−152,5 / 357,5**; largo **460**, ancho **330** |
-
-4. **Ahora mismo no hay que tocar las alturas** (Altura de la cinta y Altura de la mesa): se miden en el paso 6.
-5. **No pulses «Valores de la visita»**: pone la posición en *Cámara*.
+3. **No pulses «Valores de la visita»**: pone la posición en *Cámara*.
 
 > Todo cambio que hagas se guarda **solo** en `ultimos_ajustes.csv` (2 s después). Si algo se pierde, **Cargar de fichero → ultimos_ajustes**.
+
+**Qué vigilar.** Ayer el robot fue a un punto equivocado sobre todo porque **la cámara dio una posición mala** (367, 40 en vez de 950, 300), pero **los parámetros no pararon nada**: la altura de la cinta estaba tecleada (100), el PC dejó ir al robot aunque la caja quedaba fuera de la zona, la velocidad estaba a 100 mm/s en vez de 30, las pausas al agarrar y soltar a 0 s y la confirmación de la pinza en *Esperar* (de ahí el `fallo_pinza`). Hoy cada uno de estos hay que **mirarlo con los ojos**. Los marcados con ★ mueven el robot a un **sitio**: si uno está mal, va a otro punto o se estrella. Se rellenan **tocando con la pinza** (botón **«Usar X / Y / Z del robot»** junto a cada campo, paso 6).
+
+| # | Parámetro (dónde está) | Valor de hoy | Si está mal | Cómo se comprueba |
+|---|---|---|---|---|
+| 1 ★ | **Posición de la caja** (Parámetros → Recogida) | **Fija** | En *Cámara* el PC se niega («RAPID tiene la posicion de la caja en Camara») | Consola: `caja FIJA en (…)` |
+| 2 ★ | **Recogida X, Y** (Recogida) | **858, 242**, o lo que tomes con «Usar X / Y del robot» con los dedos sobre la marca | El robot baja donde no hay caja | Consola: `recoge en (858, 242)`; primer descenso mirando, sin cerrar |
+| 3 ★ | **Altura de la cinta** (Recogida) | **La que midas tocando.** Ayer 100 (tecleada), otra fuente decía 0, el trabajo antiguo −7 | Muy baja: los dedos aplastan la caja o la mesa. Muy alta: cierran en el aire | Consola: `El TCP agarra a z = …` = esta altura + 150 |
+| 4 ★ | **Altura de la mesa** (pestaña Mesa de depósito) | **La que midas tocando** | Suelta la caja desde demasiado alto, o la empuja contra la mesa | Consola: `suelta a z = …` |
+| 5 ★ | **Esquina X, Y y tamaño** de la zona (Mesa de depósito) | **−152,5 · 357,5 · 460 × 330** | La caja se deja donde no hay mesa | **Mira que hay mesa** en x −137,5…237,5 e y 407,5…647,5; consola: `-> mesa (50, 528)` |
+| 6 ★ | **Largo de la pinza**, `tcpZ` (Pinza y agarre) | **147** (de la brida a la punta de los dedos, con regla) | Todas las alturas se desplazan lo que falle. **No lo cambies después de medir las alturas** | Consola: `largo de la pinza 147 mm` |
+| 7 | **Cuerda sobre la tapa** (Pinza y agarre, con el agarre en *Cuerda*) | **20 mm** | Los dedos cierran por encima o por debajo de la cuerda | Consola: `AGARRE: CUERDA +20 mm`; primer descenso |
+| 8 | **Alto de la caja** (**no está en la app**: es `caja_fija` del JSON del PC) | **130 mm** | La z de agarre sale mal | Consola: `alto de la caja 130 mm`; mide la caja real |
+| 9 ★ | **Punto de espera X, Y, Z** (Movimiento y seguridad) | **750 · 200 · 300** (de ayer) o uno despejado que tomes con «Usar … del robot» | Es el primer sitio al que va el robot: si hay algo en medio, choca | Llévalo allí a mano con *Ir a punto* antes del ciclo y mira que está libre |
+| 10 | **Velocidad máxima** (Movimiento y seguridad) | **30 mm/s** | A 100 mm/s no da tiempo a parar | Consola: `velocidad 30 mm/s` |
+| 11 | **Confirmación de la pinza** (Pinza y agarre) | **No esperar** | Con *Esperar* el ciclo para al cerrar: `fallo_pinza` | Se ve en el panel; si falla, sale `fallo_pinza` |
+| 12 | **Pausa al agarrar y al soltar** (Tiempos) | **1,5 s** las dos | Con 0 s sube antes de que la pinza cierre y la caja se cae | Mira el cierre |
+| 13 | **Holgura al soltar** (Pinza y agarre) | **10 mm** | A 0 suelta a ras de la mesa | Consola: `holgura al soltar 10 mm` |
+| 14 | **Alcance máximo** (Movimiento y seguridad) | **1300** si el robot es el 1.52 (etiqueta); si es el 0.95, 790 | Con 790 el PC rechaza recoger a 891 mm | Consola: `alcance maximo 1300 mm` |
+
+**La consola del PC los dice todos juntos** en una línea antes de mover nada: `PARAMETROS A VIGILAR: caja FIJA en (858, 242) | z_cinta … | z_mesa … | largo de la pinza 147 mm | cuerda +20 mm | holgura al soltar 10 mm | velocidad 30 mm/s | alcance maximo 1300 mm`. Compárala con esta tabla **antes de dar CAJA EN POSICIÓN**. Lo de la pinza (11 y 12) es de RAPID: se mira en la app.
 
 ## 5. Probar «Ir a punto» (10 min, sin tocar la mesa)
 
@@ -87,24 +100,25 @@ Con el programa esperando INICIAR TANDA:
 5. Para parar un movimiento: **suelta el dispositivo de habilitación** o pulsa **ABORTAR**.
 6. Para volver a la tanda, pulsa **Real** (o **Simulación**): no cambia nada en RAPID si ya estaba en ese modo.
 
-## 6. Medir las alturas (15 min)
+## 6. Medir las alturas y las posiciones (15 min)
 
-Hay que **tocar las superficies** con las puntas de los dedos y que la app lo anote. Todo en Manual.
+Junto a cada parámetro que se mide con la pinza (los ★ de la tabla: recogida X, Y y altura de la cinta; esquina X, Y y altura de la mesa; punto de espera X, Y, Z) hay un botón **«Usar X del robot»**, **«Usar Y del robot»** o **«Usar Z del robot»**. Lee la posición de **la punta de los dedos** (sistema Base) y la pone **solo en ese campo**, tras pedir confirmación con los números delante. Con la pinza en la posición, **no hace falta teclear nada** y no se toca ningún otro campo. (Los botones «Tomar posición del robot» de cada sección siguen estando y rellenan los tres a la vez.)
+
+Hay que tener el largo de la pinza (`tcpZ`) en **147** antes de medir y **no cambiarlo después** (paso 4, fila 6). Todo en Manual, antes de pulsar INICIAR TANDA.
 
 **a) Donde se recoge la caja**
-1. Con **Ir a punto** ponte en X 858, Y 242, **Z 300**. Baja con el *jog* (despacio) hasta que las puntas **toquen la superficie donde apoya la caja** (junto a la marca, no encima de la caja).
-2. En **Parámetros → Recogida**: **Tomar posición del robot → Recogida X, Y y altura de la cinta** → OK. Apunta la z que sale: es la **Altura de la cinta**.
-3. El botón también cambia X e Y a donde has tocado. **Vuelve a escribir Recogida X = 858 e Y = 242** (o deja lo que has tocado y pon la caja ahí: marca el punto con cinta).
+1. Con **Ir a punto** ponte en X 858, Y 242, **Z 300** (encima de la marca). Si quieres que la X e Y sean exactamente las de la marca, baja un poco con el *jog* hasta que la punta de los dedos quede sobre el centro de la marca y, en **Parámetros → Recogida**, pulsa **«Usar X del robot»** junto a *Recogida X* y **«Usar Y del robot»** junto a *Recogida Y* (cada vez, OK).
+2. Baja con el *jog* (despacio) hasta que las puntas **toquen la superficie donde apoya la caja** (junto a la marca, no encima de la caja). Pulsa **«Usar Z del robot»** junto a *Altura de la cinta* → OK. Apunta el valor.
 
 **b) Donde se deja la caja**
 1. **Ir a punto**: X 50, Y 528, Z 300. Baja con el *jog* hasta tocar la superficie donde caerá la caja.
-2. Pestaña **Mesa de depósito** → **Tomar posición del robot → esquina y altura de la mesa** → OK. Apunta la z (**Altura de la mesa**).
-3. **Vuelve a escribir** `Esquina X = −152,5` y `Esquina Y = 357,5` (el botón las cambia).
+2. Pestaña **Mesa de depósito** → **«Usar Z del robot»** junto a *Altura de la mesa* → OK. Apunta el valor.
+3. La **esquina X, Y** (−152,5 · 357,5) déjala como está, o llévate la punta a la esquina de la zona que prefieras y usa **«Usar X / Y del robot»** junto a *Esquina X mínima* y *Esquina Y mínima*.
 4. Mira que **de verdad hay mesa** debajo de toda la zona: la caja ocupa **x de −137,5 a 237,5 e y de 407,5 a 647,5**.
 
-Referencia (no son verdad aquí, solo orientan): trabajo antiguo, recogida ≈ **−7** y palé ≈ **+1**; ayer en la app `zCinta` 100 y `mesaZ` 0.
+**c) El punto de espera** (donde empieza cada ciclo): si quieres uno despejado, llévate la pinza a un punto libre y alto sobre la caja y pulsa **«Usar X / Y / Z del robot»** en *Punto de espera X, Y y Z* (Parámetros → Movimiento y seguridad). Si no, se queda en 750 · 200 · 300.
 
-**c)** Comprueba el **largo de la pinza** (`tcpZ` = 147) y vuelve a **Pinza y agarre**: Cuerda sobre la tapa = **20**.
+Referencia (no son verdad aquí, solo orientan): trabajo antiguo, recogida ≈ **−7** y palé ≈ **+1**; ayer en la app `zCinta` 100 y `mesaZ` 0.
 
 ## 7. Primer ciclo (30 min)
 
@@ -124,6 +138,7 @@ Referencia (no son verdad aquí, solo orientan): trabajo antiguo, recogida ≈ *
 3. **Antes de dar CAJA EN POSICIÓN, lee la consola del PC.** Tiene que decir:
    - `!!! SIN CAMARA: la caja es la fija del JSON (375 x 240 x 130 mm ...)`
    - `ALTURAS: z_cinta … mm, z_mesa … mm … El TCP agarra a z = …`: **tienen que ser las que mediste en el paso 6**.
+   - `PARAMETROS A VIGILAR: caja FIJA en (858, 242) | z_cinta … | z_mesa … | largo de la pinza 147 mm | … | velocidad 30 mm/s | …`: **compárala con la tabla del paso 4**.
    - al arrancar la caja: `caja 1 de 1 (375 x 240 x 130 mm, giro 0 grados, recoge en (858, 242), a 891 mm de la base) -> mesa (50, 528)`.
    - Si algo no es lo que esperas, **para**.
 4. **CAJA EN POSICIÓN.** Primer descenso a 30 mm/s, **mano en el paro**: mira los dedos hasta la cuerda **sin que cierren**. Si bajan a un lado, ajusta la posición; si no llegan o se pasan, ajusta *Cuerda sobre la tapa* (1 mm de cuerda = 1 mm de z).
@@ -158,3 +173,18 @@ Referencia (no son verdad aquí, solo orientan): trabajo antiguo, recogida ≈ *
 - No se usa la cámara ni se recalibra.
 - No «Valores de la visita» ni «Reemplazar todo» en el editor de RAPID.
 - No se sube la velocidad de 30 mm/s hasta tener un ciclo entero bien.
+
+## Para la memoria (todo el día)
+
+Lo de hoy es material de la memoria y **no se puede repetir**: ve guardando. La lista completa, con dónde y cómo, está en `memoria/evidencias_robotica/LEEME.md`; lo imprescindible:
+
+- [ ] **Foto de la etiqueta del robot** (modelo y número de serie).
+- [ ] **Fotos de la celda** entera, de las dos superficies con la pinza o la cinta métrica tocándolas y de la caja con la cuerda en la marca.
+- [ ] **Capturas o fotos de la app**: modo *Ir a punto*, Parámetros (con la tabla del paso 4 cumplida) y Mesa.
+- [ ] **Vídeo del primer ciclo** (30-60 s). Va **fuera del repositorio**: anota el nombre y dónde lo guardas.
+- [ ] El **texto de la consola del PC** de cada intento y `registros\puente.csv`.
+- [ ] El **Event Log** (foto) si sale algún error.
+- [ ] Las **medidas** que apuntes: alturas, posición real de la caja, tiempos.
+- [ ] Anota la **hora** de cada cosa (la del portátil); el Event Log del controlador va ~24 min por detrás.
+
+Al volver, di «documenta lo de hoy» y Claude lo añade a `memoria/TFM_robotica_diario.md` con lo que cuentes y lo que haya en las carpetas.
