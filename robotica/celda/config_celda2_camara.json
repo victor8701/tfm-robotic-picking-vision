@@ -1,5 +1,5 @@
 {
-  "_nota": "Celda 2 (GoFa 0,95 m) CON CAMARA, 22-dic-2026. z_seguro 300 porque la camara cuelga a unos 60 cm justo encima de la caja (con 485 el robot choca).",
+  "_nota": "Celda 2 (GoFa 0,95 m) CON CAMARA, 22-dic-2026. Lente a 955 mm de la mesa (medida). alto_mm de la caja SIN CONFIRMAR: medirlo.",
   "modo_simulacion": false,
   "n_cajas": 1,
   "percepcion": {
@@ -22,8 +22,8 @@
     "z_seguro": 300.0,
     "margen_aproximacion": 65.0,
     "centro_recogida": [
-      776.0,
-      326.0
+      788.0,
+      336.0
     ],
     "mesa": [
       -220.0,
