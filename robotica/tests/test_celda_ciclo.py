@@ -124,7 +124,7 @@ def _rapid_falso_camara(s, mensajes, errores, camara):
 
 def _rapid_falso(puerto, puente, n_cajas, mensajes, errores, modo="sim", n_lote=None, sin_lote=False,
                  mesa=MESA_PRUEBA, depositos=None, mudo_en=None, fallo_pinza_en=None, ajustes=None, camara=None, datos=None,
-                 sordo_a_caja=0, atrasadas=None, recogidas=None):
+                 sordo_a_caja=0, atrasadas=None, recogidas=None, mano=None):
     """Cliente de socket que contesta como T_COM y hace de T_ROB1: dice que hay caja mientras le queden (n_cajas) y abre el EGM al
     recibir «adelante». n_lote y modo son lo que la app del FlexPendant dejo en nCajas y modoSimulacion; mesa, la zona de
     deposito; sin_lote imita un modulo antiguo, que no contesta a los mensajes nuevos. En `mensajes` quedan las ordenes de
@@ -148,6 +148,14 @@ def _rapid_falso(puerto, puente, n_cajas, mensajes, errores, modo="sim", n_lote=
             if orden == "caja":
                 if sordo_a_caja > 0:       # T_COM recien reiniciado: las primeras preguntas caen en el socket viejo
                     sordo_a_caja -= 1
+                    continue
+                if mano is not None:       # cajas a mano: (caja.csv, lineas). T_ROB1 escribe la linea de cada caja; al acabar, caja:fin
+                    fichero, lineas = mano
+                    if hechas < len(lineas):
+                        fichero.write_text(lineas[hechas], encoding="utf-8")
+                        s.sendall(f"caja:si:{hechas + 1}".encode("utf-8"))
+                    else:
+                        s.sendall(b"caja:fin")
                     continue
                 s.sendall(f"caja:si:{hechas + 1}".encode("utf-8") if hechas < n_cajas else b"caja:no")
                 continue
@@ -1079,3 +1087,15 @@ def test_el_pc_cuenta_cuanto_tarda_cada_fase_y_avisa_si_rapid_contesta_despacio(
     salida = capsys.readouterr().out
     assert "'adelante' dado a los" in salida and "ajustes" in salida and "medida" in salida and "reparto" in salida
     assert salida.count("RAPID ha tardado") == 5               # solo avisa las cinco primeras
+
+
+def test_cajas_a_mano_se_recogen_donde_se_piden_y_se_acaba_cuando_no_vienen_mas(tmp_path):
+    csv = tmp_path / "caja.csv"
+    lineas = ["150.0;100.0;120.0;30.0;650.0;-80.0;220.0;1", "120.0;80.0;90.0;-45.0;720.0;40.0;220.0;2"]
+    puente = PuenteFalso()
+    cfg = _cfg(tmp_path, puente)
+    recogidas: list = []
+    mensajes, errores, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv, 700.0, 100.0), 100, mano=(csv, lineas), recogidas=recogidas)
+    assert excepcion is None and errores == []
+    assert [(round(t[0]), round(t[1])) for t, _q in recogidas] == [(650, -80), (720, 40)]
+    assert mensajes[-1] == "fin_programa"

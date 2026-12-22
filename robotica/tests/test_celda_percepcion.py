@@ -327,3 +327,16 @@ def test_si_la_camara_por_red_no_vuelve_dice_por_que():
     fuente.proveedor = _PorRed([])
     with pytest.raises(RuntimeError, match="la camara no da imagen: el movil no envia fotos"):
         fuente.leer(0)
+
+
+def test_caja_a_mano_la_posicion_es_la_pedida_y_se_relee_con_cada_caja(tmp_path):
+    f = tmp_path / "caja.csv"
+    f.write_text("300.0;200.0;100.0;30.0;650.0;-80.0;220.0;1", encoding="utf-8")
+    fuente = FuenteCsv(f, 700.0, 100.0)          # con sensor de cinta: a mano no cuenta
+    c = fuente.medir(0)
+    assert (c.largo, c.ancho, c.alto, c.giro_deg, c.centro) == (300.0, 200.0, 100.0, 30.0, (650.0, -80.0))
+    assert fuente.total() is None                 # no se sabe cuantas vendran
+    f.write_text("150.0;100.0;50.0;-45.0;700.0;0.0;220.0;2", encoding="utf-8")
+    assert fuente.medir(1).centro == (700.0, 0.0) and fuente.medir(1).largo == 150.0
+    with pytest.raises(IndexError):
+        fuente.medir(2)                           # el fichero sigue teniendo la caja 2

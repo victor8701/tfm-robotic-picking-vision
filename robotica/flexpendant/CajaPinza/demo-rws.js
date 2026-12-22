@@ -57,7 +57,7 @@
         Object.keys(L.VARIABLES).forEach(function (nombre) {
             if (Object.prototype.hasOwnProperty.call(pers, nombre)) { return; }
             const valor = porDefecto[L.VARIABLES[nombre].clave];
-            pers[nombre] = typeof valor === 'boolean' ? (valor ? 'TRUE' : 'FALSE') : (typeof valor === 'string' ? '"' + valor + '"' : String(valor));
+            pers[nombre] = Array.isArray(valor) ? '[]' : typeof valor === 'boolean' ? (valor ? 'TRUE' : 'FALSE') : (typeof valor === 'string' ? '"' + valor + '"' : String(valor));
         });
         Object.assign(pers, o.valores);
         const nombresSenal = {sensor: 'CajaEnRecogida', cinta: 'CintaMover', pinzaCerrar: 'PinzaCerrar', pinzaCerrada: 'PinzaCerrada'};
@@ -71,6 +71,7 @@
         let generacion = 0;
 
         function aBruto(v) {
+            if (Array.isArray(v)) { return JSON.stringify(v); }
             if (typeof v === 'boolean') { return v ? 'TRUE' : 'FALSE'; }
             if (typeof v === 'number') { return String(v); }
             return '"' + String(v) + '"';
@@ -160,16 +161,41 @@
             poner('hmiFase', F.A_SEGURA);
             poner('nCajas', L.limitarCajas(num('nCajas')));
             const sim = bool('modoSimulacion');
-            const n = num('nCajas');
+            const aMano = sim && bool('cajasAMano');
+            const llenar = aMano || num('modoTanda') === 1;
+            const n = llenar ? L.MAX_CAJAS : num('nCajas');
             const indices = L.indicesGiro(n, num('semillaGiros'), num('indiceFijo'));
             poner('cajaNum', 0);
+            poner('cajasPuestas', 0);
+            poner('hmiManoOrden', 0);
             await esperar(1500, gen);
+            // hasta llenar: en la demo caben las que dice la estimacion de la app
+            const estado = L.estadoInicial();
+            Object.keys(L.VARIABLES).forEach(function (nombre) { L.aplicarVariable(estado, nombre, pers[nombre]); });
+            estado.rws = true;
+            estado.modoTanda = 0;
+            estado.cajasAMano = false;
+            const huecos = L.calcularVista(estado).mesa.huecos;
+            const puestas = [];
+            let llena = false;
 
             while (num('cajaNum') < n) {
                 const i = num('cajaNum');
+                if (aMano) {
+                    poner('hmiFase', F.ESPERA_MANO);
+                    await hasta(function () { return num('hmiManoOrden') !== 0; }, gen);
+                    const orden = num('hmiManoOrden');
+                    poner('hmiManoOrden', 0);
+                    if (orden !== 1) { break; }
+                }
+                if (llenar && i >= huecos.length) { llena = true; break; }
                 let giroCaja = L.SIN_GIRO;
                 poner('hmiGiroPc', L.SIN_GIRO);
-                if (sim) {
+                if (aMano) {
+                    giroCaja = num('manoGiro');
+                    poner('hmiGiroCaja', giroCaja);
+                    poner('hmiCaja', num('manoLargo') + ' x ' + num('manoAncho') + ' x ' + num('manoAlto') + ' mm');
+                } else if (sim) {
                     giroCaja = L.giroDeIndice(indices[i]);
                     poner('hmiGiroCaja', giroCaja);
                     poner('hmiCaja', num('cajaLargo') + ' x ' + num('cajaAncho') + ' x ' + num('cajaAlto') + ' mm');
@@ -185,7 +211,7 @@
                 }
                 poner('hmiCajaEnPosicion', false);
                 poner('hmiFase', F.ESPERA_CAJA);
-                if (bool('usarHmi') && bool('hmiConfirmar')) {
+                if (bool('usarHmi') && bool('hmiConfirmar') && !aMano) {
                     await hasta(function () { return bool('hmiCajaEnPosicion'); }, gen);
                     poner('hmiCajaEnPosicion', false);
                 } else if (!sim) {
@@ -209,10 +235,19 @@
                 await esperar(2500, gen);
                 poner('hmiFase', F.VUELTA);
                 await esperar(1500, gen);
+                if (llenar && huecos[i]) {
+                    puestas.push({x: huecos[i].x, y: huecos[i].y, largo: num(aMano ? 'manoLargo' : 'cajaLargo'), ancho: num(aMano ? 'manoAncho' : 'cajaAncho')});
+                    ['X', 'Y', 'Largo', 'Ancho'].forEach(function (k) {
+                        poner('puesta' + k, puestas.map(function (p) { return p[k.toLowerCase()]; }));
+                    });
+                    poner('puestaGiro', puestas.map(function () { return 0; }));
+                    poner('cajasPuestas', puestas.length);
+                }
                 poner('cajaNum', i + 1);
             }
-            poner('hmiFase', F.FIN);
-            poner('hmiMensaje', 'Todas las cajas hechas. EGM cerrado.');
+            poner('hmiFase', llena ? F.MESA_LLENA : F.FIN);
+            poner('hmiMensaje', llena ? 'No entran mas cajas: ' + puestas.length + ' en la mesa.'
+                : (aMano ? 'No vienen mas cajas.' : 'Todas las cajas hechas. EGM cerrado.'));
             poner('hmiPcConectado', false);
             ponerEjecucion('stopped');   // el Stop del final de main_movimiento
         }

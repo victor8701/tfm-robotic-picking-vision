@@ -32,14 +32,16 @@ def centro_parada(largo: float, ancho: float, giro_deg: float, centro_x: float, 
 
 def _linea(texto: str, n: int) -> Caja:
     partes = texto.strip().split(";")
-    if len(partes) != 4:
-        raise ValueError(f"caja.csv, linea {n}: se esperan 4 campos (largo;ancho;alto;giro) y hay {len(partes)}")
-    largo, ancho, alto, giro = (float(p) for p in partes)
+    if len(partes) not in (4, 8):
+        raise ValueError(f"caja.csv, linea {n}: se esperan 4 campos (largo;ancho;alto;giro) u 8 (caja a mano) y hay {len(partes)}")
+    largo, ancho, alto, giro = (float(p) for p in partes[:4])
     if min(largo, ancho, alto) <= 0.0:
         raise ValueError(f"caja.csv, linea {n}: las dimensiones deben ser positivas")
     if not -90.0 <= giro < 90.0:
         raise ValueError(f"caja.csv, linea {n}: el giro debe estar en [-90, 90)")
-    return Caja(largo, ancho, alto, giro)
+    # 8 campos = caja puesta a mano desde la app: ...;x;y;zCinta;n. El centro es el que se ha pedido.
+    centro = (float(partes[4]), float(partes[5])) if len(partes) == 8 else None
+    return Caja(largo, ancho, alto, giro, centro)
 
 
 class FuenteCsv:
@@ -51,20 +53,35 @@ class FuenteCsv:
         self._centro_x = centro_x
         self._sensor_y = sensor_y
         self._cajas: list[Caja] | None = None
+        # Cajas a mano: caja.csv tiene una sola linea (la caja en curso) y se vuelve a leer con cada una.
+        self.manual = False
 
     def _cargar(self) -> list[Caja]:
         if not self._ruta.is_file():
             raise FileNotFoundError(f"no existe {self._ruta}: ¿esta RAPID en marcha y ha generado caja.csv?")
         lineas = [ln for ln in self._ruta.read_text(encoding="utf-8").splitlines() if ln.strip()]
         cajas = [_linea(ln, n) for n, ln in enumerate(lineas, start=1)]
+        self.manual = any(ln.count(";") == 7 for ln in lineas)
+        if self.manual:
+            return cajas
         if self._sensor_y is None or self._centro_x is None:
             return cajas
         return [Caja(c.largo, c.ancho, c.alto, c.giro_deg,
                      centro_parada(c.largo, c.ancho, c.giro_deg, self._centro_x, self._sensor_y)) for c in cajas]
 
+    def _leer_a_mano(self, i: int) -> Caja:
+        self._cajas = self._cargar()
+        linea = [ln for ln in self._ruta.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        numero = int(float(linea[0].split(";")[7])) if self.manual and len(linea) == 1 else None
+        if numero != i + 1:
+            raise IndexError(f"caja.csv no tiene la caja a mano {i + 1} (tiene la {numero})")
+        return self._cajas[0]
+
     def leer(self, i: int) -> Caja:
         if self._cajas is None:
             self._cajas = self._cargar()
+        if self.manual:
+            return self._leer_a_mano(i)
         if not 0 <= i < len(self._cajas):
             raise IndexError(f"caja {i} fuera de caja.csv ({len(self._cajas)} cajas)")
         return self._cajas[i]
@@ -82,7 +99,7 @@ class FuenteCsv:
         cajas 2 a 5 sin que el PC las agarrara)."""
         if self._cajas is None:
             self._cajas = self._cargar()
-        return len(self._cajas)
+        return None if self.manual else len(self._cajas)     # a mano no se sabe cuantas vendran
 
 
 class FuenteFija:

@@ -30,6 +30,15 @@ namespace CajasVariables.Pruebas
             Comprobar(Lanza(() => CajasCsv.Leer("1;-2;3;4")), "dimension negativa");
             Comprobar(CajasCsv.Leer("").Count == 0, "fichero vacio");
 
+            // ---- caja a mano y mesa
+            var mano = CajasCsv.Leer("300.0;200.0;100.0;30.0;700.0;-50.0;220.0;2");
+            Comprobar(mano[0].AMano && mano[0].Numero == 2 && mano[0].X == 700 && mano[0].Y == -50 && mano[0].Z == 220, "caja a mano con su posicion");
+            Comprobar(!cajas[0].AMano, "una linea de 4 campos no es a mano");
+            var mesa = Mesa.Leer("-900.0;150.0;-1200.0;1000.0;320.0;0.0");
+            Comprobar(mesa.U == -1200 && mesa.V == 0 && mesa.X0 == -900 && mesa.Z == 320, "mesa con largo negativo: crece hacia -x");
+            Comprobar(Lanza(() => Mesa.Leer("1;2;3")), "mesa: faltan campos");
+            Comprobar(Lanza(() => Mesa.Leer("0;0;0;10;0;0")), "mesa: lado 0");
+
             // ---- seguimiento: poses de los Positioner (origen de la pieza, m y rad)
             var pos07 = new Pose(0.0, -1.4, 0.02, 0.0);
             var pos01 = new Pose(0.7, -0.3, 0.02, -Math.PI / 2);

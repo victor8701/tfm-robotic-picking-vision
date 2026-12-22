@@ -30,7 +30,7 @@
     // Momentos de la celda: FASE_<NOMBRE> de MOD_CajaPinza.mod.
     const FASES = Object.freeze({
         PARADO: 0, ESPERA_INICIAR: 1, A_SEGURA: 2, COLOCANDO: 3, CINTA: 4, ESPERA_CAJA: 5, EGM_ABIERTO: 6,
-        AGARRADA: 7, SOLTADA: 8, CERRANDO_EGM: 9, VUELTA: 10, FIN: 11, MESA_LLENA: 12, MIDIENDO: 13, ERROR: 99
+        AGARRADA: 7, SOLTADA: 8, CERRANDO_EGM: 9, VUELTA: 10, FIN: 11, MESA_LLENA: 12, MIDIENDO: 13, ESPERA_MANO: 14, ERROR: 99
     });
 
     // PERS de MOD_CajaPinza que usa la app. clave: nombre en el estado. escribe: la app la escribe.
@@ -114,8 +114,36 @@
         irModo:            {tipo: 'num',    clave: 'irModo', escribe: true, lee: false},
         irOrden:           {tipo: 'num',    clave: 'irOrden', escribe: true},
         irMensaje:         {tipo: 'string', clave: 'irMensaje'},
-        hmiCaja:           {tipo: 'string', clave: 'caja'}
+        hmiCaja:           {tipo: 'string', clave: 'caja'},
+        // Tanda hasta llenar la mesa (1) o de nCajas (0), y cajas puestas a mano (solo simulacion)
+        modoTanda:         {tipo: 'num',    clave: 'modoTanda', escribe: true},
+        cajasAMano:        {tipo: 'bool',   clave: 'cajasAMano', escribe: true},
+        manoLargo:         {tipo: 'num',    clave: 'manoLargo', escribe: true},
+        manoAncho:         {tipo: 'num',    clave: 'manoAncho', escribe: true},
+        manoAlto:          {tipo: 'num',    clave: 'manoAlto', escribe: true},
+        manoGiro:          {tipo: 'num',    clave: 'manoGiro', escribe: true},
+        manoX:             {tipo: 'num',    clave: 'manoX', escribe: true},
+        manoY:             {tipo: 'num',    clave: 'manoY', escribe: true},
+        hmiManoOrden:      {tipo: 'num',    clave: 'manoOrden', escribe: true, lee: false},
+        // Las cajas que ya estan en la mesa, tal como las ha dejado el PC
+        cajasPuestas:      {tipo: 'num',    clave: 'cajasPuestas'},
+        ocupacionMesa:     {tipo: 'num',    clave: 'ocupacion'},
+        puestaX:           {tipo: 'lista',  clave: 'puestaX'},
+        puestaY:           {tipo: 'lista',  clave: 'puestaY'},
+        puestaLargo:       {tipo: 'lista',  clave: 'puestaLargo'},
+        puestaAncho:       {tipo: 'lista',  clave: 'puestaAncho'},
+        puestaGiro:        {tipo: 'lista',  clave: 'puestaGiro'}
     });
+
+    // La siguiente caja puesta a mano: medidas (mm), giro (grados) y centro en la base del robot.
+    const CAMPOS_MANO = Object.freeze([
+        {clave: 'manoLargo', nombre: 'Largo',              min: 10,    max: 600},
+        {clave: 'manoAncho', nombre: 'Ancho',              min: 10,    max: 600},
+        {clave: 'manoAlto',  nombre: 'Alto',               min: 10,    max: 600},
+        {clave: 'manoGiro',  nombre: 'Giro',   unidad: '°', min: -180, max: 180},
+        {clave: 'manoX',     nombre: 'Posición X (centro)', min: -1500, max: 1500},
+        {clave: 'manoY',     nombre: 'Posición Y (centro)', min: -1500, max: 1500}
+    ]);
 
     // Mesa de deposito. Valores por defecto de MOD_CajaPinza.mod: la mesa de la simulacion (mesa_marron).
     const MESA_SIM = Object.freeze({mesaX0: -900, mesaY0: 150, mesaLargo: 1200, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40, mesaGiro: 0, mesaJunta: 15});
@@ -456,9 +484,10 @@
 
     // Pasos de una caja, en orden. soloSim: no existen en real (no hay cinta que mover).
     const PASOS = Object.freeze([
+        {id: 'mano',     texto: 'Tu siguiente caja',     fases: [FASES.ESPERA_MANO],  soloMano: true},
         {id: 'colocar',  texto: 'Poner la caja',        fases: [FASES.COLOCANDO],    soloSim: true},
-        {id: 'cinta',    texto: 'Cinta hasta el sensor', fases: [FASES.CINTA],        soloSim: true},
-        {id: 'posicion', texto: 'Caja en posición',      fases: [FASES.ESPERA_CAJA]},
+        {id: 'cinta',    texto: 'Cinta hasta el sensor', fases: [FASES.CINTA],        soloSim: true, noMano: true},
+        {id: 'posicion', texto: 'Caja en posición',      fases: [FASES.ESPERA_CAJA],  noMano: true},
         {id: 'midiendo', texto: 'Midiendo la caja',      fases: [FASES.MIDIENDO]},
         {id: 'egm',      texto: 'EGM: a por la caja',    fases: [FASES.EGM_ABIERTO]},
         {id: 'agarrada', texto: 'Agarrada, a la mesa',   fases: [FASES.AGARRADA]},
@@ -490,6 +519,10 @@
     function convertir(tipo, v) {
         if (tipo === 'bool') { return aBool(v); }
         if (tipo === 'num') { return aNum(v, 0); }
+        if (tipo === 'lista') {   // una lista de RAPID: "[1,2,3]"
+            if (Array.isArray(v)) { return v; }
+            try { const l = JSON.parse(v); return Array.isArray(l) ? l : []; } catch (err) { return []; }
+        }
         return aTexto(v);
     }
 
@@ -520,6 +553,9 @@
             cajasVariables: true,
             mensajes: false,
             caja: '',
+            modoTanda: 1, cajasAMano: false,
+            manoLargo: 200, manoAncho: 200, manoAlto: 200, manoGiro: 0, manoX: 700, manoY: 0,
+            cajasPuestas: 0, ocupacion: 0, puestaX: [], puestaY: [], puestaLargo: [], puestaAncho: [], puestaGiro: [],
             irX: 0, irY: 0, irZ: 0, irModo: 0,   // Ir a punto: lo ultimo que se pidio (modo 0 = recta, 1 = articulaciones)
             irOrden: 0,            // 0 nada, 1 pedida, 2 moviendose, 3 llegado, 4 fallo (RAPID)
             irMensaje: '',         // por que fallo
@@ -978,7 +1014,9 @@
             base: {x: px(0), y: py(0)},
             esquina: {x: px((mesa.esquina || {x: mesa.x0}).x), y: py((mesa.esquina || {y: mesa.y0}).y)},
             huecos: destinos.map(function (d) {
-                return {x: px(d.x - caja.largo / 2), y: py(d.y + caja.ancho / 2), w: r(caja.largo * k), h: r(caja.ancho * k),
+                const dx = d.dx || caja.largo;   // cada caja con su medida si se sabe
+                const dy = d.dy || caja.ancho;
+                return {x: px(d.x - dx / 2), y: py(d.y + dy / 2), w: r(dx * k), h: r(dy * k),
                     cx: px(d.x), cy: py(d.y)};
             }),
             inalcanzable: inalcanzable.map(function (t) { return {x: px(t.x), y: py(t.y + t.h), w: r(t.w * k), h: r(t.h * k)}; })
@@ -1354,8 +1392,10 @@
             return {titulo: 'Volviendo a la posición segura', detalle: 'Movimiento por articulaciones hasta el punto de espera.', tono: 'activo'};
         case FASES.MIDIENDO:
             return {titulo: 'Midiendo la caja', detalle: 'El robot espera quieto con el EGM cerrado: el PC mide la caja y busca sitio en la mesa.', tono: 'activo'};
+        case FASES.ESPERA_MANO:
+            return {titulo: 'Pon la siguiente caja', detalle: 'Escribe medidas, giro y posición y pulsa PONER CAJA. Si no hay más, «No vienen más».', tono: 'accion'};
         case FASES.MESA_LLENA:
-            return {titulo: 'Mesa llena', detalle: 'No caben más cajas: la última se queda en la cinta. Para otra tanda: relanza el PC y pulsa Play.', tono: 'espera'};
+            return {titulo: 'No entran más cajas', detalle: 'La última se queda fuera. Para otra tanda: relanza el PC y pulsa Play.', tono: 'espera'};
         case FASES.FIN:
             return {titulo: 'Tanda terminada', detalle: 'Todas las cajas hechas. Para otra tanda: relanza el PC y pulsa Play.', tono: 'ok'};
         case FASES.ERROR:
@@ -1375,7 +1415,9 @@
         const fase = e.fase;
         const parado = e.ejecucion === 'stopped';
         const enCaja = (fase >= FASES.COLOCANDO && fase <= FASES.VUELTA) || fase === FASES.MIDIENDO;
-        const total = limitarCajas(e.nCajas);
+        const aMano = sim && e.cajasAMano;               // las pone el usuario, de una en una
+        const llenar = aMano || e.modoTanda === 1;       // como el Tetris: hasta que una no entre, sin decir antes cuantas caben
+        const total = llenar ? MAX_CAJAS : limitarCajas(e.nCajas);
         const puedeActuar = e.rws && e.usarHmi && !parado;
 
         // Banner del momento
@@ -1396,7 +1438,7 @@
         }
 
         // Pasos de la caja en curso
-        const lista = PASOS.filter(function (p) { return sim || !p.soloSim; });
+        const lista = PASOS.filter(function (p) { return (sim || !p.soloSim) && (aMano ? !p.noMano : !p.soloMano); });
         let activo = -1;
         lista.forEach(function (p, i) { if (p.fases.indexOf(fase) >= 0) { activo = i; } });
         const pasos = lista.map(function (p, i) {
@@ -1411,7 +1453,12 @@
         const hechas = Math.min(Math.max(e.cajaNum, 0), total);
         const actual = enCaja ? Math.min(e.cajaNum + 1, total) : null;
         let caja;
-        if (fase === FASES.FIN || fase === FASES.MESA_LLENA) {
+        const enMesa = e.cajasPuestas + (e.cajasPuestas === 1 ? ' caja en la mesa' : ' cajas en la mesa');
+        if (llenar) {
+            const n = e.cajaNum + 1;
+            caja = {actual: enCaja ? n : null, hechas: hechas, total: null,
+                texto: enCaja ? 'Caja ' + n + ' · ' + enMesa : (fase === FASES.ESPERA_INICIAR || fase === FASES.PARADO ? 'Hasta que no entren más' : enMesa)};
+        } else if (fase === FASES.FIN || fase === FASES.MESA_LLENA) {
             caja = {actual: null, hechas: hechas, total: total, texto: hechas + ' de ' + total + ' cajas hechas' + (fase === FASES.MESA_LLENA ? ' (mesa llena)' : '')};
         } else if (actual !== null) {
             caja = {actual: actual, hechas: hechas, total: total, texto: 'Caja ' + actual + ' de ' + total};
@@ -1419,7 +1466,7 @@
             caja = {actual: null, hechas: hechas, total: total, texto: total + (total === 1 ? ' caja en la tanda' : ' cajas en la tanda')};
         }
         const fraccion = enCaja && activo >= 0 ? (activo + 1) / lista.length : 0;
-        const progreso = fase === FASES.FIN ? 1 : Math.min(1, (hechas + fraccion) / total);
+        const progreso = fase === FASES.FIN ? 1 : (llenar ? (fase === FASES.MESA_LLENA ? 1 : fraccion) : Math.min(1, (hechas + fraccion) / total));
 
         // Mesa de deposito (estimacion con la caja de referencia; el PC reparte con la medida real de cada caja)
         const mesa = mesaDeEstado(e);
@@ -1428,24 +1475,32 @@
         const agarreRef = alturaAgarre(cajaRef, limites);
         const estimacion = estimarMesa(mesa, cajaRef, limites);
         const capacidad = estimacion.capacidad;
-        const huecosVista = estimacion.destinos.map(function (d, i) {
+        // Hasta llenar: el dibujo son las cajas que de verdad estan en la mesa (las cuenta el PC), no una prevision.
+        const puestas = [];
+        for (let i = 0; i < Math.min(e.cajasPuestas, e.puestaX.length); i++) {
+            const girada = Math.abs(Math.abs(e.puestaGiro[i] || 0) - 90) < 45;
+            puestas.push({x: e.puestaX[i], y: e.puestaY[i], dx: girada ? e.puestaAncho[i] : e.puestaLargo[i], dy: girada ? e.puestaLargo[i] : e.puestaAncho[i]});
+        }
+        const huecosVista = llenar ? puestas.map(function (d, i) { return {x: d.x, y: d.y, n: i + 1, estado: 'hecha'}; }) : estimacion.destinos.map(function (d, i) {
             const n = i + 1;
             let estado = 'libre';
             if (n <= e.cajaNum) { estado = 'hecha'; } else if (enCaja && n === e.cajaNum + 1) { estado = 'actual'; } else if (n <= total) { estado = 'prevista'; }
             return {x: d.x, y: d.y, n: n, estado: estado};
         });
-        const cabeTodo = capacidad >= total;
+        const cabeTodo = llenar || capacidad >= total;
         const medidasRef = cajaRef.largo + ' × ' + cajaRef.ancho + ' × ' + cajaRef.alto + ' mm';
-        const resumenMesa = 'Caben ' + capacidad + (capacidad === 1 ? ' caja' : ' cajas') + ' de ' + medidasRef
+        const resumenMesa = llenar ? enMesa + (e.cajasPuestas ? ' (' + Math.round(e.ocupacion) + ' % ocupada)' : '')
+            + '. Se van poniendo hasta que no entre una: no se calcula antes cuántas caben.' : 'Caben ' + capacidad + (capacidad === 1 ? ' caja' : ' cajas') + ' de ' + medidasRef
             + (capacidad >= MAX_CAJAS ? ' o más' : '') + '. '
             + (cabeTodo ? 'La tanda (' + total + ') cabe.' : 'La tanda (' + total + ') no cabe.')
             + (e.cajasVariables || !sim ? ' Con cajas más pequeñas que la de referencia caben más.' : '');
         // Con las cajas iguales a la de referencia (simulacion, tamanos fijos) la estimacion es exacta: se bloquea INICIAR.
         // Con tamanos variables o en real solo es una cota: el PC comprueba cada caja antes de moverla.
-        const faltaSitio = sim && !e.cajasVariables && !cabeTodo;
+        const faltaSitio = !llenar && sim && !e.cajasVariables && !cabeTodo;
 
         // Abortar: parar RAPID y volver al principio (Stop + PP a Main desde la app)
-        const abortarOk = e.rws && !parado && ((fase >= FASES.ESPERA_INICIAR && fase <= FASES.VUELTA) || fase === FASES.MIDIENDO);
+        const abortarOk = e.rws && !parado && ((fase >= FASES.ESPERA_INICIAR && fase <= FASES.VUELTA) || fase === FASES.MIDIENDO
+            || fase === FASES.ESPERA_MANO);
 
         // Botones
         let motivoIniciar = '';
@@ -1484,8 +1539,9 @@
         const ajustes = {
             editable: editable,
             motivo: editable ? '' : (fase === FASES.ERROR ? 'Bloqueados hasta reiniciar el programa.' : 'Bloqueados mientras la tanda está en marcha.'),
-            nCajas: {valor: total, min: 1, max: MAX_CAJAS, menosHabil: editable && total > 1, masHabil: editable && total < MAX_CAJAS,
-                nota: 'La mesa admite ' + capacidad + (capacidad === 1 ? ' caja' : ' cajas') + ' como la de referencia (pestaña Mesa)'
+            tanda: {llenar: llenar, aMano: aMano, sim: sim},
+            nCajas: {valor: limitarCajas(e.nCajas), min: 1, max: MAX_CAJAS, menosHabil: editable && e.nCajas > 1, masHabil: editable && e.nCajas < MAX_CAJAS,
+                nota: llenar ? '' : 'La mesa admite ' + capacidad + (capacidad === 1 ? ' caja' : ' cajas') + ' como la de referencia (pestaña Mesa)'
                     + (!cabeTodo && !faltaSitio ? '; el PC comprobará las medidas reales.' : '.'),
                 sobra: !cabeTodo},
             modo: sim ? 'sim' : 'real',
@@ -1506,8 +1562,8 @@
 
         // Lista de giros de la tanda (simulacion: la misma cuenta que RAPID)
         let giros = [];
-        if (sim) {
-            giros = secuenciaGiros(total, e.semilla, e.indiceFijo).map(function (g, i) {
+        if (sim && !aMano) {
+            giros = secuenciaGiros(llenar ? Math.min(MAX_CAJAS, e.cajaNum + 1) : total, e.semilla, e.indiceFijo).map(function (g, i) {
                 const n = i + 1;
                 let estado = 'pendiente';
                 if (fase === FASES.FIN || n <= e.cajaNum) { estado = 'hecha'; } else if (enCaja && n === e.cajaNum + 1) { estado = 'actual'; }
@@ -1609,6 +1665,13 @@
                 abortar: {habilitado: abortarOk}
             },
             ajustes: ajustes,
+            mano: {
+                visible: aMano,
+                puede: aMano && puedeActuar && fase === FASES.ESPERA_MANO,
+                motivo: !aMano || (puedeActuar && fase === FASES.ESPERA_MANO) ? ''
+                    : (fase === FASES.ESPERA_INICIAR ? 'Pulsa antes INICIAR TANDA.' : 'Solo vale cuando RAPID espera la siguiente caja.'),
+                campos: CAMPOS_MANO.map(function (c) { return {clave: c.clave, valor: e[c.clave]}; })
+            },
             giros: giros,
             orientacion: orientacion,
             avisos: avisos,
@@ -1630,11 +1693,12 @@
                 zona: {x0: (mesa.esquina || {x: mesa.x0}).x, y0: (mesa.esquina || {y: mesa.y0}).y, largo: mesa.largo, ancho: mesa.ancho},
                 limites: 'Solo llegan las cajas a menos de ' + e.egmMaxPos + ' mm del punto de espera del EGM (600, −6,5, 543) y a menos de '
                     + e.alcanceMax + ' mm del eje del robot. La zona roja del dibujo es lo que queda fuera.',
-                geometria: geometriaMesa(mesa, estimacion.destinos, cajaRef, estimacion.inalcanzable, 480, 420)
+                geometria: geometriaMesa(mesa, llenar ? puestas : estimacion.destinos, cajaRef, estimacion.inalcanzable, 480, 420)
             },
-            resumenTanda: total + (total === 1 ? ' caja' : ' cajas') + ' · ' + (sim ? 'simulación' : 'real')
-                + (sim ? ' · giros ' + (giroFijo ? 'fijos a ' + textoGiro(giroDeIndice(e.indiceFijo)) : 'al azar (semilla ' + e.semilla + ')') : '')
-                + ' · ' + (e.confirmar ? 'con botón CAJA EN POSICIÓN' : 'sin botón')
+            resumenTanda: (llenar ? 'Hasta que no entren más' + (aMano ? ', cajas puestas a mano' : '')
+                : total + (total === 1 ? ' caja' : ' cajas')) + ' · ' + (sim ? 'simulación' : 'real')
+                + (sim && !aMano ? ' · giros ' + (giroFijo ? 'fijos a ' + textoGiro(giroDeIndice(e.indiceFijo)) : 'al azar (semilla ' + e.semilla + ')') : '')
+                + (aMano ? '' : ' · ' + (e.confirmar ? 'con botón CAJA EN POSICIÓN' : 'sin botón'))
         };
     }
 
@@ -1674,8 +1738,9 @@
     function vistaResumen(r, e) {
         if (!r || r.resultado === null) { return {visible: false}; }
         const pedidas = r.cajasIni;
-        const colocadas = Math.min(Math.max(e.cajaNum, 0), pedidas);
-        const sinColocar = pedidas - colocadas;
+        // pedidas = null: tanda hasta llenar la mesa, sin numero
+        const colocadas = pedidas === null ? Math.max(e.cajaNum, 0) : Math.min(Math.max(e.cajaNum, 0), pedidas);
+        const sinColocar = pedidas === null ? 0 : pedidas - colocadas;
         const duracion = r.inicio === null || r.fin === null ? null : r.fin - r.inicio;
         const medio = duracion === null || colocadas === 0 ? null : duracion / colocadas;
         const incidencias = [];
@@ -1687,7 +1752,7 @@
             visible: true, titulo: 'Resumen de la tanda', tono: tono,
             filas: [
                 {nombre: 'Resultado', valor: resultado},
-                {nombre: 'Cajas colocadas', valor: colocadas + ' de ' + pedidas},
+                {nombre: 'Cajas colocadas', valor: pedidas === null ? String(colocadas) : colocadas + ' de ' + pedidas},
                 {nombre: 'Sin colocar', valor: sinColocar === 0 ? 'ninguna' : sinColocar + (r.motivo ? ' · ' + r.motivo : '')},
                 {nombre: 'Duración', valor: formatoDuracion(duracion)},
                 {nombre: 'Tiempo medio por caja', valor: formatoDuracion(medio)},
@@ -1716,7 +1781,7 @@
 
     // La linea del historial de una tanda ya cerrada (r) con el estado e de ese momento.
     function filaHistorial(r, e) {
-        const colocadas = Math.min(Math.max(e.cajaNum, 0), r.cajasIni);
+        const colocadas = r.cajasIni === null ? Math.max(e.cajaNum, 0) : Math.min(Math.max(e.cajaNum, 0), r.cajasIni);
         const duracion = r.inicio === null || r.fin === null ? null : r.fin - r.inicio;
         const medio = duracion === null || colocadas === 0 ? null : duracion / colocadas;
         const seg = function (ms) { return ms === null ? '' : Math.round(ms / 1000); };
@@ -1728,7 +1793,7 @@
     return {
         TAREA: TAREA, MODULO: MODULO, MAX_CAJAS: MAX_CAJAS, N_GIROS: N_GIROS, GIRO_MIN: GIRO_MIN,
         GIRO_PASO: GIRO_PASO, SIN_GIRO: SIN_GIRO, SEMILLA_MOD: SEMILLA_MOD,
-        FASES: FASES, VARIABLES: VARIABLES, SENALES: SENALES, PASOS: PASOS,
+        FASES: FASES, VARIABLES: VARIABLES, CAMPOS_MANO: CAMPOS_MANO, SENALES: SENALES, PASOS: PASOS,
         aBool: aBool, aNum: aNum, aTexto: aTexto, convertir: convertir,
         estadoInicial: estadoInicial, aplicarVariable: aplicarVariable, normalizarEjecucion: normalizarEjecucion,
         giroDeIndice: giroDeIndice, siguienteSemilla: siguienteSemilla, semillaValida: semillaValida,

@@ -12,6 +12,10 @@ La estación tiene una sola pieza, `CajaGrande` (cubo de 200 mm), que los 12 `Po
 
 El tamaño lo pone RAPID al escribir `caja.csv` (`cajaLargo/Ancho/Alto`, `cajasVariables`, desde la app o el editor de datos); el PC planifica con las mismas medidas. El fichero no se edita nunca a mano.
 
+## Cajas a mano y mesa
+- Con «Las pongo yo» en la app, `caja.csv` tiene una sola línea, `largo;ancho;alto;giro;x;y;zCinta;n` (mm y grados, base del robot), que RAPID reescribe con cada caja. El complemento pone ahí la caja en cuanto el `Positioner` la recoloca; solo `n = 1` empieza tanda nueva.
+- RAPID escribe `HOME/mesa.csv` (`x0;y0;largo;ancho;z;giro`) al esperar INICIAR y al empezar la tanda. El complemento dibuja con eso la pieza `MesaDeposito` y oculta `mesa_marron`. La posición del robot en la estación se lee del mecanismo `CRB…`.
+
 ## Instalarlo
 Paquete `TFM.CajasVariables-1.1.rspak` (en `Desktop\TFM_RAPID\Addin`): RobotStudio → pestaña **Add-Ins** → **Install Package** → ese fichero. Instalado desde `.rspak` no se carga solo: en el panel Add-Ins sale con ⊗ y hay que pulsarlo para cargarlo (✓); el panel tiene un ajuste de carga automática (opciones de RobotStudio). Es un complemento sin ventana. `Dependencies` es `None` para que pueda cargarse sin estación abierta: el código vigila `Project.ActiveProject` y no toca la estación hasta que la hay. Comprobado fuera de RobotStudio: la DLL carga en .NET 10 con las DLL de RobotStudio y `AddinMain` se ejecuta. Escribe en Output y en `%TEMP%\CajasVariables.log`.
 

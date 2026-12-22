@@ -66,9 +66,9 @@ def test_cada_fase_de_rapid_se_asigna_en_algun_sitio():
 @requiere_node
 def test_las_pers_de_la_app_existen_en_rapid_con_su_tipo():
     for nombre, definicion in _tablas()["VARIABLES"].items():
-        m = re.search(rf"PERS (bool|num|string) {nombre}(?:\{{\d+\}})? := ", MODULO)
+        m = re.search(rf"PERS (bool|num|string) {nombre}(\{{\d+\}})? := ", MODULO)
         assert m, f"MOD_CajaPinza.mod no declara PERS {nombre}"
-        assert m.group(1) == definicion["tipo"], f"{nombre}: la app lo lee como {definicion['tipo']} y RAPID lo declara {m.group(1)}"
+        assert ("lista" if m.group(2) else m.group(1)) == definicion["tipo"], f"{nombre}: la app lo lee como {definicion['tipo']} y RAPID lo declara {m.group(1)}"
 
 
 @requiere_node
@@ -112,7 +112,7 @@ def test_la_lista_de_giros_de_la_app_es_la_que_calcula_rapid():
 
 def test_rapid_espera_las_ordenes_de_la_app_y_las_devuelve_a_false():
     # INICIAR: mientras espera, el programa atiende tambien «Ir a punto» (irOrden = 1) y solo sale del bucle con INICIAR
-    assert re.search(r"WHILE NOT hmiIniciar DO\s*WaitUntil hmiIniciar OR \(irOrden = 1\);\s*IF \(irOrden = 1\) AND \(NOT hmiIniciar\) THEN\s*IrAPunto;\s*ENDIF\s*ENDWHILE\s*hmiIniciar := FALSE;", MODULO)
+    assert re.search(r"WHILE NOT hmiIniciar DO\s*(?:!.*\s*)?EscribirMesa;\s*WaitUntil hmiIniciar OR \(irOrden = 1\) \\MaxTime:=1 \\TimeFlag:=esperaLarga;\s*IF \(irOrden = 1\) AND \(NOT hmiIniciar\) THEN\s*IrAPunto;\s*ENDIF\s*ENDWHILE\s*hmiIniciar := FALSE;", MODULO)
     assert re.search(r"WaitUntil hmiCajaEnPosicion;\s*hmiCajaEnPosicion := FALSE;", MODULO)
     # la orden vieja no puede disparar la caja siguiente: se baja antes de esperar
     assert re.search(r"hmiCajaEnPosicion := FALSE;\s*hmiFase := FASE_ESPERA_CAJA;", MODULO)

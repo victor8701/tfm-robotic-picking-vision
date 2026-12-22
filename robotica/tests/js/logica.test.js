@@ -10,7 +10,7 @@ const F = L.FASES;
 function estado(cambios) {
     return Object.assign(L.estadoInicial(), {
         rws: true, ejecucion: 'running', usarHmi: true, pcConectado: true, nCajas: 5, semilla: 1234, indiceFijo: 0,
-        egmMaxPos: 1500,
+        egmMaxPos: 1500, modoTanda: 0,      // tanda de numero fijo; «hasta llenar» y «a mano» se prueban al final
         // La zona de la mesa de la simulacion antes de colocarla donde esta ahora (mesa_marron en -1120, 342):
         // los numeros de estas pruebas (2 o 5 sitios) son de esa zona. Los valores por defecto actuales se prueban aparte.
         mesaX0: -1120, mesaY0: 342
@@ -868,7 +868,7 @@ test('midiendo la caja: el PC mide con el robot quieto; es la caja en curso y se
 
 test('mesa llena: la tanda acaba antes de todas las cajas, la siguiente exige Play y el resumen lo dice', () => {
     const v = L.calcularVista(estado({fase: F.MESA_LLENA, cajaNum: 3, ejecucion: 'stopped'}));
-    assert.equal(v.banner.titulo, 'Mesa llena');
+    assert.equal(v.banner.titulo, 'No entran más cajas');
     assert.equal(v.banner.tono, 'espera');
     assert.equal(v.caja.texto, '3 de 5 cajas hechas (mesa llena)');
     assert.equal(v.ajustes.editable, true);
@@ -1243,7 +1243,7 @@ test('las PERS de Ir a punto estan en RAPID y la app solo suscribe a las que lee
     assert.deepEqual(['irX', 'irY', 'irZ', 'irModo'].map((n) => L.VARIABLES[n].lee), [false, false, false, false]);
     assert.equal(L.VARIABLES.irOrden.lee, undefined);            // esta si se lee: es la contestacion de RAPID
     assert.match(mod, /PROC IrAPunto\(\)/);
-    assert.match(mod, /WaitUntil hmiIniciar OR \(irOrden = 1\);/);
+    assert.match(mod, /WaitUntil hmiIniciar OR \(irOrden = 1\)/);
     assert.equal(L.AJUSTES.some((a) => /^ir[A-Z]/.test(a.clave)), false);   // lo de Ir a punto no entra en los CSV de ajustes
 });
 
@@ -1294,4 +1294,49 @@ test('el signo del largo y del ancho dice hacia donde sigue la mesa desde la esq
     assert.equal(L.valorConSentido('mesaX0', '700', -500), 700);
     const csv = L.desdeCsv('parametro;valor\r\nmesaLargo;-1500\r\n', estado({}));
     assert.deepEqual(csv.cambios.map((c) => [c.clave, c.ahora]), [['mesaLargo', -1500]]);
+});
+
+test('hasta llenar (por defecto): no dice cuantas cajas caben ni bloquea INICIAR', () => {
+    assert.equal(L.estadoInicial().modoTanda, 1);
+    const v = L.calcularVista(estado({modoTanda: 1, fase: F.ESPERA_INICIAR, cajasVariables: false, egmMaxPos: 1000, nCajas: 50}));
+    assert.equal(v.botones.iniciar.habilitado, true);
+    assert.equal(v.ajustes.nCajas.nota, '');
+    assert.equal(v.caja.texto, 'Hasta que no entren más');
+    assert.doesNotMatch(v.mesa.resumen, /Caben/);
+    assert.equal(v.mesa.huecos.length, 0);                  // nada dibujado de antemano
+    assert.match(v.resumenTanda, /^Hasta que no entren más/);
+});
+
+test('hasta llenar: el dibujo son las cajas que hay de verdad en la mesa, cada una con su medida', () => {
+    const v = L.calcularVista(estado({modoTanda: 1, fase: F.MESA_LLENA, cajaNum: 2, cajasPuestas: 2, ocupacion: 41.6,
+        puestaX: [-600, -300], puestaY: [500, 500], puestaLargo: [200, 300], puestaAncho: [100, 150], puestaGiro: [0, 90]}));
+    assert.equal(v.banner.titulo, 'No entran más cajas');
+    assert.equal(v.mesa.huecos.length, 2);
+    const [a, b] = v.mesa.geometria.huecos;
+    assert.ok(a.w > a.h && b.h > b.w, 'la segunda va girada 90 grados');
+    assert.match(v.mesa.resumen, /^2 cajas en la mesa \(42 % ocupada\)/);
+});
+
+test('cajas a mano: RAPID espera la siguiente y solo entonces vale PONER CAJA; sin cinta ni boton de posicion', () => {
+    const v = L.calcularVista(estado({cajasAMano: true, fase: F.ESPERA_MANO}));
+    assert.equal(v.mano.visible, true);
+    assert.equal(v.mano.puede, true);
+    assert.equal(v.banner.titulo, 'Pon la siguiente caja');
+    assert.deepEqual(v.pasos.map((p) => p.id).filter((id) => id === 'cinta' || id === 'posicion' || id === 'mano'), ['mano']);
+    assert.equal(v.botones.abortar.habilitado, true);
+    assert.equal(L.calcularVista(estado({cajasAMano: true, fase: F.ESPERA_INICIAR})).mano.puede, false);
+    assert.equal(L.calcularVista(estado({cajasAMano: true, modoSimulacion: false, fase: F.ESPERA_MANO})).mano.visible, false);
+});
+
+test('las PERS del modo de tanda y de las cajas a mano estan en RAPID con su tipo', () => {
+    const fs = require('node:fs');
+    const mod = fs.readFileSync(path.join(__dirname, '..', '..', 'rapid', 'MOD_CajaPinza.mod'), 'utf8');
+    for (const nombre of ['modoTanda', 'cajasAMano', 'manoLargo', 'manoAncho', 'manoAlto', 'manoGiro', 'manoX', 'manoY', 'hmiManoOrden', 'cajasPuestas', 'ocupacionMesa']) {
+        const tipo = L.VARIABLES[nombre].tipo;
+        assert.match(mod, new RegExp('\\n    PERS ' + tipo + ' ' + nombre + ' :='), nombre);
+    }
+    for (const nombre of ['puestaX', 'puestaY', 'puestaLargo', 'puestaAncho', 'puestaGiro']) {
+        assert.match(mod, new RegExp('\\n    PERS num ' + nombre + '\\{100\\} :='), nombre);
+    }
+    assert.match(mod, new RegExp('CONST num FASE_ESPERA_MANO := ' + L.FASES.ESPERA_MANO + ';'));
 });

@@ -47,6 +47,7 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | D13 | 22-dic | El PC se niega a usar una calibración de cámara que no sea creíble, y un comando la juzga en 5 s | Fiarse del error de reproyección que da la ventana de calibración | Con 0,24 px y 0,13 mm de «validación» la calibración del 21-dic era absurda (focal 9102 px, k2 −765, cámara a 5,7 m) y nadie lo vio hasta el error de 640 mm | Los límites son anchos (no se parece a ninguna webcam); si alguien tiene una cámara rara, `camara.permitir_calibracion_rara` |
 | D14 | 22-dic | El sentido de la mesa de depósito se elige (+/− en X e Y) y se guarda como signo del largo y del ancho | Deducirlo del signo de la esquina (probado unas horas) | La regla automática no acertó con la mesa real | Sin cambios en RAPID ni en el mensaje al PC | Víctor |
 | D15 | 22-dic | En la celda 2, `recogida_estricta` = false y zona de 200 mm por defecto (revisa D11) | Mantener el bloqueo con una zona mayor | El bloqueo paraba las pruebas (decisión de Víctor) | El robot va a lo que vea la cámara; queda un aviso en la consola | Víctor |
+| D16 | 22-dic | La mesa de depósito se llena sin anunciar la capacidad: «hasta que no entren» por defecto | Calcular al principio cuántas caben (lo que hacía la app) | Lo pidió Víctor; con cajas de medidas distintas el número calculado no vale | La tanda acaba cuando una no entra; el número fijo sigue disponible | Víctor |
 
 ## 3. Lecciones aprendidas (borrador para la discusión)
 

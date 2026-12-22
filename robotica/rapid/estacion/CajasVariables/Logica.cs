@@ -9,6 +9,10 @@ namespace CajasVariables
     public sealed class Caja
     {
         public readonly double Largo, Ancho, Alto, Giro;
+        /// <summary>Caja puesta a mano desde la app (8 campos): centro (X, Y) y altura de apoyo Z en mm respecto a la base, y numero en la tanda.</summary>
+        public double X, Y, Z;
+        public int Numero;
+        public bool AMano { get { return Numero > 0; } }
 
         public Caja(double largo, double ancho, double alto, double giro)
         {
@@ -33,12 +37,12 @@ namespace CajasVariables
                 if (string.IsNullOrWhiteSpace(linea)) { continue; }
                 n++;
                 string[] partes = linea.Trim().Split(';');
-                if (partes.Length != 4)
+                if (partes.Length != 4 && partes.Length != 8)
                 {
-                    throw new FormatException(string.Format("caja.csv, linea {0}: se esperan 4 campos (largo;ancho;alto;giro) y hay {1}", n, partes.Length));
+                    throw new FormatException(string.Format("caja.csv, linea {0}: se esperan 4 campos (largo;ancho;alto;giro) u 8 (caja a mano) y hay {1}", n, partes.Length));
                 }
-                var v = new double[4];
-                for (int i = 0; i < 4; i++)
+                var v = new double[partes.Length];
+                for (int i = 0; i < partes.Length; i++)
                 {
                     if (!double.TryParse(partes[i], NumberStyles.Float, CultureInfo.InvariantCulture, out v[i]))
                     {
@@ -49,9 +53,38 @@ namespace CajasVariables
                 {
                     throw new FormatException(string.Format("caja.csv, linea {0}: las dimensiones deben ser positivas", n));
                 }
-                cajas.Add(new Caja(v[0], v[1], v[2], v[3]));
+                var caja = new Caja(v[0], v[1], v[2], v[3]);
+                if (v.Length == 8) { caja.X = v[4]; caja.Y = v[5]; caja.Z = v[6]; caja.Numero = (int)v[7]; }
+                cajas.Add(caja);
             }
             return cajas;
+        }
+    }
+
+    /// <summary>mesa.csv: x0;y0;largo;ancho;z;giro (mm y grados, respecto a la base). (x0, y0) es la esquina medida y el signo de
+    /// largo y ancho dice hacia donde sigue la mesa, como en el programa del PC.</summary>
+    public sealed class Mesa
+    {
+        public double X0, Y0, Largo, Ancho, Z, Giro;
+
+        /// <summary>Lados (positivos) y esquina de minimos (U, V) del rectangulo, en los ejes de la mesa desde (X0, Y0).</summary>
+        public double U { get { return Math.Min(0.0, Largo); } }
+        public double V { get { return Math.Min(0.0, Ancho); } }
+
+        public static Mesa Leer(string texto)
+        {
+            string[] partes = texto.Trim().Split(';');
+            var v = new double[6];
+            if (partes.Length != 6) { throw new FormatException("mesa.csv: se esperan 6 campos (x0;y0;largo;ancho;z;giro)"); }
+            for (int i = 0; i < 6; i++)
+            {
+                if (!double.TryParse(partes[i], NumberStyles.Float, CultureInfo.InvariantCulture, out v[i]))
+                {
+                    throw new FormatException(string.Format("mesa.csv: '{0}' no es un numero", partes[i]));
+                }
+            }
+            if (v[2] == 0 || v[3] == 0) { throw new FormatException("mesa.csv: el largo y el ancho no pueden ser 0"); }
+            return new Mesa { X0 = v[0], Y0 = v[1], Largo = v[2], Ancho = v[3], Z = v[4], Giro = v[5] };
         }
     }
 

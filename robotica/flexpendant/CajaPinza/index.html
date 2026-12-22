@@ -102,7 +102,15 @@
                 <h2 id="titulo-ajustes">Ajustes de la tanda</h2>
                 <div id="banda-modo" class="banda-modo" hidden>MODO REAL · el robot mueve cajas de verdad</div>
 
-                <div class="fila solo-tanda">
+                <div class="fila solo-tanda" id="fila-tanda">
+                    <span class="etiqueta">Cuántas</span>
+                    <div class="segmentos">
+                        <button id="tanda-llenar" class="segmento" type="button">Hasta que no entren</button>
+                        <button id="tanda-fija" class="segmento" type="button">Número fijo</button>
+                    </div>
+                </div>
+
+                <div class="fila solo-tanda" id="fila-cajas">
                     <span class="etiqueta">Cajas</span>
                     <div class="paso-cajas">
                         <button id="c-menos10" class="chip-boton" type="button">−10</button>
@@ -124,6 +132,31 @@
                     </div>
                 </div>
 
+                <div class="fila solo-tanda" id="fila-quien">
+                    <span class="etiqueta">Las cajas</span>
+                    <div class="segmentos">
+                        <button id="cajas-auto" class="segmento" type="button">Automáticas</button>
+                        <button id="cajas-mano" class="segmento" type="button">Las pongo yo</button>
+                    </div>
+                </div>
+                <div id="bloque-mano" class="solo-tanda" hidden>
+                    <div class="fila"><b>Siguiente caja</b></div>
+                    <div class="campos-mesa">
+                        <div id="in-manoLargo" class="campo-mesa"></div>
+                        <div id="in-manoAncho" class="campo-mesa"></div>
+                        <div id="in-manoAlto" class="campo-mesa"></div>
+                        <div id="in-manoGiro" class="campo-mesa"></div>
+                        <div id="in-manoX" class="campo-mesa"></div>
+                        <div id="in-manoY" class="campo-mesa"></div>
+                    </div>
+                    <div class="fila">
+                        <button id="mano-poner" class="chip-boton boton-mano" type="button">PONER CAJA</button>
+                        <button id="mano-fin" class="chip-boton" type="button">No vienen más</button>
+                    </div>
+                    <div id="mano-motivo" class="motivo"></div>
+                    <div class="motivo">Centro de la caja y giro, desde la base del robot (mm y grados). El tamaño y la posición de la mesa, en la pestaña <b>Mesa de depósito</b>.</div>
+                </div>
+
                 <div class="fila solo-tanda" id="fila-giro">
                     <span class="etiqueta">Giro de las cajas</span>
                     <div class="segmentos">
@@ -139,7 +172,7 @@
                 <div id="nota-giro" class="motivo solo-tanda"></div>
 
                 <div class="solo-tecnico solo-tanda">
-                    <div class="fila fila-switch">
+                    <div class="fila fila-switch" id="fila-confirmar">
                         <div id="sw-confirmar"></div>
                     </div>
                     <div id="nota-confirmar" class="motivo"></div>
@@ -232,7 +265,7 @@
                 <div id="btn-iniciar" class="boton-grande"></div>
                 <div id="motivo-iniciar" class="motivo"></div>
             </div>
-            <div class="accion">
+            <div class="accion" id="accion-caja">
                 <div id="btn-caja" class="boton-grande"></div>
                 <div id="motivo-caja" class="motivo"></div>
             </div>

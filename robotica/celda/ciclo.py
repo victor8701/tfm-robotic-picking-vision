@@ -112,7 +112,9 @@ class Celda:
         self._vaciar_respuestas(0.15)       # lo que T_COM contestara a una ejecucion anterior del PC no es de esta
         i = 0
         while True:
-            self._esperar_caja()
+            if not self._esperar_caja():
+                print(f"Celda: no vienen mas cajas: {i} en la mesa.")
+                break                       # cajas a mano: el usuario ha dado por terminada la tanda
             if not self._caja(i):
                 break                       # mesa llena: fin normal de la tanda
             i += 1
@@ -272,7 +274,7 @@ class Celda:
         se para: nunca se cae al punto fijo a ciegas). La camara tambien corrige el giro."""
         cfg = self.cfg
         if cfg.modo_simulacion:
-            if cfg.sensor_cinta_y is None:
+            if cfg.sensor_cinta_y is None or getattr(self.fuente, "manual", False):     # a mano: la posicion pedida
                 return caja
             return replace(caja, centro=centro_parada(caja.largo, caja.ancho, caja.giro_deg, cfg.centro_recogida[0],
                                                      cfg.sensor_cinta_y))
@@ -389,7 +391,7 @@ class Celda:
         if r != "giro_ok":
             raise RuntimeError(f"RAPID respondio {r!r} al giro, se esperaba 'giro_ok'")
 
-    def _esperar_caja(self) -> None:
+    def _esperar_caja(self) -> bool:
         """Espera a que RAPID diga que hay una caja al final de la cinta (sensor o boton). El EGM aun esta cerrado.
 
         Se aguanta que T_COM tarde en contestar: tras Reset y Play de RobotStudio su socket se recrea y el puente sigue dando por conectado el
@@ -413,9 +415,11 @@ class Celda:
                           "Si acabas de dar Reset y Play, es normal...")
                     avisado = True
                 continue
+            if r.startswith("caja:fin"):
+                return False
             if r.startswith("caja:si"):
                 if confirmando:
-                    return
+                    return True
                 # Una respuesta «si» puede ser de cuando RAPID aun no tenia la caja o ya la habia dado: se tira lo atrasado y se pregunta
                 # otra vez antes de medir (un «adelante» dado sin que T_ROB1 lo espere se pierde y la tanda se para a los 65 s).
                 self._vaciar_respuestas()
@@ -425,8 +429,8 @@ class Celda:
             if not r.startswith("caja:no"):
                 raise RuntimeError(f"RAPID respondio {r!r} a 'caja' (se esperaba caja:no o caja:si:<n>)")
             if time.monotonic() - ultimo_aviso >= self.AVISO_SIN_CAJA_S:
-                print("Celda: RAPID dice que aun no hay caja. Pulsa INICIAR y CAJA EN POSICION en la app (o activa CajaEnRecogida) si aun no "
-                      "lo has hecho; sigo esperando.")
+                print("Celda: RAPID dice que aun no hay caja. Pulsa INICIAR y CAJA EN POSICION en la app (o activa CajaEnRecogida; con "
+                      "cajas a mano, PONER CAJA) si aun no lo has hecho; sigo esperando.")
                 ultimo_aviso = time.monotonic()
             self._sincronizar_camara()
             time.sleep(self.PAUSA_CAJA_S)
@@ -485,7 +489,8 @@ class Celda:
                 return False
             tramos = planificar(caja, self.cfg, destino)
             validar_puntos(tramos, self.cfg)
-            total = "hasta llenar" if self._hasta_llenar else f"de {self._total_cajas()}"
+            sin_fin = self._hasta_llenar or getattr(self.fuente, "manual", False)
+            total = "hasta llenar" if sin_fin else f"de {self._total_cajas()}"
         except (RuntimeError, ValueError, IndexError, FileNotFoundError) as e:
             self._parar_en_rapid(str(e))
             raise
@@ -493,7 +498,7 @@ class Celda:
                                                 f"{(caja.centro[0] ** 2 + caja.centro[1] ** 2) ** 0.5:.0f} mm de la base")
         print(f"Celda: caja {i + 1} {total} ({caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm, giro {caja.giro_deg:.0f} "
               f"grados{donde}) -> mesa ({destino.x:.0f}, {destino.y:.0f})" + ("" if destino.por_arriba else ", entrando de lado"))
-        self._informar(evento="caja", n=i + 1, total=None if self._hasta_llenar else self._total_cajas(), largo=caja.largo,
+        self._informar(evento="caja", n=i + 1, total=None if sin_fin else self._total_cajas(), largo=caja.largo,
                        ancho=caja.ancho, alto=caja.alto, giro=caja.giro_deg,
                        x=None if caja.centro is None else caja.centro[0], y=None if caja.centro is None else caja.centro[1],
                        destino=[destino.x, destino.y])

@@ -353,6 +353,10 @@ body[data-perfil="operario"] .solo-tecnico { display: none !important; }
 .campo-mesa { min-width: 0; }   /* la etiqueta va encima del campo (asi lo dibuja Input_A) */
 #nota-capacidad.mala { color: var(--error); font-weight: 600; }
 
+/* Cajas puestas a mano */
+.boton-mano { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 700; min-height: 44px; }
+.boton-mano:disabled { opacity: 0.45; }
+
 /* ---- ABORTAR ---- */
 .boton-abortar { min-width: 150px; }
 .boton-abortar > div { background: var(--error); color: #fff; height: 44px; font-size: 16px; font-weight: 700; border-radius: 22px; cursor: pointer; }

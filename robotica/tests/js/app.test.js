@@ -47,7 +47,7 @@ async function abrir(opciones, simExistente) {
     // Las pruebas con numeros de sitios (2, 5...) son de la zona antigua de la mesa (mesa_marron en -1120, 342);
     // las de los valores por defecto actuales pasan valores: {mesaX0: '-900', mesaY0: '150'}.
     const o = Object.assign({escala: 0.01, ejecucion: 'stopped', egmMaxPos: 1500}, opciones || {});
-    o.valores = Object.assign({mesaX0: '-1120', mesaY0: '342'}, o.valores);
+    o.valores = Object.assign({mesaX0: '-1120', mesaY0: '342', modoTanda: '0'}, o.valores);   // tanda de numero fijo
     const sim = simExistente || Demo.crear(L, o);
     const consola = new VirtualConsole();
     const errores = [];
@@ -1622,5 +1622,28 @@ test('Usar X, Y o Z del robot: no vale con la tanda en marcha ni con la lectura 
         app.pulsarPopup('OK');
         await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'tanda en marcha');
         for (const clave of Object.keys(L.TOMAR_CAMPO)) { assert.equal(app.$('rob-' + clave).disabled, true, clave); }
+    } finally { app.cerrar(); }
+});
+
+test('cajas a mano: se escriben las medidas y la posicion, PONER CAJA las manda y «No vienen mas» cierra la tanda', async () => {
+    const app = await abrir({valores: {modoTanda: '1', mesaX0: '-900', mesaY0: '150'}});
+    try {
+        app.pulsar('cajas-mano');
+        await hasta(() => app.sim.valor('cajasAMano') === 'TRUE', 'modo a mano escrito');
+        assert.equal(app.$('bloque-mano').hidden, false);
+        assert.equal(app.$('fila-cajas').hidden, true);
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsarFp('btn-iniciar');
+        await hasta(() => app.popup().length > 0, 'confirmacion de la tanda');
+        app.pulsarPopup('OK');
+        await hasta(() => app.texto('banner-titulo') === 'Pon la siguiente caja', 'espera la caja');
+        await hasta(() => !app.$('mano-poner').disabled, 'boton activo');
+        app.pulsar('mano-poner');
+        await hasta(() => app.sim.valor('cajasPuestas') === '1', 'una caja en la mesa');
+        await hasta(() => app.texto('banner-titulo') === 'Pon la siguiente caja' && !app.$('mano-fin').disabled, 'espera la segunda');
+        app.pulsar('mano-fin');
+        await hasta(() => app.sim.valor('hmiFase') === String(L.FASES.FIN), 'tanda terminada');
+        assert.equal(app.sim.valor('cajasPuestas'), '1');
     } finally { app.cerrar(); }
 });

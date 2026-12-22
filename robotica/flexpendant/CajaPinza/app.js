@@ -23,7 +23,7 @@
     const ui = {};                       // componentes FPComponents
     const ultimo = {};                   // firma de lo ultimo pintado en cada lista
     const enVuelo = {};                  // PERS que se estan escribiendo ahora
-    const bloqueo = {iniciar: null, caja: null};   // fase en la que se envio cada orden
+    const bloqueo = {iniciar: null, caja: null, mano: null};   // fase en la que se envio cada orden
     let escrituras = {};                 // ajustes pendientes de escribir (ultimo valor de cada uno)
     let temporizador = null;
     let cola = Promise.resolve();
@@ -342,7 +342,7 @@
 
     function pintar() {
         // una orden deja de bloquear su boton en cuanto RAPID cambia de fase
-        ['iniciar', 'caja'].forEach(function (k) { if (bloqueo[k] !== null && bloqueo[k] !== estado.fase) { bloqueo[k] = null; } });
+        ['iniciar', 'caja', 'mano'].forEach(function (k) { if (bloqueo[k] !== null && bloqueo[k] !== estado.fase) { bloqueo[k] = null; } });
         const v = L.calcularVista(estado);
         seguirTanda(v);
         pintarCabecera(v);
@@ -505,8 +505,48 @@
         poner('motivo-caja', v.botones.cajaEnPosicion.habilitado ? '' : v.botones.cajaEnPosicion.motivo);
     }
 
+    // Cajas a mano: los campos de la siguiente caja y los dos botones.
+    function pintarMano(v) {
+        $('bloque-mano').hidden = !v.mano.visible || modoIr;
+        v.mano.campos.forEach(function (c) {
+            const campo = ui.mano && ui.mano[c.clave];
+            if (campo && campo.text !== String(c.valor)) { campo.text = String(c.valor); }
+        });
+        $('mano-poner').disabled = !v.mano.puede || bloqueo.mano !== null;
+        $('mano-fin').disabled = !v.mano.puede || bloqueo.mano !== null;
+        poner('mano-motivo', v.mano.motivo);
+    }
+
+    // orden: 1 = viene esta caja, 2 = no vienen mas.
+    function ordenMano(n) {
+        if (!L.calcularVista(estado).mano.puede || bloqueo.mano !== null) { return; }
+        volcarEscrituras();   // las medidas llegan antes que la orden
+        bloqueo.mano = estado.fase;
+        setTimeout(function () { bloqueo.mano = null; pedirPintar(); }, BLOQUEO_MAX_MS);
+        pedirPintar();
+        escribir('hmiManoOrden', n).catch(function (err) {
+            bloqueo.mano = null;
+            pedirPintar();
+            avisarError('No he podido enviar la caja a RAPID', err);
+        });
+    }
+
     function pintarAjustes(v) {
         const a = v.ajustes;
+        const t = a.tanda;
+        $('fila-tanda').hidden = t.aMano;
+        $('fila-cajas').hidden = t.llenar;
+        $('nota-capacidad').hidden = t.llenar;
+        $('fila-quien').hidden = !t.sim;
+        $('fila-confirmar').hidden = t.aMano;     // a mano, PONER CAJA ya es la confirmacion
+        $('nota-confirmar').hidden = t.aMano;
+        $('accion-caja').hidden = t.aMano;
+        clase('tanda-llenar', 'activo', t.llenar);
+        clase('tanda-fija', 'activo', !t.llenar);
+        clase('cajas-auto', 'activo', !t.aMano);
+        clase('cajas-mano', 'activo', t.aMano);
+        ['tanda-llenar', 'tanda-fija', 'cajas-auto', 'cajas-mano'].forEach(function (id) { $(id).disabled = !a.editable; });
+        pintarMano(v);
         poner('c-valor', String(a.nCajas.valor));
         $('c-menos10').disabled = !a.editable || a.nCajas.valor <= 1;
         $('c-menos').disabled = !a.nCajas.menosHabil;
@@ -522,8 +562,8 @@
         $('modo-real').disabled = !a.editable;
         $('modo-ir').disabled = !a.editable;
 
-        const sim = a.modo === 'sim';
-        $('fila-giro').hidden = !sim;   // en real el giro lo da la camara
+        const sim = a.modo === 'sim' && !t.aMano;
+        $('fila-giro').hidden = !sim;   // en real el giro lo da la camara; a mano, el usuario
         clase('giro-azar', 'activo', a.giro.modo === 'azar');
         clase('giro-fijo', 'activo', a.giro.modo === 'fijo');
         $('giro-azar').disabled = !a.giro.editable;
@@ -575,12 +615,13 @@
             $('svg-eje-x').setAttribute('y2', String(Math.round((120 - Math.sin(a) * 72) * 100) / 100));
         }
 
-        const firmaGiros = v.giros.map(function (g) { return g.n + g.texto + g.estado; }).join('|') || 'real';
+        const sinGiros = v.mano.visible ? 'El giro de cada caja lo pones tú.' : 'En real el giro lo da la cámara.';
+        const firmaGiros = v.giros.map(function (g) { return g.n + g.texto + g.estado; }).join('|') || sinGiros;
         if (reconstruir('lista-giros', firmaGiros, function (cont) {
             if (v.giros.length === 0) {
                 const li = document.createElement('li');
                 li.className = 'vacio';
-                li.textContent = 'En real el giro lo da la cámara.';
+                li.textContent = sinGiros;
                 cont.appendChild(li);
             }
             v.giros.forEach(function (g) {
@@ -1529,6 +1570,29 @@
         };
         ui.confirmar.attachToId('sw-confirmar');
 
+        $('tanda-llenar').addEventListener('click', function () { if (ajustesEditables()) { ajustar('modoTanda', 1); } });
+        $('tanda-fija').addEventListener('click', function () { if (ajustesEditables()) { ajustar('modoTanda', 0); } });
+        $('cajas-auto').addEventListener('click', function () { if (ajustesEditables()) { ajustar('cajasAMano', false); } });
+        $('cajas-mano').addEventListener('click', function () { if (ajustesEditables()) { ajustar('cajasAMano', true); } });
+        $('mano-poner').addEventListener('click', function () { ordenMano(1); });
+        $('mano-fin').addEventListener('click', function () { ordenMano(2); });
+        // los datos de la siguiente caja se escriben tambien con la tanda en marcha
+        ui.mano = {};
+        L.CAMPOS_MANO.forEach(function (c) {
+            const campo = new P.Input_A();
+            campo.desc = c.nombre;
+            campo.label = c.nombre + ' (' + (c.unidad || 'mm') + ')';
+            campo.variant = FP_COMPONENTS_KEYBOARD_NUM;
+            campo.regex = /^-?\d{1,4}(\.\d)?$/;
+            campo.validator = function (texto) {
+                const v = parseFloat(texto);
+                return Number.isFinite(v) && v >= c.min && v <= c.max;
+            };
+            campo.text = String(estado[c.clave]);
+            campo.onchange = function (texto) { ajustar(c.clave, parseFloat(texto)); };
+            campo.attachToId('in-' + c.clave);
+            ui.mano[c.clave] = campo;
+        });
         $('c-menos10').addEventListener('click', function () { cambiarCajas(-10); });
         $('c-menos').addEventListener('click', function () { cambiarCajas(-1); });
         $('c-mas').addEventListener('click', function () { cambiarCajas(1); });

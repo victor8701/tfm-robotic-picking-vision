@@ -261,7 +261,7 @@ def test_la_vuelta_entre_cajas_es_por_articulaciones_y_sin_confj_off():
     assert not re.search(r"^\s*Conf[JL]\b", cuerpo, re.M)
     i_llegada = cuerpo.index("MoveJ pSeguroBrida, v100, fine, herrBrida;")
     i_toma = cuerpo.index("jSeguroBrida := CJointT();")
-    i_bucle = cuerpo.index("WHILE (cajaNum < nTanda) AND (NOT mesaLlena) DO")
+    i_bucle = cuerpo.index("WHILE HayOtraCaja() DO")
     assert i_llegada < i_toma < i_bucle
     assert "MoveAbsJ jSeguroBrida, v300, fine, herrBrida;" in cuerpo
     assert re.search(r"^\s*VAR jointtarget jSeguroBrida;", MODULO, re.M)

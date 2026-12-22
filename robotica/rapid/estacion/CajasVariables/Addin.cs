@@ -22,6 +22,10 @@ namespace CajasVariables
         private const int NumGiros = 12;
         private const string FicheroFin = "fin_tanda.txt";   // lo escribe RAPID (MarcarFinTanda) junto a caja.csv al acabar la tanda
         private const double EsperaFinS = 3.0;              // segundos que se deja ver el resultado antes de quitar las cajas
+        private const string FicheroMesa = "mesa.csv";      // la zona de la mesa de la app, que escribe RAPID junto a caja.csv
+        private const string NombreMesa = "MesaDeposito";   // la mesa que dibuja el complemento con esas medidas
+        private const string MesaEstacion = "mesa_marron";  // la mesa fija de la estacion, que se oculta
+        private const double GruesoMesa = 0.05;             // m
 
         private sealed class Estado
         {
@@ -37,6 +41,8 @@ namespace CajasVariables
             public List<Caja> Cajas = new List<Caja>();
             public List<GraphicComponent> Dejadas = new List<GraphicComponent>();
             public int NumDejadas;
+            public DateTime MesaVista = DateTime.MinValue;
+            public Vector3 Base = new Vector3(0.2, 0.2, 0.2);   // base del robot en el mundo (m); se lee del robot de la estacion
         }
 
         private static DispatcherTimer _timer;
@@ -115,6 +121,14 @@ namespace CajasVariables
             e.CentroY = (min.y + max.y) / 2.0;
             e.BaseZ = min.z;
 
+            foreach (GraphicComponent g in est.GraphicComponents)
+            {
+                var robot = g as Mechanism;
+                if (robot == null || !robot.Name.StartsWith("CRB")) { continue; }
+                Vector4 origen = robot.Transform.GlobalMatrix.t;
+                e.Base = new Vector3(origen.x, origen.y, origen.z);
+            }
+
             e.RutaCsv = BuscarCsv();
             if (e.RutaCsv != null)
             {
@@ -161,7 +175,10 @@ namespace CajasVariables
         private static bool CsvNuevo(Estado e)
         {
             if (e.RutaCsv == null || !File.Exists(e.RutaCsv)) { return false; }
-            return File.GetLastWriteTimeUtc(e.RutaCsv) != e.CsvVisto;
+            if (File.GetLastWriteTimeUtc(e.RutaCsv) == e.CsvVisto) { return false; }
+            // A mano, caja.csv se reescribe con cada caja: solo la numero 1 es una tanda nueva.
+            RecargarCsv(e);
+            return !(e.Cajas.Count == 1 && e.Cajas[0].Numero > 1);
         }
 
         private static DateTime MarcaFin(Estado e)
@@ -217,6 +234,8 @@ namespace CajasVariables
 
             if (e.Fin != null && e.Fin.Actualizar(MarcaFin(e), DateTime.UtcNow)) { FinDeTanda(e); }
 
+            ActualizarMesa(e);
+
             Matrix4 m = e.Caja.Transform.GlobalMatrix;
             var pose = new Pose(m.t.x, m.t.y, m.t.z, Math.Atan2(m.x.y, m.x.x));
             Evento ev = e.Seg.Actualizar(pose, delegate { return CsvNuevo(e); });
@@ -263,12 +282,13 @@ namespace CajasVariables
                     LogUnaVez("Cajas variables: caja.csv no tiene cajas; la caja se queda como esta.");
                     return;
                 }
-                if (ev.Indice >= e.Cajas.Count)
+                if (ev.Indice >= e.Cajas.Count && !e.Cajas[0].AMano)
                 {
                     LogUnaVez("Cajas variables: hay mas cajas colocadas que lineas en caja.csv; se repite la ultima.");
                 }
                 Caja c = e.Cajas[Math.Min(ev.Indice, e.Cajas.Count - 1)];
                 Redimensionar(e, c);
+                if (c.AMano) { PonerDondeDice(e, c); }
                 Log(string.Format("Cajas variables: caja {0}: {1}", ev.Indice + 1, c));
             }
             finally
@@ -295,6 +315,64 @@ namespace CajasVariables
             }
             e.Dejadas.Clear();
             e.NumDejadas = 0;
+        }
+
+        /// <summary>Caja a mano: centro en (X, Y) de la base, apoyada a la altura Z y girada, en vez de al inicio de la cinta.</summary>
+        private static void PonerDondeDice(Estado e, Caja c)
+        {
+            double g = c.Giro * Math.PI / 180.0;
+            double x = e.Base.x + c.X / 1000.0, y = e.Base.y + c.Y / 1000.0, z = e.Base.z + c.Z / 1000.0;
+            double ox = x - (Math.Cos(g) * e.CentroX - Math.Sin(g) * e.CentroY);
+            double oy = y - (Math.Sin(g) * e.CentroX + Math.Cos(g) * e.CentroY);
+            e.Caja.Transform.GlobalMatrix = new Matrix4(new Vector3(ox, oy, z - e.BaseZ), new Vector3(0, 0, g));
+        }
+
+        /// <summary>Si mesa.csv ha cambiado, se vuelve a dibujar la mesa de deposito con sus medidas y se oculta la fija.</summary>
+        private static void ActualizarMesa(Estado e)
+        {
+            if (e.RutaCsv == null) { return; }
+            string ruta = Path.Combine(Path.GetDirectoryName(e.RutaCsv), FicheroMesa);
+            if (!File.Exists(ruta)) { return; }
+            DateTime marca = File.GetLastWriteTimeUtc(ruta);
+            if (marca == e.MesaVista) { return; }
+            Mesa mesa;
+            try
+            {
+                using (var fs = new FileStream(ruta, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                using (var sr = new StreamReader(fs))
+                {
+                    mesa = Mesa.Leer(sr.ReadToEnd());
+                }
+            }
+            catch (Exception ex)
+            {
+                LogUnaVez("Cajas variables: no puedo leer " + ruta + ": " + ex.Message);
+                return;     // RAPID puede estar escribiendolo: se vuelve a intentar en el siguiente tick
+            }
+            e.MesaVista = marca;
+
+            Project.UndoContext.BeginUndoStep("Mesa de deposito");
+            try
+            {
+                GraphicComponent vieja;
+                if (e.Estacion.GraphicComponents.TryGetGraphicComponent(NombreMesa, out vieja)) { e.Estacion.GraphicComponents.Remove(vieja); }
+                var parte = new Part();
+                parte.Name = NombreMesa;
+                e.Estacion.GraphicComponents.Add(parte);
+                parte.Bodies.Add(Body.CreateSolidBox(new Matrix4(new Vector3(mesa.U / 1000.0, mesa.V / 1000.0, -GruesoMesa)),
+                    new Vector3(Math.Abs(mesa.Largo) / 1000.0, Math.Abs(mesa.Ancho) / 1000.0, GruesoMesa)));
+                parte.Transform.GlobalMatrix = new Matrix4(
+                    new Vector3(e.Base.x + mesa.X0 / 1000.0, e.Base.y + mesa.Y0 / 1000.0, e.Base.z + mesa.Z / 1000.0),
+                    new Vector3(0, 0, mesa.Giro * Math.PI / 180.0));
+                GraphicComponent fija;
+                if (e.Estacion.GraphicComponents.TryGetGraphicComponent(MesaEstacion, out fija)) { fija.Visible = false; }
+                Log(string.Format("Cajas variables: mesa de {0:0} x {1:0} mm, esquina ({2:0}, {3:0}), altura {4:0}",
+                    Math.Abs(mesa.Largo), Math.Abs(mesa.Ancho), mesa.X0, mesa.Y0, mesa.Z));
+            }
+            finally
+            {
+                Project.UndoContext.EndUndoStep();
+            }
         }
 
         /// <summary>Cambia la geometria de CajaGrande por una caja de largo x ancho x alto, con el mismo centro y la cara de
