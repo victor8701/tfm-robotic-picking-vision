@@ -174,10 +174,16 @@ def test_desviacion_provoca_fallo_y_exige_rearme(tmp_path, semantica):
         est = ctl.estado()
         assert est["estado"] == "fallo", est
         assert est["codigo"] == "desviacion_excesiva", est
-        assert np.linalg.norm(np.array(est["referencia"]["t"]) - _real(est)) < 1.0, est
+        # En fallo el puente RETIENE la ultima consigna valida (commit 7290dfc): no sigue a la pose real, porque el desplazamiento que se manda al
+        # controlador se realimentaria y el brazo se alejaria. Queda, por tanto, a lo sumo a desviacion_mm (20 en esta prueba) del robot,
+        # no encima de el.
+        retenida = np.array(est["referencia"]["t"])
+        assert 19.0 < np.linalg.norm(retenida - _real(est)) <= 20.0 + 1e-6, est
 
-        _mantener(ctl, [100.0, 0.0, 400.0], 0.3)  # seguir mandando no sale del fallo
-        assert ctl.estado()["estado"] == "fallo"
+        _mantener(ctl, [100.0, 0.0, 400.0], 0.3)  # seguir mandando no sale del fallo ni mueve la consigna retenida
+        est = ctl.estado()
+        assert est["estado"] == "fallo", est
+        assert np.linalg.norm(np.array(est["referencia"]["t"]) - retenida) < 1e-6, est
 
         assert ctl.cmd({"cmd": "reset"})["ok"] is True
         assert ctl.estado()["estado"] == "esperando"
