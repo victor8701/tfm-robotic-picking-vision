@@ -161,7 +161,7 @@
             items: [
                 {clave: 'recogidaModo', tipo: 'modo', nombre: 'Posición de la caja', solo: 'real',
                     opciones: [{valor: 0, texto: 'Fija'}, {valor: 1, texto: 'Cámara'}],
-                    ayuda: 'Fija: siempre en X, Y. Cámara: la que mide la cámara en cada caja, dentro de la zona permitida; si no la ve, el PC se para.'},
+                    ayuda: 'Fija: el robot va siempre a Recogida X, Y: tú pones la caja con su centro ahí y no se usa la cámara. Cámara: va a donde la cámara dice que está la caja, dentro de la zona permitida; si no la ve, el PC se para. Sin la cámara calibrada tocando esquinas, usa Fija. Solo se cambia en modo Real.'},
                 {clave: 'recogidaX', nombre: 'Recogida X', unidad: 'mm', min: -1500, max: 1500,
                     ayuda: 'Centro de la caja en x. Con cámara es el punto nominal (centro de la zona permitida).',
                     notaSim: 'En simulación la estación pone la caja en x = 700: cámbialo solo si la mueves.'},

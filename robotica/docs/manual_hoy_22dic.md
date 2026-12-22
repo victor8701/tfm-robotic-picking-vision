@@ -44,7 +44,7 @@ En el simulador el robot es el de 0,95 m: no pruebes (858, 242); con movimientos
 
 ## 2. Cargar el programa nuevo (10 min)
 
-1. En **`T_ROB1`**: borra el `MOD_CajaPinza` que hay y carga `lab_carga\MOD_CajaPinza.mod`. **Check Program** → sin errores.
+1. En **`T_ROB1`**: borra el `MOD_CajaPinza` que hay y carga `C:\Users\Viktor\Desktop\TFM_RAPID\lab_carga\MOD_CajaPinza.mod`. **Check Program** → sin errores.
 2. Lo mismo en **`T_COM`**.
 3. **No uses «Reemplazar todo»** ni edites nada: el fichero ya está listo. (Si quieres comprobarlo: buscar `Local_IO_0_DO1` debe dar **2** resultados y `IrAPunto` otros 2.)
 4. **Si «Check Program» da error**, apunta el mensaje (línea incluida) y carga `MOD_CajaPinza.mod.21dic_cargado_en_el_robot`: con ese todo funciona menos el modo «Ir a punto».
@@ -71,7 +71,7 @@ Los valores que ya tenía el robot (alturas, posiciones, `confirmarPinza`...) **
 
 | # | Parámetro (dónde está) | Valor de hoy | Si está mal | Cómo se comprueba |
 |---|---|---|---|---|
-| 1 ★ | **Posición de la caja** (Parámetros → Recogida) | **Fija** | En *Cámara* el PC se niega («RAPID tiene la posicion de la caja en Camara») | Consola: `caja FIJA en (…)` |
+| 1 ★ | **Posición de la caja** (Parámetros → Recogida; solo se cambia en **modo Real**) | **Fija**: el robot va siempre a Recogida X, Y y **tú pones la caja ahí**. *Cámara* es dejar que la cámara diga dónde está: **hoy no** | En *Cámara* el PC se niega («RAPID tiene la posicion de la caja en Camara») | Consola: `caja FIJA en (…)` |
 | 2 ★ | **Recogida X, Y** (Recogida) | **858, 242**, o lo que tomes con «Usar X / Y del robot» con los dedos sobre la marca | El robot baja donde no hay caja | Consola: `recoge en (858, 242)`; primer descenso mirando, sin cerrar |
 | 3 ★ | **Altura de la cinta** (Recogida) | **La que midas tocando.** Ayer 100 (tecleada), otra fuente decía 0, el trabajo antiguo −7 | Muy baja: los dedos aplastan la caja o la mesa. Muy alta: cierran en el aire | Consola: `El TCP agarra a z = …` = esta altura + 150 |
 | 4 ★ | **Altura de la mesa** (pestaña Mesa de depósito) | **La que midas tocando** | Suelta la caja desde demasiado alto, o la empuja contra la mesa | Consola: `suelta a z = …` |
