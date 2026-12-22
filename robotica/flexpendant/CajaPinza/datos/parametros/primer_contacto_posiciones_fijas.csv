@@ -1,9 +1,9 @@
 # Primer contacto SIN camara (22-dic-2026). Posiciones del trabajo de Robotica Industrial, en el sistema BASE del robot (wobj0), en mm.
-# Cargar: copiar a HOME\parametros del controlador y, en la app, Parametros -> Cargar de fichero (revisar lo que dice antes de aceptar).
+# Cargar: ya viaja dentro de la carpeta de la app (datos/parametros). En la app: Parametros -> Cargar de fichero -> primer_contacto_posiciones_fijas (revisar lo que dice antes de aceptar).
 # Solo lleva lo que CAMBIA respecto a lo que dejo la app el 21-dic (PM_2026_12_21): no toca ni la pinza (tcpZ, agarre por cuerda), ni la caja de
 # referencia, ni el punto de espera, ni el hueco y la junta de la mesa, ni las ALTURAS (zCinta, mesaZ): esas se miden en la mesa real.
 # Convive con PM_correcciones_22dic.csv (coinciden en confirmarPinza, holguraSuelta, velocidad, tAgarre, tSuelta y recogidaModo).
-# Guia paso a paso: docs/primer_contacto_posiciones_fijas.md
+# Guia paso a paso: docs/manual_hoy_22dic.md
 parametro;valor;unidad;descripcion
 recogidaModo;0;;Posicion de la caja: Fija (sin camara). NO usar el boton Valores de la visita: lo pone en Camara
 recogidaX;858;mm;Centro de la zona donde estaban los cubos (media de los 4 puntos medidos el 8-may-2026)

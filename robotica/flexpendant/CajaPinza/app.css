@@ -405,3 +405,7 @@ body[data-perfil="operario"] .solo-tecnico { display: none !important; }
 .pinza-senales { margin-top: 6px; }
 .motivo.error { color: var(--error); }
 .motivo.ok { color: var(--ok); }
+
+/* ---- Pestana Ir a punto ---- */
+.vista-ir { padding: 12px; max-width: 860px; }
+.ir-campos .campo-mesa { width: 220px; }

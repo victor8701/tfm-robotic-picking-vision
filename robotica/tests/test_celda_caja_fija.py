@@ -116,7 +116,7 @@ def test_si_rapid_tiene_la_posicion_en_camara_y_el_pc_no_tiene_camara_lo_dice(tm
 
 # ---------------------------------------------------------------- los ficheros del primer contacto
 def _csv_primer_contacto() -> dict:
-    filas = (RAIZ / "docs" / "ejemplos" / "primer_contacto_posiciones_fijas.csv").read_text(encoding="utf-8").splitlines()
+    filas = (RAIZ / "flexpendant" / "CajaPinza" / "datos" / "parametros" / "primer_contacto_posiciones_fijas.csv").read_text(encoding="utf-8").splitlines()
     return {f.split(";")[0]: float(f.split(";")[1]) for f in filas if f and not f.startswith("#") and not f.startswith("parametro;")}
 
 

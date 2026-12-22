@@ -1108,7 +1108,7 @@ test('Valores de la visita: cinco ajustes (modo Real, 1 caja, 30 mm/s, camara, h
 });
 
 test('el CSV del primer contacto sin camara se lee entero y, sobre lo que dejo la app el 21-dic, solo cambia lo que dice la guia', () => {
-    const texto = require('node:fs').readFileSync(path.join(__dirname, '..', '..', 'docs', 'ejemplos', 'primer_contacto_posiciones_fijas.csv'), 'utf8');
+    const texto = require('node:fs').readFileSync(path.join(__dirname, '..', '..', 'flexpendant', 'CajaPinza', 'datos', 'parametros', 'primer_contacto_posiciones_fijas.csv'), 'utf8');
     // lo que la app guardo en el laboratorio el 21-dic (PM_2026_12_21.csv): camara, recogida (950, 300), zCinta 100, cuerda, caja 375 x 240 x 130
     const del21 = Object.assign(L.estadoInicial(), {recogidaModo: 1, recogidaX: 950, recogidaY: 300, zCinta: 100, agarreModo: 2, agarreHundimiento: 20,
         confirmarPinza: true, seguroX: 750, seguroY: 200, seguroZ: 300, mesaX0: -155, mesaY0: 330, mesaLargo: 700, mesaAncho: 700, mesaZ: 0,
@@ -1131,4 +1131,107 @@ test('el CSV del primer contacto sin camara se lee entero y, sobre lo que dejo l
     // (la app cuenta el hueco de las mordazas por los cuatro lados: 375 + 80 = 455 de largo; el PC, la junta en X: 375 + 30 = 405)
     const e = Object.assign({}, del21, ahora);
     assert.equal(L.estimarMesa(L.mesaDeEstado(e), L.cajaDeReferencia(e), L.limitesDeEstado(e)).capacidad, 1);
+});
+
+// ---------------------------------------------------------------- Ir a punto y ultimos ajustes
+test('Ir a punto: un campo vacio se queda como esta, uno con numero vale (coma o punto) y el resto se rechaza', () => {
+    assert.deepEqual(L.leerCoordenada(''), {ok: true, vacio: true});
+    assert.deepEqual(L.leerCoordenada('   '), {ok: true, vacio: true});
+    assert.deepEqual(L.leerCoordenada('858'), {ok: true, vacio: false, valor: 858});
+    assert.equal(L.leerCoordenada('-6,5').valor, -6.5);
+    assert.equal(L.leerCoordenada('242.04').valor, 242);
+    for (const malo of ['abc', '-', '1,2,3', '12 mm']) { assert.equal(L.leerCoordenada(malo).ok, false, malo); }
+    assert.match(L.leerCoordenada('3000.5').motivo, /margen/);
+    assert.equal(L.leerCoordenada('3000').ok, true);
+});
+
+test('Ir a punto: solo vale con RAPID en marcha y esperando INICIAR TANDA, con el modulo nuevo y sin otra orden en curso', () => {
+    const listo = Object.assign(L.estadoInicial(), {rws: true, ejecucion: 'running', fase: F.ESPERA_INICIAR});
+    assert.deepEqual(L.puedeIrAPunto(listo), {ok: true, motivo: ''});
+    assert.match(L.puedeIrAPunto(Object.assign({}, listo, {rws: false})).motivo, /Sin conexión/);
+    assert.match(L.puedeIrAPunto(Object.assign({}, listo, {ejecucion: 'stopped'})).motivo, /RAPID está parado: pulsa Play/);
+    assert.match(L.puedeIrAPunto(Object.assign({}, listo, {fase: F.PARADO})).motivo, /todavía no espera INICIAR TANDA/);
+    assert.match(L.puedeIrAPunto(Object.assign({}, listo, {fase: F.ESPERA_CAJA})).motivo, /Solo se puede antes de INICIAR TANDA/);
+    for (const orden of [L.IR_ORDEN.PEDIDA, L.IR_ORDEN.MOVIENDO]) {
+        assert.match(L.puedeIrAPunto(Object.assign({}, listo, {irOrden: orden})).motivo, /se está moviendo a un punto/, String(orden));
+    }
+    for (const orden of [L.IR_ORDEN.NADA, L.IR_ORDEN.LLEGADO, L.IR_ORDEN.FALLO]) {
+        assert.equal(L.puedeIrAPunto(Object.assign({}, listo, {irOrden: orden})).ok, true, String(orden));
+    }
+    const viejo = L.puedeIrAPunto(Object.assign({}, listo, {faltan: ['irOrden', 'irX', 'mesaZ']}));
+    assert.equal(viejo.ok, false);
+    assert.match(viejo.motivo, /MOD_CajaPinza del controlador es el antiguo.*faltan irOrden, irX\)/);
+});
+
+test('Ir a punto: el plan rellena con la posicion de ahora lo que se deja vacio y lo dice al confirmar', () => {
+    const e = Object.assign(L.estadoInicial(), {velocidad: 30});
+    const ahora = {x: 600, y: -6.5, z: 543.4};
+    const p = L.planIrAPunto({x: '858', y: '242', z: ''}, ahora, e);
+    assert.equal(p.ok, true);
+    assert.deepEqual(p.destino, {x: 858, y: 242, z: 543.4});
+    assert.deepEqual(p.mantiene, {x: false, y: false, z: true});
+    assert.equal(p.modo, 0);
+    assert.equal(p.velocidad, 30);
+    assert.ok(Math.abs(p.distancia - Math.hypot(258, 248.5)) < 0.01);
+    assert.match(p.lineas[0], /X = 858 mm, Y = 242 mm, Z = 543,4 mm \(como está\), en el sistema Base/);
+    assert.match(p.lineas[1], /Ahora están en X = 600, Y = -6,5, Z = 543,4 mm \(a 358,\d mm\)/);
+    assert.match(p.lineas[2], /en línea recta a 30 mm\/s y no cambia la orientación.*¿Mover el robot\?/);
+    // por articulaciones, y la velocidad se acota a lo que admite RAPID (5 a 250 mm/s)
+    const q = L.planIrAPunto({x: '', y: '', z: '300'}, ahora, Object.assign({}, e, {irModo: 1, velocidad: 1000}));
+    assert.deepEqual([q.modo, q.velocidad, q.destino.x, q.destino.z], [1, 250, 600, 300]);
+    assert.match(q.lineas[2], /por articulaciones a 250 mm\/s/);
+    assert.equal(L.planIrAPunto({x: '1', y: '1', z: '1'}, null, Object.assign({}, e, {velocidad: 2})).velocidad, 5);
+});
+
+test('Ir a punto: sin coordenadas, con un numero mal escrito, sin saber donde esta el robot o ya en el punto no hay plan', () => {
+    const e = L.estadoInicial();
+    const ahora = {x: 600, y: -6.5, z: 543.4};
+    assert.match(L.planIrAPunto({x: '', y: '', z: ''}, ahora, e).motivo, /Escribe al menos una coordenada/);
+    assert.match(L.planIrAPunto({x: '12 mm', y: '', z: ''}, ahora, e).motivo, /^La X no es un número/);
+    assert.match(L.planIrAPunto({x: '', y: '9999', z: ''}, ahora, e).motivo, /^La Y se sale del margen/);
+    assert.match(L.planIrAPunto({x: '700', y: '', z: ''}, null, e).motivo, /No sé dónde está el robot/);
+    assert.equal(L.planIrAPunto({x: '700', y: '10', z: '300'}, null, e).ok, true);      // con las tres no hace falta saberlo
+    assert.match(L.planIrAPunto({x: '600', y: '-6.5', z: ''}, ahora, e).motivo, /ya está en ese punto/);
+});
+
+test('Ir a punto: la vista dice como va la orden y INICIAR TANDA no vale mientras el robot se mueve', () => {
+    const listo = Object.assign(L.estadoInicial(), {rws: true, ejecucion: 'running', fase: F.ESPERA_INICIAR, usarHmi: true, pcConectado: true});
+    assert.equal(L.vistaIrAPunto(listo).texto, '');
+    assert.deepEqual(L.vistaIrAPunto(Object.assign({}, listo, {irOrden: 2})).texto, 'Moviendo el robot…');
+    assert.equal(L.vistaIrAPunto(Object.assign({}, listo, {irOrden: 2})).moviendo, true);
+    assert.deepEqual(L.vistaIrAPunto(Object.assign({}, listo, {irOrden: 3})), Object.assign(L.vistaIrAPunto(listo), {texto: 'Ha llegado al punto.', nivel: 'ok'}));
+    const fallo = L.vistaIrAPunto(Object.assign({}, listo, {irOrden: 4, irMensaje: 'Error 50050 al mover'}));
+    assert.deepEqual([fallo.texto, fallo.nivel], ['Error 50050 al mover', 'error']);
+    assert.equal(L.vistaIrAPunto(Object.assign({}, listo, {irModo: 1})).recta, false);
+    const parada = L.calcularVista(listo);
+    assert.equal(parada.botones.iniciar.habilitado, true);
+    const moviendo = L.calcularVista(Object.assign({}, listo, {irOrden: 2}));
+    assert.equal(moviendo.botones.iniciar.habilitado, false);
+    assert.match(moviendo.botones.iniciar.motivo, /se está moviendo a un punto/);
+});
+
+test('las PERS de Ir a punto estan en RAPID y la app solo suscribe a las que lee', () => {
+    const fs = require('node:fs');
+    const mod = fs.readFileSync(path.join(__dirname, '..', '..', 'rapid', 'MOD_CajaPinza.mod'), 'utf8');
+    for (const [nombre, tipo] of [['irX', 'num'], ['irY', 'num'], ['irZ', 'num'], ['irModo', 'num'], ['irOrden', 'num'], ['irMensaje', 'string']]) {
+        assert.match(mod, new RegExp('\\n    PERS ' + tipo + ' ' + nombre + ' :='), nombre);
+        assert.equal(L.VARIABLES[nombre].tipo, tipo, nombre);
+    }
+    assert.deepEqual(['irX', 'irY', 'irZ', 'irModo'].map((n) => L.VARIABLES[n].lee), [false, false, false, false]);
+    assert.equal(L.VARIABLES.irOrden.lee, undefined);            // esta si se lee: es la contestacion de RAPID
+    assert.match(mod, /PROC IrAPunto\(\)/);
+    assert.match(mod, /WaitUntil hmiIniciar OR \(irOrden = 1\);/);
+    assert.equal(L.AJUSTES.some((a) => /^ir[A-Z]/.test(a.clave)), false);   // lo de Ir a punto no entra en los CSV de ajustes
+});
+
+test('ultimos_ajustes.csv: los ajustes de ahora con comentarios delante que la app ignora al cargarlo', () => {
+    const e = Object.assign(L.estadoInicial(), {tAgarre: 1.5, recogidaX: 858, confirmarPinza: false});
+    const texto = L.textoUltimosAjustes(e, '2026-12-22 16:00:00');
+    assert.match(texto, /^# Ultimos ajustes de la app Celda de cajas, escritos solos al cambiar un ajuste \(2026-12-22 16:00:00\)\.\r\n/);
+    assert.match(texto, /# Senales de la pinza en la app.*cerrar = PinzaCerrar, abrir = , confirmacion = PinzaCerrada\r\n/);
+    const r = L.desdeCsv(texto, L.estadoInicial());
+    assert.deepEqual(r.ignorados, []);
+    assert.equal(r.reconocidos, L.AJUSTES.length);
+    const ahora = Object.fromEntries(r.cambios.map((c) => [c.clave, c.ahora]));
+    assert.deepEqual([ahora.tAgarre, ahora.recogidaX, ahora.confirmarPinza], [1.5, 858, false]);
 });

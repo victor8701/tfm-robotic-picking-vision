@@ -336,7 +336,7 @@ test('el modo Real se ve: cabecera y ajustes en ambar con el texto MODO REAL; en
     } finally { app.cerrar(); }
 });
 
-test('al terminar la tanda sale el resumen y la linea queda en $HOME/tandas/historial.csv', async () => {
+test('al terminar la tanda sale el resumen y la linea queda en tandas/historial.csv de la carpeta de la app', async () => {
     const app = await abrir();
     try {
         app.sim.play();
@@ -355,7 +355,7 @@ test('al terminar la tanda sale el resumen y la linea queda en $HOME/tandas/hist
         assert.match(app.texto('resumen-datos'), /Cajas colocadas1 de 1/);
         assert.match(app.texto('resumen-datos'), /Pinza/);
         await hasta(() => /Anotada en/.test(app.texto('resumen-historial')), 'historial anotado');
-        const lineas = app.sim.ficheros['$HOME/tandas/historial.csv'].trim().split('\n');
+        const lineas = app.sim.ficheros['$HOME/WebApps/CajaPinza/datos/tandas/historial.csv'].trim().split('\n');
         assert.equal(lineas[0], L.CABECERA_HISTORIAL);
         assert.equal(lineas.length, 2);
         assert.match(lineas[1], /;simulacion;1;1;terminada;/);
@@ -804,7 +804,7 @@ test('con la tanda en marcha, los ajustes de Parametros se bloquean', async () =
 });
 
 // ---------------------------------------------------------------- valores por defecto y fichero CSV
-const CARPETA = '$HOME/parametros';
+const CARPETA = '$HOME/WebApps/CajaPinza/datos/parametros';
 
 test('Valores por defecto: pide confirmacion, repone lo modificado (tambien mesa y protegidos) y no toca lo de la tanda', async () => {
     const app = await abrir({valores: {velocidad: '40', tAgarre: '1.5', mesaHueco: '25', seguroZ: '560', nCajas: '3', hmiMensajes: 'TRUE'}});
@@ -837,7 +837,7 @@ test('Valores por defecto: pide confirmacion, repone lo modificado (tambien mesa
     } finally { app.cerrar(); }
 });
 
-test('Guardar: escribe el CSV en $HOME/parametros con el nombre elegido y pide confirmacion para sustituirlo', async () => {
+test('Guardar: escribe el CSV en la carpeta de la app con el nombre elegido y pide confirmacion para sustituirlo', async () => {
     const app = await abrir({valores: {velocidad: '40', tAgarre: '1.5'}});
     try {
         app.sim.play();
@@ -852,7 +852,7 @@ test('Guardar: escribe el CSV en $HOME/parametros con el nombre elegido y pide c
         assert.match(csv, /^parametro;valor;unidad;descripcion\r\n/);
         assert.match(csv, /\r\nvelocidad;40;mm\/s;/);
         assert.match(csv, /\r\ntAgarre;1\.5;s;/);
-        assert.match(app.texto('par-estado'), /Guardado en \$HOME\/parametros\/lab 1\.csv \(\d+ ajustes\)/);
+        assert.match(app.texto('par-estado'), /Guardado en \$HOME\/WebApps\/CajaPinza\/datos\/parametros\/lab 1\.csv \(\d+ ajustes\)/);
         await hasta(() => app.texto('par-ficheros') === 'lab 1.csv', 'el fichero sale en la lista');
         // otra vez con el mismo nombre: pregunta antes de sustituir
         app.sim.pers.tAgarre = '3';
@@ -892,7 +892,7 @@ test('un nombre de fichero no valido no escribe nada y lo explica', async () => 
         assert.deepEqual(Object.keys(app.sim.ficheros), []);
         ui.nombreFichero.text = 'ok';
         app.pulsar('par-cargar');
-        await hasta(() => /No encuentro \$HOME\/parametros\/ok\.csv/.test(app.texto('par-estado')), 'no existe');
+        await hasta(() => /No encuentro \$HOME\/WebApps\/CajaPinza\/datos\/parametros\/ok\.csv/.test(app.texto('par-estado')), 'no existe');
         assert.equal(app.$('par-estado').className, 'param-estado error');
     } finally { app.cerrar(); }
 });
@@ -921,7 +921,7 @@ test('Cargar: lee el CSV, enseña lo que cambia, ignora lo que no vale y escribe
             && app.sim.valor('mesaX0') === '-850' && app.sim.valor('agarreModo') === '1', 'ajustes cargados');
         assert.equal(app.sim.valor('nCajas'), '1');   // lo que el fichero trae de mas no se aplica
         assert.equal(app.sim.valor('tMaxPinza'), '3');
-        assert.match(app.texto('par-estado'), /Cargados 4 ajustes de \$HOME\/parametros\/prueba\.csv/);
+        assert.match(app.texto('par-estado'), /Cargados 4 ajustes de \$HOME\/WebApps\/CajaPinza\/datos\/parametros\/prueba\.csv/);
         // cargarlo otra vez no cambia nada
         app.pulsar('par-cargar');
         await hasta(() => /ya valen lo mismo/.test(app.texto('par-estado')), 'sin cambios');
@@ -982,10 +982,10 @@ test('si el controlador no deja usar ficheros, la app lo dice con el motivo', as
         const ui = app.w.CajaPinzaPrueba.ui;
         ui.nombreFichero.text = 'x';
         app.pulsar('par-guardar');
-        await hasta(() => /No he podido guardar \$HOME\/parametros\/x\.csv/.test(app.texto('par-estado')), 'error al guardar');
+        await hasta(() => /No he podido guardar \$HOME\/WebApps\/CajaPinza\/datos\/parametros\/x\.csv/.test(app.texto('par-estado')), 'error al guardar');
         assert.match(app.texto('par-estado'), /sin permiso de fileservice/);
         app.pulsar('par-cargar');
-        await hasta(() => /No encuentro \$HOME\/parametros\/x\.csv/.test(app.texto('par-estado')) && /sin permiso/.test(app.texto('par-estado')), 'error al cargar');
+        await hasta(() => /No encuentro \$HOME\/WebApps\/CajaPinza\/datos\/parametros\/x\.csv/.test(app.texto('par-estado')) && /sin permiso/.test(app.texto('par-estado')), 'error al cargar');
         assert.equal(app.$('par-estado').className, 'param-estado error');
     } finally { app.cerrar(); }
 });
@@ -1324,4 +1324,169 @@ test('la mesa tiene giro y junta, y la altura admite valores negativos hasta -50
         await hasta(() => app.sim.valor('mesaZ') === '-500' || app.popup().length > 0, 'se limita a -500');
         assert.deepEqual(app.errores, []);
     } finally { app.cerrar(); }
+});
+
+// ---------------------------------------------------------------- todo se guarda en la carpeta de la app
+test('los ajustes que se cambian se guardan solos en ultimos_ajustes.csv de la carpeta de la app', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.w.CajaPinzaPrueba.ui.campos.tAgarre.onchange('1.5');
+        const ruta = CARPETA + '/ultimos_ajustes.csv';
+        await hasta(() => app.sim.ficheros[ruta] !== undefined, 'ultimos_ajustes.csv escrito', 6000);
+        assert.match(app.sim.ficheros[ruta], /^# Ultimos ajustes de la app Celda de cajas/);
+        assert.match(app.sim.ficheros[ruta], /\r\ntAgarre;1\.5;s;/);
+        const r = L.desdeCsv(app.sim.ficheros[ruta], L.estadoInicial());      // la cabecera de comentarios no estorba al cargarlo
+        assert.deepEqual(r.ignorados, []);
+        assert.equal(app.sim.ficheros['$HOME/parametros/ultimos_ajustes.csv'], undefined);   // la carpeta de antes no se usa
+        await hasta(() => /Últimos ajustes guardados solos en .*ultimos_ajustes\.csv/.test(app.texto('par-ultimos')), 'aviso en la pestana');
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('los ficheros de la carpeta de antes siguen en la lista y se cargan, y lo que se guarda va a la carpeta de la app', async () => {
+    const app = await abrir({ficheros: {'$HOME/parametros/antiguo.csv': 'parametro;valor\r\ntAgarre;2\r\n'}});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-parametros');
+        await hasta(() => app.texto('par-ficheros') === 'antiguo.csv', 'sale el fichero de antes');
+        assert.match(app.texto('par-carpeta'), /Los ficheros se guardan en \$HOME\/WebApps\/CajaPinza\/datos\/parametros \(dentro de la carpeta de la app/);
+        const ui = app.w.CajaPinzaPrueba.ui;
+        ui.nombreFichero.text = 'antiguo';
+        app.pulsar('par-cargar');
+        await hasta(() => app.popup().length > 0, 'popup de carga');
+        app.pulsarPopup('OK');
+        await hasta(() => app.sim.valor('tAgarre') === '2', 'cargado');
+        assert.match(app.texto('par-estado'), /Cargados 1 ajustes de \$HOME\/parametros\/antiguo\.csv/);
+        ui.nombreFichero.text = 'nuevo';
+        app.pulsar('par-guardar');
+        await hasta(() => app.sim.ficheros[CARPETA + '/nuevo.csv'] !== undefined, 'guardado en la carpeta de la app');
+        assert.equal(app.sim.ficheros['$HOME/parametros/nuevo.csv'], undefined);
+        await hasta(() => app.texto('par-ficheros').indexOf('antiguo.csv') >= 0 && app.texto('par-ficheros').indexOf('nuevo.csv') >= 0, 'los dos en la lista');
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('si no se puede escribir en la carpeta de la app, guarda donde se guardaba antes y lo dice', async () => {
+    const app = await abrir({sinEscrituraEn: '$HOME/WebApps'});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-parametros');
+        await hasta(() => /No puedo escribir en la carpeta de la app \(.*sin permiso.*\): guardo en \$HOME\/parametros\. Ahí no viaja con la app/.test(app.texto('par-carpeta')), 'avisa');
+        app.w.CajaPinzaPrueba.ui.nombreFichero.text = 'x';
+        app.pulsar('par-guardar');
+        await hasta(() => app.sim.ficheros['$HOME/parametros/x.csv'] !== undefined, 'guardado en la carpeta de antes');
+        assert.match(app.texto('par-estado'), /Guardado en \$HOME\/parametros\/x\.csv/);
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+// ---------------------------------------------------------------- Ir a punto
+test('Ir a punto: lee la posicion, deja vacio lo que se mantiene, pide confirmacion y RAPID llega', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-ir');
+        assert.equal(app.$('vista-ir').hidden, false);
+        await hasta(() => app.texto('ir-actual') === 'X = 600 · Y = -6,5 · Z = 543,4 mm', 'posicion de ahora (la pinza, a 147 mm de la brida)');
+        const ui = app.w.CajaPinzaPrueba.ui;
+        app.pulsarFp('btn-ir');                                           // sin escribir nada
+        await hasta(() => /Escribe al menos una coordenada/.test(app.texto('ir-aviso')), 'pide una coordenada');
+        assert.equal(app.popup().length, 0);
+        ui.irX.text = '858';
+        ui.irY.text = '242';                                              // la Z se deja vacia: se queda como esta
+        app.pulsarFp('btn-ir');
+        await hasta(() => app.popup().length > 0, 'confirmacion');
+        const texto = app.popup().join(' | ');
+        assert.match(texto, /X = 858 mm, Y = 242 mm, Z = 543,4 mm \(como está\)/);
+        assert.match(texto, /Ahora están en X = 600, Y = -6,5, Z = 543,4 mm/);
+        assert.match(texto, /en línea recta a 100 mm\/s/);
+        app.pulsarPopup('Cancel');
+        await dormir(120);
+        assert.equal(app.sim.valor('irOrden'), '0');                      // cancelado: no se ha pedido nada
+        assert.equal(app.sim.valor('irX'), '0');
+        app.pulsarFp('btn-ir');
+        await hasta(() => app.popup().length > 0, 'confirmacion otra vez');
+        app.pulsarPopup('OK');
+        await hasta(() => app.sim.valor('irOrden') === '3', 'RAPID llega');
+        assert.deepEqual([app.sim.valor('irX'), app.sim.valor('irY'), app.sim.valor('irModo')], ['858', '242', '0']);
+        assert.ok(Math.abs(parseFloat(app.sim.valor('irZ')) - 543.4) < 0.01, app.sim.valor('irZ'));   // la Z, la de ahora
+        await hasta(() => app.texto('ir-actual') === 'X = 858 · Y = 242 · Z = 543,4 mm', 'la posicion nueva');
+        await hasta(() => app.texto('ir-estado') === 'Ha llegado al punto.', 'estado');
+        await hasta(() => app.fpHabilitado('btn-ir'), 'vuelve a valer');
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('Ir a punto: por articulaciones y las tres coordenadas, sin hacer falta saber donde esta', async () => {
+    const app = await abrir({falloRobtarget: 'sin lectura'});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-ir');
+        await hasta(() => /No he podido leer la posición del robot: .*sin lectura/.test(app.texto('ir-aviso')), 'no hay lectura');
+        assert.equal(app.texto('ir-actual'), 'sin leer');
+        app.pulsar('ir-articulaciones');
+        await hasta(() => app.$('ir-articulaciones').classList.contains('activo'), 'modo articulaciones');
+        assert.equal(app.$('ir-recta').classList.contains('activo'), false);
+        const ui = app.w.CajaPinzaPrueba.ui;
+        ui.irX.text = '700'; ui.irY.text = '-20,5'; ui.irZ.text = '350';
+        app.pulsarFp('btn-ir');                                           // con la lectura rota, el plan necesita las tres coordenadas: las hay
+        await hasta(() => app.popup().length > 0, 'confirmacion');
+        assert.match(app.popup().join(' '), /X = 700 mm, Y = -20,5 mm, Z = 350 mm, en el sistema Base.*por articulaciones a 100 mm\/s/);
+        app.pulsarPopup('OK');
+        await hasta(() => app.sim.valor('irOrden') === '3', 'RAPID llega');
+        assert.deepEqual([app.sim.valor('irX'), app.sim.valor('irY'), app.sim.valor('irZ'), app.sim.valor('irModo')], ['700', '-20.5', '350', '1']);
+    } finally { app.cerrar(); }
+});
+
+test('Ir a punto: si RAPID no llega, la app dice por que y deja volver a intentarlo', async () => {
+    const app = await abrir({falloIr: 'Error 50050 al mover: mira el Event Log'});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-ir');
+        await hasta(() => app.texto('ir-actual') !== 'sin leer', 'posicion');
+        app.w.CajaPinzaPrueba.ui.irZ.text = '2000';
+        app.pulsarFp('btn-ir');
+        await hasta(() => app.popup().length > 0, 'confirmacion');
+        app.pulsarPopup('OK');
+        await hasta(() => /No ha llegado: Error 50050 al mover: mira el Event Log\./.test(app.texto('ir-aviso')), 'el motivo');
+        assert.equal(app.texto('ir-estado'), 'Error 50050 al mover: mira el Event Log');
+        assert.equal(app.$('ir-estado').className, 'param-estado error');
+        await hasta(() => app.fpHabilitado('btn-ir'), 'se puede volver a intentar');
+    } finally { app.cerrar(); }
+});
+
+test('Ir a punto: con RAPID parado, con una tanda en marcha o con el modulo antiguo no se puede y lo dice', async () => {
+    const app = await abrir();
+    try {
+        app.pulsar('tab-ir');
+        await hasta(() => /RAPID está parado: pulsa Play/.test(app.texto('ir-motivo')), 'parado');
+        assert.equal(app.fpHabilitado('btn-ir'), false);
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        await hasta(() => app.texto('ir-motivo') === '' && app.fpHabilitado('btn-ir'), 'ya vale');
+        app.pulsar('tab-tanda');
+        app.pulsarFp('btn-iniciar');
+        await hasta(() => app.popup().length > 0, 'confirmacion de la tanda');
+        app.pulsarPopup('OK');
+        await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'tanda en marcha');
+        app.pulsar('tab-ir');
+        await hasta(() => /Solo se puede antes de INICIAR TANDA/.test(app.texto('ir-motivo')), 'en tanda');
+        assert.equal(app.fpHabilitado('btn-ir'), false);
+    } finally { app.cerrar(); }
+    const viejo = await abrir({sin: ['irX', 'irY', 'irZ', 'irModo', 'irOrden', 'irMensaje']});
+    try {
+        viejo.sim.play();
+        await hasta(() => viejo.texto('banner-titulo') === 'Listo para empezar', 'fase 1 con el modulo antiguo');
+        viejo.pulsar('tab-ir');
+        await hasta(() => /MOD_CajaPinza del controlador es el antiguo/.test(viejo.texto('ir-motivo')), 'modulo antiguo');
+        assert.equal(viejo.fpHabilitado('btn-ir'), false);
+        assert.equal(viejo.fpHabilitado('btn-iniciar'), true);               // lo demas sigue funcionando
+    } finally { viejo.cerrar(); }
 });

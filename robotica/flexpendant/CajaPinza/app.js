@@ -38,8 +38,45 @@
     let temporizadorPrueba = null;       // repinta la espera de la confirmacion de la pinza
     const ultimoTomar = {};              // grupo -> lo ultimo que se tomo (texto)
     const CLAVE_SENALES = 'cajapinza.senalesPinza';   // localStorage: nombres de las senales de la pinza
-    const DIR_TANDAS = '$HOME/tandas';
-    const FICHERO_HISTORIAL = DIR_TANDAS + '/historial.csv';
+    // Todo lo que la app escribe en el controlador va dentro de su propia carpeta (HOME/WebApps/CajaPinza/datos): al traer la carpeta de la app
+    // de vuelta del controlador viajan con ella los ficheros de ajustes, el historial de tandas y los ultimos ajustes. Si ahi no se puede escribir
+    // se usan las carpetas de antes ($HOME/parametros y $HOME/tandas), que ademas se siguen listando.
+    const DIR_DATOS = '$HOME/WebApps/CajaPinza/datos';
+    const DIR_AJUSTES = DIR_DATOS + '/parametros';
+    const DIR_TANDAS = DIR_DATOS + '/tandas';
+    const DIR_AJUSTES_ANTIGUO = '$HOME/parametros';
+    const DIR_TANDAS_ANTIGUO = '$HOME/tandas';
+    const ESPERA_ULTIMOS_MS = 2000;      // tras el ultimo cambio de un ajuste se reescribe ultimos_ajustes.csv
+    let temporizadorUltimos = null;
+    let irOcupado = false;               // se esta pidiendo o haciendo una orden de Ir a punto
+
+    // ---------------------------------------------------------------- carpeta de datos (la de la app, en el controlador)
+    const carpetaUsada = {};             // 'ajustes' | 'tandas' -> {dir, antigua, motivo}
+
+    // RWS solo crea el ultimo nivel de una ruta: se crean uno a uno los que falten ($HOME/WebApps/CajaPinza/datos/parametros...).
+    async function asegurarCarpeta(ruta) {
+        const partes = ruta.split('/');
+        let actual = partes[0];
+        for (let i = 1; i < partes.length; i++) {
+            actual += '/' + partes[i];
+            try { await rws.FileSystem.getDirectory(actual); } catch (err) { await rws.FileSystem.createDirectory(actual); }
+        }
+    }
+
+    // La carpeta donde se escribe: la nueva (dentro de la app) y, si ahi no se puede, la de antes. Si tampoco, el error sube a quien guarda.
+    async function carpetaDe(clave, nueva, antigua) {
+        if (carpetaUsada[clave]) { return carpetaUsada[clave]; }
+        let uso;
+        try {
+            await asegurarCarpeta(nueva);
+            uso = {dir: nueva, antigua: false, motivo: ''};
+        } catch (err) {
+            await asegurarCarpeta(antigua);
+            uso = {dir: antigua, antigua: true, motivo: textoError(err)};
+        }
+        carpetaUsada[clave] = uso;
+        return uso;
+    }
 
     // ---------------------------------------------------------------- utilidades
     function $(id) { return document.getElementById(id); }
@@ -108,9 +145,31 @@
         if (L.VARIABLES[nombre].tipo === 'bool') { valor = L.aBool(valor); }   // un ajuste de modo con 1/0 sobre un bool de RAPID
         estado[L.VARIABLES[nombre].clave] = valor;
         escrituras[nombre] = valor;
+        if (L.AJUSTES.some(function (a) { return a.clave === L.VARIABLES[nombre].clave; })) { programarUltimosAjustes(); }
         pedirPintar();
         clearTimeout(temporizador);
         temporizador = setTimeout(volcarEscrituras, RETARDO_ESCRITURA_MS);
+    }
+
+    // ultimos_ajustes.csv (en la carpeta de ficheros de la app): lo ultimo que se uso, escrito solo 2 s despues del ultimo cambio.
+    function programarUltimosAjustes() {
+        clearTimeout(temporizadorUltimos);
+        temporizadorUltimos = setTimeout(guardarUltimosAjustes, ESPERA_ULTIMOS_MS);
+    }
+
+    async function guardarUltimosAjustes() {
+        temporizadorUltimos = null;
+        let textoUltimos;
+        try {
+            const uso = await carpetaDe('ajustes', DIR_AJUSTES, DIR_AJUSTES_ANTIGUO);
+            const fichero = rws.FileSystem.createFileObject(uso.dir + '/ultimos_ajustes.csv');
+            fichero.setContents(L.textoUltimosAjustes(estado, L.fechaLocal(Date.now())));
+            await fichero.save(true);
+            textoUltimos = 'Últimos ajustes guardados solos en ' + uso.dir + '/ultimos_ajustes.csv (' + L.fechaLocal(Date.now()).slice(11) + ').';
+        } catch (err) {
+            textoUltimos = 'No he podido guardar los últimos ajustes: ' + textoError(err);
+        }
+        try { poner('par-ultimos', textoUltimos); } catch (err) { /* la pantalla ya no esta */ }
     }
 
     function volcarEscrituras() {
@@ -294,6 +353,7 @@
         pintarMesa(v);
         pintarParametros(v);
         pintarTomar(v);
+        pintarIr();
         pintarAvisos(v);
     }
 
@@ -350,19 +410,20 @@
         });
     }
 
-    // Anota la tanda en $HOME/tandas/historial.csv del controlador, una linea por tanda. Devuelve el texto para la pantalla.
+    // Anota la tanda en tandas/historial.csv de la carpeta de datos de la app, una linea por tanda. Devuelve el texto para la pantalla.
     async function guardarHistorial(fila) {
+        let ruta = DIR_TANDAS + '/historial.csv';
         try {
-            try { await rws.FileSystem.getDirectory(DIR_TANDAS); } catch (err) { await rws.FileSystem.createDirectory(DIR_TANDAS); }
-            const fichero = rws.FileSystem.createFileObject(FICHERO_HISTORIAL);
+            ruta = (await carpetaDe('tandas', DIR_TANDAS, DIR_TANDAS_ANTIGUO)).dir + '/historial.csv';
+            const fichero = rws.FileSystem.createFileObject(ruta);
             let anterior = '';
-            if (await fichero.fileExists()) { anterior = (await (await rws.FileSystem.getFile(FICHERO_HISTORIAL)).getContents()) || ''; }
+            if (await fichero.fileExists()) { anterior = (await (await rws.FileSystem.getFile(ruta)).getContents()) || ''; }
             const base = anterior.trim() === '' ? L.CABECERA_HISTORIAL + '\n' : anterior.replace(/\s*$/, '\n');
             fichero.setContents(base + fila + '\n');
             await fichero.save(true);
-            return 'Anotada en ' + FICHERO_HISTORIAL + '.';
+            return 'Anotada en ' + ruta + '.';
         } catch (err) {
-            return 'No he podido anotarla en ' + FICHERO_HISTORIAL + ': ' + textoError(err);
+            return 'No he podido anotarla en ' + ruta + ': ' + textoError(err);
         }
     }
 
@@ -787,9 +848,9 @@
     }
 
     // ---------------------------------------------------------------- valores por defecto y fichero CSV de ajustes
-    // Los ficheros viven en $HOME/parametros del controlador (RWS.FileSystem). Al cargar o reponer valores se pasa por
-    // ajustar(): se escriben en las PERS como cualquier cambio a mano.
-    const DIR_AJUSTES = '$HOME/parametros';
+    // Los ficheros viven en la carpeta de datos de la app en el controlador (RWS.FileSystem): HOME/WebApps/CajaPinza/datos/parametros. Al cargar o
+    // reponer valores se pasa por ajustar(): se escriben en las PERS como cualquier cambio a mano.
+    const origenAjustes = {};            // nombre.csv -> carpeta donde esta (la nueva o la de antes)
 
     function estadoAjustes(texto, nivel) {
         const el = $('par-estado');
@@ -797,19 +858,35 @@
         el.className = 'param-estado' + (nivel ? ' ' + nivel : '');
     }
 
+    // Los .csv de la carpeta nueva y, despues, los de la de antes ($HOME/parametros) que no esten ya en la nueva.
     async function listarAjustes() {
-        try {
-            const dir = await rws.FileSystem.getDirectory(DIR_AJUSTES);
-            const contenido = await dir.getContents();
-            return contenido.files.map(function (f) { return f.name; }).filter(function (n) { return /\.csv$/i.test(n); }).sort();
-        } catch (err) {
-            return [];   // la carpeta no existe todavia (se crea al guardar el primero)
+        Object.keys(origenAjustes).forEach(function (n) { delete origenAjustes[n]; });
+        const nombres = [];
+        const carpetas = [DIR_AJUSTES, DIR_AJUSTES_ANTIGUO];
+        for (let i = 0; i < carpetas.length; i++) {
+            try {
+                const contenido = await (await rws.FileSystem.getDirectory(carpetas[i])).getContents();
+                contenido.files.map(function (f) { return f.name; }).filter(function (n) { return /\.csv$/i.test(n); }).forEach(function (n) {
+                    if (nombres.indexOf(n) < 0) { nombres.push(n); origenAjustes[n] = carpetas[i]; }
+                });
+            } catch (err) { /* la carpeta no existe todavia (se crea al guardar el primero) */ }
         }
+        return nombres.sort();
     }
 
     async function refrescarFicheros() {
         const nombres = await listarAjustes();
+        let carpeta;
         try {
+            const uso = await carpetaDe('ajustes', DIR_AJUSTES, DIR_AJUSTES_ANTIGUO);
+            carpeta = uso.antigua
+                ? 'No puedo escribir en la carpeta de la app (' + uso.motivo + '): guardo en ' + uso.dir + '. Ahí no viaja con la app.'
+                : 'Los ficheros se guardan en ' + uso.dir + ' (dentro de la carpeta de la app: se copian con ella al controlador y vuelven con ella).';
+        } catch (err) {
+            carpeta = 'No puedo escribir en el controlador (' + textoError(err) + '): no se guardará ningún fichero.';
+        }
+        try {
+            poner('par-carpeta', carpeta);
             const cont = $('par-ficheros');
             while (cont.firstChild) { cont.removeChild(cont.firstChild); }
             if (nombres.length === 0) {
@@ -870,9 +947,9 @@
     async function guardarAjustes() {
         const n = L.nombreFicheroValido(ui.nombreFichero.text);
         if (!n.ok) { estadoAjustes(n.motivo, 'error'); return; }
-        const ruta = DIR_AJUSTES + '/' + n.nombre + '.csv';
+        let ruta = DIR_AJUSTES + '/' + n.nombre + '.csv';
         try {
-            try { await rws.FileSystem.getDirectory(DIR_AJUSTES); } catch (err) { await rws.FileSystem.createDirectory(DIR_AJUSTES); }
+            ruta = (await carpetaDe('ajustes', DIR_AJUSTES, DIR_AJUSTES_ANTIGUO)).dir + '/' + n.nombre + '.csv';
             const fichero = rws.FileSystem.createFileObject(ruta);
             const existe = await fichero.fileExists();
             const escribir = async function () {
@@ -895,7 +972,8 @@
         if (!ajustesEditables()) { return; }
         const n = L.nombreFicheroValido(ui.nombreFichero.text);
         if (!n.ok) { estadoAjustes(n.motivo, 'error'); return; }
-        const ruta = DIR_AJUSTES + '/' + n.nombre + '.csv';
+        await listarAjustes();
+        const ruta = (origenAjustes[n.nombre + '.csv'] || DIR_AJUSTES) + '/' + n.nombre + '.csv';
         let texto;
         try {
             const fichero = await rws.FileSystem.getFile(ruta);
@@ -1090,6 +1168,124 @@
         }, P.STYLE ? P.STYLE.WARNING : null);
     }
 
+    // ---------------------------------------------------------------- ir a un punto (pestana «Ir a punto»)
+    // La app pone irX/irY/irZ/irModo y luego irOrden = 1; RAPID (IrAPunto, mientras espera INICIAR TANDA) mueve el TCP de la pinza y contesta
+    // irOrden = 3 (llegado) o 4 (fallo, con irMensaje). Lo que se deja vacio se queda como esta: se lee la posicion justo al pulsar.
+    let actualIr = null;                 // lo ultimo que se leyo del TCP {x, y, z}
+
+    function dormir(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+
+    async function leerTcpActual() {
+        const tcp = L.tcpDeRobtarget(await leerRobtarget(), estado.tcpZ);
+        if (tcp === null) { throw new Error('RWS no ha dado la posición del robot.'); }
+        return tcp;
+    }
+
+    function mostrarActualIr(tcp) {
+        actualIr = tcp ? {x: tcp.x, y: tcp.y, z: tcp.z} : null;
+        try {
+            poner('ir-actual', tcp ? 'X = ' + L.textoMm(tcp.x) + ' · Y = ' + L.textoMm(tcp.y) + ' · Z = ' + L.textoMm(tcp.z) + ' mm'
+                + (tcp.haciaAbajo ? '' : ' (la pinza no apunta hacia abajo)') : 'sin leer');
+        } catch (err) { /* la pantalla ya no esta */ }
+    }
+
+    function avisoIr(texto, nivel) {
+        try {
+            const el = $('ir-aviso');
+            el.textContent = texto;
+            el.className = 'param-estado' + (nivel ? ' ' + nivel : '');
+        } catch (err) { /* la pantalla ya no esta */ }
+    }
+
+    async function leerPosicionIr() {
+        try {
+            mostrarActualIr(await leerTcpActual());
+            avisoIr('', '');
+        } catch (err) {
+            mostrarActualIr(null);
+            avisoIr('No he podido leer la posición del robot: ' + textoError(err), 'error');
+        }
+    }
+
+    async function alPulsarIrAPunto() {
+        if (irOcupado) { return; }
+        const puede = L.puedeIrAPunto(estado);
+        if (!puede.ok) { avisoIr(puede.motivo, 'error'); return; }
+        irOcupado = true;
+        pedirPintar();
+        let actual = null;
+        let sinLectura = '';
+        try {
+            actual = await leerTcpActual();
+        } catch (err) {
+            sinLectura = ' No he podido leer la posición del robot: ' + textoError(err) + '.';   // con las tres coordenadas no hace falta
+        }
+        mostrarActualIr(actual);
+        const plan = L.planIrAPunto({x: ui.irX.text, y: ui.irY.text, z: ui.irZ.text}, actual, estado);
+        if (!plan.ok) { irOcupado = false; avisoIr(plan.motivo + sinLectura, 'error'); pedirPintar(); return; }
+        const P = FPComponents.Popup_A;
+        P.confirm('Ir a un punto', plan.lineas, function (accion) {
+            if (accion !== P.OK) { irOcupado = false; avisoIr('No se ha movido nada.', ''); pedirPintar(); return; }
+            ejecutarIr(plan);
+        }, P.STYLE ? P.STYLE.WARNING : null);
+    }
+
+    async function ejecutarIr(plan) {
+        try {
+            const puede = L.puedeIrAPunto(estado);   // mientras se confirmaba, RAPID pudo cambiar
+            if (!puede.ok) { avisoIr(puede.motivo, 'error'); return; }
+            volcarEscrituras();
+            estado.irMensaje = '';
+            await escribir('irX', plan.destino.x);
+            await escribir('irY', plan.destino.y);
+            await escribir('irZ', plan.destino.z);
+            await escribir('irModo', plan.modo);
+            estado.irX = plan.destino.x; estado.irY = plan.destino.y; estado.irZ = plan.destino.z; estado.irModo = plan.modo;
+            estado.irOrden = L.IR_ORDEN.PEDIDA;       // hasta que RAPID conteste
+            pedirPintar();
+            await escribir('irOrden', L.IR_ORDEN.PEDIDA);
+            avisoIr('Orden enviada. Para pararlo: suelta el dispositivo de habilitación o pulsa ABORTAR.', '');
+            const limite = Date.now() + ((plan.distancia || 1500) / plan.velocidad * 1.5 + 30) * 1000;
+            let parado = false;
+            while (Date.now() < limite) {
+                await dormir(300);
+                try {   // la suscripcion no siempre avisa: se pregunta
+                    await datos.irOrden.fetch();
+                    recibir('irOrden', await datos.irOrden.getRawValue());
+                    await datos.irMensaje.fetch();
+                    recibir('irMensaje', await datos.irMensaje.getRawValue());
+                } catch (err) { /* se vuelve a intentar */ }
+                if (estado.irOrden === L.IR_ORDEN.LLEGADO || estado.irOrden === L.IR_ORDEN.FALLO) { break; }
+                if (estado.ejecucion === 'stopped') { parado = true; break; }
+            }
+            if (estado.irOrden === L.IR_ORDEN.LLEGADO) { avisoIr('', ''); }
+            else if (estado.irOrden === L.IR_ORDEN.FALLO) { avisoIr('No ha llegado: ' + (estado.irMensaje || 'error de RAPID') + '.', 'error'); }
+            else if (parado) { avisoIr('RAPID se ha parado antes de llegar: mira el Event Log del controlador (alcance, límite de ejes, colisión...).', 'error'); }
+            else { avisoIr('RAPID no ha contestado a tiempo: mira el robot y el Event Log.', 'error'); }
+            try { mostrarActualIr(await leerTcpActual()); } catch (err) { /* sin lectura */ }
+        } catch (err) {
+            avisarError('No he podido enviar la orden de ir al punto', err);
+        } finally {
+            irOcupado = false;
+            pedirPintar();
+        }
+    }
+
+    function pintarIr() {
+        if (!ui.irIr) { return; }
+        const v = L.vistaIrAPunto(estado);
+        ui.irIr.enabled = v.puede && !irOcupado;
+        ui.irIr.highlight = v.puede && !irOcupado;
+        clase('ir-recta', 'activo', v.recta);
+        clase('ir-articulaciones', 'activo', !v.recta);
+        $('ir-recta').disabled = irOcupado || v.moviendo;
+        $('ir-articulaciones').disabled = irOcupado || v.moviendo;
+        poner('ir-motivo', v.puede ? '' : v.motivo);
+        const el = $('ir-estado');
+        el.textContent = v.texto;
+        el.className = 'param-estado' + (v.nivel ? ' ' + v.nivel : '');
+    }
+
     // ---------------------------------------------------------------- valores de la visita
     function ponerValoresVisita() {
         if (!ajustesEditables()) { return; }
@@ -1191,9 +1387,11 @@
         $('vista-tanda').hidden = nombre !== 'tanda';
         $('vista-mesa').hidden = nombre !== 'mesa';
         $('vista-parametros').hidden = nombre !== 'parametros';
+        $('vista-ir').hidden = nombre !== 'ir';
         clase('tab-tanda', 'activa', nombre === 'tanda');
         clase('tab-mesa', 'activa', nombre === 'mesa');
         clase('tab-parametros', 'activa', nombre === 'parametros');
+        clase('tab-ir', 'activa', nombre === 'ir');
     }
 
     function crearInterfaz() {
@@ -1328,6 +1526,28 @@
         $('tab-tanda').addEventListener('click', function () { mostrarPestana('tanda'); });
         $('tab-mesa').addEventListener('click', function () { mostrarPestana('mesa'); });
         $('tab-parametros').addEventListener('click', function () { mostrarPestana('parametros'); refrescarFicheros(); });
+        $('tab-ir').addEventListener('click', function () { mostrarPestana('ir'); leerPosicionIr(); });
+
+        // Ir a punto: tres campos (vacio = como esta), el modo y el boton
+        ['X', 'Y', 'Z'].forEach(function (eje) {
+            const c = new P.Input_A();
+            c.desc = 'Ir a punto ' + eje;
+            c.label = eje + ' (mm) · vacío = como está';
+            c.variant = FP_COMPONENTS_KEYBOARD_NUM;
+            c.regex = /^-?\d{0,4}(\.\d?)?$/;
+            c.validator = function (texto) { return L.leerCoordenada(texto).ok; };
+            c.text = '';
+            c.attachToId('in-ir' + eje);
+            ui['ir' + eje] = c;
+        });
+        ui.irIr = new P.Button_A();
+        ui.irIr.text = '▶  IR AL PUNTO';
+        ui.irIr.onclick = alPulsarIrAPunto;
+        ui.irIr.attachToId('btn-ir');
+        $('ir-leer').addEventListener('click', leerPosicionIr);
+        $('ir-vaciar').addEventListener('click', function () { ui.irX.text = ''; ui.irY.text = ''; ui.irZ.text = ''; avisoIr('', ''); });
+        $('ir-recta').addEventListener('click', function () { estado.irModo = 0; pedirPintar(); });
+        $('ir-articulaciones').addEventListener('click', function () { estado.irModo = 1; pedirPintar(); });
 
         if (window.RWS_SIMULADO) { window.CajaPinzaPrueba = {ui: ui, estado: estado}; }   // solo en las pruebas
 

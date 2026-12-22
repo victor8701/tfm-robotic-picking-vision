@@ -35,6 +35,7 @@
             <button id="tab-tanda" class="pestana activa" type="button">Tanda</button>
             <button id="tab-mesa" class="pestana solo-tecnico" type="button">Mesa de depósito</button>
             <button id="tab-parametros" class="pestana solo-tecnico" type="button">Parámetros</button>
+            <button id="tab-ir" class="pestana solo-tecnico" type="button">Ir a punto</button>
         </nav>
 
         <main id="vista-tanda" class="cuadricula">
@@ -258,7 +259,7 @@
 
         <!-- Pestana Parametros: ajustes de puesta en marcha, por secciones (se construye en app.js desde logica.js) -->
         <main id="vista-parametros" class="param" hidden>
-            <!-- Valores por defecto y fichero CSV (en $HOME/parametros del controlador) -->
+            <!-- Valores por defecto y fichero CSV (en HOME/WebApps/CajaPinza/datos/parametros del controlador: dentro de la carpeta de la app) -->
             <section class="tarjeta param-herramientas">
                 <div class="param-fichero">
                     <div id="in-nombreFichero" class="campo-mesa"></div>
@@ -268,12 +269,42 @@
                     <button id="par-visita" class="chip-boton" type="button">Valores de la visita</button>
                 </div>
                 <div class="motivo">«Valores de la visita» pone solo cinco ajustes: modo Real, 1 caja, velocidad 30 mm/s, posición de la caja por cámara y holgura al soltar 10 mm. No toca el resto (el agarre por cuerda se elige en Pinza y agarre).</div>
-                <div class="motivo">Guarda o carga todos los ajustes (esta pestaña, la zona de la mesa y la caja de referencia) en <b>$HOME/parametros/&lt;nombre&gt;.csv</b> del controlador. Los ajustes de cada tanda no entran.</div>
+                <div class="motivo">Guarda o carga todos los ajustes (esta pestaña, la zona de la mesa y la caja de referencia) en <b>&lt;nombre&gt;.csv</b>, dentro de la carpeta de la app en el controlador: al traerte la carpeta de la app, los ficheros vienen con ella. Los ajustes de cada tanda no entran. Además, <b>ultimos_ajustes.csv</b> se reescribe solo cada vez que cambias un ajuste.</div>
+                <div id="par-carpeta" class="motivo"></div>
+                <div id="par-ultimos" class="motivo"></div>
                 <div id="par-ficheros" class="par-ficheros"></div>
                 <div id="par-estado" class="param-estado"></div>
             </section>
             <nav id="param-nav" class="param-nav"></nav>
             <div id="param-contenido" class="param-contenido"></div>
+        </main>
+
+        <!-- Pestana Ir a punto: lleva el TCP de la pinza a unas coordenadas X, Y, Z (base del robot); lo que se deja vacio se queda como esta -->
+        <main id="vista-ir" class="vista-ir" hidden>
+            <section class="tarjeta">
+                <h2>Ir a un punto</h2>
+                <div class="motivo">Lleva las puntas de los dedos (el TCP de la pinza) a las coordenadas que escribas, en el sistema <b>Base</b> del robot. Lo que dejes <b>vacío</b> se queda como está, y la orientación no cambia. Solo vale con RAPID en marcha y esperando INICIAR TANDA (tras Play, antes de empezar la tanda); va a la <b>Velocidad máxima</b> de Parámetros. El controlador de ABB es quien para el robot si el punto no se alcanza.</div>
+                <div class="fila">
+                    <span><b>Ahora:</b> <span id="ir-actual">sin leer</span></span>
+                    <button id="ir-leer" class="chip-boton" type="button">Leer posición</button>
+                </div>
+                <div class="param-fichero ir-campos">
+                    <div id="in-irX" class="campo-mesa"></div>
+                    <div id="in-irY" class="campo-mesa"></div>
+                    <div id="in-irZ" class="campo-mesa"></div>
+                    <button id="ir-vaciar" class="chip-boton" type="button">Vaciar</button>
+                </div>
+                <div class="fila">
+                    <div class="segmentos">
+                        <button id="ir-recta" class="segmento activo" type="button">En línea recta</button>
+                        <button id="ir-articulaciones" class="segmento" type="button">Por articulaciones</button>
+                    </div>
+                    <div id="btn-ir"></div>
+                </div>
+                <div id="ir-motivo" class="motivo"></div>
+                <div id="ir-estado" class="param-estado"></div>
+                <div id="ir-aviso" class="param-estado"></div>
+            </section>
         </main>
 
         <footer id="avisos" class="avisos"></footer>

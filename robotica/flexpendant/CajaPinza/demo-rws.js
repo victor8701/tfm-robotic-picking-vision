@@ -34,7 +34,10 @@
             falloSenal: null,      // texto con el que falla escribir una senal (controlador en manual, senal bloqueada...)
             robtarget: {x: '599.990248680115', y: '-6.50586187839508', z: '690.360188484192',   // brida (tool0) en la base: la pinza hacia abajo
                 q1: '8.4839848568663e-05', q2: '6.20855371380458e-06', q3: '1', q4: '4.8297756620741e-06'},
-            falloRobtarget: null   // texto con el que falla la lectura de la posicion del robot
+            falloRobtarget: null,  // texto con el que falla la lectura de la posicion del robot
+            sinEscrituraEn: null,  // prefijo de ruta donde no se puede crear ni escribir (p. ej. '$HOME/WebApps'): la carpeta de la app de solo lectura
+            duracionIr: 100,       // ms que tarda «Ir a punto» en llegar
+            falloIr: null          // texto con el que falla «Ir a punto» (irOrden = 4, irMensaje)
         }, opciones || {});
         const F = L.FASES;
 
@@ -109,6 +112,30 @@
             while (!condicion()) { await esperar(20, gen); }
         }
 
+        // IrAPunto de MOD_CajaPinza.mod: el TCP llega a (irX, irY, irZ) con la orientacion de ahora; la brida queda tcpZ por detras, sobre el eje z
+        // de la herramienta.
+        async function irAPunto(gen) {
+            poner('irMensaje', '');
+            poner('irOrden', 2);
+            await esperar(o.duracionIr, gen);
+            if (o.falloIr) {
+                poner('irMensaje', o.falloIr);
+                poner('irOrden', 4);
+                return;
+            }
+            const q = ['q1', 'q2', 'q3', 'q4'].map(function (k) { return parseFloat(o.robtarget[k]); });
+            const norma = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]);
+            const w = q[0] / norma;
+            const a = q[1] / norma;
+            const b = q[2] / norma;
+            const c = q[3] / norma;
+            const ez = [2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];
+            const tcpZ = num('tcpZ');
+            o.robtarget = Object.assign({}, o.robtarget, {
+                x: String(num('irX') - tcpZ * ez[0]), y: String(num('irY') - tcpZ * ez[1]), z: String(num('irZ') - tcpZ * ez[2])});
+            poner('irOrden', 3);
+        }
+
         // main_movimiento de MOD_CajaPinza.mod (y las respuestas de T_COM a los mensajes del PC)
         async function programa(gen) {
             poner('hmiPcConectado', o.pcConectado);
@@ -118,10 +145,17 @@
             poner('cajaNum', 0);
             poner('hmiIniciar', false);
             poner('hmiCajaEnPosicion', false);
+            poner('irOrden', 0);
+            poner('irMensaje', '');
             poner('hmiFase', F.ESPERA_INICIAR);
             if (bool('usarHmi')) {
-                await hasta(function () { return bool('hmiIniciar'); }, gen);
+                // Mientras espera INICIAR atiende «Ir a punto» (IrAPunto de MOD_CajaPinza.mod)
+                while (!bool('hmiIniciar')) {
+                    await hasta(function () { return bool('hmiIniciar') || num('irOrden') === 1; }, gen);
+                    if (num('irOrden') === 1 && !bool('hmiIniciar')) { await irAPunto(gen); }
+                }
                 poner('hmiIniciar', false);
+                poner('irOrden', 0);
             }
             poner('hmiFase', F.A_SEGURA);
             poner('nCajas', L.limitarCajas(num('nCajas')));
@@ -247,6 +281,7 @@
         const carpetas = {'$HOME': true};
         Object.keys(ficheros).forEach(function (ruta) { carpetas[ruta.substring(0, ruta.lastIndexOf('/'))] = true; });
         const rechazoFicheros = function () { return o.falloFicheros ? Promise.reject({message: o.falloFicheros}) : null; };
+        const protegida = function (ruta) { return o.sinEscrituraEn && ruta.indexOf(o.sinEscrituraEn) === 0; };
         const FileSystem = {
             getDirectory: function (ruta) {
                 const fallo = rechazoFicheros();
@@ -259,6 +294,7 @@
             createDirectory: function (ruta) {
                 const fallo = rechazoFicheros();
                 if (fallo) { return fallo; }
+                if (protegida(ruta)) { return Promise.reject({message: 'Failed to create directory: sin permiso'}); }
                 carpetas[ruta] = true;
                 return Promise.resolve({});
             },
@@ -270,7 +306,7 @@
                     save: function (sobrescribir) {
                         const fallo = rechazoFicheros();
                         if (fallo) { return fallo; }
-                        if (!carpetas[ruta.substring(0, ruta.lastIndexOf('/'))]) { return Promise.reject({message: 'Failed saving file.'}); }
+                        if (!carpetas[ruta.substring(0, ruta.lastIndexOf('/'))] || protegida(ruta)) { return Promise.reject({message: 'Failed saving file.'}); }
                         if (!sobrescribir && Object.prototype.hasOwnProperty.call(ficheros, ruta)) { return Promise.reject({message: 'File already exists.'}); }
                         ficheros[ruta] = contenido;
                         return Promise.resolve();

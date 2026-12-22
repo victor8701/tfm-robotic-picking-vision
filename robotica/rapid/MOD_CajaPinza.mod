@@ -233,6 +233,18 @@ MODULE MOD_CajaPinza
     PERS num seguroY := -6.5;
     PERS num seguroZ := 543;
 
+    ! ---- Ir a un punto (pestana "Ir a punto" de la app; solo T_ROB1, mientras espera INICIAR TANDA) ----
+    ! irX/irY/irZ: TCP de la pinza (herrPinza) en la base del robot (wobj0), en mm; la orientacion se queda como esta.
+    ! irModo: 0 = en linea recta (MoveL), 1 = por articulaciones (MoveJ). Va a la velocidad maxima de la app (velocidad),
+    ! entre 5 y 250 mm/s. irOrden: 0 nada; 1 la app la pide; 2 moviendose; 3 llegado; 4 fallo (irMensaje dice cual). Si el
+    ! punto no se alcanza o un eje llega a su limite, lo para el controlador de ABB, no este programa.
+    PERS num irX := 0;
+    PERS num irY := 0;
+    PERS num irZ := 0;
+    PERS num irModo := 0;
+    PERS num irOrden := 0;
+    PERS string irMensaje := "";
+
     ! ---- Modo de tanda y reparto de la mesa (las escribe la app antes de INICIAR) ----
     ! modoTanda: 0 = nCajas cajas; 1 = hasta llenar la mesa (se colocan segun llegan hasta que una no quepa).
     ! seguirLlenando: TRUE = la mesa conserva las cajas de antes (el PC las tiene guardadas); vuelve a FALSE
@@ -382,6 +394,8 @@ MODULE MOD_CajaPinza
 
         hmiMensaje := "";
         hmiCaja := "";
+        irOrden := 0;
+        irMensaje := "";
         hmiGiroCaja := sinGiro;
         hmiGiroPc := sinGiro;
         cajaNum := 0;
@@ -390,9 +404,15 @@ MODULE MOD_CajaPinza
         hmiFase := FASE_ESPERA_INICIAR;
         IF usarHmi THEN
             ! Aqui la app ajusta la tanda (nCajas, modoSimulacion, giros, hmiConfirmar) y pulsa INICIAR.
-            ! Los ajustes se leen despues de esa pulsacion.
-            WaitUntil hmiIniciar;
+            ! Los ajustes se leen despues de esa pulsacion. Mientras espera, atiende "Ir a punto" de la app.
+            WHILE NOT hmiIniciar DO
+                WaitUntil hmiIniciar OR (irOrden = 1);
+                IF (irOrden = 1) AND (NOT hmiIniciar) THEN
+                    IrAPunto;
+                ENDIF
+            ENDWHILE
             hmiIniciar := FALSE;
+            irOrden := 0;
         ENDIF
         hmiFase := FASE_A_SEGURA;
 
@@ -692,6 +712,39 @@ MODULE MOD_CajaPinza
         herrBrida.tload.cog := [pinzaCdgX, pinzaCdgY, pinzaCdgZ];
         herrPinza.tload.mass := pinzaMasa;
         herrPinza.tload.cog := [pinzaCdgX, pinzaCdgY, pinzaCdgZ - tcpZ];
+    ENDPROC
+
+    ! Lleva el TCP de la pinza a (irX, irY, irZ) con la orientacion de ahora, a la velocidad de la app. La pide la pestana
+    ! "Ir a punto" (irOrden = 1). Con las configuraciones de ejes de ahora: no cambia de codo ni de muneca.
+    PROC IrAPunto()
+        VAR robtarget destino;
+        VAR speeddata vIr := [50, 500, 5000, 1000];
+        VAR num v;
+
+        irMensaje := "";
+        irOrden := 2;
+        AplicarSeguro;
+        v := velocidad;
+        IF v < 5 THEN
+            v := 5;
+        ENDIF
+        IF v > 250 THEN
+            v := 250;
+        ENDIF
+        vIr.v_tcp := v;
+        destino := CRobT(\Tool:=herrPinza \WObj:=wobj0);
+        destino.trans := [irX, irY, irZ];
+        IF irModo = 1 THEN
+            MoveJ destino, vIr, fine, herrPinza \WObj:=wobj0;
+        ELSE
+            MoveL destino, vIr, fine, herrPinza \WObj:=wobj0;
+        ENDIF
+        irOrden := 3;
+        RETURN;
+    ERROR
+        irMensaje := "Error " + NumToStr(ERRNO, 0) + " al mover: mira el Event Log";
+        irOrden := 4;
+        RETURN;
     ENDPROC
 
     ! Modo real sin boton: espera CajaEnRecogida, como mucho tMaxCaja s (0 = sin limite).

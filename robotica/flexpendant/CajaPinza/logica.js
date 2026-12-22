@@ -108,6 +108,12 @@
         camaraLista3:      {tipo: 'string', clave: 'camaraLista3'},
         camaraFotos:       {tipo: 'num',    clave: 'camaraFotos'},
         camaraEstado:      {tipo: 'string', clave: 'camaraEstado'},
+        irX:               {tipo: 'num',    clave: 'irX', escribe: true, lee: false},
+        irY:               {tipo: 'num',    clave: 'irY', escribe: true, lee: false},
+        irZ:               {tipo: 'num',    clave: 'irZ', escribe: true, lee: false},
+        irModo:            {tipo: 'num',    clave: 'irModo', escribe: true, lee: false},
+        irOrden:           {tipo: 'num',    clave: 'irOrden', escribe: true},
+        irMensaje:         {tipo: 'string', clave: 'irMensaje'},
         hmiCaja:           {tipo: 'string', clave: 'caja'}
     });
 
@@ -356,6 +362,16 @@
         return filas.join('\r\n') + '\r\n';
     }
 
+    // El texto de ultimos_ajustes.csv, que la app reescribe sola cada vez que cambia un ajuste: los ajustes de ahora con unas lineas de
+    // comentario delante (desdeCsv las ignora), para que lo que hay en la carpeta de la app sea lo ultimo que se uso aunque no se guardara.
+    function textoUltimosAjustes(e, fecha) {
+        const s = e.senalesPinza || {};
+        return ['# Ultimos ajustes de la app Celda de cajas, escritos solos al cambiar un ajuste (' + fecha + ').',
+            '# Para volver a ellos: Parametros > Cargar de fichero > ultimos_ajustes. Posiciones y alturas en mm, en el sistema Base del robot.',
+            '# Senales de la pinza en la app (no cambian lo que usa RAPID): cerrar = ' + (s.cerrar || '') + ', abrir = ' + (s.abrir || '')
+                + ', confirmacion = ' + (s.confirmacion || '')].join('\r\n') + '\r\n' + aCsv(e);
+    }
+
     // Lee un CSV de ajustes (el que escribe aCsv, o uno editado a mano: separador ; , o tabulador, coma decimal si el separador no
     // es la coma, cabecera opcional, lineas vacias o con # ignoradas). Devuelve lo que cambiaria y lo que no vale; no toca nada.
     function desdeCsv(texto, e) {
@@ -503,6 +519,9 @@
             cajasVariables: true,
             mensajes: false,
             caja: '',
+            irX: 0, irY: 0, irZ: 0, irModo: 0,   // Ir a punto: lo ultimo que se pidio (modo 0 = recta, 1 = articulaciones)
+            irOrden: 0,            // 0 nada, 1 pedida, 2 moviendose, 3 llegado, 4 fallo (RAPID)
+            irMensaje: '',         // por que fallo
             senales: {sensor: null, cinta: null, pinzaCerrar: null, pinzaCerrada: null, pinzaAbrir: null},
             // Ordenes de pinza vistas por la senal PinzaCerrar (subida = cerrar, bajada = abrir) en la tanda en curso;
             // cambio: cuando cambio por ultima vez PinzaCerrar o PinzaCerrada (ms).
@@ -1032,6 +1051,97 @@
         return {cambios: cambios, iguales: iguales};
     }
 
+    // ---- Ir a un punto: el TCP de la pinza a unas coordenadas de la base. RAPID: IrAPunto (PERS irX, irY, irZ, irModo, irOrden, irMensaje) ----
+    const IR_ORDEN = Object.freeze({NADA: 0, PEDIDA: 1, MOVIENDO: 2, LLEGADO: 3, FALLO: 4});
+    const IR_LIMITE_MM = 3000;           // lo que acepta un campo; el robot mas largo llega a 1,5 m
+    const IR_VELOCIDAD = Object.freeze({min: 5, max: 250});   // los mm/s de IrAPunto (la velocidad maxima de la app, acotada)
+    const IR_EJES = Object.freeze(['x', 'y', 'z']);
+    const IR_PERS = /^ir(X|Y|Z|Modo|Orden|Mensaje)$/;
+
+    // Un campo X, Y o Z: vacio = «como esta»; si no, un numero en mm (coma o punto).
+    function leerCoordenada(texto) {
+        const t = String(texto === undefined || texto === null ? '' : texto).trim().replace(',', '.');
+        if (t === '') { return {ok: true, vacio: true}; }
+        if (!/^-?\d+(\.\d+)?$/.test(t)) { return {ok: false, motivo: 'no es un número'}; }
+        const v = Math.round(parseFloat(t) * 10) / 10;
+        if (Math.abs(v) > IR_LIMITE_MM) { return {ok: false, motivo: 'se sale del margen (de -' + IR_LIMITE_MM + ' a ' + IR_LIMITE_MM + ' mm)'}; }
+        return {ok: true, vacio: false, valor: v};
+    }
+
+    function velocidadIr(e) {
+        const v = aNum(e.velocidad, IR_VELOCIDAD.max);
+        return Math.min(IR_VELOCIDAD.max, Math.max(IR_VELOCIDAD.min, v));
+    }
+
+    // Que se puede hacer ahora: RAPID tiene que estar en marcha y esperando INICIAR TANDA (ahi atiende la orden), con el modulo que trae IrAPunto.
+    function puedeIrAPunto(e) {
+        if (!e.rws) { return {ok: false, motivo: 'Sin conexión con RAPID.'}; }
+        const sin = e.faltan.filter(function (n) { return IR_PERS.test(n); });
+        if (sin.length > 0) {
+            return {ok: false, motivo: 'El MOD_CajaPinza del controlador es el antiguo: no tiene «Ir a punto» (faltan ' + sin.join(', ') + '). Carga el nuevo en T_ROB1 y en T_COM.'};
+        }
+        if (e.ejecucion === 'stopped') { return {ok: false, motivo: 'RAPID está parado: pulsa Play (robot en Manual, con el dispositivo de habilitación).'}; }
+        if (e.irOrden === IR_ORDEN.PEDIDA || e.irOrden === IR_ORDEN.MOVIENDO) { return {ok: false, motivo: 'El robot se está moviendo a un punto.'}; }
+        if (e.fase !== FASES.ESPERA_INICIAR) {
+            return {ok: false, motivo: e.fase === FASES.PARADO ? 'RAPID todavía no espera INICIAR TANDA: espera unos segundos tras Play.'
+                : 'Solo se puede antes de INICIAR TANDA: ahora hay una tanda en marcha o terminada (pulsa ABORTAR o relanza el programa).'};
+        }
+        return {ok: true, motivo: ''};
+    }
+
+    const mm1Ir = function (v) { return (Math.round(v * 10) / 10).toString().replace('.', ','); };
+    const textoMm = mm1Ir;   // un numero en mm con un decimal y coma, como se lee en pantalla
+
+    // Lo que se pide (textos de los tres campos), con la posicion de ahora (TCP en la base, de tcpDeRobtarget) para lo que se deja vacio.
+    // Devuelve {ok, motivo} o {ok, destino {x, y, z}, mantiene {x, y, z}, modo, velocidad, distancia, lineas} (lineas: lo que se ensena al confirmar).
+    function planIrAPunto(textos, actual, e) {
+        const destino = {};
+        const mantiene = {};
+        for (let i = 0; i < IR_EJES.length; i++) {
+            const eje = IR_EJES[i];
+            const c = leerCoordenada(textos[eje]);
+            if (!c.ok) { return {ok: false, motivo: 'La ' + eje.toUpperCase() + ' ' + c.motivo + '.'}; }
+            mantiene[eje] = c.vacio;
+            destino[eje] = c.vacio ? null : c.valor;
+        }
+        if (IR_EJES.every(function (eje) { return mantiene[eje]; })) {
+            return {ok: false, motivo: 'Escribe al menos una coordenada: lo que dejes vacío se queda como está.'};
+        }
+        if (IR_EJES.some(function (eje) { return mantiene[eje]; })) {
+            const falta = !actual || !IR_EJES.every(function (eje) { return Number.isFinite(actual[eje]); });
+            if (falta) { return {ok: false, motivo: 'No sé dónde está el robot ahora: pulsa «Leer posición» o rellena las tres coordenadas.'}; }
+            IR_EJES.forEach(function (eje) { if (mantiene[eje]) { destino[eje] = Math.round(actual[eje] * 10) / 10; } });
+        }
+        const recta = e.irModo !== 1;
+        const velocidad = velocidadIr(e);
+        let distancia = null;
+        const lineas = [];
+        if (actual && IR_EJES.every(function (eje) { return Number.isFinite(actual[eje]); })) {
+            distancia = Math.sqrt(IR_EJES.reduce(function (s, eje) { return s + Math.pow(destino[eje] - actual[eje], 2); }, 0));
+            if (distancia < 0.05) { return {ok: false, motivo: 'El robot ya está en ese punto.'}; }
+        }
+        lineas.push('Las puntas de los dedos (TCP de la pinza) irán a ' + IR_EJES.map(function (eje) {
+            return eje.toUpperCase() + ' = ' + mm1Ir(destino[eje]) + ' mm' + (mantiene[eje] ? ' (como está)' : '');
+        }).join(', ') + ', en el sistema Base del robot.');
+        if (actual && Number.isFinite(actual.x)) {
+            lineas.push('Ahora están en X = ' + mm1Ir(actual.x) + ', Y = ' + mm1Ir(actual.y) + ', Z = ' + mm1Ir(actual.z) + ' mm'
+                + (distancia === null ? '' : ' (a ' + mm1Ir(distancia) + ' mm).'));
+        }
+        lineas.push('Va ' + (recta ? 'en línea recta' : 'por articulaciones') + ' a ' + velocidad + ' mm/s y no cambia la orientación. Mano en el paro y en el dispositivo de habilitación. ¿Mover el robot?');
+        return {ok: true, destino: destino, mantiene: mantiene, modo: recta ? 0 : 1, velocidad: velocidad, distancia: distancia, lineas: lineas};
+    }
+
+    // Lo que ensena la pestana: si se puede, por que no y como va la ultima orden.
+    function vistaIrAPunto(e) {
+        const puede = puedeIrAPunto(e);
+        let texto = '';
+        let nivel = '';
+        if (e.irOrden === IR_ORDEN.PEDIDA || e.irOrden === IR_ORDEN.MOVIENDO) { texto = 'Moviendo el robot…'; }
+        else if (e.irOrden === IR_ORDEN.LLEGADO) { texto = 'Ha llegado al punto.'; nivel = 'ok'; }
+        else if (e.irOrden === IR_ORDEN.FALLO) { texto = e.irMensaje || 'No ha podido llegar al punto.'; nivel = 'error'; }
+        return {puede: puede.ok, motivo: puede.motivo, texto: texto, nivel: nivel, recta: e.irModo !== 1, moviendo: e.irOrden === IR_ORDEN.PEDIDA || e.irOrden === IR_ORDEN.MOVIENDO};
+    }
+
     // ---- Textos de cada momento ----
     function textoFase(fase, e) {
         switch (fase) {
@@ -1167,7 +1277,8 @@
 
         // Botones
         let motivoIniciar = '';
-        const iniciarListo = puedeActuar && fase === FASES.ESPERA_INICIAR;
+        const irMoviendo = e.irOrden === IR_ORDEN.PEDIDA || e.irOrden === IR_ORDEN.MOVIENDO;   // Ir a punto en marcha
+        const iniciarListo = puedeActuar && fase === FASES.ESPERA_INICIAR && !irMoviendo;
         // El tecnico puede iniciar aunque la estimacion diga que no caben (es solo una estimacion, y el PC para si no hay sitio); el operario no.
         const iniciarOk = iniciarListo && (!faltaSitio || tecnico);
         if (!iniciarOk) {
@@ -1177,6 +1288,7 @@
             } else if (!e.rws) { motivoIniciar = 'Sin conexión con RAPID.'; }
             else if (!e.usarHmi) { motivoIniciar = 'RAPID tiene usarHmi = FALSE: no espera a la app.'; }
             else if (parado) { motivoIniciar = 'El programa está parado: pulsa Play.'; }
+            else if (irMoviendo && fase === FASES.ESPERA_INICIAR) { motivoIniciar = 'El robot se está moviendo a un punto (pestaña Ir a punto).'; }
             else if (fase === FASES.PARADO) { motivoIniciar = 'Arranca el programa con Play.'; }
             else if (fase === FASES.FIN) { motivoIniciar = 'Tanda terminada: para otra, relanza el PC y pulsa Play.'; }
             else if (fase === FASES.MESA_LLENA) { motivoIniciar = 'Mesa llena: para otra tanda, relanza el PC y pulsa Play.'; }
@@ -1462,6 +1574,9 @@
         urlRobtarget: urlRobtarget, MECHUNIT: MECHUNIT,
         VALORES_VISITA: VALORES_VISITA, cambiosVisita: cambiosVisita,
         AJUSTES: AJUSTES, valoresPorDefecto: valoresPorDefecto, cambiosHacia: cambiosHacia, aCsv: aCsv, desdeCsv: desdeCsv,
+        textoUltimosAjustes: textoUltimosAjustes,
+        IR_ORDEN: IR_ORDEN, IR_VELOCIDAD: IR_VELOCIDAD, leerCoordenada: leerCoordenada, velocidadIr: velocidadIr,
+        puedeIrAPunto: puedeIrAPunto, planIrAPunto: planIrAPunto, vistaIrAPunto: vistaIrAPunto, textoMm: textoMm,
         nombreFicheroValido: nombreFicheroValido, carpetasDe: carpetasDe, opcionesCarpeta: opcionesCarpeta,
         CABECERA_HISTORIAL: CABECERA_HISTORIAL,
         nuevoResumen: nuevoResumen, marcarIncidencia: marcarIncidencia, cerrarResumen: cerrarResumen,

@@ -111,7 +111,8 @@ def test_la_lista_de_giros_de_la_app_es_la_que_calcula_rapid():
 
 
 def test_rapid_espera_las_ordenes_de_la_app_y_las_devuelve_a_false():
-    assert re.search(r"WaitUntil hmiIniciar;\s*hmiIniciar := FALSE;", MODULO)
+    # INICIAR: mientras espera, el programa atiende tambien «Ir a punto» (irOrden = 1) y solo sale del bucle con INICIAR
+    assert re.search(r"WHILE NOT hmiIniciar DO\s*WaitUntil hmiIniciar OR \(irOrden = 1\);\s*IF \(irOrden = 1\) AND \(NOT hmiIniciar\) THEN\s*IrAPunto;\s*ENDIF\s*ENDWHILE\s*hmiIniciar := FALSE;", MODULO)
     assert re.search(r"WaitUntil hmiCajaEnPosicion;\s*hmiCajaEnPosicion := FALSE;", MODULO)
     # la orden vieja no puede disparar la caja siguiente: se baja antes de esperar
     assert re.search(r"hmiCajaEnPosicion := FALSE;\s*hmiFase := FASE_ESPERA_CAJA;", MODULO)
