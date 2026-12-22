@@ -53,6 +53,25 @@ def lineas_calibracion(fuente) -> list[str]:
     modelo = getattr(fuente, "modelo", None)
     if modelo is None:
         return ["CALIBRACION DE LA CAMARA: no aplica (la caja no sale de una camara calibrada)"]
+    return lineas_de_dudas(modelo) + _lineas_de_origen(modelo)
+
+
+def lineas_de_dudas(modelo) -> list[str]:
+    """«!!! CALIBRACION SOSPECHOSA ...»: lo que no es creible de la calibracion (ModeloCamara.dudas); vacio si no hay dudas o el modelo no las da."""
+    dudas = getattr(modelo, "dudas", None)
+    if not callable(dudas):
+        return []
+    try:
+        lista = list(dudas())
+    except Exception:  # noqa: BLE001 - un modelo raro no debe tirar el arranque: es solo un aviso
+        return []
+    if not lista:
+        return []
+    return ["!!! CALIBRACION SOSPECHOSA: " + "; ".join(lista) + " !!!",
+            "!!! No te fies de las posiciones de la camara: calibra otra vez con el tablero tocando las esquinas (python -m calibracion.app_camara) !!!"]
+
+
+def _lineas_de_origen(modelo) -> list[str]:
     info = getattr(modelo, "info", None) or {}
     origen = str(info.get("origen", "sin indicar"))
     if origen == ORIGEN_CALIBRACION_MEDIDA:

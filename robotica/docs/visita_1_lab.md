@@ -223,6 +223,8 @@ Si la mesa queda lejos del punto de espera, sube el **Límite del EGM** (pide co
 2. **Pestañas 4 y 5** otra vez con la caja y su cuerda sobre la marca: error en verde (< 10 mm). **Comprueba el centro con el flexómetro** desde la base.
 3. **Guardar todo.** Si avisa de que la superficie o el punto de recogida no son los de RAPID, pon los mismos en la app (Parámetros → Recogida) o corrígelos en la ventana.
 
+4. **Comprueba lo guardado** (sin ventana): `python -m celda.comprobar_camara celda\config_celda_lab.json` tiene que acabar en `RESULTADO: creible y MEDIDA`. Dice la focal, la distorsión y a qué altura queda la cámara; una focal de 9000 px o una distorsión de cientos (como el 21-dic) sale como **NO CREIBLE**, y el PC no arranca en modo cámara con ella.
+
 **Seguir si:** el centro medido coincide con el real a 10 mm o menos.
 
 ## Bloque 6. La primera caja

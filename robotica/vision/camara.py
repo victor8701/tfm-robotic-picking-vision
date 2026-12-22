@@ -53,6 +53,36 @@ class ModeloCamara:
         """Centro óptico de la cámara en la base (mm)."""
         return self.T_base_cam.t
 
+    def altura_sobre_el_plano(self) -> float | None:
+        """Distancia (mm) del centro óptico al plano de la cinta con el que se calibró (info['z_plano_mm']); None si no se sabe."""
+        z = self.info.get("z_plano_mm")
+        return abs(float(self.posicion[2]) - float(z)) if isinstance(z, (int, float)) else None
+
+    def dudas(self) -> list[str]:
+        """Lo que no es creíble de esta calibración (lista vacía = nada raro), en ASCII para la consola de Windows. Un error de reproyección bajo no
+        basta: el 21-dic-2026 salió focal 9102 px, k2 = -765 y la cámara a 5,7 m con 0,24 px de error, y la cámara puso la caja a 640 mm de donde
+        estaba. Los límites son anchos a propósito: lo que se rechaza no se parece a ninguna webcam."""
+        dudas = []
+        ancho, alto = self.tam
+        K = np.asarray(self.K, dtype=float)
+        d = np.asarray(self.dist, dtype=float).reshape(-1)
+        fx, fy, cx, cy = K[0, 0], K[1, 1], K[0, 2], K[1, 2]
+        if not 0.35 * ancho <= fx <= 4.0 * ancho:
+            dudas.append(f"la focal ({fx:.0f} px) no es creible para una imagen de {ancho} px de ancho (lo normal esta entre {0.5 * ancho:.0f} y "
+                         f"{1.5 * ancho:.0f} px)")
+        if fy <= 0 or not 0.8 <= fx / fy <= 1.25:
+            dudas.append(f"fx ({fx:.0f} px) y fy ({fy:.0f} px) deberian ser casi iguales")
+        if abs(cx - ancho / 2.0) > 0.3 * ancho or abs(cy - alto / 2.0) > 0.3 * alto:
+            dudas.append(f"el centro optico ({cx:.0f}, {cy:.0f}) esta muy lejos del centro de la imagen ({ancho / 2.0:.0f}, {alto / 2.0:.0f})")
+        if len(d) >= 2 and (abs(d[0]) > 2.0 or abs(d[1]) > 5.0):
+            dudas.append(f"la distorsion (k1 = {d[0]:.2f}, k2 = {d[1]:.2f}) es absurda: lo normal esta entre -1 y 1")
+        if len(d) >= 4 and (abs(d[2]) > 0.2 or abs(d[3]) > 0.2):
+            dudas.append(f"la distorsion tangencial (p1 = {d[2]:.3f}, p2 = {d[3]:.3f}) es absurda: lo normal esta por debajo de 0,02")
+        altura = self.altura_sobre_el_plano()
+        if altura is not None and not 150.0 <= altura <= 4000.0:
+            dudas.append(f"la camara queda a {altura:.0f} mm del plano de la cinta: una camara sobre la mesa esta entre 150 y 4000 mm")
+        return dudas
+
     def rayos_base(self, px) -> np.ndarray:
         """Direcciones unitarias, en la base, de los rayos que pasan por los píxeles (N, 2). Corrige la distorsión."""
         pts = np.asarray(px, dtype=np.float64).reshape(-1, 1, 2)

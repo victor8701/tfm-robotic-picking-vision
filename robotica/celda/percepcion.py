@@ -188,6 +188,11 @@ class FuenteCamara:
             if fondo is None:
                 raise ValueError(f"camara.fondo: no puedo leer {c['fondo']}")
         modelo = ModeloCamara.cargar(c["calibracion"])   # antes que abrir la camara: si falta la calibracion, que lo diga primero
+        dudas = modelo.dudas()
+        if dudas and not c.get("permitir_calibracion_rara"):
+            raise ValueError(f"la calibracion de la camara ({c['calibracion']}) no es creible: " + "; ".join(dudas) + ". Calibra otra vez con el tablero "
+                             "(python -m calibracion.app_camara: unas 15 fotos del tablero inclinado y tocar las esquinas con el robot). Se puede mirar con "
+                             "python -m celda.comprobar_camara <config>.json; si estas seguro de que es correcta, camara.permitir_calibracion_rara = true")
         fuente = cls(proveedor if proveedor is not None else abrir_proveedor(c.get("origen") or {}), modelo, cfg.z_cinta,
                      None if c.get("alto_mm") is None else float(c["alto_mm"]), params, fondo, cfg.centro_recogida, cfg.t_max_camara)
         fuente.max_cajas = int(c.get("cajas", 1)) if c.get("cajas") != "todas" else None   # la vista previa identifica 1 caja salvo que se pida otra cosa
