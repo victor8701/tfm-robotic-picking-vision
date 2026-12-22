@@ -155,13 +155,14 @@ MODULE MOD_CajaPinza
     PERS num mesaAncho := 1000;
     PERS num mesaZ := 320;
     PERS num mesaHueco := 40;
-    ! Limites del robot que el PC aplica a todos los puntos (la app los muestra, no los cambia).
+    ! Limites del robot que el PC aplica a todos los puntos (se cambian en la app: Parametros > Movimiento y seguridad).
     ! egmMaxPos: el controlador para el EGM si la referencia se aleja mas de esto de la posicion de espera
     ! (\MaxPosDeviation de EGMActPose). Con 1000 solo llegan los huecos de la mesa mas cercanos; el valor por
     ! defecto, 1500, da sitio a unas 8 cajas de 200 mm, pero esta sin comprobar que el controlador lo acepta
     ! (si no, ponerlo a 1000 aqui o en la app).
-    ! alcanceMax: radio maximo, en horizontal desde el eje de la base, hasta el que llega la pinza con
-    ! comodidad (comprobado con la cinematica del GoFa hasta TCP z = 585).
+    ! alcanceMax: radio maximo, en horizontal desde el eje de la base, hasta el que el PC deja llevar la pinza.
+    ! 790 es lo comodo del GoFa de 0,95 m (comprobado con su cinematica hasta TCP z = 585); con el GoFa de 1,52 m
+    ! se sube desde la app (el trabajo de Robotica Industrial llego a 1004 mm). Si es por alcance, que pare ABB.
     PERS num egmMaxPos := 1500;
     PERS num alcanceMax := 790;
 

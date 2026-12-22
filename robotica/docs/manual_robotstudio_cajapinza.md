@@ -246,7 +246,7 @@ Para ver la pantalla sin controlador, abre `index.html?demo` en un navegador: us
 | Movimiento y seguridad | `velocidad` | Velocidad máxima del TCP que manda el PC, 5 a 100 mm/s (100 = el tope del puente, `paso_mm 0.4`). Empezar lento. Protegido. | 100 |
 | Movimiento y seguridad | `zMinima` | Suelo del TCP: el PC rechaza puntos por debajo (0 = el menor de `zCinta` y `mesaZ`). Protegido. | 0 |
 | Movimiento y seguridad | `seguroX/Y/Z` | Punto de espera (TCP) donde empieza cada sesión EGM; RAPID recalcula `pSeguro`, `pSeguroBrida` y `pStart` con ellos y con `tcpZ` al empezar. Protegido. | 600, −6,5, 543 |
-| Movimiento y seguridad | `egmMaxPos`, `alcanceMax` | Límite del EGM (protegido) y radio máximo de la pinza (solo se muestra). | 1500, 790 |
+| Movimiento y seguridad | `egmMaxPos`, `alcanceMax` | Límite del EGM (protegido) y radio máximo de la pinza que el PC deja usar (se cambia aquí; 790 es el del GoFa de 0,95 m, con el de 1,52 m se sube: el límite real lo pone ABB). | 1500, 790 |
 
 **Valores por defecto y ficheros.** Arriba de la pestaña hay tres botones y un campo de nombre:
 - **Valores por defecto**: pone en todos los ajustes (esta pestaña, la zona de la mesa y la caja de referencia; no los de cada tanda) el valor que tiene el módulo al cargarlo. Pide confirmación, dice cuántos cambian y avisa si entre ellos hay protegidos; si ya están todos, no hace nada.

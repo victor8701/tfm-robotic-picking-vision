@@ -59,7 +59,7 @@
         mesaGiro:          {tipo: 'num',    clave: 'mesaGiro', escribe: true},
         mesaJunta:         {tipo: 'num',    clave: 'mesaJunta', escribe: true},
         egmMaxPos:         {tipo: 'num',    clave: 'egmMaxPos', escribe: true},
-        alcanceMax:        {tipo: 'num',    clave: 'alcanceMax'},
+        alcanceMax:        {tipo: 'num',    clave: 'alcanceMax', escribe: true},
         cajaLargo:         {tipo: 'num',    clave: 'cajaLargo', escribe: true},
         cajaAncho:         {tipo: 'num',    clave: 'cajaAncho', escribe: true},
         cajaAlto:          {tipo: 'num',    clave: 'cajaAlto', escribe: true},
@@ -279,8 +279,9 @@
                 {clave: 'egmMaxPos', nombre: 'Límite del EGM', unidad: 'mm', min: 500, max: 2000, protegido: true,
                     tituloConfirmar: 'Cambiar el límite del EGM',
                     ayuda: 'Distancia máxima al punto de espera. Es lo que más limita cuántas cajas caben en la mesa.'},
-                {clave: 'alcanceMax', tipo: 'lectura', nombre: 'Alcance máximo', unidad: 'mm',
-                    ayuda: 'Radio máximo de la pinza desde el eje del robot. Solo se muestra.'}
+                {clave: 'alcanceMax', nombre: 'Alcance máximo', unidad: 'mm', min: 300, max: 2000,
+                    ayuda: 'Radio máximo de la pinza desde el eje del robot que el PC deja usar. 790 es para el GoFa de 0,95 m; el del laboratorio llegó a 1000 mm. '
+                        + 'Si te pasas, el que para el robot es el controlador de ABB.'}
             ]}
     ]);
     const CAMPOS_PARAMETROS = Object.freeze(PARAMETROS.reduce(function (todos, s) {

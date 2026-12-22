@@ -554,8 +554,8 @@ test('la ventana Parametros reparte los ajustes en secciones y dice por que algu
     assert.equal(item('agarreHundimiento').activo, false);   // modo Porcentaje
     assert.match(item('agarreHundimiento').nota, /modo Desde la tapa/);
     assert.equal(item('agarrePorcentaje').activo, true);
-    assert.equal(item('alcanceMax').tipo, 'lectura');
-    assert.equal(item('alcanceMax').activo, false);
+    assert.equal(item('alcanceMax').activo, true);            // se escribe en RAPID como el limite del EGM, sin confirmacion
+    assert.equal(item('alcanceMax').protegido, false);
     assert.deepEqual(['velocidad', 'zMinima', 'zCinta', 'tcpZ', 'seguroX', 'egmMaxPos', 'recogidaTolX'].map((c) => item(c).protegido), new Array(7).fill(true));
     assert.equal(item('tAgarre').protegido, false);
     // en real con camara: se activan los ajustes de la camara y X, Y
@@ -636,11 +636,11 @@ test('la tarjeta Pinza usa el tiempo maximo de la app para decir SIN CONFIRMACIO
 test('los ajustes que se reponen, guardan y cargan son los de Parametros, la mesa y la caja de referencia', () => {
     const claves = L.AJUSTES.map((a) => a.clave);
     assert.equal(new Set(claves).size, claves.length);
-    for (const c of ['recogidaModo', 'agarreModo', 'velocidad', 'tiempoConv', 'seguroZ', 'egmMaxPos', 'mesaX0', 'mesaHueco', 'cajaLargo', 'cajaAlto']) {
+    for (const c of ['recogidaModo', 'agarreModo', 'velocidad', 'tiempoConv', 'seguroZ', 'egmMaxPos', 'alcanceMax', 'mesaX0', 'mesaHueco', 'cajaLargo', 'cajaAlto']) {
         assert.ok(claves.includes(c), c);
     }
     // lo de cada tanda y lo de solo lectura no entra
-    for (const c of ['nCajas', 'modoSimulacion', 'indiceFijo', 'hmiConfirmar', 'confirmar', 'mensajes', 'cajasVariables', 'alcanceMax']) {
+    for (const c of ['nCajas', 'modoSimulacion', 'indiceFijo', 'hmiConfirmar', 'confirmar', 'mensajes', 'cajasVariables']) {
         assert.equal(claves.includes(c), false, c);
     }
     const defecto = L.valoresPorDefecto();
@@ -1105,4 +1105,30 @@ test('Valores de la visita: cinco ajustes (modo Real, 1 caja, 30 mm/s, camara, h
     assert.deepEqual(L.cambiosVisita(puestos), {cambios: [], iguales: 5});
     // no menciona el agarre, la zona de la mesa ni nada mas
     assert.equal(r.cambios.some((c) => /agarre|mesa|zCinta|tcp/i.test(c.clave)), false);
+});
+
+test('el CSV del primer contacto sin camara se lee entero y, sobre lo que dejo la app el 21-dic, solo cambia lo que dice la guia', () => {
+    const texto = require('node:fs').readFileSync(path.join(__dirname, '..', '..', 'docs', 'ejemplos', 'primer_contacto_posiciones_fijas.csv'), 'utf8');
+    // lo que la app guardo en el laboratorio el 21-dic (PM_2026_12_21.csv): camara, recogida (950, 300), zCinta 100, cuerda, caja 375 x 240 x 130
+    const del21 = Object.assign(L.estadoInicial(), {recogidaModo: 1, recogidaX: 950, recogidaY: 300, zCinta: 100, agarreModo: 2, agarreHundimiento: 20,
+        confirmarPinza: true, seguroX: 750, seguroY: 200, seguroZ: 300, mesaX0: -155, mesaY0: 330, mesaLargo: 700, mesaAncho: 700, mesaZ: 0,
+        cajaLargo: 375, cajaAncho: 240, cajaAlto: 130});
+    const r = L.desdeCsv(texto, del21);
+    assert.deepEqual(r.ignorados, []);                       // ninguna linea desconocida, fuera de margen o no numerica
+    assert.equal(r.reconocidos, 13);
+    const ahora = Object.fromEntries(r.cambios.map((c) => [c.clave, c.ahora]));
+    assert.deepEqual([ahora.recogidaModo, ahora.recogidaX, ahora.recogidaY], [0, 858, 242]);   // Fija, en el centro de la zona de recogida antigua
+    assert.equal(ahora.confirmarPinza, false);                         // no hay sensor de pinza cerrada
+    assert.deepEqual([ahora.tAgarre, ahora.tSuelta, ahora.holguraSuelta, ahora.velocidad], [1.5, 1.5, 10, 30]);
+    assert.equal(ahora.alcanceMax, 1300);                              // editable desde la app: el limite lo pone ABB
+    assert.deepEqual([ahora.mesaX0, ahora.mesaY0, ahora.mesaLargo, ahora.mesaAncho], [-152.5, 357.5, 460, 330]);
+    // no toca las alturas (se miden), ni la pinza, ni la caja, ni el punto de espera, ni el hueco y la junta de la mesa
+    for (const c of ['zCinta', 'mesaZ', 'tcpZ', 'agarreModo', 'agarreHundimiento', 'cajaLargo', 'cajaAncho', 'cajaAlto', 'seguroX', 'seguroY', 'seguroZ',
+        'mesaHueco', 'mesaJunta']) {
+        assert.equal(c in ahora, false, c);
+    }
+    // con esa zona la estimacion de la app dice que cabe una caja: si no, diria «Caben 0 cajas» y asustaria aunque el PC la coloque bien
+    // (la app cuenta el hueco de las mordazas por los cuatro lados: 375 + 80 = 455 de largo; el PC, la junta en X: 375 + 30 = 405)
+    const e = Object.assign({}, del21, ahora);
+    assert.equal(L.estimarMesa(L.mesaDeEstado(e), L.cajaDeReferencia(e), L.limitesDeEstado(e)).capacidad, 1);
 });

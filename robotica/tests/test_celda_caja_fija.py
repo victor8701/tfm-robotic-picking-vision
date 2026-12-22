@@ -111,3 +111,39 @@ def test_si_rapid_tiene_la_posicion_en_camara_y_el_pc_no_tiene_camara_lo_dice(tm
     assert isinstance(excepcion, RuntimeError) and "caja_fija" in str(excepcion) and "Fija" in str(excepcion)
     assert "adelante" not in mensajes
 
+
+# ---------------------------------------------------------------- los ficheros del primer contacto
+def _csv_primer_contacto() -> dict:
+    filas = (RAIZ / "docs" / "ejemplos" / "primer_contacto_posiciones_fijas.csv").read_text(encoding="utf-8").splitlines()
+    return {f.split(";")[0]: float(f.split(";")[1]) for f in filas if f and not f.startswith("#") and not f.startswith("parametro;")}
+
+
+def test_el_json_sin_camara_y_el_csv_de_parametros_dicen_lo_mismo():
+    cfg = cargar(RAIZ / "celda" / "config_celda_lab_fija.json")
+    csv = _csv_primer_contacto()
+    assert cfg.modo_simulacion is False and cfg.camara is None
+    assert cfg.caja_fija == (375.0, 240.0, 130.0, 0.0)               # la caja de referencia que la app dejo el 21-dic: 375 x 240 x 130
+    assert cfg.centro_recogida == (csv["recogidaX"], csv["recogidaY"])
+    assert cfg.mesa == (csv["mesaX0"], csv["mesaY0"])
+    assert csv["recogidaModo"] == 0 and csv["confirmarPinza"] == 0     # Fija y sin esperar a un sensor que no existe
+    assert isinstance(crear_fuente(cfg), FuenteFija)
+
+
+def test_con_los_valores_del_primer_contacto_el_pc_deja_la_caja_en_el_pale_antiguo_y_llega_a_las_dos_posiciones():
+    # Es lo que dice la guia: recoge en (858, 242), a 891 mm de la base, y deja la caja con su centro en (50; 527,5). Con el alcance de 790 del GoFa
+    # de 0,95 m el PC se negaria (lo prueba otro test); con el de este robot, que llego a 1004 mm en el trabajo antiguo, vale. El resto de los
+    # valores son los que la app dejo en el laboratorio el 21-dic (hueco 40, junta 15, cuerda 20, punto de espera 750, 200, 300) y las alturas, a 0.
+    from celda.planificacion import Mesa, Reparto, planificar, validar_puntos
+    from test_celda_lab import cfg_lab
+    csv = _csv_primer_contacto()
+    caja = Caja(375.0, 240.0, 130.0, 0.0, (csv["recogidaX"], csv["recogidaY"]))
+    mesa = Mesa(csv["mesaX0"], csv["mesaY0"], csv["mesaLargo"], csv["mesaAncho"], 0.0, 40.0, 0.0, 15.0)
+    cfg = cfg_lab(z_cinta=0.0, z_mesa=mesa.z, cuerda_altura=20.0, holgura_suelta=csv["holguraSuelta"], alcance_max=csv["alcanceMax"],
+                  centro_recogida=(csv["recogidaX"], csv["recogidaY"]), desviacion_egm_max=1500.0, ventana_inicio=(750.0, 200.0, 300.0))
+    destino = Reparto(mesa).colocar(caja, cfg)
+    assert (destino.x, destino.y) == pytest.approx((50.0, 527.5))
+    puntos = planificar(caja, cfg, destino)
+    validar_puntos(puntos, cfg)                                    # ni el alcance, ni la ventana del EGM, ni el puente se oponen
+    assert puntos[0].puntos[-1].t[2] == pytest.approx(0.0 + 130.0 + 20.0)       # agarra a z = zCinta + alto + cuerda
+    assert puntos[1].puntos[-1].t[2] == pytest.approx(0.0 + 130.0 + 20.0 + 10.0)  # y suelta a z = mesaZ + alto + cuerda + holgura
+    assert (csv["recogidaX"] ** 2 + csv["recogidaY"] ** 2) ** 0.5 > 790.0
