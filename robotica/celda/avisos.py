@@ -46,6 +46,10 @@ def linea_agarre(cfg, cuerda_de_rapid: bool = False) -> list[str]:
 
 def lineas_calibracion(fuente) -> list[str]:
     """«CALIBRACION DE LA CAMARA: MEDIDA» (viene del tablero) o «APROXIMADA» (modelo cenital): esta ultima, como aviso destacado."""
+    if getattr(fuente, "es_fija", False):
+        c = fuente.leer(0)
+        return [f"!!! SIN CAMARA: la caja es la fija del JSON ({_n(c.largo)} x {_n(c.ancho)} x {_n(c.alto)} mm, giro {_n(c.giro_deg)} grados) y no se mide !!!",
+                "!!! Tiene que estar donde diga Recogida X, Y de la app (posicion de la caja = Fija) y con ese giro: el PC no lo comprueba !!!"]
     modelo = getattr(fuente, "modelo", None)
     if modelo is None:
         return ["CALIBRACION DE LA CAMARA: no aplica (la caja no sale de una camara calibrada)"]

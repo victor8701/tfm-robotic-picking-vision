@@ -85,6 +85,29 @@ class FuenteCsv:
         return len(self._cajas)
 
 
+class FuenteFija:
+    """La caja de siempre, sin camara (solo real): las medidas y el giro vienen de percepcion.caja_fija del JSON y la posicion, de recogidaX y
+    recogidaY de la app (posicion de la caja = Fija). Es la primera toma de contacto con posiciones conocidas, antes de calibrar la camara en el
+    laboratorio: no hay nada que medir, asi que tampoco puede equivocarse."""
+
+    es_fija = True
+
+    def __init__(self, caja: Caja):
+        self._caja = caja
+
+    def leer(self, i: int) -> Caja:
+        return self._caja
+
+    def medir(self, i: int, avisar=None) -> Caja:
+        """La caja i: siempre la misma, sin centro (la posicion la pone recogidaX/recogidaY)."""
+        if avisar is not None:
+            avisar(3, 1, self._caja)
+        return self._caja
+
+    def total(self):
+        return None  # sin fin conocido: manda nCajas de RAPID (la app)
+
+
 @dataclass(frozen=True)
 class Vista:
     """Lo que ve la camara ahora y lo que el programa considera la caja (para el visor). fotograma None = no hay imagen (carpeta agotada)."""
@@ -385,5 +408,7 @@ class FuenteCamara:
 
 def crear_fuente(cfg):
     if not cfg.modo_simulacion:
+        if cfg.caja_fija is not None:       # percepcion.caja_fija: sin camara, la caja es la del JSON
+            return FuenteFija(Caja(*cfg.caja_fija))
         return FuenteCamara.desde_config(cfg)
     return FuenteCsv(cfg.csv_caja, cfg.centro_recogida[0], cfg.sensor_cinta_y)

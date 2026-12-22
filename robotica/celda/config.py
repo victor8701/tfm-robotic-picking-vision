@@ -109,6 +109,30 @@ class Config:
     # en tiempo real con lo que ve la camara y lo que considera la caja, vision/visor.py) y raiz_carpetas (carpeta con subcarpetas de fotos de
     # ensayo, cada una con su camara.json: la app deja elegir una de ellas, vision.proveedores.listar_carpetas).
     camara: dict | None = None
+    # Caja fija, sin camara (solo real): (largo, ancho, alto, giro_deg) de percepcion.caja_fija. El PC no mide nada: la caja es esta y esta donde
+    # diga recogidaX/recogidaY de la app (posicion de la caja = Fija). Para la primera toma de contacto con posiciones conocidas, antes de calibrar
+    # la camara en el laboratorio. None = la caja la mide la camara.
+    caja_fija: tuple[float, float, float, float] | None = None
+
+
+def _leer_caja_fija(percepcion: dict, modo_simulacion: bool):
+    """percepcion.caja_fija del JSON: {largo, ancho, alto, giro_deg (opcional, 0)} en mm y grados, o None si no esta."""
+    cf = percepcion.get("caja_fija")
+    if cf is None:
+        return None
+    if modo_simulacion:
+        raise ValueError("percepcion.caja_fija solo vale en modo Real (modo_simulacion = false): en simulacion las cajas salen de caja.csv")
+    try:
+        largo, ancho, alto = (float(cf[k]) for k in ("largo", "ancho", "alto"))
+        giro = float(cf.get("giro_deg", 0.0))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        raise ValueError("percepcion.caja_fija necesita largo, ancho y alto en mm (y giro_deg, opcional): "
+                         "{\"largo\": 375, \"ancho\": 240, \"alto\": 130, \"giro_deg\": 0}") from None
+    if min(largo, ancho, alto) <= 0.0:
+        raise ValueError("percepcion.caja_fija: largo, ancho y alto deben ser positivos")
+    if not -90.0 <= giro < 90.0:
+        raise ValueError("percepcion.caja_fija: giro_deg debe estar en [-90, 90)")
+    return (largo, ancho, alto, giro)
 
 
 def _resolver_camara(cam: dict | None, base: Path) -> dict | None:
@@ -161,6 +185,7 @@ def cargar(ruta) -> Config:
         recogida_estricta=bool(c.get("recogida_estricta", False)),
         cuerda_altura=None if c.get("cuerda_altura_mm") is None else float(c["cuerda_altura_mm"]),
         camara=_resolver_camara(d.get("camara"), Path(ruta).resolve().parent),
+        caja_fija=_leer_caja_fija(d["percepcion"], bool(d["modo_simulacion"])),
     )
     if cfg.n_cajas < 1:
         raise ValueError("n_cajas debe ser al menos 1")

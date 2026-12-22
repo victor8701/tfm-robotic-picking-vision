@@ -278,6 +278,9 @@ class Celda:
         if cfg.recogida_modo == "fija":
             return replace(caja, centro=cfg.centro_recogida)
         if caja.centro is None:
+            if getattr(self.fuente, "es_fija", False):
+                raise RuntimeError("RAPID tiene la posicion de la caja en Camara y este PC no tiene camara (percepcion.caja_fija): "
+                                   "pon Posicion de la caja = Fija en la app (Parametros > Recogida)")
             raise RuntimeError("Recogida en modo camara y la camara no ha dado la posicion de la caja")
         x = caja.centro[0] + cfg.camara_offset[0]
         y = caja.centro[1] + cfg.camara_offset[1]

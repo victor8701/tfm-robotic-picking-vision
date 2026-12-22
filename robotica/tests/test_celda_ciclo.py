@@ -124,12 +124,13 @@ def _rapid_falso_camara(s, mensajes, errores, camara):
 
 def _rapid_falso(puerto, puente, n_cajas, mensajes, errores, modo="sim", n_lote=None, sin_lote=False,
                  mesa=MESA_PRUEBA, depositos=None, mudo_en=None, fallo_pinza_en=None, ajustes=None, camara=None, datos=None,
-                 sordo_a_caja=0, atrasadas=None):
+                 sordo_a_caja=0, atrasadas=None, recogidas=None):
     """Cliente de socket que contesta como T_COM y hace de T_ROB1: dice que hay caja mientras le queden (n_cajas) y abre el EGM al
     recibir «adelante». n_lote y modo son lo que la app del FlexPendant dejo en nCajas y modoSimulacion; mesa, la zona de
     deposito; sin_lote imita un modulo antiguo, que no contesta a los mensajes nuevos. En `mensajes` quedan las ordenes de
     control; las de «caja» (preguntar si ha llegado) no se anotan y las de datos para la app (medida, puesta, ocupacion) van a
-    `datos`. depositos: se anota la pose del robot cuando llega «abrir» (donde se suelta cada caja)."""
+    `datos`. depositos: se anota la pose del robot cuando llega «abrir» (donde se suelta cada caja); recogidas, la de «cerrar» (donde se
+    agarra)."""
     s = socket.create_connection(("127.0.0.1", puerto), timeout=20)
     try:
         if camara is not None:
@@ -167,6 +168,8 @@ def _rapid_falso(puerto, puente, n_cajas, mensajes, errores, modo="sim", n_lote=
             elif orden == "llena" or orden.startswith("parar:"):
                 s.sendall(b"ok")
             elif orden == "cerrar":
+                if recogidas is not None:
+                    recogidas.append((tuple(puente.real_t), tuple(puente.real_q)))
                 s.sendall(b"cerrada")
             elif orden == "abrir":
                 if depositos is not None:
