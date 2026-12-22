@@ -118,12 +118,12 @@
     });
 
     // Mesa de deposito. Valores por defecto de MOD_CajaPinza.mod: la mesa de la simulacion (mesa_marron).
-    const MESA_SIM = Object.freeze({mesaX0: -900, mesaY0: 150, mesaLargo: 1200, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40, mesaGiro: 0, mesaJunta: 15});
+    const MESA_SIM = Object.freeze({mesaX0: -100, mesaY0: 150, mesaLargo: 800, mesaAncho: 1000, mesaZ: 320, mesaHueco: 40, mesaGiro: 0, mesaJunta: 15});
     // Campos numericos de la pestana Mesa: grupo, nombre, margenes que acepta la app y ayuda. unidad: mm si no se dice.
     // mesaZ admite negativos (mesa por debajo del plano de la base): el PC lo comprueba contra el suelo del TCP.
     const CAMPOS = Object.freeze([
-        {grupo: 'zona', clave: 'mesaX0',    nombre: 'Esquina X mínima',   min: -3000, max: 3000, ayuda: 'x de la esquina de x e y menores'},
-        {grupo: 'zona', clave: 'mesaY0',    nombre: 'Esquina Y mínima',   min: -3000, max: 3000, ayuda: 'y de la esquina de x e y menores'},
+        {grupo: 'zona', clave: 'mesaX0',    nombre: 'Esquina cercana X',  min: -3000, max: 3000, ayuda: 'x de la esquina más cercana al robot'},
+        {grupo: 'zona', clave: 'mesaY0',    nombre: 'Esquina cercana Y',  min: -3000, max: 3000, ayuda: 'y de la esquina más cercana al robot'},
         {grupo: 'zona', clave: 'mesaLargo', nombre: 'Largo (en X)',       min: 50,    max: 4000, ayuda: 'hacia +x desde la esquina (con giro 0)'},
         {grupo: 'zona', clave: 'mesaAncho', nombre: 'Ancho (en Y)',       min: 50,    max: 4000, ayuda: 'hacia +y desde la esquina (con giro 0)'},
         {grupo: 'zona', clave: 'mesaZ',     nombre: 'Altura de la mesa',  min: -500,  max: 800,  ayuda: 'z de la superficie (negativa si está bajo el plano de la base)'},
@@ -773,8 +773,19 @@
     // ---- Mesa de deposito: el mismo reparto y los mismos limites que el PC (celda/planificacion.py) ----
     const PASO_BUSQUEDA = 10;   // PASO_BUSQUEDA_MM del PC
 
+    // La esquina que se mide (mesaX0, mesaY0) es la mas cercana al robot: la zona crece alejandose de la base. Devuelve la
+    // esquina desde la que se cuenta (u, v), como Mesa.desde_esquina_cercana del PC.
+    function origenMesa(e) {
+        const g = (e.mesaGiro || 0) * Math.PI / 180;
+        const c = Math.cos(g), s = Math.sin(g);
+        const du = e.mesaX0 * c + e.mesaY0 * s < -1e-6 ? e.mesaLargo : 0;
+        const dv = -e.mesaX0 * s + e.mesaY0 * c < -1e-6 ? e.mesaAncho : 0;
+        return {x: e.mesaX0 - du * c + dv * s, y: e.mesaY0 - du * s - dv * c};
+    }
+
     function mesaDeEstado(e) {
-        return {x0: e.mesaX0, y0: e.mesaY0, largo: e.mesaLargo, ancho: e.mesaAncho, z: e.mesaZ, hueco: e.mesaHueco};
+        const o = origenMesa(e);
+        return {esquina: {x: e.mesaX0, y: e.mesaY0}, x0: o.x, y0: o.y, largo: e.mesaLargo, ancho: e.mesaAncho, z: e.mesaZ, hueco: e.mesaHueco};
     }
 
     function cajaDeReferencia(e) {
@@ -956,6 +967,7 @@
             ancho: ancho, alto: alto,
             zona: {x: px(mesa.x0), y: py(mesa.y0 + mesa.ancho), w: r(mesa.largo * k), h: r(mesa.ancho * k)},
             base: {x: px(0), y: py(0)},
+            esquina: {x: px((mesa.esquina || {x: mesa.x0}).x), y: py((mesa.esquina || {y: mesa.y0}).y)},
             huecos: destinos.map(function (d) {
                 return {x: px(d.x - caja.largo / 2), y: py(d.y + caja.ancho / 2), w: r(caja.largo * k), h: r(caja.ancho * k),
                     cx: px(d.x), cy: py(d.y)};
@@ -1473,7 +1485,7 @@
                 resumen: resumenMesa,
                 huecos: huecosVista,
                 caja: cajaRef,
-                zona: {x0: mesa.x0, y0: mesa.y0, largo: mesa.largo, ancho: mesa.ancho},
+                zona: {x0: (mesa.esquina || {x: mesa.x0}).x, y0: (mesa.esquina || {y: mesa.y0}).y, largo: mesa.largo, ancho: mesa.ancho},
                 limites: 'Solo llegan las cajas a menos de ' + e.egmMaxPos + ' mm del punto de espera del EGM (600, −6,5, 543) y a menos de '
                     + e.alcanceMax + ' mm del eje del robot. La zona roja del dibujo es lo que queda fuera.',
                 geometria: geometriaMesa(mesa, estimacion.destinos, cajaRef, estimacion.inalcanzable, 480, 420)

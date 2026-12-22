@@ -205,7 +205,8 @@ class Celda:
             "reparto", "reparto", "reparto:<mesaGiro>:<mesaJunta>:<anchoDedo>:<radioBase>", 4)
         if junta < 0.0 or ancho_dedo < 0.0 or radio_base < 0.0:
             raise RuntimeError("Ajustes del reparto no validos en RAPID: mesaJunta, anchoDedo y radioBase no pueden ser negativos")
-        self._mesa = Mesa(x0, y0, largo, ancho, z, hueco, giro, junta, ancho_dedo)
+        # (x0, y0) de RAPID es la esquina mas cercana al robot: la mesa crece alejandose de el
+        self._mesa = Mesa.desde_esquina_cercana(x0, y0, largo, ancho, z, hueco, giro, junta, ancho_dedo)
         self.cfg = replace(self.cfg, desviacion_egm_max=egm_max, alcance_max=alcance, ventana_semiancho=egm_max - 100.0,
                            z_mesa=z, radio_base=radio_base)
 

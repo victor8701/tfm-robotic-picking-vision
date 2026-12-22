@@ -638,8 +638,9 @@
                 'largo ' + m.zona.largo + ' mm (x)'));
             svg.appendChild(elementoSvg('text', {x: g.zona.x - 4, y: g.zona.y + g.zona.h / 2, 'class': 'mesa-texto', 'text-anchor': 'middle',
                 transform: 'rotate(-90 ' + (g.zona.x - 4) + ' ' + (g.zona.y + g.zona.h / 2) + ')'}, 'ancho ' + m.zona.ancho + ' mm (y)'));
-            svg.appendChild(elementoSvg('circle', {cx: g.zona.x, cy: g.zona.y + g.zona.h, r: 4, 'class': 'mesa-base'}));
-            svg.appendChild(elementoSvg('text', {x: g.zona.x + 7, y: g.zona.y + g.zona.h - 6, 'class': 'mesa-texto'},
+            svg.appendChild(elementoSvg('circle', {cx: g.esquina.x, cy: g.esquina.y, r: 4, 'class': 'mesa-base'}));
+            svg.appendChild(elementoSvg('text', {x: g.esquina.x + (g.esquina.x > g.zona.x + g.zona.w / 2 ? -7 : 7), y: g.esquina.y + (g.esquina.y > g.zona.y + g.zona.h / 2 ? -6 : 14),
+                'class': 'mesa-texto', 'text-anchor': g.esquina.x > g.zona.x + g.zona.w / 2 ? 'end' : 'start'},
                 'esquina (' + m.zona.x0 + ', ' + m.zona.y0 + ')'));
             // entrada: las cajas llegan por el lado +x de la zona y se deslizan hacia -x
             const xe = g.zona.x + g.zona.w;
