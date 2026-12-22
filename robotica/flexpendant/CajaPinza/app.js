@@ -49,6 +49,7 @@
     const ESPERA_ULTIMOS_MS = 2000;      // tras el ultimo cambio de un ajuste se reescribe ultimos_ajustes.csv
     let temporizadorUltimos = null;
     let irOcupado = false;               // se esta pidiendo o haciendo una orden de Ir a punto
+    let modoIr = false;                  // tercer modo (junto a Simulacion y Real): solo de la pantalla, no se escribe en RAPID
 
     // ---------------------------------------------------------------- carpeta de datos (la de la app, en el controlador)
     const carpetaUsada = {};             // 'ajustes' | 'tandas' -> {dir, antigua, motivo}
@@ -373,10 +374,18 @@
 
     // ---------------------------------------------------------------- modo tecnico, resumen e historial
     function pintarPerfil() {
+        // una tanda en marcha (o la que ya estaba cuando se abrio la app) saca del modo Ir a punto: ahi no se mueve nada mas
+        const activa = (estado.fase >= L.FASES.A_SEGURA && estado.fase <= L.FASES.VUELTA) || estado.fase === L.FASES.MIDIENDO;
+        if (modoIr && activa) { modoIr = false; }
         document.body.setAttribute('data-perfil', perfil);
-        document.body.setAttribute('data-modo', estado.modoSimulacion ? 'sim' : 'real');
-        $('banda-modo').hidden = estado.modoSimulacion;
-        $('marca-real').hidden = estado.modoSimulacion;
+        document.body.setAttribute('data-modo', estado.modoSimulacion && !modoIr ? 'sim' : 'real');   // ambar: el robot se mueve de verdad
+        document.body.setAttribute('data-ir', modoIr ? 'si' : 'no');
+        const mueve = !estado.modoSimulacion || modoIr;
+        $('banda-modo').hidden = !mueve;
+        $('marca-real').hidden = !mueve;
+        poner('banda-modo', modoIr ? 'IR A PUNTO · el robot se mueve de verdad al pulsar IR AL PUNTO' : 'MODO REAL · el robot mueve cajas de verdad');
+        poner('marca-real', modoIr ? 'IR A PUNTO' : 'MODO REAL');
+        poner('titulo-ajustes', modoIr ? 'Ir a un punto' : 'Ajustes de la tanda');
     }
 
     // Sigue la tanda para el resumen: cuando empieza, cuando acaba y las incidencias de la pinza.
@@ -504,11 +513,14 @@
         $('c-mas').disabled = !a.nCajas.masHabil;
         $('c-mas10').disabled = !a.editable || a.nCajas.valor >= a.nCajas.max;
 
-        clase('modo-sim', 'activo', a.modo === 'sim');
-        clase('modo-real', 'activo', a.modo === 'real');
+        clase('modo-sim', 'activo', a.modo === 'sim' && !modoIr);
+        clase('modo-real', 'activo', a.modo === 'real' && !modoIr);
+        clase('modo-ir', 'activo', modoIr);
         clase('modo-real', 'real', true);
+        clase('modo-ir', 'real', true);
         $('modo-sim').disabled = !a.editable;
         $('modo-real').disabled = !a.editable;
+        $('modo-ir').disabled = !a.editable;
 
         const sim = a.modo === 'sim';
         $('fila-giro').hidden = !sim;   // en real el giro lo da la camara
@@ -1375,8 +1387,19 @@
 
     // Cambiar de modo pone los ajustes por defecto de ese modo (se pueden volver a cambiar). Pulsar el modo
     // que ya esta activo no toca nada.
+    // El tercer modo: la pantalla enseña lo de ir a un punto en lugar de lo de la tanda. No toca modoSimulacion de RAPID: al volver a
+    // Simulacion o Real sigue el que habia.
+    function cambiarAModoIr() {
+        if (!ajustesEditables() || modoIr) { return; }
+        modoIr = true;
+        pedirPintar();
+        leerPosicionIr();
+    }
+
     function cambiarModo(simulacion) {
-        if (!ajustesEditables() || estado.modoSimulacion === simulacion) { return; }
+        if (!ajustesEditables()) { return; }
+        if (modoIr) { modoIr = false; pedirPintar(); }
+        if (estado.modoSimulacion === simulacion) { return; }
         ajustar('modoSimulacion', simulacion);
         const porDefecto = L.ajustesDeModo(simulacion);
         Object.keys(porDefecto).forEach(function (nombre) { ajustar(nombre, porDefecto[nombre]); });
@@ -1387,11 +1410,9 @@
         $('vista-tanda').hidden = nombre !== 'tanda';
         $('vista-mesa').hidden = nombre !== 'mesa';
         $('vista-parametros').hidden = nombre !== 'parametros';
-        $('vista-ir').hidden = nombre !== 'ir';
         clase('tab-tanda', 'activa', nombre === 'tanda');
         clase('tab-mesa', 'activa', nombre === 'mesa');
         clase('tab-parametros', 'activa', nombre === 'parametros');
-        clase('tab-ir', 'activa', nombre === 'ir');
     }
 
     function crearInterfaz() {
@@ -1526,7 +1547,7 @@
         $('tab-tanda').addEventListener('click', function () { mostrarPestana('tanda'); });
         $('tab-mesa').addEventListener('click', function () { mostrarPestana('mesa'); });
         $('tab-parametros').addEventListener('click', function () { mostrarPestana('parametros'); refrescarFicheros(); });
-        $('tab-ir').addEventListener('click', function () { mostrarPestana('ir'); leerPosicionIr(); });
+        $('modo-ir').addEventListener('click', function () { cambiarAModoIr(); });
 
         // Ir a punto: tres campos (vacio = como esta), el modo y el boton
         ['X', 'Y', 'Z'].forEach(function (eje) {

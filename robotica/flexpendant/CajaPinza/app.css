@@ -406,6 +406,8 @@ body[data-perfil="operario"] .solo-tecnico { display: none !important; }
 .motivo.error { color: var(--error); }
 .motivo.ok { color: var(--ok); }
 
-/* ---- Pestana Ir a punto ---- */
-.vista-ir { padding: 12px; max-width: 860px; }
+/* ---- Modo Ir a punto (tercer modo, junto a Simulacion y Real): se ve lo suyo y no lo de la tanda ---- */
+body[data-ir="si"] .solo-tanda { display: none !important; }
+body[data-ir="no"] .solo-ir { display: none !important; }
+body[data-ir="si"] .barra-acciones { display: none !important; }
 .ir-campos .campo-mesa { width: 220px; }

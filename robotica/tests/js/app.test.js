@@ -1390,8 +1390,8 @@ test('Ir a punto: lee la posicion, deja vacio lo que se mantiene, pide confirmac
     try {
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
-        app.pulsar('tab-ir');
-        assert.equal(app.$('vista-ir').hidden, false);
+        app.pulsar('modo-ir');
+        await hasta(() => app.w.document.body.getAttribute('data-ir') === 'si', 'modo Ir a punto');
         await hasta(() => app.texto('ir-actual') === 'X = 600 · Y = -6,5 · Z = 543,4 mm', 'posicion de ahora (la pinza, a 147 mm de la brida)');
         const ui = app.w.CajaPinzaPrueba.ui;
         app.pulsarFp('btn-ir');                                           // sin escribir nada
@@ -1427,7 +1427,7 @@ test('Ir a punto: por articulaciones y las tres coordenadas, sin hacer falta sab
     try {
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
-        app.pulsar('tab-ir');
+        app.pulsar('modo-ir');
         await hasta(() => /No he podido leer la posición del robot: .*sin lectura/.test(app.texto('ir-aviso')), 'no hay lectura');
         assert.equal(app.texto('ir-actual'), 'sin leer');
         app.pulsar('ir-articulaciones');
@@ -1449,7 +1449,7 @@ test('Ir a punto: si RAPID no llega, la app dice por que y deja volver a intenta
     try {
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
-        app.pulsar('tab-ir');
+        app.pulsar('modo-ir');
         await hasta(() => app.texto('ir-actual') !== 'sin leer', 'posicion');
         app.w.CajaPinzaPrueba.ui.irZ.text = '2000';
         app.pulsarFp('btn-ir');
@@ -1465,28 +1465,82 @@ test('Ir a punto: si RAPID no llega, la app dice por que y deja volver a intenta
 test('Ir a punto: con RAPID parado, con una tanda en marcha o con el modulo antiguo no se puede y lo dice', async () => {
     const app = await abrir();
     try {
-        app.pulsar('tab-ir');
+        app.pulsar('modo-ir');
         await hasta(() => /RAPID está parado: pulsa Play/.test(app.texto('ir-motivo')), 'parado');
         assert.equal(app.fpHabilitado('btn-ir'), false);
         app.sim.play();
         await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
         await hasta(() => app.texto('ir-motivo') === '' && app.fpHabilitado('btn-ir'), 'ya vale');
-        app.pulsar('tab-tanda');
+        app.pulsar('modo-sim');                                           // para empezar una tanda hay que salir del modo Ir a punto
+        await hasta(() => app.w.document.body.getAttribute('data-ir') === 'no', 'sale del modo Ir a punto');
         app.pulsarFp('btn-iniciar');
         await hasta(() => app.popup().length > 0, 'confirmacion de la tanda');
         app.pulsarPopup('OK');
         await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'tanda en marcha');
-        app.pulsar('tab-ir');
         await hasta(() => /Solo se puede antes de INICIAR TANDA/.test(app.texto('ir-motivo')), 'en tanda');
         assert.equal(app.fpHabilitado('btn-ir'), false);
+        assert.equal(app.$('modo-ir').disabled, true);                    // y con la tanda en marcha tampoco se entra
     } finally { app.cerrar(); }
     const viejo = await abrir({sin: ['irX', 'irY', 'irZ', 'irModo', 'irOrden', 'irMensaje']});
     try {
         viejo.sim.play();
         await hasta(() => viejo.texto('banner-titulo') === 'Listo para empezar', 'fase 1 con el modulo antiguo');
-        viejo.pulsar('tab-ir');
+        viejo.pulsar('modo-ir');
         await hasta(() => /MOD_CajaPinza del controlador es el antiguo/.test(viejo.texto('ir-motivo')), 'modulo antiguo');
         assert.equal(viejo.fpHabilitado('btn-ir'), false);
         assert.equal(viejo.fpHabilitado('btn-iniciar'), true);               // lo demas sigue funcionando
     } finally { viejo.cerrar(); }
+});
+
+test('Ir a punto es un modo mas, junto a Simulacion y Real: cambia lo que se ve, no toca el modo de RAPID y se sale al elegir otro', async () => {
+    const app = await abrir();
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        const botones = Array.from(app.$('modo-ir').parentElement.querySelectorAll('button')).map((b) => b.id + ':' + b.textContent);
+        assert.deepEqual(botones, ['modo-sim:Simulación', 'modo-real:Real', 'modo-ir:Ir a punto']);       // el mismo selector, tres modos
+        assert.equal(app.$('modo-sim').classList.contains('activo'), true);
+        assert.equal(app.texto('titulo-ajustes'), 'Ajustes de la tanda');
+        assert.equal(app.w.document.body.getAttribute('data-ir'), 'no');
+        assert.equal(app.$('marca-real').hidden, true);                                   // en simulacion no se ve el aviso de modo real
+        app.pulsar('modo-ir');
+        await hasta(() => app.w.document.body.getAttribute('data-ir') === 'si', 'modo Ir a punto');
+        assert.equal(app.$('modo-ir').classList.contains('activo'), true);
+        assert.equal(app.$('modo-sim').classList.contains('activo'), false);
+        assert.equal(app.$('modo-real').classList.contains('activo'), false);
+        assert.equal(app.texto('titulo-ajustes'), 'Ir a un punto');
+        assert.equal(app.$('marca-real').hidden, false);                                  // el robot se mueve de verdad: aviso en ambar
+        assert.equal(app.texto('marca-real'), 'IR A PUNTO');
+        assert.equal(app.$('banda-modo').hidden, false);
+        assert.match(app.texto('banda-modo'), /^IR A PUNTO · el robot se mueve de verdad/);
+        assert.equal(app.w.document.body.getAttribute('data-modo'), 'real');
+        await dormir(100);
+        assert.equal(app.sim.valor('modoSimulacion'), 'TRUE');                            // RAPID sigue en simulacion: es un modo de la pantalla
+        // elegir Real: sale del modo Ir a punto y cambia el de RAPID como siempre
+        app.pulsar('modo-real');
+        await hasta(() => app.sim.valor('modoSimulacion') === 'FALSE', 'modo Real en RAPID');
+        assert.equal(app.w.document.body.getAttribute('data-ir'), 'no');
+        assert.equal(app.$('modo-real').classList.contains('activo'), true);
+        assert.equal(app.texto('titulo-ajustes'), 'Ajustes de la tanda');
+        assert.equal(app.texto('marca-real'), 'MODO REAL');
+        // desde Real al modo Ir a punto y de vuelta a Real (el mismo que RAPID ya tiene): tambien sale
+        app.pulsar('modo-ir');
+        await hasta(() => app.w.document.body.getAttribute('data-ir') === 'si', 'otra vez Ir a punto');
+        app.pulsar('modo-real');
+        await hasta(() => app.w.document.body.getAttribute('data-ir') === 'no', 'sale con el mismo modo');
+        assert.equal(app.sim.valor('modoSimulacion'), 'FALSE');
+        assert.deepEqual(app.errores, []);
+    } finally { app.cerrar(); }
+});
+
+test('Ir a punto: la app ya no tiene pestana para eso y el modo se ve con RAPID parado', async () => {
+    const app = await abrir();
+    try {
+        assert.equal(app.$('tab-ir'), null);
+        assert.equal(app.$('vista-ir'), null);
+        assert.equal(app.$('modo-ir').disabled, false);                                   // RAPID parado: se puede elegir y dice por que no se puede mover
+        app.pulsar('modo-ir');
+        await hasta(() => app.w.document.body.getAttribute('data-ir') === 'si', 'modo Ir a punto');
+        await hasta(() => /RAPID está parado: pulsa Play/.test(app.texto('ir-motivo')), 'dice por que');
+    } finally { app.cerrar(); }
 });

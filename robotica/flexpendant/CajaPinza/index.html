@@ -23,7 +23,7 @@
     <script src="app.js"></script>
 </head>
 
-<body data-perfil="tecnico" data-modo="sim">
+<body data-perfil="tecnico" data-modo="sim" data-ir="no">
     <div class="app">
         <header class="barra">
             <div class="barra-titulo">Celda de cajas · GoFa <span id="marca-real" class="marca-real" hidden>MODO REAL</span></div>
@@ -35,7 +35,6 @@
             <button id="tab-tanda" class="pestana activa" type="button">Tanda</button>
             <button id="tab-mesa" class="pestana solo-tecnico" type="button">Mesa de depósito</button>
             <button id="tab-parametros" class="pestana solo-tecnico" type="button">Parámetros</button>
-            <button id="tab-ir" class="pestana solo-tecnico" type="button">Ir a punto</button>
         </nav>
 
         <main id="vista-tanda" class="cuadricula">
@@ -88,10 +87,10 @@
                     </div>
                 </div>
 
-                <ol id="pasos" class="pasos"></ol>
+                <ol id="pasos" class="pasos solo-tanda"></ol>
 
                 <!-- Resumen de la tanda: aparece al acabar (terminada, abortada o con error) -->
-                <section id="resumen-tanda" class="resumen-tanda" hidden>
+                <section id="resumen-tanda" class="resumen-tanda solo-tanda" hidden>
                     <h3 id="resumen-titulo" class="resumen-titulo"></h3>
                     <dl id="resumen-datos" class="resumen-datos"></dl>
                     <p id="resumen-historial" class="motivo"></p>
@@ -100,10 +99,10 @@
 
             <!-- Columna 2: ajustes de la tanda -->
             <section class="tarjeta">
-                <h2>Ajustes de la tanda</h2>
+                <h2 id="titulo-ajustes">Ajustes de la tanda</h2>
                 <div id="banda-modo" class="banda-modo" hidden>MODO REAL · el robot mueve cajas de verdad</div>
 
-                <div class="fila">
+                <div class="fila solo-tanda">
                     <span class="etiqueta">Cajas</span>
                     <div class="paso-cajas">
                         <button id="c-menos10" class="chip-boton" type="button">−10</button>
@@ -114,31 +113,32 @@
                     </div>
                 </div>
 
-                <div id="nota-capacidad" class="motivo"></div>
+                <div id="nota-capacidad" class="motivo solo-tanda"></div>
 
                 <div class="fila">
                     <span class="etiqueta">Modo</span>
                     <div class="segmentos">
                         <button id="modo-sim" class="segmento" type="button">Simulación</button>
                         <button id="modo-real" class="segmento" type="button">Real</button>
+                        <button id="modo-ir" class="segmento" type="button">Ir a punto</button>
                     </div>
                 </div>
 
-                <div class="fila" id="fila-giro">
+                <div class="fila solo-tanda" id="fila-giro">
                     <span class="etiqueta">Giro de las cajas</span>
                     <div class="segmentos">
                         <button id="giro-azar" class="segmento" type="button">Al azar</button>
                         <button id="giro-fijo" class="segmento" type="button">Fijo</button>
                     </div>
                 </div>
-                <div id="giro-opciones" class="rejilla-giros"></div>
-                <div class="fila" id="fila-semilla">
+                <div id="giro-opciones" class="rejilla-giros solo-tanda"></div>
+                <div class="fila solo-tanda" id="fila-semilla">
                     <span class="etiqueta">Secuencia al azar <span id="semilla" class="valor-pequeno"></span></span>
                     <button id="nueva-semilla" class="chip-boton" type="button">Nueva secuencia</button>
                 </div>
-                <div id="nota-giro" class="motivo"></div>
+                <div id="nota-giro" class="motivo solo-tanda"></div>
 
-                <div class="solo-tecnico">
+                <div class="solo-tecnico solo-tanda">
                     <div class="fila fila-switch">
                         <div id="sw-confirmar"></div>
                     </div>
@@ -148,11 +148,36 @@
                     </div>
                     <div class="motivo">Apagado, los avisos de RAPID no abren la ventana de mensajes del FlexPendant: se ven solo aquí.</div>
                 </div>
+
+                <!-- Modo Ir a punto: lleva el TCP de la pinza a unas coordenadas X, Y, Z (base del robot); lo que se deja vacio se queda como esta -->
+                <div class="solo-ir">
+                    <div class="motivo">Lleva las puntas de los dedos (el TCP de la pinza) a las coordenadas que escribas, en el sistema <b>Base</b> del robot. Lo que dejes <b>vacío</b> se queda como está y la orientación no cambia. Solo vale con RAPID en marcha y esperando INICIAR TANDA (tras Play); va a la <b>Velocidad máxima</b> de Parámetros. Si el punto no se alcanza, lo para el controlador de ABB.</div>
+                    <div class="fila">
+                        <span><b>Ahora:</b> <span id="ir-actual">sin leer</span></span>
+                        <button id="ir-leer" class="chip-boton" type="button">Leer posición</button>
+                    </div>
+                    <div class="param-fichero ir-campos">
+                        <div id="in-irX" class="campo-mesa"></div>
+                        <div id="in-irY" class="campo-mesa"></div>
+                        <div id="in-irZ" class="campo-mesa"></div>
+                        <button id="ir-vaciar" class="chip-boton" type="button">Vaciar</button>
+                    </div>
+                    <div class="fila">
+                        <div class="segmentos">
+                            <button id="ir-recta" class="segmento activo" type="button">En línea recta</button>
+                            <button id="ir-articulaciones" class="segmento" type="button">Por articulaciones</button>
+                        </div>
+                        <div id="btn-ir"></div>
+                    </div>
+                    <div id="ir-motivo" class="motivo"></div>
+                    <div id="ir-estado" class="param-estado"></div>
+                    <div id="ir-aviso" class="param-estado"></div>
+                </div>
                 <div id="nota-ajustes" class="motivo"></div>
             </section>
 
             <!-- Columna 3 (solo tecnico): orientacion de la caja, lista de giros y senales -->
-            <section class="tarjeta solo-tecnico">
+            <section class="tarjeta solo-tecnico solo-tanda">
                 <h2>Orientación de la caja</h2>
                 <div class="orientacion">
                     <svg id="svg-caja" viewBox="0 0 240 240" role="img" aria-label="Caja vista desde arriba">
@@ -277,34 +302,6 @@
             </section>
             <nav id="param-nav" class="param-nav"></nav>
             <div id="param-contenido" class="param-contenido"></div>
-        </main>
-
-        <!-- Pestana Ir a punto: lleva el TCP de la pinza a unas coordenadas X, Y, Z (base del robot); lo que se deja vacio se queda como esta -->
-        <main id="vista-ir" class="vista-ir" hidden>
-            <section class="tarjeta">
-                <h2>Ir a un punto</h2>
-                <div class="motivo">Lleva las puntas de los dedos (el TCP de la pinza) a las coordenadas que escribas, en el sistema <b>Base</b> del robot. Lo que dejes <b>vacío</b> se queda como está, y la orientación no cambia. Solo vale con RAPID en marcha y esperando INICIAR TANDA (tras Play, antes de empezar la tanda); va a la <b>Velocidad máxima</b> de Parámetros. El controlador de ABB es quien para el robot si el punto no se alcanza.</div>
-                <div class="fila">
-                    <span><b>Ahora:</b> <span id="ir-actual">sin leer</span></span>
-                    <button id="ir-leer" class="chip-boton" type="button">Leer posición</button>
-                </div>
-                <div class="param-fichero ir-campos">
-                    <div id="in-irX" class="campo-mesa"></div>
-                    <div id="in-irY" class="campo-mesa"></div>
-                    <div id="in-irZ" class="campo-mesa"></div>
-                    <button id="ir-vaciar" class="chip-boton" type="button">Vaciar</button>
-                </div>
-                <div class="fila">
-                    <div class="segmentos">
-                        <button id="ir-recta" class="segmento activo" type="button">En línea recta</button>
-                        <button id="ir-articulaciones" class="segmento" type="button">Por articulaciones</button>
-                    </div>
-                    <div id="btn-ir"></div>
-                </div>
-                <div id="ir-motivo" class="motivo"></div>
-                <div id="ir-estado" class="param-estado"></div>
-                <div id="ir-aviso" class="param-estado"></div>
-            </section>
         </main>
 
         <footer id="avisos" class="avisos"></footer>
