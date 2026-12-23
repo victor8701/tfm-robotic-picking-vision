@@ -169,6 +169,17 @@ Total: 149 h (152 h si F2 se escribe en Python).
 
 **Ruta crítica:** F1 (CAD de la mano y medidas de la mesa) → F3 (capturas de V1 con la RealSense) → F4 → F6 y F7.
 
+### 10.1 Mejora planificada: que el reparto aprenda las cajas habituales
+
+Propuesta de Víctor (23-dic-2026). No es «trabajo futuro»: se puede hacer dentro del TFM, más adelante.
+
+- **Idea:** el sistema recuerda las medidas de las cajas que suelen llegar y, al colocar una, deja hueco pensando en las que probablemente vengan.
+- **Hoy:** cada sitio se puntúa, entre otras cosas, por el hueco que deja para cuatro cajas de referencia fijas (`CAJAS_REFERENCIA` en `celda/planificacion.py`).
+- **Paso 1:** guardar cada caja que llega en un histórico y sacar de él las cajas de referencia y cuánto pesa cada una.
+- **Paso 2, más ambicioso:** un modelo que aprenda a puntuar los sitios (por ejemplo, aprendizaje por refuerzo entrenado sin robot).
+- **Cómo se mide:** con el banco sin robot, en tandas que repitan medidas, contra las referencias fijas de hoy: cajas que entran hasta la primera que no cabe.
+- **Límite:** solo puede ayudar si las medidas se repiten; con medidas al azar no hay nada que recordar. Cuánto mejora está sin medir.
+
 ## 11. Visitas al laboratorio
 
 Fecha por acordar con el tutor. Cada visita con guion escrito y grabación (vídeo, rosbag2, logs del controlador, imágenes RGB-D).
