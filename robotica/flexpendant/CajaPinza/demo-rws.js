@@ -211,7 +211,7 @@
                 }
                 poner('hmiCajaEnPosicion', false);
                 poner('hmiFase', F.ESPERA_CAJA);
-                if (bool('usarHmi') && bool('hmiConfirmar') && !aMano) {
+                if (bool('usarHmi') && bool('hmiConfirmar')) {
                     await hasta(function () { return bool('hmiCajaEnPosicion'); }, gen);
                     poner('hmiCajaEnPosicion', false);
                 } else if (!sim) {

@@ -219,7 +219,7 @@ namespace CajasVariables
             }
             catch (Exception ex)
             {
-                LogUnaVez("Cajas variables: " + ex.GetType().Name + ": " + ex.Message);
+                LogUnaVez("Cajas variables: " + ex);   // con la traza: sin ella un NullReference no dice donde
             }
         }
 
@@ -287,7 +287,9 @@ namespace CajasVariables
                     LogUnaVez("Cajas variables: hay mas cajas colocadas que lineas en caja.csv; se repite la ultima.");
                 }
                 Caja c = e.Cajas[Math.Min(ev.Indice, e.Cajas.Count - 1)];
-                Redimensionar(e, c);
+                // Si RobotStudio falla al cambiar la geometria, la caja se queda como esta pero aun se pone en su sitio.
+                try { Redimensionar(e, c); }
+                catch (Exception ex) { Log("Cajas variables: no puedo cambiar el tamano de la caja: " + ex); }
                 if (c.AMano) { PonerDondeDice(e, c); }
                 Log(string.Format("Cajas variables: caja {0}: {1}", ev.Indice + 1, c));
             }

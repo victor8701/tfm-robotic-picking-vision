@@ -27,6 +27,7 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | P17 | 22-dic | El robot va a (700, 0) aunque la cámara ve bien la caja | El robot seguía en posición Fija con los valores de fábrica y el PC obedece a los del robot | Cargar los valores de la celda desde un fichero | Resuelto | Lectura por RWS |
 | P18 | 22-dic | Cierra la pinza y se para al transportar | `tAgarre` 1,5 s no es menor que el tiempo quieto que cierra la sesión EGM (mínimo 1,5 s) | `tiempoConv` = 4-5 s | Resuelto (ronda completa después) | Event log y código RAPID |
 | P19 | 22-dic | La mesa de depósito sale al lado contrario | La esquina se tomaba como la de x e y menores y el sentido era fijo | El sentido se elige en la app | Sin probar | Diario, puntos 26 y 29 |
+| P20 | 23-dic | La app marca «Las pongo yo», RAPID genera cajas automáticas y no hay botón CAJA EN POSICIÓN | Probable, sin comprobar: la app se abrió antes de cargar el módulo nuevo y no volvía a buscar las PERS. El botón lo escondía la propia app en ese modo | La app vuelve a buscarlas; botón siempre a la vista | Pruebas con RAPID simulado; sin probar en RobotStudio | [Simulación] |
 
 ## 2. Decisiones
 

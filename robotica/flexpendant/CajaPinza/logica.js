@@ -487,7 +487,7 @@
         {id: 'mano',     texto: 'Tu siguiente caja',     fases: [FASES.ESPERA_MANO],  soloMano: true},
         {id: 'colocar',  texto: 'Poner la caja',        fases: [FASES.COLOCANDO],    soloSim: true},
         {id: 'cinta',    texto: 'Cinta hasta el sensor', fases: [FASES.CINTA],        soloSim: true, noMano: true},
-        {id: 'posicion', texto: 'Caja en posición',      fases: [FASES.ESPERA_CAJA],  noMano: true},
+        {id: 'posicion', texto: 'Caja en posición',      fases: [FASES.ESPERA_CAJA]},
         {id: 'midiendo', texto: 'Midiendo la caja',      fases: [FASES.MIDIENDO]},
         {id: 'egm',      texto: 'EGM: a por la caja',    fases: [FASES.EGM_ABIERTO]},
         {id: 'agarrada', texto: 'Agarrada, a la mesa',   fases: [FASES.AGARRADA]},
@@ -1369,7 +1369,9 @@
             if (e.confirmar) {
                 return {
                     titulo: 'Esperando CAJA EN POSICIÓN',
-                    detalle: e.modoSimulacion
+                    detalle: e.modoSimulacion && e.cajasAMano
+                        ? 'La caja ya está puesta. Pulsa CAJA EN POSICIÓN para arrancar el EGM.'
+                        : e.modoSimulacion
                         ? 'El sensor ya ha visto llegar la caja. Pulsa CAJA EN POSICIÓN para arrancar el EGM.'
                         : 'Coloca la caja y pulsa CAJA EN POSICIÓN para arrancar el EGM.',
                     tono: 'espera'
@@ -1556,7 +1558,8 @@
             confirmar: {
                 valor: e.confirmar,
                 editable: e.rws,
-                nota: enCaja ? 'El cambio vale desde la siguiente caja.' : ''
+                nota: enCaja ? 'El cambio vale desde la siguiente caja.'
+                    : (aMano && !e.confirmar ? 'Apagado, el robot arranca nada más poner la caja (a mano no pasa por la cinta).' : '')
             }
         };
 
@@ -1698,7 +1701,7 @@
             resumenTanda: (llenar ? 'Hasta que no entren más' + (aMano ? ', cajas puestas a mano' : '')
                 : total + (total === 1 ? ' caja' : ' cajas')) + ' · ' + (sim ? 'simulación' : 'real')
                 + (sim && !aMano ? ' · giros ' + (giroFijo ? 'fijos a ' + textoGiro(giroDeIndice(e.indiceFijo)) : 'al azar (semilla ' + e.semilla + ')') : '')
-                + (aMano ? '' : ' · ' + (e.confirmar ? 'con botón CAJA EN POSICIÓN' : 'sin botón'))
+                + ' · ' + (e.confirmar ? 'con botón CAJA EN POSICIÓN' : 'sin botón')
         };
     }
 

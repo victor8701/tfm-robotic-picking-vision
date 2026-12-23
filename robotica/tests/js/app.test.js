@@ -1640,10 +1640,31 @@ test('cajas a mano: se escriben las medidas y la posicion, PONER CAJA las manda 
         await hasta(() => app.texto('banner-titulo') === 'Pon la siguiente caja', 'espera la caja');
         await hasta(() => !app.$('mano-poner').disabled, 'boton activo');
         app.pulsar('mano-poner');
+        // con «Esperar CAJA EN POSICION» encendido, tambien a mano hace falta pulsarlo
+        await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'espera el boton');
+        assert.equal(app.$('accion-caja').hidden, false);
+        await hasta(() => !app.$('btn-caja').querySelector('.fp-components-button-disabled'), 'boton de posicion activo');
+        app.pulsarFp('btn-caja');
         await hasta(() => app.sim.valor('cajasPuestas') === '1', 'una caja en la mesa');
         await hasta(() => app.texto('banner-titulo') === 'Pon la siguiente caja' && !app.$('mano-fin').disabled, 'espera la segunda');
         app.pulsar('mano-fin');
         await hasta(() => app.sim.valor('hmiFase') === String(L.FASES.FIN), 'tanda terminada');
         assert.equal(app.sim.valor('cajasPuestas'), '1');
+    } finally { app.cerrar(); }
+});
+
+test('si el modulo se carga con la app ya abierta, las PERS que faltaban aparecen solas; mientras, no se dan por puestas', async () => {
+    const sin = ['cajasAMano'];
+    const app = await abrir({sin: sin, valores: {modoTanda: '1'}});
+    try {
+        app.pulsar('cajas-mano');
+        await hasta(() => app.popup().length > 0, 'aviso de que falta');
+        assert.match(app.popup().join(' '), /cajasAMano/);
+        assert.equal(app.$('bloque-mano').hidden, true);
+        app.pulsarPopup('OK');
+        sin.length = 0;                     // se carga el modulo nuevo
+        await hasta(() => !/cajasAMano/.test(app.texto('avisos')), 'la encuentra en el siguiente refresco');
+        app.pulsar('cajas-mano');
+        await hasta(() => app.sim.valor('cajasAMano') === 'TRUE', 'ya se escribe');
     } finally { app.cerrar(); }
 });

@@ -143,6 +143,11 @@
 
     // Ajuste de la tanda: se ve al instante y se escribe 300 ms despues del ultimo toque.
     function ajustar(nombre, valor) {
+        if (estado.faltan.indexOf(nombre) >= 0) {   // no se ensena como puesto algo que RAPID no tiene
+            avisarError('No puedo cambiar ' + nombre, new Error('RAPID no la tiene (todavía): carga el MOD_CajaPinza nuevo en T_ROB1 y T_COM.'));
+            pedirPintar();
+            return;
+        }
         if (L.VARIABLES[nombre].tipo === 'bool') { valor = L.aBool(valor); }   // un ajuste de modo con 1/0 sobre un bool de RAPID
         estado[L.VARIABLES[nombre].clave] = valor;
         escrituras[nombre] = valor;
@@ -307,6 +312,14 @@
         if (refrescando) { return; }
         refrescando = true;
         try {
+            // Las que faltaban se vuelven a buscar: el modulo puede haberse cargado con la app ya abierta.
+            const faltaban = estado.faltan.slice();
+            for (let i = 0; i < faltaban.length; i++) {
+                try {
+                    await abrirVariable(faltaban[i]);
+                    estado.faltan = estado.faltan.filter(function (n) { return n !== faltaban[i]; });
+                } catch (err) { /* sigue sin estar */ }
+            }
             let alguna = false;
             const nombres = Object.keys(datos);
             for (let i = 0; i < nombres.length; i++) {
@@ -538,9 +551,6 @@
         $('fila-cajas').hidden = t.llenar;
         $('nota-capacidad').hidden = t.llenar;
         $('fila-quien').hidden = !t.sim;
-        $('fila-confirmar').hidden = t.aMano;     // a mano, PONER CAJA ya es la confirmacion
-        $('nota-confirmar').hidden = t.aMano;
-        $('accion-caja').hidden = t.aMano;
         clase('tanda-llenar', 'activo', t.llenar);
         clase('tanda-fija', 'activo', !t.llenar);
         clase('cajas-auto', 'activo', !t.aMano);

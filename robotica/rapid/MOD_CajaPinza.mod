@@ -529,7 +529,9 @@ MODULE MOD_CajaPinza
                 hmiCaja := NumToStr(dimLargo{cajaNum + 1}, 0) + " x " + NumToStr(dimAncho{cajaNum + 1}, 0) + " x " + NumToStr(dimAlto{cajaNum + 1}, 0) + " mm";
                 hmiFase := FASE_COLOCANDO;
                 ColocarCaja indiceGiro{cajaNum + 1};
-                hmiFase := FASE_CINTA;
+                IF NOT aMano THEN
+                    hmiFase := FASE_CINTA;
+                ENDIF
                 IF aMano THEN
                     ! La caja ya esta donde se ha pedido (la mueve el complemento del 3D): sin cinta ni sensor.
                     sinCaja := FALSE;
@@ -557,10 +559,7 @@ MODULE MOD_CajaPinza
             ! el laboratorio se fuerza a mano.
             hmiCajaEnPosicion := FALSE;
             hmiFase := FASE_ESPERA_CAJA;
-            IF aMano THEN
-                ! Enviar la caja desde la app ya es la confirmacion.
-                hmiFase := FASE_MIDIENDO;
-            ELSEIF usarHmi AND hmiConfirmar THEN
+            IF usarHmi AND hmiConfirmar THEN
                 WaitUntil hmiCajaEnPosicion;
                 hmiCajaEnPosicion := FALSE;
             ELSEIF NOT modoSimulacion THEN
