@@ -191,7 +191,7 @@ def _rapid_falso(puerto, puente, n_cajas, mensajes, errores, modo="sim", n_lote=
             elif orden == "lote":
                 s.sendall(f"lote:{n_lote if n_lote is not None else n_cajas}:{modo}".encode("utf-8"))
             elif orden == "mesa":
-                s.sendall(f"mesa:{mesa}".encode("utf-8"))
+                s.sendall(f"mesa:{mesa if isinstance(mesa, str) else mesa[min(hechas, len(mesa) - 1)]}".encode("utf-8"))
             elif orden in AJUSTES_PRUEBA:
                 s.sendall((ajustes or AJUSTES_PRUEBA)[orden].encode("utf-8"))
             elif orden.startswith("giro:"):
@@ -1090,16 +1090,19 @@ def test_el_pc_cuenta_cuanto_tarda_cada_fase_y_avisa_si_rapid_contesta_despacio(
     assert salida.count("RAPID ha tardado") == 5               # solo avisa las cinco primeras
 
 
-def test_cajas_de_una_en_una_van_por_la_cinta_con_su_x_y_manda_el_caja_fin_de_rapid_y_no_la_cuenta_inicial(tmp_path):
+def test_cajas_de_una_en_una_van_por_la_cinta_con_su_x_y_manda_el_caja_fin_de_rapid_y_no_la_cuenta_inicial(tmp_path, capsys):
     # RAPID escribe la linea de cada caja. 'lote' dijo 1, pero el numero se ha cambiado durante la tanda: vienen 2 y luego caja:fin.
     csv = tmp_path / "caja.csv"
     lineas = ["150.0;100.0;120.0;0.0;650.0;0;220.0;1", "120.0;80.0;90.0;-90.0;720.0;0;220.0;2"]
     puente = PuenteFalso()
     cfg = replace(_cfg(tmp_path, puente), sensor_cinta_y=100.0)
     recogidas: list = []
+    mesas = [MESA_PRUEBA, "-100.0:100.0:600.0:500.0:150.0:20.0:1000:790"]     # tras la primera caja se agranda la mesa
     mensajes, errores, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv, 700.0, 100.0), 100, mano=(csv, lineas), n_lote=1,
-                                             recogidas=recogidas)
+                                             recogidas=recogidas, mesa=mesas)
     assert excepcion is None and errores == []
+    salida = capsys.readouterr().out
+    assert "la zona de la mesa es ahora de 600 x 500 mm" in salida and "la coge a 60 mm de su base" in salida
     # x la de caja.csv; y donde la para el sensor: 100 menos medio lado en y (a 0 grados, medio ancho: 50; a -90, medio largo: 60)
     assert [(round(t[0]), round(t[1])) for t, _q in recogidas] == [(650, 50), (720, 40)]
     assert mensajes[-1] == "fin_programa"

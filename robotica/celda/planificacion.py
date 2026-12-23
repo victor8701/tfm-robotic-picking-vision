@@ -15,7 +15,7 @@ Puntos "de paso" (Tramo.de_paso): el PC no espera a que el robot llegue a ellos 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -223,6 +223,14 @@ class Reparto:
         otro.puestas, otro._esquina = list(self.puestas), self._esquina
         return otro
 
+    def cambiar_mesa(self, mesa: Mesa) -> None:
+        """Otra zona (se ha cambiado su tamano durante la tanda): las cajas ya puestas siguen en el mismo sitio de la base."""
+        def mover(p: Puesta) -> Puesta:
+            u, v = mesa.de_base(*self.mesa.a_base(p.u, p.v))
+            return replace(p, u=u, v=v)
+        self.puestas = [mover(p) for p in self.puestas]
+        self.mesa = mesa
+
     def ocupacion(self) -> float:
         """Tanto por ciento de la superficie de la mesa que tapan las cajas."""
         return 100.0 * sum(p.du * p.dv for p in self.puestas) / (self.mesa.largo * self.mesa.ancho)
@@ -381,6 +389,11 @@ class Reparto:
                     f"plano de la base) tiene que estar entre {suelo - extra:g} y {techo - extra:g} mm; ahora es {m.z:g} mm. Lo limitan el "
                     f"espacio del puente (brida entre {LIMITE_Z_MM[0]:g} y {LIMITE_Z_MM[1]:g} mm), la ventana vertical del EGM "
                     f"(+-{cfg.ventana_semiancho:g} mm sobre seguroZ = {z0:g}), el suelo del TCP y el margen de aproximacion.")
+        # la caja, de alta: para llevarla, la pinza sube su alto mas el margen por encima de la cinta y de la mesa
+        alto_max = LIMITE_Z_MM[1] - cfg.largo_herramienta_mm - cfg.margen_aproximacion - max(cfg.z_cinta, m.z)
+        if caja.alto > alto_max + 1e-6:
+            return ("altura", f"Caja demasiado alta: {caja.alto:g} mm (maximo {alto_max:g} mm)",
+                    f"Para llevarla la brida subiria por encima de {LIMITE_Z_MM[1]:g} mm, el techo del espacio del puente (espacio_mm).")
         if not alcanzable_xy(cfg, x, y, z_dep).any():
             radio = np.hypot(x, y)
             lejos_egm = np.sqrt((x - x0) ** 2 + (y - y0) ** 2 + (z_dep - z0) ** 2)

@@ -46,6 +46,7 @@
     const DIR_TANDAS = DIR_DATOS + '/tandas';
     const DIR_AJUSTES_ANTIGUO = '$HOME/parametros';
     const DIR_TANDAS_ANTIGUO = '$HOME/tandas';
+    const MESA_EN_3D = ['mesaX0', 'mesaY0', 'mesaLargo', 'mesaAncho', 'mesaZ', 'mesaGiro'];   // orden de HOME:/mesa.csv
     const ESPERA_ULTIMOS_MS = 2000;      // tras el ultimo cambio de un ajuste se reescribe ultimos_ajustes.csv
     let temporizadorUltimos = null;
     let irOcupado = false;               // se esta pidiendo o haciendo una orden de Ir a punto
@@ -183,12 +184,30 @@
         temporizador = null;
         const lote = escrituras;
         escrituras = {};
-        Object.keys(lote).forEach(function (nombre) {
-            escribir(nombre, lote[nombre]).then(refrescar, function (err) {
+        const nombres = Object.keys(lote);
+        const escritas = nombres.map(function (nombre) {
+            return escribir(nombre, lote[nombre]).then(function () { refrescar(); return true; }, function (err) {
                 avisarError('No he podido guardar ' + nombre + ' en RAPID', err);
                 refrescar();
+                return false;
             });
         });
+        if (nombres.some(function (n) { return MESA_EN_3D.indexOf(n) >= 0; })) {
+            Promise.all(escritas).then(function (ok) { if (ok.every(Boolean)) { escribirMesa3d(); } });
+        }
+    }
+
+    // El 3D de RobotStudio dibuja la mesa de HOME:/mesa.csv. RAPID lo escribe con el programa en marcha; con el programa parado
+    // (al acabar una tanda) no hay quien lo haga, asi que la app lo escribe tambien, con el mismo formato.
+    async function escribirMesa3d() {
+        if (!estado.modoSimulacion) { return; }
+        try {
+            const fichero = rws.FileSystem.createFileObject('$HOME/mesa.csv');
+            fichero.setContents(MESA_EN_3D.map(function (n) { return Number(estado[L.VARIABLES[n].clave]).toFixed(1); }).join(';'));
+            await fichero.save(true);
+        } catch (err) {
+            avisarError('No he podido redibujar la mesa en el 3D', err);
+        }
     }
 
     // Orden (INICIAR, CAJA EN POSICION): un TRUE que RAPID devuelve a FALSE al usarlo.
@@ -528,6 +547,8 @@
         $('mano-poner').disabled = !v.mano.puede || bloqueo.mano !== null;
         $('mano-fin').disabled = !v.mano.puede || bloqueo.mano !== null;
         poner('mano-motivo', v.mano.motivo);
+        poner('mano-altura', v.mano.altura.texto);
+        clase('mano-altura', 'mala', v.mano.altura.mala);
     }
 
     // orden: 1 = viene esta caja, 2 = no vienen mas.
@@ -713,6 +734,8 @@
     const SENTIDOS = [['sent-x-mas', 'mesaLargo', 1, 'x'], ['sent-x-menos', 'mesaLargo', -1, 'x'], ['sent-y-mas', 'mesaAncho', 1, 'y'],
         ['sent-y-menos', 'mesaAncho', -1, 'y']];
 
+    function mesaEditable(m, clave) { return m.editable || (m.tamanoEditable && (clave === 'mesaLargo' || clave === 'mesaAncho')); }
+
     function pintarMesa(v) {
         const m = v.mesa;
         SENTIDOS.forEach(function (d) {
@@ -723,7 +746,7 @@
             const campo = ui.campos && ui.campos[c.clave];
             if (campo) {
                 if (campo.text !== String(c.valor)) { campo.text = String(c.valor); }
-                campo.enabled = m.editable;
+                campo.enabled = mesaEditable(m, c.clave);
             }
         });
         if (ui.variables) {
@@ -732,7 +755,8 @@
         }
         poner('mesa-resumen', m.resumen);
         poner('mesa-limites', m.limites);
-        poner('nota-mesa', m.editable ? '' : 'Bloqueado mientras la tanda está en marcha.');
+        poner('nota-mesa', m.editable ? '' : (m.tamanoEditable ? 'Con la tanda en marcha se pueden cambiar el largo y el ancho: valen desde la siguiente caja.'
+            : 'Bloqueado mientras la tanda está en marcha.'));
         poner('nota-giro-mesa', estado.mesaGiro !== 0
             ? 'Con giro distinto de 0 el dibujo y la estimación de la app no giran la zona: el PC reparte con el giro de RAPID.' : '');
         $('mesa-sim').disabled = !m.editable;
@@ -1649,7 +1673,7 @@
             };
             campo.text = String(estado[c.clave]);
             campo.onchange = function (texto) {
-                if (!ajustesEditables()) { pedirPintar(); return; }
+                if (!mesaEditable(L.calcularVista(estado).mesa, c.clave) && !ajustesEditables()) { pedirPintar(); return; }
                 const valor = L.valorConSentido(c.clave, texto, estado[c.clave]);
                 if (!c.protegido) { ajustar(c.clave, valor); return; }
                 // un ajuste protegido (limite del EGM, velocidad, alturas...): se pide confirmacion

@@ -189,6 +189,15 @@ class Celda:
         self._leer_mesa()
         self._leer_ajustes()
 
+    def _actualizar_mesa(self) -> None:
+        """La zona de la mesa se puede cambiar de tamano durante la tanda (simulacion): se vuelve a pedir con cada caja y las ya
+        puestas siguen donde estan."""
+        vieja = self._mesa
+        self._leer_mesa()
+        if self._mesa != vieja and self._reparto is not None:
+            self._reparto.cambiar_mesa(self._mesa)
+            print(f"Celda: la zona de la mesa es ahora de {self._mesa.largo:g} x {self._mesa.ancho:g} mm")
+
     def _leer_mesa(self) -> None:
         """Pide a RAPID la zona de la mesa donde se dejan las cajas y los limites del robot (los pone la app del
         FlexPendant; los limites son PERS de MOD_CajaPinza.mod). El limite del EGM y el alcance se aplican a todos
@@ -464,6 +473,8 @@ class Celda:
                 self._sincronizar_lote()
                 fase("ajustes")
                 self._avisar(avisos.avisos_de_ajustes(self.cfg, self.fuente, self._cuerda_de_rapid))
+            elif self.cfg.modo_simulacion and getattr(self.fuente, "por_caja", False):
+                self._actualizar_mesa()
             self._medida_enviada = (0.0, -1)
             medir = getattr(self.fuente, "medir", None)
             if medir is not None:
@@ -499,6 +510,7 @@ class Celda:
             raise
         donde = "" if caja.centro is None else (f", recoge en ({caja.centro[0]:.0f}, {caja.centro[1]:.0f}), a "
                                                 f"{(caja.centro[0] ** 2 + caja.centro[1] ** 2) ** 0.5:.0f} mm de la base")
+        donde += f", la coge a {altura_agarre(caja, self.cfg):.0f} mm de su base"
         print(f"Celda: caja {i + 1}{' ' + total if total else ''} ({caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm, giro {caja.giro_deg:.0f} "
               f"grados{donde}) -> mesa ({destino.x:.0f}, {destino.y:.0f})" + ("" if destino.por_arriba else ", entrando de lado"))
         self._informar(evento="caja", n=i + 1, total=None if sin_fin else self._total_cajas(), largo=caja.largo,

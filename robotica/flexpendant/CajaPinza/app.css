@@ -352,6 +352,7 @@ body[data-perfil="operario"] .solo-tecnico { display: none !important; }
 .campos-mesa { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 8px 0 12px; }
 .campo-mesa { min-width: 0; }   /* la etiqueta va encima del campo (asi lo dibuja Input_A) */
 #nota-capacidad.mala { color: var(--error); font-weight: 600; }
+#mano-altura.mala { color: var(--error); font-weight: 600; }
 
 /* Cajas puestas a mano */
 .boton-mano { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 700; min-height: 44px; }

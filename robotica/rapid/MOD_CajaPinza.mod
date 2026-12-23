@@ -617,6 +617,8 @@ MODULE MOD_CajaPinza
 
         IF modoSimulacion THEN
             ContarCajas;
+            ! El tamano de la mesa tambien se puede cambiar durante la tanda: el 3D lo redibuja.
+            EscribirMesa;
         ENDIF
         IF cajaNum >= nTanda OR mesaLlena THEN
             RETURN FALSE;
@@ -637,6 +639,7 @@ MODULE MOD_CajaPinza
             ENDIF
             WaitUntil hmiManoOrden <> 0 OR (NOT cajasAMano) \MaxTime:=0.5 \TimeFlag:=sinOrden;
             ContarCajas;
+            EscribirMesa;
             IF cajaNum >= nTanda THEN
                 RETURN FALSE;
             ENDIF

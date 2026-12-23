@@ -577,9 +577,23 @@ test('mientras la tanda esta en marcha los campos de la mesa se bloquean y el hu
         await hasta(() => app.texto('banner-titulo') === 'Esperando CAJA EN POSICIÓN', 'esperando el boton');
         app.pulsar('tab-mesa');
         assert.equal(app.$('mesa-sim').disabled, true);
-        assert.match(app.texto('nota-mesa'), /Bloqueado/);
+        // en simulacion el tamano (largo y ancho) se puede cambiar durante la tanda; lo demas, no
+        assert.match(app.texto('nota-mesa'), /largo y el ancho/);
         assert.equal(app.$('svg-mesa').querySelectorAll('rect.hueco-actual').length, 1);
         assert.equal(app.w.document.querySelector('#in-mesaX0 .fp-components-input').className.includes('disabled'), true);
+        assert.equal(app.w.document.querySelector('#in-mesaLargo .fp-components-input').className.includes('disabled'), false);
+    } finally { app.cerrar(); }
+});
+
+test('al cambiar el tamano de la mesa en simulacion la app escribe el fichero que dibuja el 3D', async () => {
+    const app = await abrir({valores: {mesaLargo: '900'}});
+    try {
+        app.sim.play();
+        await hasta(() => app.texto('banner-titulo') === 'Listo para empezar', 'fase 1');
+        app.pulsar('tab-mesa');
+        app.pulsar('sent-x-menos');
+        await hasta(() => app.sim.ficheros['$HOME/mesa.csv'] !== undefined, 'mesa.csv escrito');
+        assert.equal(app.sim.ficheros['$HOME/mesa.csv'], '-1120.0;342.0;-900.0;1000.0;320.0;0.0');
     } finally { app.cerrar(); }
 });
 

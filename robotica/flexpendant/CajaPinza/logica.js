@@ -842,6 +842,21 @@
         };
     }
 
+    // Lo que hara la pinza con una caja de esa altura: donde la coge, o por que no puede. El techo es el del puente (la brida
+    // no sube de BRIDA_Z_MAX, LIMITE_Z_MM del PC): para llevar la caja sube su alto mas el margen sobre la cinta y la mesa.
+    const BRIDA_Z_MAX = 800;
+
+    function alturaDeLaCaja(caja, e, lim) {
+        const agarre = alturaAgarre(caja, lim);
+        if (agarre.error) { return {texto: 'La pinza no puede cogerla: ' + agarre.error + '.', mala: true}; }
+        const max = Math.floor(BRIDA_Z_MAX - e.tcpZ - e.margenAproximacion - Math.max(e.zCinta, e.mesaZ));
+        if (caja.alto > max) {
+            return {texto: 'Demasiado alta: con esta cinta y esta mesa el robot lleva cajas de ' + max + ' mm de alto como mucho.', mala: true};
+        }
+        return {texto: 'Con ' + caja.alto + ' mm de alto, la pinza la cogerá a ' + Math.round(agarre.h) + ' mm de su base (z = '
+            + Math.round(e.zCinta + agarre.h) + ' mm).', mala: false};
+    }
+
     // altura_agarre del PC: altura h del punto de agarre sobre la base de la caja. {h} o {error: texto}.
     function alturaAgarre(caja, lim) {
         const a = (lim && lim.agarre) || AGARRE_POR_DEFECTO;
@@ -1673,7 +1688,8 @@
                 puede: aMano && puedeActuar && fase === FASES.ESPERA_MANO,
                 motivo: !aMano || (puedeActuar && fase === FASES.ESPERA_MANO) ? ''
                     : (fase === FASES.ESPERA_INICIAR ? 'Pulsa antes INICIAR TANDA.' : 'Solo vale cuando RAPID espera la siguiente caja.'),
-                campos: CAMPOS_MANO.map(function (c) { return {clave: c.clave, valor: e[c.clave]}; })
+                campos: CAMPOS_MANO.map(function (c) { return {clave: c.clave, valor: e[c.clave]}; }),
+                altura: alturaDeLaCaja({largo: e.manoLargo, ancho: e.manoAncho, alto: e.manoAlto}, e, limites)
             },
             giros: giros,
             orientacion: orientacion,
@@ -1683,6 +1699,8 @@
             pinza: vistaPinza(e, ahora, editable),
             parametros: vistaParametros(e, editable),
             mesa: {
+                // con la tanda en marcha (simulacion) el largo y el ancho se pueden cambiar: valen desde la siguiente caja
+                tamanoEditable: cuantasEditable,
                 campos: CAMPOS.map(function (c) {
                     return {grupo: c.grupo, clave: c.clave, nombre: c.nombre, valor: CON_SENTIDO.indexOf(c.clave) >= 0 ? Math.abs(e[c.clave]) : e[c.clave], min: c.min, max: c.max, ayuda: c.ayuda};
                 }),

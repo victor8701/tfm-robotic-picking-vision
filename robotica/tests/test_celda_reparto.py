@@ -122,6 +122,15 @@ def test_la_mesa_girada_gira_las_cajas_con_ella():
     assert r.ocupacion() == pytest.approx(100.0 * 200.0 * 120.0 / (600.0 * 400.0))
 
 
+def test_al_cambiar_el_tamano_de_la_mesa_las_cajas_puestas_no_se_mueven():
+    reparto = Reparto(Mesa.desde_esquina(-900, 150, 1200, 1000, 320, 20))
+    reparto.puestas = [Puesta(100.0, 200.0, 200.0, 200.0, 150.0)]
+    antes = reparto.mesa.a_base(100.0, 200.0)
+    reparto.cambiar_mesa(Mesa.desde_esquina(-900, 150, -600, 800, 320, 20))   # crece hacia el otro lado de la esquina
+    assert reparto.mesa.largo == 600.0
+    assert reparto.mesa.a_base(reparto.puestas[0].u, reparto.puestas[0].v) == pytest.approx(antes)
+
+
 def test_lo_guardado_de_la_mesa_vuelve_y_no_vale_para_otra_mesa(tmp_path):
     mesa = Mesa(-720.0, 150.0, 1020.0, 700.0, 320.0, 20.0)
     puestas = [Puesta(100.0, 90.0, 200.0, 150.0, 120.0)]
