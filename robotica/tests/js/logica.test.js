@@ -1359,3 +1359,16 @@ test('las PERS del modo de tanda y de las cajas a mano estan en RAPID con su tip
     }
     assert.match(mod, new RegExp('CONST num FASE_ESPERA_MANO := ' + L.FASES.ESPERA_MANO + ';'));
 });
+
+test('hasta llenar: la caja que lleva se ve en azul donde la va a dejar, y pasa a dejada cuando llega', () => {
+    const base = {modoTanda: 1, cajasPuestas: 1, puestaX: [-800, -550], puestaY: [260, 260], puestaLargo: [200, 200],
+        puestaAncho: [150, 150], puestaAlto: [100, -120], puestaGiro: [0, 0]};
+    const estados = (fase, mas) => L.calcularVista(estado(Object.assign({}, base, {fase: fase}, mas))).mesa.huecos.map((h) => h.estado);
+    for (const modo of [true, false]) {       // en simulacion y en real
+        assert.deepEqual(estados(F.EGM_ABIERTO, {modoSimulacion: modo}), ['hecha', 'actual']);
+        assert.deepEqual(estados(F.AGARRADA, {modoSimulacion: modo}), ['hecha', 'actual']);
+        assert.deepEqual(estados(F.MIDIENDO, {modoSimulacion: modo}), ['hecha']);      // aun no se sabe donde ira
+    }
+    assert.deepEqual(estados(F.AGARRADA, {puestaAlto: [100, 120]}), ['hecha']);          // lo de una tanda anterior no se pinta
+    assert.deepEqual(estados(F.VUELTA, {cajasPuestas: 2, puestaAlto: [100, 120]}), ['hecha', 'hecha']);
+});

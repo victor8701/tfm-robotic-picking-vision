@@ -131,6 +131,7 @@
         puestaY:           {tipo: 'lista',  clave: 'puestaY'},
         puestaLargo:       {tipo: 'lista',  clave: 'puestaLargo'},
         puestaAncho:       {tipo: 'lista',  clave: 'puestaAncho'},
+        puestaAlto:        {tipo: 'lista',  clave: 'puestaAlto'},     // en negativo: aun no esta, es donde va a ir
         puestaGiro:        {tipo: 'lista',  clave: 'puestaGiro'}
     });
 
@@ -553,7 +554,7 @@
             caja: '',
             modoTanda: 1, cajasAMano: false,
             manoLargo: 200, manoAncho: 200, manoAlto: 200, manoGiro: 0, manoX: 700,
-            cajasPuestas: 0, ocupacion: 0, puestaX: [], puestaY: [], puestaLargo: [], puestaAncho: [], puestaGiro: [],
+            cajasPuestas: 0, ocupacion: 0, puestaX: [], puestaY: [], puestaLargo: [], puestaAncho: [], puestaAlto: [], puestaGiro: [],
             irX: 0, irY: 0, irZ: 0, irModo: 0,   // Ir a punto: lo ultimo que se pidio (modo 0 = recta, 1 = articulaciones)
             irOrden: 0,            // 0 nada, 1 pedida, 2 moviendose, 3 llegado, 4 fallo (RAPID)
             irMensaje: '',         // por que fallo
@@ -1500,12 +1501,14 @@
         const estimacion = estimarMesa(mesa, cajaRef, limites);
         const capacidad = estimacion.capacidad;
         // Hasta llenar o a mano: el dibujo son las cajas que de verdad estan en la mesa (las cuenta el PC), no una prevision.
+        // Con la caja en la mano, el PC ya ha mandado donde va (la siguiente de la lista, con el alto en negativo): en azul.
+        const enCamino = (fase === FASES.EGM_ABIERTO || fase === FASES.AGARRADA) && e.puestaAlto[e.cajasPuestas] < 0;
         const puestas = [];
-        for (let i = 0; i < Math.min(e.cajasPuestas, e.puestaX.length); i++) {
+        for (let i = 0; i < Math.min(e.cajasPuestas + (enCamino ? 1 : 0), e.puestaX.length); i++) {
             const girada = Math.abs(Math.abs(e.puestaGiro[i] || 0) - 90) < 45;
             puestas.push({x: e.puestaX[i], y: e.puestaY[i], dx: girada ? e.puestaAncho[i] : e.puestaLargo[i], dy: girada ? e.puestaLargo[i] : e.puestaAncho[i]});
         }
-        const huecosVista = reales ? puestas.map(function (d, i) { return {x: d.x, y: d.y, n: i + 1, estado: 'hecha'}; }) : estimacion.destinos.map(function (d, i) {
+        const huecosVista = reales ? puestas.map(function (d, i) { return {x: d.x, y: d.y, n: i + 1, estado: i < e.cajasPuestas ? 'hecha' : 'actual'}; }) : estimacion.destinos.map(function (d, i) {
             const n = i + 1;
             let estado = 'libre';
             if (n <= e.cajaNum) { estado = 'hecha'; } else if (enCaja && n === e.cajaNum + 1) { estado = 'actual'; } else if (n <= total) { estado = 'prevista'; }

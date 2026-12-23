@@ -373,11 +373,16 @@ class Celda:
         if r != "ok":
             raise RuntimeError(f"RAPID respondio {r!r} a '{mensaje.split(':')[0]}', se esperaba 'ok'")
 
+    def _publicar_caja(self, k: int, en_camino: bool = False) -> None:
+        """La caja k (desde 0) de la mesa. en_camino: aun no esta, es donde la va a dejar: va con el alto en negativo y la app
+        la pinta en azul hasta que llega la buena."""
+        x, y, largo, ancho, alto, giro = self._reparto.descripcion(k)
+        self._decir(f"puesta:{k + 1}:{x:.0f}:{y:.0f}:{largo:.0f}:{ancho:.0f}:{-alto if en_camino else alto:.0f}:{giro:.1f}")
+
     def _publicar_mesa(self, nuevas) -> None:
         """Las cajas de la mesa (indices desde 0) y cuanto esta ocupada, para la vista de la app."""
         for k in nuevas:
-            x, y, largo, ancho, alto, giro = self._reparto.descripcion(k)
-            self._decir(f"puesta:{k + 1}:{x:.0f}:{y:.0f}:{largo:.0f}:{ancho:.0f}:{alto:.0f}:{giro:.1f}")
+            self._publicar_caja(k)
         self._decir(f"ocupacion:{self._reparto.colocadas}:{self._reparto.ocupacion():.0f}")
 
     def _avisar_medida(self, estado: int, muestras: int, caja) -> None:
@@ -527,6 +532,7 @@ class Celda:
                        x=None if caja.centro is None else caja.centro[0], y=None if caja.centro is None else caja.centro[1],
                        destino=[destino.x, destino.y])
         fase("reparto")
+        self._publicar_caja(self._reparto.colocadas - 1, en_camino=True)
         self._decir("adelante")
         print(f"Celda: 'adelante' dado a los {time.monotonic() - t_caja:.1f} s de dar RAPID la caja por lista ({', '.join(fases)}). "
               "Espero a que T_ROB1 abra el EGM.")

@@ -418,8 +418,12 @@ def test_cajas_de_medidas_distintas_se_dejan_alineadas_sin_solaparse_y_con_sitio
                      else (nuevo[0] + a, nuevo[0] + b, nuevo[2], nuevo[3]))
                 assert not (m[0] < x2 - 1.0 and m[1] > x1 + 1.0 and m[2] < y2 - 1.0 and m[3] > y1 + 1.0)
         rects.append(nuevo)
-    puestas = [d for d in datos if d.startswith("puesta:")]
-    assert [p.split(":")[1] for p in puestas] == ["1", "2", "3", "4"]       # la app se entera de cada una
+    # la app se entera de cada una dos veces: antes de moverla (alto en negativo: donde va a ir) y al dejarla
+    camino = [d.split(":") for d in datos if d.startswith("puesta:") and d.split(":")[6].startswith("-")]
+    puestas = [d for d in datos if d.startswith("puesta:") and not d.split(":")[6].startswith("-")]
+    assert [p[1] for p in camino] == ["1", "2", "3", "4"]
+    assert [p.split(":")[1] for p in puestas] == ["1", "2", "3", "4"]
+    assert [p[2:6] for p in camino] == [p.split(":")[2:6] for p in puestas]     # mismo sitio y lados
     assert [d.split(":")[1] for d in datos if d.startswith("ocupacion:")] == ["0", "1", "2", "3", "4"]
 
 
@@ -932,9 +936,14 @@ def test_hasta_llenar_coloca_las_que_caben_dice_que_esta_llena_y_acaba_bien(tmp_
     n = len(depositos)
     assert 4 <= n < 40 and mensajes[-2:] == ["llena", "fin_programa"]
     assert mensajes.count("adelante") == n                      # la que no cabe no llega a abrir el EGM
-    assert [d.split(":")[1] for d in datos if d.startswith("puesta:")] == [str(k) for k in range(1, n + 1)]
+    assert [d.split(":")[1] for d in _dejadas(datos)] == [str(k) for k in range(1, n + 1)]
     assert [d for d in datos if d.startswith("ocupacion:")][-1].startswith(f"ocupacion:{n}:")
     assert len(json.loads((tmp_path / "estado_mesa.json").read_text())["puestas"]) == n
+
+
+def _dejadas(datos):
+    """Los «puesta» de cajas ya dejadas: antes de mover cada una va otro con el alto en negativo (donde la va a dejar)."""
+    return [d for d in datos if d.startswith("puesta:") and not d.split(":")[6].startswith("-")]
 
 
 @pytest.mark.parametrize("seguir, primera", [("1", "3"), ("0", "1")])
@@ -948,7 +957,7 @@ def test_seguir_llenando_parte_de_lo_guardado_y_por_defecto_se_empieza_de_cero(t
     _, errores, excepcion = _ejecutar(_cfg(tmp_path, puente, estado_mesa=estado), puente, _csv_de(tmp_path, 1), 1, datos=datos,
                                       ajustes=_ajustes(tanda=f"tanda:0:{seguir}"))
     assert excepcion is None and errores == []
-    puestas = [d.split(":")[1] for d in datos if d.startswith("puesta:")]
+    puestas = [d.split(":")[1] for d in _dejadas(datos)]
     assert puestas[-1] == primera and len(puestas) == int(primera)            # al seguir, la app recibe tambien las de antes
 
 
