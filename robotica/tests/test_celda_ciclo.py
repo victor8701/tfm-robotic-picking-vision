@@ -1079,6 +1079,28 @@ def test_si_tras_adelante_el_egm_no_arranca_el_pc_lo_dice_y_no_se_queda_esperand
         celda._esperar_arranque_egm()
 
 
+def test_si_rapid_se_reinicia_antes_de_la_primera_caja_el_pc_vuelve_a_esperarle(monkeypatch, capsys):
+    from types import SimpleNamespace
+
+    hecho = []
+    respuestas = [ConnectionError("RAPID ha cerrado el socket"), False]
+
+    def esperar_caja():
+        r = respuestas.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    def sin_nada(espera=None):
+        raise TimeoutError
+
+    rapid = SimpleNamespace(esperar_cliente=lambda: hecho.append("conectado"), enviar=hecho.append, recibir=sin_nada)
+    celda = Celda(SimpleNamespace(periodo_s=0.001), None, None, rapid)
+    monkeypatch.setattr(celda, "_esperar_caja", esperar_caja)
+    celda.ejecutar()
+    assert hecho == ["conectado", "fin_programa"] and "se ha reiniciado" in capsys.readouterr().out
+
+
 def test_el_pc_cuenta_cuanto_tarda_cada_fase_y_avisa_si_rapid_contesta_despacio(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(Celda, "AVISO_LENTA_S", 0.0)          # cualquier respuesta cuenta como lenta
     puente = PuenteFalso()

@@ -112,7 +112,16 @@ class Celda:
         self._vaciar_respuestas(0.15)       # lo que T_COM contestara a una ejecucion anterior del PC no es de esta
         i = 0
         while True:
-            if not self._esperar_caja():
+            try:
+                hay_caja = self._esperar_caja()
+            except ConnectionError as e:    # Reset y Play (o parar y arrancar) cierra el socket de T_COM
+                if i > 0:
+                    raise RuntimeError("RAPID se ha reiniciado a mitad de la tanda (Reset y Play): vuelve a lanzar el PC") from e
+                print("Celda: RAPID se ha reiniciado (Reset y Play). Aun no habia ninguna caja hecha: vuelvo a esperarle...")
+                self.rapid.esperar_cliente()
+                self._vaciar_respuestas(0.15)
+                continue
+            if not hay_caja:
                 print(f"Celda: tanda terminada: {i} en la mesa.")
                 break                       # RAPID dice que no vienen mas
             if not self._caja(i):
