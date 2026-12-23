@@ -132,7 +132,7 @@ def test_el_json_sin_camara_y_el_csv_de_parametros_dicen_lo_mismo():
 
 
 def test_con_los_valores_del_primer_contacto_el_pc_deja_la_caja_en_el_pale_antiguo_y_llega_a_las_dos_posiciones():
-    # Es lo que dice la guia: recoge en (858, 242), a 891 mm de la base, y deja la caja con su centro en (50; 527,5). Con el alcance de 790 del GoFa
+    # Es lo que dice la guia: recoge en (858, 242), a 891 mm de la base, y deja la caja con su centro en (50; 517,5). Con el alcance de 790 del GoFa
     # de 0,95 m el PC se negaria (lo prueba otro test); con el de este robot, que llego a 1004 mm en el trabajo antiguo, vale. El resto de los
     # valores son los que la app dejo en el laboratorio el 21-dic (hueco 40, junta 15, cuerda 20, punto de espera 750, 200, 300) y las alturas, a 0.
     from celda.planificacion import Mesa, Reparto, planificar, validar_puntos
@@ -143,7 +143,7 @@ def test_con_los_valores_del_primer_contacto_el_pc_deja_la_caja_en_el_pale_antig
     cfg = cfg_lab(z_cinta=0.0, z_mesa=mesa.z, cuerda_altura=20.0, holgura_suelta=csv["holguraSuelta"], alcance_max=csv["alcanceMax"],
                   centro_recogida=(csv["recogidaX"], csv["recogidaY"]), desviacion_egm_max=1500.0, ventana_inicio=(750.0, 200.0, 300.0))
     destino = Reparto(mesa).colocar(caja, cfg)
-    assert (destino.x, destino.y) == pytest.approx((50.0, 527.5))
+    assert (destino.x, destino.y) == pytest.approx((50.0, 517.5))
     puntos = planificar(caja, cfg, destino)
     validar_puntos(puntos, cfg)                                    # ni el alcance, ni la ventana del EGM, ni el puente se oponen
     assert puntos[0].puntos[-1].t[2] == pytest.approx(0.0 + 130.0 + 20.0)       # agarra a z = zCinta + alto + cuerda

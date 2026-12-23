@@ -12,7 +12,7 @@ Salen del trabajo de Robótica Industrial (mismo robot y misma posición y orien
 |---|---|---|
 | **Recogida**: centro de la caja | X **858**, Y **242** | Centro de los 4 puntos de la zona de recogida medidos con el robot el 8-may-2026: (771,9; 374,6), (933,0; 384,5), (969,5; 142,3), (756,4; 67,1). A 891 mm del eje de la base. |
 | **Depósito**: zona | esquina (**−152,5; 357,5**), **460 × 330** | El palé 3×3 de aquel trabajo: celdas en x −102,5 / 57,5 / 217,5 e y 367,5 / 527,5 / 687,5. |
-| Dónde deja el PC la primera caja | centro (**50,0; 527,5**): ocupa x de −137,5 a 237,5 e y de 407,5 a 647,5 | Calculado con el planificador del PC (hueco 40, junta 15, caja 375 × 240). |
+| Dónde deja el PC la primera caja | centro (**50,0; 517,5**): ocupa x de −137,5 a 237,5 e y de 397,5 a 637,5 | Calculado con el planificador del PC (hueco 40, junta 15, caja 375 × 240). |
 | **Alturas** (`zCinta`, `mesaZ`) | **no están en el fichero: se miden** | Paso 4. En el trabajo antiguo: superficie de recogida ≈ −7 mm y palé ≈ +1 mm; el 21-dic la app tenía `zCinta` 100 y `mesaZ` 0; `PM_correcciones_22dic.csv` pone `zCinta` 0. |
 
 **Que valgan X e Y no basta:** tiene que haber **mesa de verdad** debajo de las dos zonas (la caja ocupa 375 × 240 mm; el palé antiguo solo vale como zona) y las alturas pueden ser otras.
@@ -44,7 +44,7 @@ El fichero de parámetros, `primer_contacto_posiciones_fijas.csv`, va **dentro d
    ```
 
 6. **Antes de que se mueva, lee la consola del PC.** Debe decir `SIN CAMARA` (tamaño y giro de la caja) y una línea `ALTURAS: z_cinta ..., z_mesa ...`: tienen que ser las que mediste en el paso 4. Si no, para.
-7. **Qué debe pasar:** va al punto de espera, se coloca sobre la caja, **baja a z = zCinta + 130 + cuerda** (cuerda = 20 mm, como la dejó la app el 21-dic), cierra, espera 1,5 s, sube, cruza hasta (50; 527,5), baja y suelta a 10 mm de la mesa. **Primer descenso a 30 mm/s con la mano en el paro**, y mira los dedos hasta la cuerda **antes de cerrar**.
+7. **Qué debe pasar:** va al punto de espera, se coloca sobre la caja, **baja a z = zCinta + 130 + cuerda** (cuerda = 20 mm, como la dejó la app el 21-dic), cierra, espera 1,5 s, sube, cruza hasta (50; 517,5), baja y suelta a 10 mm de la mesa. **Primer descenso a 30 mm/s con la mano en el paro**, y mira los dedos hasta la cuerda **antes de cerrar**.
 
 ## Si algo falla
 

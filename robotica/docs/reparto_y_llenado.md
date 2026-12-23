@@ -20,7 +20,7 @@
 ## Reparto (`celda/planificacion.py`, `Reparto`)
 - Una capa; cajas alineadas con la mesa o giradas 90°.
 - Deja `mesaJunta` entre cajas y con el borde, y `mesaHueco` por fuera de las caras largas para las mordazas (`anchoDedo` de ancho; 0 = toda la cara).
-- La esquina por la que se llena se elige sola (la que más cajas deja meter), así vale con la mesa en cualquier sitio y girada.
+- Se llena desde la esquina de la mesa más cercana a la base del robot (pedido el 23-dic-2026); a lo largo o a lo ancho, según con qué entren más. Antes se elegía la esquina con la que más cabían: en la mesa de simulación, con cajas de 200 × 200 × 160, pasa de caber 12 a 11 (la primera, de 782 a 310 mm de la base).
 - Entra desde arriba, 30 mm por encima de la caja más alta; si a esa altura no llega, a baja altura en recta por un lado libre.
 - Comparado con las filas de antes, en tandas al azar caben entre un 17 % y un 47 % más (mesa por defecto).
 

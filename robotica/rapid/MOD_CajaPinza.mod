@@ -62,6 +62,9 @@ MODULE MOD_CajaPinza
     ! Giros posibles de la caja: 12 posiciones de 15 grados, de -90 a 75. La posicion k
     ! corresponde a la senal CajaPosKK y al Positioner PosCajaKK de la estacion.
     CONST num nGiros := 12;
+    ! Entre estas X (base) la caja que va por la cinta pasa por el sensor de final de cinta.
+    CONST num cintaXMin := 500;
+    CONST num cintaXMax := 900;
     CONST num giroMin := -90;
     CONST num giroPaso := 15;
     ! Maximo de cajas por ejecucion (tamano de la lista indiceGiro).
@@ -234,9 +237,10 @@ MODULE MOD_CajaPinza
     PERS num seguroZ := 543;
 
     ! ---- Cajas a mano (solo simulacion; pestana Tanda de la app) ----
-    ! cajasAMano = TRUE: RAPID no genera las cajas. Antes de cada una espera a que la app escriba sus medidas (mano*, en mm),
-    ! su giro (grados) y donde esta su centro (manoX, manoY, en la base), y ponga hmiManoOrden = 1 (viene esta caja) o 2
-    ! (no vienen mas). La caja aparece en ese punto, sin cinta. finMano: T_ROB1 avisa de que no vienen mas; T_COM se lo
+    ! cajasAMano = TRUE: RAPID no genera la caja. Antes de cada una espera a que la app escriba sus medidas (mano*, en mm),
+    ! su giro (grados) y su posicion a lo ancho de la cinta (manoX, en la base), y ponga hmiManoOrden = 1 (viene esta caja)
+    ! o 2 (no vienen mas). La caja sale del principio de la cinta, como las automaticas. Se puede cambiar entre automaticas y
+    ! a mano durante la tanda: vale desde la siguiente caja. finTanda: T_ROB1 avisa de que no vienen mas cajas; T_COM se lo
     ! cuenta al PC (caja:fin) y pone pcEnterado cuando el PC cierra.
     PERS bool cajasAMano := FALSE;
     PERS num manoLargo := 200;
@@ -244,9 +248,8 @@ MODULE MOD_CajaPinza
     PERS num manoAlto := 200;
     PERS num manoGiro := 0;
     PERS num manoX := 700;
-    PERS num manoY := 0;
     PERS num hmiManoOrden := 0;
-    PERS bool finMano := FALSE;
+    PERS bool finTanda := FALSE;
     PERS bool pcEnterado := FALSE;
 
     ! ---- Ir a un punto (pestana "Ir a punto" de la app; solo T_ROB1, mientras espera INICIAR TANDA) ----
@@ -387,9 +390,11 @@ MODULE MOD_CajaPinza
     VAR num dimAncho{100};
     VAR num dimAlto{100};
 
-    ! Lo que T_ROB1 lee al pulsar INICIAR: cambiar el interruptor a mitad de tanda no la rompe.
-    VAR bool aMano := FALSE;
-    VAR num giroAMano := 0;
+    ! La caja en curso (simulacion) y el generador de las automaticas.
+    VAR num giroCaja := 0;
+    VAR num semilla := 0;
+    ! El usuario ha dicho que no vienen mas cajas.
+    VAR bool sinMas := FALSE;
     VAR string mesaEscrita := "";
 
     ! Entrada de las dos tareas.
@@ -403,16 +408,8 @@ MODULE MOD_CajaPinza
 
     ! ---- T_ROB1: cajas una a una ----
     PROC main_movimiento()
-        VAR num i;
         VAR bool esperaLarga;
-        VAR num k;
-        VAR num semilla;
-        VAR iodev fichero;
         VAR bool sinCaja;
-        VAR num largoCaja;
-        VAR num anchoCaja;
-        VAR num altoCaja;
-        VAR num cambio;
         VAR bool sinPc;
 
         hmiMensaje := "";
@@ -424,6 +421,7 @@ MODULE MOD_CajaPinza
         cajaNum := 0;
         hmiIniciar := FALSE;
         hmiCajaEnPosicion := FALSE;
+        finTanda := FALSE;
         hmiFase := FASE_ESPERA_INICIAR;
         IF usarHmi THEN
             ! Aqui la app ajusta la tanda (nCajas, modoSimulacion, giros, hmiConfirmar) y pulsa INICIAR.
@@ -442,23 +440,13 @@ MODULE MOD_CajaPinza
         ENDIF
         hmiFase := FASE_A_SEGURA;
 
-        IF nCajas < 1 THEN
-            nCajas := 1;
-        ENDIF
-        IF nCajas > maxCajas THEN
-            nCajas := maxCajas;
-        ENDIF
-        ! Hasta llenar la mesa no hay numero de cajas: como mucho maxCajas (lo que cabe en las listas).
-        aMano := modoSimulacion AND cajasAMano AND usarHmi;
+        sinMas := FALSE;
         hmiManoOrden := 0;
-        finMano := FALSE;
+        finTanda := FALSE;
         pcEnterado := FALSE;
+        semilla := semillaGiros;
         EscribirMesa;
-        IF modoTanda = TANDA_LLENAR OR aMano THEN
-            nTanda := maxCajas;
-        ELSE
-            nTanda := nCajas;
-        ENDIF
+        ContarCajas;
         cajaLista := FALSE;
         pcDecision := 0;
         mesaLlena := FALSE;
@@ -467,43 +455,7 @@ MODULE MOD_CajaPinza
         medidaEstado := 0;
         medidaMuestras := 0;
 
-        IF aMano THEN
-            SetDO CintaMover, 0;
-        ELSEIF modoSimulacion THEN
-            ! Generador lineal congruente: x := (1021 x + 11) mod 8192. Periodo completo y
-            ! cuentas exactas en num. No se usa Rand porque no consta que exista en RW 7.12.
-            semilla := semillaGiros;
-            Open "HOME:/caja.csv", fichero \Write;
-            FOR i FROM 1 TO nTanda DO
-                semilla := (semilla * 1021 + 11) MOD 8192;
-                IF indiceFijo >= 1 AND indiceFijo <= nGiros THEN
-                    k := indiceFijo;
-                ELSE
-                    k := ((semilla DIV 16) MOD nGiros) + 1;
-                ENDIF
-                indiceGiro{i} := k;
-                IF cajasVariables THEN
-                    ! Medidas distintas en cada caja, del mismo generador (otros digitos de la semilla).
-                    largoCaja := cajaLargo * (60 + 10 * (semilla MOD 5)) / 100;
-                    anchoCaja := cajaAncho * (60 + 10 * ((semilla DIV 5) MOD 5)) / 100;
-                    altoCaja := cajaAlto * (50 + 10 * ((semilla DIV 25) MOD 6)) / 100;
-                ELSE
-                    largoCaja := cajaLargo;
-                    anchoCaja := cajaAncho;
-                    altoCaja := cajaAlto;
-                ENDIF
-                IF anchoCaja > largoCaja THEN
-                    ! El lado largo va siempre como largo (el giro es el del lado largo).
-                    cambio := largoCaja;
-                    largoCaja := anchoCaja;
-                    anchoCaja := cambio;
-                ENDIF
-                dimLargo{i} := largoCaja;
-                dimAncho{i} := anchoCaja;
-                dimAlto{i} := altoCaja;
-                Write fichero, NumToStr(largoCaja, 1) + ";" + NumToStr(anchoCaja, 1) + ";" + NumToStr(altoCaja, 1) + ";" + NumToStr(giroMin + (k - 1) * giroPaso, 1);
-            ENDFOR
-            Close fichero;
+        IF modoSimulacion THEN
             SetDO CintaMover, 0;
         ENDIF
         SetDO FinCajaEGM, 0;
@@ -519,27 +471,17 @@ MODULE MOD_CajaPinza
         WHILE HayOtraCaja() DO
             hmiGiroPc := sinGiro;
             IF modoSimulacion THEN
-                ! Pone la caja al inicio de la cinta con el giro del CSV y mueve la cinta hasta
-                ! que el sensor de final de cinta activa CajaEnRecogida.
-                IF aMano THEN
-                    hmiGiroCaja := giroAMano;
-                ELSE
-                    hmiGiroCaja := giroMin + (indiceGiro{cajaNum + 1} - 1) * giroPaso;
-                ENDIF
+                ! Pone la caja al inicio de la cinta y mueve la cinta hasta que el sensor de final de cinta activa
+                ! CajaEnRecogida. El giro exacto y la posicion a lo ancho los ajusta el complemento del 3D (caja.csv).
+                hmiGiroCaja := giroCaja;
                 hmiCaja := NumToStr(dimLargo{cajaNum + 1}, 0) + " x " + NumToStr(dimAncho{cajaNum + 1}, 0) + " x " + NumToStr(dimAlto{cajaNum + 1}, 0) + " mm";
                 hmiFase := FASE_COLOCANDO;
                 ColocarCaja indiceGiro{cajaNum + 1};
-                IF NOT aMano THEN
-                    hmiFase := FASE_CINTA;
-                ENDIF
-                IF aMano THEN
-                    ! La caja ya esta donde se ha pedido (la mueve el complemento del 3D): sin cinta ni sensor.
-                    sinCaja := FALSE;
-                ELSEIF tMaxCaja > 0 THEN
-                    SetDO CintaMover, 1;
+                hmiFase := FASE_CINTA;
+                SetDO CintaMover, 1;
+                IF tMaxCaja > 0 THEN
                     WaitDI CajaEnRecogida, 1 \MaxTime:=tMaxCaja \TimeFlag:=sinCaja;
                 ELSE
-                    SetDO CintaMover, 1;
                     WaitDI CajaEnRecogida, 1;
                     sinCaja := FALSE;
                 ENDIF
@@ -631,16 +573,19 @@ MODULE MOD_CajaPinza
             ENDIF
         ENDWHILE
         ! Fin de la tanda. Sin Stop, en modo continuo el programa arrancaria otra tanda de cajas.
-        IF finMano AND hmiPcConectado THEN
+        IF modoSimulacion THEN
             ! El PC tiene que enterarse antes del Stop: pregunta por la caja, recibe caja:fin y cierra.
-            WaitUntil pcEnterado \MaxTime:=10 \TimeFlag:=esperaLarga;
+            finTanda := TRUE;
+            IF hmiPcConectado THEN
+                WaitUntil pcEnterado \MaxTime:=10 \TimeFlag:=esperaLarga;
+            ENDIF
         ENDIF
         IF mesaLlena THEN
             hmiFase := FASE_MESA_LLENA;
             Aviso "No entran mas cajas: " + NumToStr(cajasPuestas, 0) + " en la mesa. La ultima se queda fuera.";
         ELSE
             hmiFase := FASE_FIN;
-            IF finMano THEN
+            IF sinMas THEN
                 Aviso "No vienen mas cajas: " + NumToStr(cajasPuestas, 0) + " en la mesa.";
             ELSE
                 Aviso "Todas las cajas hechas. EGM cerrado.";
@@ -650,60 +595,143 @@ MODULE MOD_CajaPinza
         Stop;
     ENDPROC
 
-    ! TRUE mientras la tanda sigue. Con cajas a mano espera aqui a que la app mande la siguiente o diga que no vienen mas.
+    ! Cuantas cajas tiene la tanda: nCajas, o las que entren en la mesa (modoTanda), como mucho maxCajas.
+    PROC ContarCajas()
+        IF nCajas < 1 THEN
+            nCajas := 1;
+        ENDIF
+        IF nCajas > maxCajas THEN
+            nCajas := maxCajas;
+        ENDIF
+        IF modoTanda = TANDA_LLENAR THEN
+            nTanda := maxCajas;
+        ELSE
+            nTanda := nCajas;
+        ENDIF
+    ENDPROC
+
+    ! TRUE mientras la tanda sigue. En simulacion deja preparada la caja que viene: la genera RAPID o, con las cajas a mano,
+    ! espera a que la app la mande o diga que no vienen mas. El numero de cajas y quien las pone se miran en cada caja.
     FUNC bool HayOtraCaja()
+        VAR bool sinOrden;
+
+        IF modoSimulacion THEN
+            ContarCajas;
+        ENDIF
         IF cajaNum >= nTanda OR mesaLlena THEN
             RETURN FALSE;
         ENDIF
-        IF NOT aMano THEN
+        IF NOT modoSimulacion THEN
             RETURN TRUE;
         ENDIF
-        hmiFase := FASE_ESPERA_MANO;
-        WaitUntil hmiManoOrden <> 0;
-        IF hmiManoOrden <> 1 THEN
-            hmiManoOrden := 0;
-            finMano := TRUE;
-            RETURN FALSE;
-        ENDIF
-        hmiManoOrden := 0;
-        PrepararCajaMano cajaNum + 1;
+        WHILE cajasAMano AND usarHmi DO
+            hmiFase := FASE_ESPERA_MANO;
+            IF hmiManoOrden = 1 THEN
+                hmiManoOrden := 0;
+                PrepararCajaMano cajaNum + 1;
+                RETURN TRUE;
+            ELSEIF hmiManoOrden = 2 THEN
+                hmiManoOrden := 0;
+                sinMas := TRUE;
+                RETURN FALSE;
+            ENDIF
+            WaitUntil hmiManoOrden <> 0 OR (NOT cajasAMano) \MaxTime:=0.5 \TimeFlag:=sinOrden;
+            ContarCajas;
+            IF cajaNum >= nTanda THEN
+                RETURN FALSE;
+            ENDIF
+        ENDWHILE
+        PrepararCajaAuto cajaNum + 1;
         RETURN TRUE;
     ENDFUNC
 
-    ! La caja n de la app: el lado largo como largo, el giro entre -90 y 90, y una sola linea en caja.csv con su posicion:
-    ! largo;ancho;alto;giro;x;y;zCinta;n (la leen el PC y el complemento del 3D).
+    ! La caja n que genera RAPID. Generador lineal congruente: x := (1021 x + 11) mod 8192. Periodo completo y cuentas
+    ! exactas en num. No se usa Rand porque no consta que exista en RW 7.12.
+    PROC PrepararCajaAuto(num n)
+        VAR num k;
+        VAR num largo;
+        VAR num ancho;
+        VAR num alto;
+        VAR num cambio;
+
+        semilla := (semilla * 1021 + 11) MOD 8192;
+        IF indiceFijo >= 1 AND indiceFijo <= nGiros THEN
+            k := indiceFijo;
+        ELSE
+            k := ((semilla DIV 16) MOD nGiros) + 1;
+        ENDIF
+        IF cajasVariables THEN
+            ! Medidas distintas en cada caja, del mismo generador (otros digitos de la semilla).
+            largo := cajaLargo * (60 + 10 * (semilla MOD 5)) / 100;
+            ancho := cajaAncho * (60 + 10 * ((semilla DIV 5) MOD 5)) / 100;
+            alto := cajaAlto * (50 + 10 * ((semilla DIV 25) MOD 6)) / 100;
+        ELSE
+            largo := cajaLargo;
+            ancho := cajaAncho;
+            alto := cajaAlto;
+        ENDIF
+        IF ancho > largo THEN
+            ! El lado largo va siempre como largo (el giro es el del lado largo).
+            cambio := largo;
+            largo := ancho;
+            ancho := cambio;
+        ENDIF
+        indiceGiro{n} := k;
+        dimLargo{n} := largo;
+        dimAncho{n} := ancho;
+        dimAlto{n} := alto;
+        giroCaja := giroMin + (k - 1) * giroPaso;
+        EscribirCaja n, recogidaX;
+    ENDPROC
+
+    ! La caja n de la app: el lado largo como largo y el giro entre -90 y 90.
     PROC PrepararCajaMano(num n)
-        VAR iodev fichero;
         VAR num largo;
         VAR num ancho;
         VAR num k;
 
         largo := manoLargo;
         ancho := manoAncho;
-        giroAMano := manoGiro;
+        giroCaja := manoGiro;
         IF ancho > largo THEN
             largo := manoAncho;
             ancho := manoLargo;
-            giroAMano := giroAMano + 90;
+            giroCaja := giroCaja + 90;
         ENDIF
-        WHILE giroAMano >= 90 DO
-            giroAMano := giroAMano - 180;
+        WHILE giroCaja >= 90 DO
+            giroCaja := giroCaja - 180;
         ENDWHILE
-        WHILE giroAMano < -90 DO
-            giroAMano := giroAMano + 180;
+        WHILE giroCaja < -90 DO
+            giroCaja := giroCaja + 180;
         ENDWHILE
         dimLargo{n} := largo;
         dimAncho{n} := ancho;
         dimAlto{n} := manoAlto;
-        ! El Positioner del giro mas parecido: solo avisa al 3D de que hay caja nueva (el giro exacto lo pone el complemento).
-        k := Round((giroAMano - giroMin) / giroPaso) + 1;
+        ! El Positioner del giro mas parecido la pone al principio de la cinta; el complemento del 3D pone el giro exacto.
+        k := Round((giroCaja - giroMin) / giroPaso) + 1;
         IF k < 1 OR k > nGiros THEN
             k := 1;
         ENDIF
         indiceGiro{n} := k;
+        EscribirCaja n, manoX;
+    ENDPROC
+
+    ! caja.csv: una sola linea, la de la caja que sale ahora: largo;ancho;alto;giro;x;y;zCinta;n (y no se usa: la caja para
+    ! en el sensor). La leen el PC y el complemento del 3D. x se deja donde el sensor la ve.
+    PROC EscribirCaja(num n, num x)
+        VAR iodev fichero;
+        VAR num xCinta;
+
+        xCinta := x;
+        IF xCinta < cintaXMin THEN
+            xCinta := cintaXMin;
+        ENDIF
+        IF xCinta > cintaXMax THEN
+            xCinta := cintaXMax;
+        ENDIF
         Open "HOME:/caja.csv", fichero \Write;
-        Write fichero, NumToStr(largo, 1) + ";" + NumToStr(ancho, 1) + ";" + NumToStr(manoAlto, 1) + ";" + NumToStr(giroAMano, 1) \NoNewLine;
-        Write fichero, ";" + NumToStr(manoX, 1) + ";" + NumToStr(manoY, 1) + ";" + NumToStr(zCinta, 1) + ";" + NumToStr(n, 0);
+        Write fichero, NumToStr(dimLargo{n}, 1) + ";" + NumToStr(dimAncho{n}, 1) + ";" + NumToStr(dimAlto{n}, 1) + ";" + NumToStr(giroCaja, 1) \NoNewLine;
+        Write fichero, ";" + NumToStr(xCinta, 1) + ";0;" + NumToStr(zCinta, 1) + ";" + NumToStr(n, 0);
         Close fichero;
     ENDPROC
 
@@ -1085,7 +1113,7 @@ MODULE MOD_CajaPinza
                 ENDIF
             ELSEIF orden = "caja" THEN
                 ! El PC pregunta si ha llegado una caja y esta sin decidir.
-                IF finMano THEN
+                IF finTanda THEN
                     SocketSend sock \Str:="caja:fin";
                 ELSEIF cajaLista AND (pcDecision = 0) THEN
                     SocketSend sock \Str:="caja:si:" + NumToStr(cajaNum + 1, 0);

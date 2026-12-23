@@ -329,10 +329,10 @@ def test_si_la_camara_por_red_no_vuelve_dice_por_que():
         fuente.leer(0)
 
 
-def test_caja_a_mano_la_posicion_es_la_pedida_y_se_relee_con_cada_caja(tmp_path):
+def test_caja_de_una_en_una_trae_su_posicion_y_se_relee_con_cada_caja(tmp_path):
     f = tmp_path / "caja.csv"
     f.write_text("300.0;200.0;100.0;30.0;650.0;-80.0;220.0;1", encoding="utf-8")
-    fuente = FuenteCsv(f, 700.0, 100.0)          # con sensor de cinta: a mano no cuenta
+    fuente = FuenteCsv(f, 700.0, 100.0)          # el sitio en y lo pone despues el ciclo, con el sensor
     c = fuente.medir(0)
     assert (c.largo, c.ancho, c.alto, c.giro_deg, c.centro) == (300.0, 200.0, 100.0, 30.0, (650.0, -80.0))
     assert fuente.total() is None                 # no se sabe cuantas vendran

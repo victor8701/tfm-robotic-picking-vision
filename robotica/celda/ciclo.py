@@ -113,12 +113,13 @@ class Celda:
         i = 0
         while True:
             if not self._esperar_caja():
-                print(f"Celda: no vienen mas cajas: {i} en la mesa.")
-                break                       # cajas a mano: el usuario ha dado por terminada la tanda
+                print(f"Celda: tanda terminada: {i} en la mesa.")
+                break                       # RAPID dice que no vienen mas
             if not self._caja(i):
                 break                       # mesa llena: fin normal de la tanda
             i += 1
-            if i >= self._total_cajas():
+            # Caja a caja (caja.csv de una linea), el numero se puede cambiar durante la tanda: manda el caja:fin de RAPID.
+            if not getattr(self.fuente, "por_caja", False) and i >= self._total_cajas():
                 break
         self.rapid.enviar("fin_programa")
         self._informar(evento="fin", cajas=i, llena=self._llena)
@@ -274,10 +275,12 @@ class Celda:
         se para: nunca se cae al punto fijo a ciegas). La camara tambien corrige el giro."""
         cfg = self.cfg
         if cfg.modo_simulacion:
-            if cfg.sensor_cinta_y is None or getattr(self.fuente, "manual", False):     # a mano: la posicion pedida
+            if cfg.sensor_cinta_y is None:
                 return caja
-            return replace(caja, centro=centro_parada(caja.largo, caja.ancho, caja.giro_deg, cfg.centro_recogida[0],
-                                                     cfg.sensor_cinta_y))
+            x = cfg.centro_recogida[0]
+            if getattr(self.fuente, "por_caja", False) and caja.centro is not None:     # lo ancho de la cinta: el de caja.csv
+                x = caja.centro[0]
+            return replace(caja, centro=centro_parada(caja.largo, caja.ancho, caja.giro_deg, x, cfg.sensor_cinta_y))
         if cfg.recogida_modo == "fija":
             return replace(caja, centro=cfg.centro_recogida)
         if caja.centro is None:
@@ -489,14 +492,14 @@ class Celda:
                 return False
             tramos = planificar(caja, self.cfg, destino)
             validar_puntos(tramos, self.cfg)
-            sin_fin = self._hasta_llenar or getattr(self.fuente, "manual", False)
-            total = "hasta llenar" if sin_fin else f"de {self._total_cajas()}"
+            sin_fin = self._hasta_llenar or getattr(self.fuente, "por_caja", False)
+            total = "hasta llenar" if self._hasta_llenar else "" if sin_fin else f"de {self._total_cajas()}"
         except (RuntimeError, ValueError, IndexError, FileNotFoundError) as e:
             self._parar_en_rapid(str(e))
             raise
         donde = "" if caja.centro is None else (f", recoge en ({caja.centro[0]:.0f}, {caja.centro[1]:.0f}), a "
                                                 f"{(caja.centro[0] ** 2 + caja.centro[1] ** 2) ** 0.5:.0f} mm de la base")
-        print(f"Celda: caja {i + 1} {total} ({caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm, giro {caja.giro_deg:.0f} "
+        print(f"Celda: caja {i + 1}{' ' + total if total else ''} ({caja.largo:.0f} x {caja.ancho:.0f} x {caja.alto:.0f} mm, giro {caja.giro_deg:.0f} "
               f"grados{donde}) -> mesa ({destino.x:.0f}, {destino.y:.0f})" + ("" if destino.por_arriba else ", entrando de lado"))
         self._informar(evento="caja", n=i + 1, total=None if sin_fin else self._total_cajas(), largo=caja.largo,
                        ancho=caja.ancho, alto=caja.alto, giro=caja.giro_deg,

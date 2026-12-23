@@ -145,3 +145,11 @@ def test_el_signo_del_largo_y_del_ancho_dice_hacia_donde_sigue_la_mesa_desde_la_
     assert Mesa.desde_esquina(100.0, 200.0, 500.0, 400.0, 0.0, 20.0) == Mesa(100.0, 200.0, 500.0, 400.0, 0.0, 20.0)
     girada = Mesa.desde_esquina(0.0, 0.0, -100.0, -50.0, 0.0, 20.0, giro=90.0)
     assert (round(girada.x0, 1), round(girada.y0, 1)) == (50.0, -100.0)
+
+
+def test_la_primera_caja_va_a_la_esquina_de_la_mesa_mas_cercana_a_la_base():
+    mesa = Mesa.desde_esquina(-900.0, 150.0, 1200.0, 1000.0, 320.0, 40.0)   # la de la simulacion: la esquina cercana es (300, 150)
+    destino = Reparto(mesa).colocar(Caja(200.0, 200.0, 160.0, 0.0, (700.0, 0.0)), CFG)
+    assert math.hypot(destino.x, destino.y) < 350.0
+    assert math.hypot(destino.x - 300.0, destino.y - 150.0) < math.hypot(destino.x + 900.0, destino.y - 150.0)
+

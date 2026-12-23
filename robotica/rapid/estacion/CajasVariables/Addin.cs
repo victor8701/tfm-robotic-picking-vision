@@ -34,6 +34,7 @@ namespace CajasVariables
             public Seguimiento Seg;
             public Matrix4 Previa = Matrix4.Identity;
             public double CentroX, CentroY, BaseZ;      // donde esta (en local) la caja original: centro en x e y y cara de abajo
+            public double Largo, Ancho, Alto;           // lo que mide ahora el dibujo de la caja (m)
             public string RutaCsv;
             public string RutaFin;
             public VigilanteFin Fin;
@@ -120,6 +121,9 @@ namespace CajasVariables
             e.CentroX = (min.x + max.x) / 2.0;
             e.CentroY = (min.y + max.y) / 2.0;
             e.BaseZ = min.z;
+            e.Largo = max.x - min.x;
+            e.Ancho = max.y - min.y;
+            e.Alto = max.z - min.z;
 
             foreach (GraphicComponent g in est.GraphicComponents)
             {
@@ -287,11 +291,14 @@ namespace CajasVariables
                     LogUnaVez("Cajas variables: hay mas cajas colocadas que lineas en caja.csv; se repite la ultima.");
                 }
                 Caja c = e.Cajas[Math.Min(ev.Indice, e.Cajas.Count - 1)];
-                // Si RobotStudio falla al cambiar la geometria, la caja se queda como esta pero aun se pone en su sitio.
+                // Si RobotStudio falla al cambiar el dibujo, la caja se queda como esta pero aun se pone en su sitio.
                 try { Redimensionar(e, c); }
                 catch (Exception ex) { Log("Cajas variables: no puedo cambiar el tamano de la caja: " + ex); }
                 if (c.AMano) { PonerDondeDice(e, c); }
-                Log(string.Format("Cajas variables: caja {0}: {1}", ev.Indice + 1, c));
+                BoundingBox queda = e.Caja.GetBoundingBox(false);
+                Vector3 qmin = queda.min, qmax = queda.max;
+                Log(string.Format("Cajas variables: caja {0}: {1} (en el 3D: {2:0} x {3:0} x {4:0})", ev.Indice + 1, c,
+                    (qmax.x - qmin.x) * 1000, (qmax.y - qmin.y) * 1000, (qmax.z - qmin.z) * 1000));
             }
             finally
             {
@@ -319,14 +326,17 @@ namespace CajasVariables
             e.NumDejadas = 0;
         }
 
-        /// <summary>Caja a mano: centro en (X, Y) de la base, apoyada a la altura Z y girada, en vez de al inicio de la cinta.</summary>
+        /// <summary>El Positioner la deja al principio de la cinta: aqui se le pone el giro exacto y se mueve a lo ancho de la cinta
+        /// hasta X. No se toca donde esta a lo largo ni su altura: la cinta la lleva despues hasta el sensor.</summary>
         private static void PonerDondeDice(Estado e, Caja c)
         {
-            double g = c.Giro * Math.PI / 180.0;
-            double x = e.Base.x + c.X / 1000.0, y = e.Base.y + c.Y / 1000.0, z = e.Base.z + c.Z / 1000.0;
+            Matrix4 m = e.Caja.Transform.GlobalMatrix;
+            double g0 = Math.Atan2(m.x.y, m.x.x), g = c.Giro * Math.PI / 180.0;
+            double x = e.Base.x + c.X / 1000.0;
+            double y = m.t.y + Math.Sin(g0) * e.CentroX + Math.Cos(g0) * e.CentroY;      // el centro, donde lo dejo el Positioner
             double ox = x - (Math.Cos(g) * e.CentroX - Math.Sin(g) * e.CentroY);
             double oy = y - (Math.Sin(g) * e.CentroX + Math.Cos(g) * e.CentroY);
-            e.Caja.Transform.GlobalMatrix = new Matrix4(new Vector3(ox, oy, z - e.BaseZ), new Vector3(0, 0, g));
+            e.Caja.Transform.GlobalMatrix = new Matrix4(new Vector3(ox, oy, m.t.z), new Vector3(0, 0, g));
         }
 
         /// <summary>Si mesa.csv ha cambiado, se vuelve a dibujar la mesa de deposito con sus medidas y se oculta la fija.</summary>
@@ -377,31 +387,43 @@ namespace CajasVariables
             }
         }
 
-        /// <summary>Cambia la geometria de CajaGrande por una caja de largo x ancho x alto, con el mismo centro y la cara de
-        /// abajo en el mismo sitio que la original: asi no cambia donde la deja cada Positioner ni donde la para el sensor.</summary>
+        /// <summary>Estira el dibujo de CajaGrande hasta largo x ancho x alto, sin mover su centro en planta ni su cara de abajo: asi
+        /// no cambia donde la deja cada Positioner ni donde la para el sensor. CajaGrande es una pieza importada que solo tiene
+        /// dibujo, sin solido (crearle uno da NullReference en Body.MoveToPart): se hace lo que hace Part.Scale de RobotStudio con
+        /// una pieza asi, pero con un factor distinto en cada eje. Esos dos miembros no son publicos.</summary>
         private static void Redimensionar(Estado e, Caja c)
         {
             double l = c.Largo / 1000.0, a = c.Ancho / 1000.0, h = c.Alto / 1000.0;
-            var viejos = new List<Body>();
-            foreach (Body b in e.Caja.Bodies) { viejos.Add(b); }
-            foreach (Body b in viejos) { e.Caja.Bodies.Remove(b); }
+            double sx = l / e.Largo, sy = a / e.Ancho, sz = h / e.Alto;
+            if (Math.Abs(sx - 1) < 1e-6 && Math.Abs(sy - 1) < 1e-6 && Math.Abs(sz - 1) < 1e-6) { return; }
+            var estirar = new Matrix4(new Vector4(sx, 0, 0, 0), new Vector4(0, sy, 0, 0), new Vector4(0, 0, sz, 0),
+                new Vector4((1 - sx) * e.CentroX, (1 - sy) * e.CentroY, (1 - sz) * e.BaseZ, 1));
 
-            double ox = e.CentroX - l / 2.0, oy = e.CentroY - a / 2.0, oz = e.BaseZ;
-            Body nuevo = Body.CreateSolidBox(new Matrix4(new Vector3(ox, oy, oz)), new Vector3(l, a, h));
-            e.Caja.Bodies.Add(nuevo);
-
-            // Comprobacion: si CreateSolidBox pusiera el origen en otro sitio que la esquina, se corrige una vez
-            BoundingBox caja1 = e.Caja.GetBoundingBox(false);
-            Vector3 min = caja1.min, max = caja1.max;
-            double dx = e.CentroX - (min.x + max.x) / 2.0, dy = e.CentroY - (min.y + max.y) / 2.0, dz = e.BaseZ - min.z;
-            if (Math.Abs(dx) > 1e-4 || Math.Abs(dy) > 1e-4 || Math.Abs(dz) > 1e-4)
+            const BindingFlags todos = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            PropertyInfo forma = typeof(Part).GetProperty("Shape", todos);
+            MethodInfo avisar = typeof(Part).GetMethod("OnShapeModified", todos, null, Type.EmptyTypes, null);
+            MethodInfo aplicar = forma == null ? null : BuscarMetodo(forma.PropertyType, "ApplyTransform", typeof(int), typeof(Matrix4));
+            if (aplicar == null || avisar == null)
             {
-                e.Caja.Bodies.Remove(nuevo);
-                Body corregido = Body.CreateSolidBox(new Matrix4(new Vector3(ox + dx, oy + dy, oz + dz)), new Vector3(l, a, h));
-                e.Caja.Bodies.Add(corregido);
-                LogUnaVez(string.Format("Cajas variables: CreateSolidBox colocaba la caja {0:0.0} {1:0.0} {2:0.0} mm desplazada; corregido.",
-                    dx * 1000, dy * 1000, dz * 1000));
+                throw new MissingMethodException("esta version de RobotStudio no tiene Part.Shape.ApplyTransform u OnShapeModified");
             }
+            aplicar.Invoke(forma.GetValue(e.Caja, null), new object[] { -1, estirar });
+            avisar.Invoke(e.Caja, null);
+            e.Largo = l;
+            e.Ancho = a;
+            e.Alto = h;
+        }
+
+        private static MethodInfo BuscarMetodo(Type tipo, string nombre, params Type[] args)
+        {
+            MethodInfo m = tipo.GetMethod(nombre, args);
+            if (m != null) { return m; }
+            foreach (Type padre in tipo.GetInterfaces())
+            {
+                m = padre.GetMethod(nombre, args);
+                if (m != null) { return m; }
+            }
+            return null;
         }
     }
 }

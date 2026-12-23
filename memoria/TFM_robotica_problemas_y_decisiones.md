@@ -28,6 +28,7 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | P18 | 22-dic | Cierra la pinza y se para al transportar | `tAgarre` 1,5 s no es menor que el tiempo quieto que cierra la sesión EGM (mínimo 1,5 s) | `tiempoConv` = 4-5 s | Resuelto (ronda completa después) | Event log y código RAPID |
 | P19 | 22-dic | La mesa de depósito sale al lado contrario | La esquina se tomaba como la de x e y menores y el sentido era fijo | El sentido se elige en la app | Sin probar | Diario, puntos 26 y 29 |
 | P20 | 23-dic | La app marca «Las pongo yo», RAPID genera cajas automáticas y no hay botón CAJA EN POSICIÓN | Probable, sin comprobar: la app se abrió antes de cargar el módulo nuevo y no volvía a buscar las PERS. El botón lo escondía la propia app en ese modo | La app vuelve a buscarlas; botón siempre a la vista | Pruebas con RAPID simulado; sin probar en RobotStudio | [Simulación] |
+| P21 | 23-dic | Las cajas del 3D miden todas lo mismo | El complemento intentaba cambiar el sólido y `CajaGrande` es una pieza solo con dibujo: `NullReferenceException` en `Body.MoveToPart` (traza en `CajasVariables.log`) | Estirar el dibujo (`Part.Shape.ApplyTransform`, no público) | Compila para RobotStudio 2023; sin ver en RobotStudio | [Simulación] |
 
 ## 2. Decisiones
 
@@ -49,6 +50,7 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | D14 | 22-dic | El sentido de la mesa de depósito se elige (+/− en X e Y) y se guarda como signo del largo y del ancho | Deducirlo del signo de la esquina (probado unas horas) | La regla automática no acertó con la mesa real | Sin cambios en RAPID ni en el mensaje al PC | Víctor |
 | D15 | 22-dic | En la celda 2, `recogida_estricta` = false y zona de 200 mm por defecto (revisa D11) | Mantener el bloqueo con una zona mayor | El bloqueo paraba las pruebas (decisión de Víctor) | El robot va a lo que vea la cámara; queda un aviso en la consola | Víctor |
 | D16 | 22-dic | La mesa de depósito se llena sin anunciar la capacidad: «hasta que no entren» por defecto | Calcular al principio cuántas caben (lo que hacía la app) | Lo pidió Víctor; con cajas de medidas distintas el número calculado no vale | La tanda acaba cuando una no entra; el número fijo sigue disponible | Víctor |
+| D17 | 23-dic | La mesa se llena desde la esquina más cercana a la base del robot | Elegir la esquina con la que más cajas caben (lo que se hacía, D16) | Lo pidió Víctor | En el caso medido cabe una caja menos (11 de 12) | Víctor |
 
 ## 3. Lecciones aprendidas (borrador para la discusión)
 

@@ -13,7 +13,8 @@ La estación tiene una sola pieza, `CajaGrande` (cubo de 200 mm), que los 12 `Po
 El tamaño lo pone RAPID al escribir `caja.csv` (`cajaLargo/Ancho/Alto`, `cajasVariables`, desde la app o el editor de datos); el PC planifica con las mismas medidas. El fichero no se edita nunca a mano.
 
 ## Cajas a mano y mesa
-- Con «Las pongo yo» en la app, `caja.csv` tiene una sola línea, `largo;ancho;alto;giro;x;y;zCinta;n` (mm y grados, base del robot), que RAPID reescribe con cada caja. El complemento pone ahí la caja en cuanto el `Positioner` la recoloca; solo `n = 1` empieza tanda nueva.
+- RAPID reescribe `caja.csv` antes de cada caja con una sola línea, `largo;ancho;alto;giro;x;y;zCinta;n` (mm y grados, base del robot; `y` no se usa). El complemento, en cuanto el `Positioner` la pone al principio de la cinta, le da ese tamaño, ese giro y esa `x`; la cinta la lleva después hasta el sensor. Solo `n = 1` empieza tanda nueva.
+- **Cómo cambia el tamaño:** `CajaGrande` es una pieza importada que solo tiene dibujo, sin sólido (añadirle un sólido da `NullReferenceException`). Se estira el dibujo sin mover su centro en planta ni su cara de abajo, con `Part.Shape.ApplyTransform`, que es lo que hace `Part.Scale` de RobotStudio; no es API pública. La línea `caja N: …` del registro dice también lo que mide en el 3D.
 - RAPID escribe `HOME/mesa.csv` (`x0;y0;largo;ancho;z;giro`) al esperar INICIAR y al empezar la tanda. El complemento dibuja con eso la pieza `MesaDeposito` y oculta `mesa_marron`. La posición del robot en la estación se lee del mecanismo `CRB…`.
 
 ## Instalarlo

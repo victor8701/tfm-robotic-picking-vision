@@ -161,10 +161,9 @@
             poner('hmiFase', F.A_SEGURA);
             poner('nCajas', L.limitarCajas(num('nCajas')));
             const sim = bool('modoSimulacion');
-            const aMano = sim && bool('cajasAMano');
-            const llenar = aMano || num('modoTanda') === 1;
-            const n = llenar ? L.MAX_CAJAS : num('nCajas');
-            const indices = L.indicesGiro(n, num('semillaGiros'), num('indiceFijo'));
+            // quien pone las cajas y cuantas son se miran en cada caja, como en RAPID
+            const cuantas = function () { return num('modoTanda') === 1 ? L.MAX_CAJAS : L.limitarCajas(num('nCajas')); };
+            const indices = L.indicesGiro(L.MAX_CAJAS, num('semillaGiros'), num('indiceFijo'));
             poner('cajaNum', 0);
             poner('cajasPuestas', 0);
             poner('hmiManoOrden', 0);
@@ -178,27 +177,29 @@
             const huecos = L.calcularVista(estado).mesa.huecos;
             const puestas = [];
             let llena = false;
+            let sinMas = false;
 
-            while (num('cajaNum') < n) {
+            while (num('cajaNum') < (sim ? cuantas() : num('nCajas'))) {
                 const i = num('cajaNum');
-                if (aMano) {
+                const llenar = num('modoTanda') === 1;
+                let aMano = false;
+                if (sim && bool('cajasAMano')) {
                     poner('hmiFase', F.ESPERA_MANO);
-                    await hasta(function () { return num('hmiManoOrden') !== 0; }, gen);
+                    await hasta(function () { return num('hmiManoOrden') !== 0 || !bool('cajasAMano') || num('cajaNum') >= cuantas(); }, gen);
                     const orden = num('hmiManoOrden');
                     poner('hmiManoOrden', 0);
-                    if (orden !== 1) { break; }
+                    if (orden === 2) { sinMas = true; break; }
+                    if (orden !== 1 && num('cajaNum') >= cuantas()) { break; }
+                    aMano = orden === 1;
                 }
                 if (llenar && i >= huecos.length) { llena = true; break; }
                 let giroCaja = L.SIN_GIRO;
                 poner('hmiGiroPc', L.SIN_GIRO);
-                if (aMano) {
-                    giroCaja = num('manoGiro');
+                if (sim) {
+                    giroCaja = aMano ? num('manoGiro') : L.giroDeIndice(indices[i]);
+                    const lados = aMano ? ['manoLargo', 'manoAncho', 'manoAlto'] : ['cajaLargo', 'cajaAncho', 'cajaAlto'];
                     poner('hmiGiroCaja', giroCaja);
-                    poner('hmiCaja', num('manoLargo') + ' x ' + num('manoAncho') + ' x ' + num('manoAlto') + ' mm');
-                } else if (sim) {
-                    giroCaja = L.giroDeIndice(indices[i]);
-                    poner('hmiGiroCaja', giroCaja);
-                    poner('hmiCaja', num('cajaLargo') + ' x ' + num('cajaAncho') + ' x ' + num('cajaAlto') + ' mm');
+                    poner('hmiCaja', lados.map(num).join(' x ') + ' mm');
                     poner('hmiFase', F.COLOCANDO);
                     await esperar(500, gen);
                     poner('hmiFase', F.CINTA);
@@ -235,7 +236,7 @@
                 await esperar(2500, gen);
                 poner('hmiFase', F.VUELTA);
                 await esperar(1500, gen);
-                if (llenar && huecos[i]) {
+                if ((llenar || aMano) && huecos[i]) {
                     puestas.push({x: huecos[i].x, y: huecos[i].y, largo: num(aMano ? 'manoLargo' : 'cajaLargo'), ancho: num(aMano ? 'manoAncho' : 'cajaAncho')});
                     ['X', 'Y', 'Largo', 'Ancho'].forEach(function (k) {
                         poner('puesta' + k, puestas.map(function (p) { return p[k.toLowerCase()]; }));
@@ -247,7 +248,7 @@
             }
             poner('hmiFase', llena ? F.MESA_LLENA : F.FIN);
             poner('hmiMensaje', llena ? 'No entran mas cajas: ' + puestas.length + ' en la mesa.'
-                : (aMano ? 'No vienen mas cajas.' : 'Todas las cajas hechas. EGM cerrado.'));
+                : (sinMas ? 'No vienen mas cajas.' : 'Todas las cajas hechas. EGM cerrado.'));
             poner('hmiPcConectado', false);
             ponerEjecucion('stopped');   // el Stop del final de main_movimiento
         }

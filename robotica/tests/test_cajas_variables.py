@@ -66,7 +66,7 @@ def test_el_complemento_busca_las_mismas_piezas_que_crea_el_script_de_la_estacio
     assert '"PosCaja" + k.ToString("00")' in addin and "NumGiros = 12" in addin
     # el complemento lee el mismo caja.csv que RAPID escribe (largo;ancho;alto;giro)
     rapid = (RAIZ / "rapid" / "MOD_CajaPinza.mod").read_text(encoding="utf-8")
-    assert 'Open "HOME:/caja.csv"' in rapid and 'NumToStr(largoCaja, 1) + ";" + NumToStr(anchoCaja, 1) + ";" + NumToStr(altoCaja, 1)' in rapid
+    assert 'Open "HOME:/caja.csv"' in rapid and 'NumToStr(dimLargo{n}, 1) + ";" + NumToStr(dimAncho{n}, 1) + ";" + NumToStr(dimAlto{n}, 1)' in rapid
 
 
 def test_la_especificacion_del_paquete_rspak_apunta_a_ficheros_que_existen():

@@ -4,6 +4,7 @@ import json
 import socket
 import time
 import threading
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -1089,13 +1090,16 @@ def test_el_pc_cuenta_cuanto_tarda_cada_fase_y_avisa_si_rapid_contesta_despacio(
     assert salida.count("RAPID ha tardado") == 5               # solo avisa las cinco primeras
 
 
-def test_cajas_a_mano_se_recogen_donde_se_piden_y_se_acaba_cuando_no_vienen_mas(tmp_path):
+def test_cajas_de_una_en_una_van_por_la_cinta_con_su_x_y_manda_el_caja_fin_de_rapid_y_no_la_cuenta_inicial(tmp_path):
+    # RAPID escribe la linea de cada caja. 'lote' dijo 1, pero el numero se ha cambiado durante la tanda: vienen 2 y luego caja:fin.
     csv = tmp_path / "caja.csv"
-    lineas = ["150.0;100.0;120.0;30.0;650.0;-80.0;220.0;1", "120.0;80.0;90.0;-45.0;720.0;40.0;220.0;2"]
+    lineas = ["150.0;100.0;120.0;0.0;650.0;0;220.0;1", "120.0;80.0;90.0;-90.0;720.0;0;220.0;2"]
     puente = PuenteFalso()
-    cfg = _cfg(tmp_path, puente)
+    cfg = replace(_cfg(tmp_path, puente), sensor_cinta_y=100.0)
     recogidas: list = []
-    mensajes, errores, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv, 700.0, 100.0), 100, mano=(csv, lineas), recogidas=recogidas)
+    mensajes, errores, excepcion = _ejecutar(cfg, puente, FuenteCsv(csv, 700.0, 100.0), 100, mano=(csv, lineas), n_lote=1,
+                                             recogidas=recogidas)
     assert excepcion is None and errores == []
-    assert [(round(t[0]), round(t[1])) for t, _q in recogidas] == [(650, -80), (720, 40)]
+    # x la de caja.csv; y donde la para el sensor: 100 menos medio lado en y (a 0 grados, medio ancho: 50; a -90, medio largo: 60)
+    assert [(round(t[0]), round(t[1])) for t, _q in recogidas] == [(650, 50), (720, 40)]
     assert mensajes[-1] == "fin_programa"

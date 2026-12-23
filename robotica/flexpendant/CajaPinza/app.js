@@ -547,7 +547,7 @@
     function pintarAjustes(v) {
         const a = v.ajustes;
         const t = a.tanda;
-        $('fila-tanda').hidden = t.aMano;
+        $('fila-tanda').hidden = false;
         $('fila-cajas').hidden = t.llenar;
         $('nota-capacidad').hidden = t.llenar;
         $('fila-quien').hidden = !t.sim;
@@ -555,13 +555,13 @@
         clase('tanda-fija', 'activo', !t.llenar);
         clase('cajas-auto', 'activo', !t.aMano);
         clase('cajas-mano', 'activo', t.aMano);
-        ['tanda-llenar', 'tanda-fija', 'cajas-auto', 'cajas-mano'].forEach(function (id) { $(id).disabled = !a.editable; });
+        ['tanda-llenar', 'tanda-fija', 'cajas-auto', 'cajas-mano'].forEach(function (id) { $(id).disabled = !t.editable; });
         pintarMano(v);
         poner('c-valor', String(a.nCajas.valor));
-        $('c-menos10').disabled = !a.editable || a.nCajas.valor <= 1;
+        $('c-menos10').disabled = !t.editable || a.nCajas.valor <= 1;
         $('c-menos').disabled = !a.nCajas.menosHabil;
         $('c-mas').disabled = !a.nCajas.masHabil;
-        $('c-mas10').disabled = !a.editable || a.nCajas.valor >= a.nCajas.max;
+        $('c-mas10').disabled = !t.editable || a.nCajas.valor >= a.nCajas.max;
 
         clase('modo-sim', 'activo', a.modo === 'sim' && !modoIr);
         clase('modo-real', 'activo', a.modo === 'real' && !modoIr);
@@ -1520,8 +1520,10 @@
 
     function ajustesEditables() { return L.calcularVista(estado).ajustes.editable; }
 
+    function tandaEditable() { return L.calcularVista(estado).ajustes.tanda.editable; }
+
     function cambiarCajas(delta) {
-        if (!ajustesEditables()) { return; }
+        if (!tandaEditable()) { return; }
         ajustar('nCajas', L.limitarCajas(estado.nCajas + delta));
     }
 
@@ -1580,10 +1582,10 @@
         };
         ui.confirmar.attachToId('sw-confirmar');
 
-        $('tanda-llenar').addEventListener('click', function () { if (ajustesEditables()) { ajustar('modoTanda', 1); } });
-        $('tanda-fija').addEventListener('click', function () { if (ajustesEditables()) { ajustar('modoTanda', 0); } });
-        $('cajas-auto').addEventListener('click', function () { if (ajustesEditables()) { ajustar('cajasAMano', false); } });
-        $('cajas-mano').addEventListener('click', function () { if (ajustesEditables()) { ajustar('cajasAMano', true); } });
+        $('tanda-llenar').addEventListener('click', function () { if (tandaEditable()) { ajustar('modoTanda', 1); } });
+        $('tanda-fija').addEventListener('click', function () { if (tandaEditable()) { ajustar('modoTanda', 0); } });
+        $('cajas-auto').addEventListener('click', function () { if (tandaEditable()) { ajustar('cajasAMano', false); } });
+        $('cajas-mano').addEventListener('click', function () { if (tandaEditable()) { ajustar('cajasAMano', true); } });
         $('mano-poner').addEventListener('click', function () { ordenMano(1); });
         $('mano-fin').addEventListener('click', function () { ordenMano(2); });
         // los datos de la siguiente caja se escriben tambien con la tanda en marcha

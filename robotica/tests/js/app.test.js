@@ -199,7 +199,8 @@ test('una tanda de 2 cajas: INICIAR, esperar CAJA EN POSICION, pulsarla y llegar
         assert.equal(app.texto('caja-texto'), 'Caja 1 de 2');
         assert.equal(app.texto('orient-texto'), '−60°');
         assert.equal(app.texto('g-rapid'), '−60°');
-        assert.equal(app.$('c-mas').disabled, true);          // ajustes bloqueados
+        assert.equal(app.$('c-mas').disabled, false);         // en simulacion el numero de cajas se puede cambiar en marcha
+        assert.equal(app.$('modo-real').disabled, true);      // el resto, bloqueado
         assert.equal(app.sim.valor('hmiFase'), String(L.FASES.ESPERA_CAJA));
         // el sensor de la cinta esta activo
         assert.ok(app.$('senales').innerHTML.includes('led on'));

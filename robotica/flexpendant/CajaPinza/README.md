@@ -16,8 +16,8 @@ App web de OmniCore (App SDK 1.6.0, copiado de la práctica de Robótica Industr
 
 ## Hasta que no entren, y cajas puestas a mano
 - **Cuántas → Hasta que no entren** (por defecto, `modoTanda` = 1): no se dice antes cuántas caben; se colocan según llegan y la tanda acaba con «No entran más cajas». El dibujo de la mesa enseña solo las que hay de verdad. **Número fijo** es la tanda de `nCajas` de antes, con su estimación.
-- **Las cajas → Las pongo yo** (solo Simulación): antes de cada caja RAPID espera (`FASE_ESPERA_MANO`); se escriben largo, ancho, alto, giro y posición del centro (base del robot) y se pulsa **PONER CAJA**, o **No vienen más**. Sin cinta, sensor ni botón de caja en posición.
-- **3D:** el complemento CajasVariables pone la caja en ese punto y dibuja la mesa (`MesaDeposito`, desde `HOME/mesa.csv`) con las medidas de la pestaña Mesa; oculta `mesa_marron`.
+- **Las cajas → Las pongo yo** (solo Simulación): antes de cada caja RAPID espera (`FASE_ESPERA_MANO`); se escriben largo, ancho, alto, giro y **X en la cinta** (a lo ancho, 500–900; 700 = centro) y se pulsa **PONER CAJA**, o **No vienen más**. La caja sale del principio de la cinta y para en el sensor, como las automáticas. Se puede pasar de automáticas a a mano (y al revés) y cambiar **Cuántas** y el número **durante la tanda**: vale desde la siguiente caja.
+- **3D:** el complemento CajasVariables estira la caja a sus medidas, la pone en su X de la cinta y dibuja la mesa (`MesaDeposito`, desde `HOME/mesa.csv`) con las medidas de la pestaña Mesa; oculta `mesa_marron`.
 
 ## Valores por defecto y qué se guarda
 Los ajustes son PERS de `MOD_CajaPinza`, así que siguen ahí al cerrar y volver a abrir la app (que no escribe nada al abrirse). Solo vuelven a los valores del módulo al recargar `MOD_CajaPinza.mod`. Lo que la app escribe aparte va **dentro de su propia carpeta en el controlador**, `HOME/WebApps/CajaPinza/datos/`, para que al traer de vuelta la carpeta de la app viaje todo con ella: `parametros/<nombre>.csv` (los ficheros de «Guardar en fichero»), `parametros/ultimos_ajustes.csv` (se reescribe solo 2 s después de cada cambio de un ajuste: lo último que se usó, aunque no se guardara) y `tandas/historial.csv`, una línea por tanda acabada, abortada o parada por error (fecha, modo, cajas pedidas y colocadas, resultado, duración, tiempo medio por caja, veces que se cerró y abrió la pinza, incidencias y motivo). Separado por `;`, como los parámetros. Si ahí no se puede escribir (sin permiso), usa las carpetas de antes, `$HOME/parametros` y `$HOME/tandas` (y siempre lista también los `.csv` de la de antes), y la pestaña Parámetros lo dice. La carpeta `datos/parametros` del repositorio lleva ya `primer_contacto_posiciones_fijas.csv`.
@@ -36,7 +36,7 @@ La app lo enseña todo desde el principio: Tanda, Mesa de depósito y Parámetro
 | Esperar CAJA EN POSICIÓN | Activado |
 | Mostrar mensajes de RAPID en el FlexPendant | Apagado |
 
-Al pulsar **Real** se activa esperar CAJA EN POSICIÓN; al pulsar **Simulación**, giro al azar y cajas distintas (`ajustesDeModo` de `logica.js`). Pulsar el modo ya activo no cambia nada, y todo se puede modificar a mano después. `caja.csv` (largo;ancho;alto;giro) lo escribe RAPID en cada tanda en simulación: no se edita a mano.
+Al pulsar **Real** se activa esperar CAJA EN POSICIÓN; al pulsar **Simulación**, giro al azar y cajas distintas (`ajustesDeModo` de `logica.js`). Pulsar el modo ya activo no cambia nada, y todo se puede modificar a mano después. `caja.csv` (una línea, la de la caja que sale: largo;ancho;alto;giro;x;y;zCinta;n) lo escribe RAPID antes de cada caja en simulación: no se edita a mano.
 
 Con `CAJA EN POSICIÓN` activado, T_ROB1 no arranca el EGM de cada caja hasta recibirla. Sin él, en simulación arranca al llegar la caja al sensor y en real al activarse `CajaEnRecogida`.
 

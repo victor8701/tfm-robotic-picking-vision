@@ -53,35 +53,36 @@ class FuenteCsv:
         self._centro_x = centro_x
         self._sensor_y = sensor_y
         self._cajas: list[Caja] | None = None
-        # Cajas a mano: caja.csv tiene una sola linea (la caja en curso) y se vuelve a leer con cada una.
-        self.manual = False
+        # RAPID escribe una sola linea por caja (la caja en curso, 8 campos) y se vuelve a leer con cada una. Sin app (fichero de
+        # 4 campos) es la lista entera de la tanda.
+        self.por_caja = False
 
     def _cargar(self) -> list[Caja]:
         if not self._ruta.is_file():
             raise FileNotFoundError(f"no existe {self._ruta}: ¿esta RAPID en marcha y ha generado caja.csv?")
         lineas = [ln for ln in self._ruta.read_text(encoding="utf-8").splitlines() if ln.strip()]
         cajas = [_linea(ln, n) for n, ln in enumerate(lineas, start=1)]
-        self.manual = any(ln.count(";") == 7 for ln in lineas)
-        if self.manual:
+        self.por_caja = any(ln.count(";") == 7 for ln in lineas)
+        if self.por_caja:
             return cajas
         if self._sensor_y is None or self._centro_x is None:
             return cajas
         return [Caja(c.largo, c.ancho, c.alto, c.giro_deg,
                      centro_parada(c.largo, c.ancho, c.giro_deg, self._centro_x, self._sensor_y)) for c in cajas]
 
-    def _leer_a_mano(self, i: int) -> Caja:
+    def _leer_una(self, i: int) -> Caja:
         self._cajas = self._cargar()
         linea = [ln for ln in self._ruta.read_text(encoding="utf-8").splitlines() if ln.strip()]
-        numero = int(float(linea[0].split(";")[7])) if self.manual and len(linea) == 1 else None
+        numero = int(float(linea[0].split(";")[7])) if self.por_caja and len(linea) == 1 else None
         if numero != i + 1:
-            raise IndexError(f"caja.csv no tiene la caja a mano {i + 1} (tiene la {numero})")
+            raise IndexError(f"caja.csv no tiene la caja {i + 1} (tiene la {numero})")
         return self._cajas[0]
 
     def leer(self, i: int) -> Caja:
         if self._cajas is None:
             self._cajas = self._cargar()
-        if self.manual:
-            return self._leer_a_mano(i)
+        if self.por_caja:
+            return self._leer_una(i)
         if not 0 <= i < len(self._cajas):
             raise IndexError(f"caja {i} fuera de caja.csv ({len(self._cajas)} cajas)")
         return self._cajas[i]
@@ -99,7 +100,7 @@ class FuenteCsv:
         cajas 2 a 5 sin que el PC las agarrara)."""
         if self._cajas is None:
             self._cajas = self._cargar()
-        return None if self.manual else len(self._cajas)     # a mano no se sabe cuantas vendran
+        return None if self.por_caja else len(self._cajas)     # caja a caja no se sabe: lo dice RAPID (caja:fin)
 
 
 class FuenteFija:

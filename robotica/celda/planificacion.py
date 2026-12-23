@@ -204,8 +204,8 @@ def alcanzable_xy(cfg, x, y, z: float):
 class Reparto:
     """Coloca las cajas en la mesa segun llegan, tipo tetris, en una sola capa.
 
-    Cada caja, alineada con la mesa o girada 90 grados, va al sitio libre mas pegado a una esquina (la que mas cajas deja meter,
-    que se elige probando al llegar la primera), dejando `junta` con las demas y con el borde, y sitio (`hueco`) para las dos
+    Cada caja, alineada con la mesa o girada 90 grados, va al sitio libre mas pegado a la esquina de la mesa mas cercana a la
+    base del robot (se llena a lo largo o a lo ancho, segun con que entren mas, que se prueba al llegar la primera), dejando `junta` con las demas y con el borde, y sitio (`hueco`) para las dos
     mordazas. Solo valen sitios a los que el robot llega: entrando desde arriba, por encima de lo ya dejado, o, si a esa altura no
     llega, a baja altura entrando en recta por un lado libre. Si no cabe, SinSitio y el reparto no cambia."""
 
@@ -293,31 +293,29 @@ class Reparto:
         primero, segundo = (eu, ev) if primero_u else (ev, eu)
         return np.lexsort((np.round(segundo, 1), np.round(primero, 1)))
 
-    def _elegir_esquina(self, caja: Caja, cfg, inicio) -> tuple[bool, bool, bool]:
-        """Prueba a llenar la mesa desde cada esquina (y a lo largo o a lo ancho) con cajas como esta: la que mas mete y, a
-        igualdad, la mas alejada de la recogida. Asi no depende de donde esten la mesa, la recogida o el robot."""
+    def _elegir_esquina(self, caja: Caja, cfg) -> tuple[bool, bool, bool]:
+        """Se llena desde la esquina de la mesa mas cercana a la base del robot. A lo largo o a lo ancho: se prueba con cajas como
+        esta y se queda con lo que mas mete."""
+        m = self.mesa
+        au, av = min(((a, b) for a in (False, True) for b in (False, True)),
+                     key=lambda e: math.hypot(*m.a_base(m.largo if e[0] else 0.0, m.ancho if e[1] else 0.0)))
         mejor = None
-        pu, pv = self.mesa.de_base(*inicio)
-        for au in (False, True):
-            for av in (False, True):
-                for primero_u in (False, True):
-                    puestas = list(self.puestas)
-                    for _ in range(CAJAS_PRUEBA):
-                        c = self._candidatos(caja, cfg, puestas)
-                        if c is None:
-                            break
-                        i = self._orden(c, (au, av, primero_u))[0]
-                        puestas.append(Puesta(float(c[0][i]), float(c[1][i]), float(c[2][i]), float(c[3][i]), caja.alto))
-                    lejos = math.hypot((self.mesa.largo if au else 0.0) - pu, (self.mesa.ancho if av else 0.0) - pv)
-                    nota = (len(puestas), lejos)
-                    if mejor is None or nota > mejor[0]:
-                        mejor = (nota, (au, av, primero_u))
-        return mejor[1]
+        for primero_u in (False, True):
+            puestas = list(self.puestas)
+            for _ in range(CAJAS_PRUEBA):
+                c = self._candidatos(caja, cfg, puestas)
+                if c is None:
+                    break
+                i = self._orden(c, (au, av, primero_u))[0]
+                puestas.append(Puesta(float(c[0][i]), float(c[1][i]), float(c[2][i]), float(c[3][i]), caja.alto))
+            if mejor is None or len(puestas) > mejor[0]:
+                mejor = (len(puestas), primero_u)
+        return au, av, mejor[1]
 
     def colocar(self, caja: Caja, cfg) -> Destino:
         inicio = caja.centro if caja.centro is not None else cfg.centro_recogida
         if self._esquina is None:
-            self._esquina = self._elegir_esquina(caja, cfg, inicio)
+            self._esquina = self._elegir_esquina(caja, cfg)
         c = self._candidatos(caja, cfg, self.puestas)
         if c is not None:
             fallidos: list[tuple[float, float]] = []
