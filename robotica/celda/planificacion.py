@@ -190,6 +190,18 @@ CAJAS_PRUEBA = 24             # para elegir por que esquina se llena la mesa
 RETRASO_MM = 40.0
 
 
+# Alcance del brazo de un GoFa CRB 15000-5/0,95 con la pinza hacia abajo. La articulacion 5 queda 80 mm mas cerca del eje 1 y 101 mm
+# mas alta que la brida, y de la articulacion 2 (a 265 mm de la base) a la 5 hay como mucho 926 mm, con el brazo estirado. Casi
+# estirado, el EGM para el programa («close to singularity»: visto el 23-dic a 916 mm). Hasta 900 el codo queda doblado unos 27 grados.
+CODO_Z_MM, MUNECA_DENTRO_MM, MUNECA_ARRIBA_MM, CODO_MAX_MM = 265.0, 80.0, 101.0, 900.0
+
+
+def z_sin_singularidad(cfg, x, y):
+    """La z mas alta del TCP a la que el brazo no queda casi estirado sobre (x, y). Vale con numeros y con matrices de numpy."""
+    r = np.hypot(x, y) - MUNECA_DENTRO_MM
+    return CODO_Z_MM + np.sqrt(np.maximum(CODO_MAX_MM ** 2 - r ** 2, 0.0)) - MUNECA_ARRIBA_MM - cfg.largo_herramienta_mm
+
+
 def alcanzable_xy(cfg, x, y, z: float):
     """Lo mismo que validar_puntos (menos el suelo) para muchos puntos del TCP a la vez, con la pinza hacia abajo."""
     zb = z + cfg.largo_herramienta_mm
@@ -198,7 +210,7 @@ def alcanzable_xy(cfg, x, y, z: float):
             & bool(LIMITE_Z_MM[0] <= zb <= LIMITE_Z_MM[1] and abs(z - z0) <= cfg.ventana_semiancho)
             & (np.abs(x - x0) <= cfg.ventana_semiancho) & (np.abs(y - y0) <= cfg.ventana_semiancho)
             & (np.sqrt((x - x0) ** 2 + (y - y0) ** 2 + (z - z0) ** 2) <= cfg.desviacion_egm_max - 1.0)
-            & (np.hypot(x, y) <= cfg.alcance_max))
+            & (np.hypot(x, y) <= cfg.alcance_max) & (z <= z_sin_singularidad(cfg, x, y) + 1e-6))
 
 
 class Reparto:
@@ -453,6 +465,8 @@ def _ruta(caja: Caja, cfg, mesa: Mesa, puesta: Puesta, puestas: list[Puesta], in
                                               _pose(x, y, z_salida, q)), None)], cfg)
         except ValueError:
             return None
+        if any(z_viaje > z_sin_singularidad(cfg, px, py) for px, py in (entrada, (x, y))):
+            return None
         puntos = camino(inicio, entrada, cfg.radio_base, obstaculos, esquinas, valido_a(z_viaje))
         if puntos is None:
             return None
@@ -533,9 +547,20 @@ def _planificar_en_mesa(caja, cfg, d: Destino, centro, q, z_agarre, z_aprox) -> 
     xc, yc = centro
     q_mesa = orientacion_pinza(d.giro, cfg.eje_pinzado, cfg.giro_pinza)
     h = altura_agarre(caja, cfg)
+    # Lejos del eje y muy arriba, el brazo se estira y salta la singularidad: sobre la recogida se sube lo que se puede y el
+    # resto, mientras se acerca al eje por el primer tramo del camino.
+    techo = float(z_sin_singularidad(cfg, xc, yc))
+    z_sobre = min(d.z_viaje, max(z_aprox, techo))
     recorrido = [_pose(xc, yc, z_aprox, q)]
-    if d.z_viaje > z_aprox:
-        recorrido.append(_pose(xc, yc, d.z_viaje, q))
+    if z_sobre > z_aprox:
+        recorrido.append(_pose(xc, yc, z_sobre, q))
+    if d.z_viaje > z_sobre:
+        sx, sy = d.camino[0] if d.camino else (d.x, d.y)
+        for f in np.linspace(0.05, 1.0, 20):
+            px, py = float(xc + f * (sx - xc)), float(yc + f * (sy - yc))
+            if d.z_viaje <= z_sin_singularidad(cfg, px, py) or f == 1.0:
+                recorrido.append(_pose(px, py, d.z_viaje, q_mesa))
+                break
     recorrido += [_pose(px, py, d.z_viaje, q_mesa) for px, py in d.camino]
     recorrido += [_pose(d.x, d.y, d.z_viaje, q_mesa), _pose(d.x, d.y, d.z_mesa + h + cfg.holgura_suelta, q_mesa)]
     unicos = [recorrido[0]]
@@ -543,10 +568,12 @@ def _planificar_en_mesa(caja, cfg, d: Destino, centro, q, z_agarre, z_aprox) -> 
         if not np.allclose(punto.t, unicos[-1].t, atol=1e-6):
             unicos.append(punto)
     z_salida = max(cfg.z_seguro, d.z_mesa + max(caja.alto, d.alto_libre) + cfg.margen_aproximacion)
+    z_salida = min(z_salida, max(d.z_viaje, float(z_sin_singularidad(cfg, d.x, d.y))))
+    z_llegada = min(cfg.z_seguro, max(z_aprox, techo))
     return [
         Tramo("aproximacion",
-              (_pose(xc, yc, cfg.z_seguro, q), _pose(xc, yc, z_aprox, q), _pose(xc, yc, z_agarre, q)),
-              "cerrar", frozenset({0}) if cfg.z_seguro >= z_aprox else frozenset()),
+              (_pose(xc, yc, z_llegada, q), _pose(xc, yc, z_aprox, q), _pose(xc, yc, z_agarre, q)),
+              "cerrar", frozenset({0}) if z_llegada >= z_aprox else frozenset()),
         # sin frenar hasta quedar sobre el hueco: ahi si (la bajada es vertical, entre las cajas vecinas)
         Tramo("transporte", tuple(unicos), "abrir", frozenset(range(len(unicos) - 2))),
         Tramo("salida", (_pose(d.x, d.y, z_salida, q_mesa),), "fin_caja"),

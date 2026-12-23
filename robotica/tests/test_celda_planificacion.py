@@ -18,6 +18,7 @@ def cfg_prueba(**cambios) -> Config:
         centro_recogida=(400.0, 0.0), mesa=(200.0, 400.0), eje_pinzado="y",
         periodo_s=0.04, tolerancia_pos=2.0, tolerancia_rot=0.02, max_iteraciones=5000,
         ventana_inicio=(600.0, -6.5, 740.0), ventana_semiancho=600.0,
+        agarre_modo="porcentaje",       # las alturas de estas pruebas son las del agarre al 50 % (el de por defecto es desde la tapa)
     )
     base.update(cambios)
     return Config(**base)

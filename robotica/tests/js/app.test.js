@@ -47,7 +47,8 @@ async function abrir(opciones, simExistente) {
     // Las pruebas con numeros de sitios (2, 5...) son de la zona antigua de la mesa (mesa_marron en -1120, 342);
     // las de los valores por defecto actuales pasan valores: {mesaX0: '-900', mesaY0: '150'}.
     const o = Object.assign({escala: 0.01, ejecucion: 'stopped', egmMaxPos: 1500}, opciones || {});
-    o.valores = Object.assign({mesaX0: '-1120', mesaY0: '342', modoTanda: '0'}, o.valores);   // tanda de numero fijo
+    // tanda de numero fijo y agarre al 50 % (agarreModo 0): el de por defecto es desde la tapa
+    o.valores = Object.assign({mesaX0: '-1120', mesaY0: '342', modoTanda: '0', agarreModo: '0'}, o.valores);
     const sim = simExistente || Demo.crear(L, o);
     const consola = new VirtualConsole();
     const errores = [];
@@ -961,8 +962,8 @@ test('Guardar y cargar de vuelta: lo guardado se recupera despues de cambiarlo',
         await hasta(() => app.sim.valor('velocidad') === '100' && app.sim.valor('aperturaPinza') === '0', 'por defecto');
         app.pulsar('par-cargar');
         await hasta(() => app.popup().length > 0, 'popup carga');
-        // los 4 de arriba y la zona de la mesa del arnes de pruebas (la antigua), que tambien se guarda y se recupera
-        assert.match(app.popup().join(' '), /cambian 6 de \d+ ajustes/);
+        // los 4 de arriba, la zona de la mesa y el agarre al 50 % del arnes de pruebas, que tambien se guardan y se recuperan
+        assert.match(app.popup().join(' '), /cambian 7 de \d+ ajustes/);
         app.pulsarPopup('OK');
         await hasta(() => app.sim.valor('velocidad') === '60' && app.sim.valor('seguroX') === '580'
             && app.sim.valor('aperturaPinza') === '90' && app.sim.valor('recogidaTolX') === '30', 'recuperado');

@@ -235,7 +235,7 @@ Para ver la pantalla sin controlador, abre `index.html?demo` en un navegador: us
 | Recogida | `camaraOffsetX/Y/Giro` | Corrección fina de la calibración, se suma a lo que mide la cámara. | 0 |
 | Recogida | `zCinta` | Altura de la superficie de la cinta. Protegido. | 220 |
 | Pinza y agarre | `giroPinza` | Giro extra de las mordazas (90 = el otro eje; sustituye al interruptor x/y). | 0 |
-| Pinza y agarre | `agarreModo`, `agarrePorcentaje`, `agarreHundimiento` | Altura h del punto de agarre sobre la base de la caja: **Porcentaje** (h = alto × %, 50 = el centro, como antes) o **Desde la tapa** (h = alto − hundimiento: los dedos cierran siempre a esa distancia bajo la tapa). | Porcentaje, 50 %, 30 mm |
+| Pinza y agarre | `agarreModo`, `agarrePorcentaje`, `agarreHundimiento` | Altura h del punto de agarre sobre la base de la caja: **Porcentaje** (h = alto × %, 50 = el centro, como antes) o **Desde la tapa** (h = alto − hundimiento: los dedos cierran siempre a esa distancia bajo la tapa). | Desde la tapa, 50 %, 30 mm |
 | Pinza y agarre | `agarreMinimo` | h no baja de esto (los dedos sobresalen bajo el TCP y no deben tocar la cinta). | 10 |
 | Pinza y agarre | `solapeMinimo` | Alto mínimo agarrable: una caja más baja se rechaza. | 10 |
 | Pinza y agarre | `aperturaPinza`, `grosorDedo` | El PC rechaza cajas cuyo ancho (el lado que cierra la pinza) no cabe en la apertura, y si el dedo no cabe en `mesaHueco`. 0 = sin comprobar (la apertura del CAD, ≈ 40 mm, no deja coger las cajas de 200 mm de la simulación). | 0, 0 |

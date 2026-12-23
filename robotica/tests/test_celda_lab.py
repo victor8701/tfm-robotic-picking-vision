@@ -293,7 +293,7 @@ def test_las_alturas_con_cuerda_y_con_paredes():
     assert avisos.linea_alturas(cfg_lab(z_mesa=100.0), caja) == (
         "ALTURAS: z_cinta 220 mm, z_mesa 100 mm, alto de la caja 120 mm, h = 160 mm (alto 120 + cuerda 40), holguraSuelta 10 mm. "
         "El TCP agarra a z = 380 mm y suelta a z = 270 mm")
-    paredes = avisos.linea_alturas(cfg_lab(cuerda_altura=None, z_mesa=100.0, holgura_suelta=0.0), caja)
+    paredes = avisos.linea_alturas(cfg_lab(cuerda_altura=None, agarre_modo="porcentaje", z_mesa=100.0, holgura_suelta=0.0), caja)
     assert paredes == ("ALTURAS: z_cinta 220 mm, z_mesa 100 mm, alto de la caja 120 mm, h = 60 mm (altura del agarre sobre la base de la "
                        "caja), holguraSuelta 0 mm. El TCP agarra a z = 280 mm y suelta a z = 160 mm")
 

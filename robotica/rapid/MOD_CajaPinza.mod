@@ -196,7 +196,7 @@ MODULE MOD_CajaPinza
     ! (agarreHundimiento) pasa a ser mm de la cuerda SOBRE la tapa (puede ser 0 o negativa) y no cuentan agarrePorcentaje,
     ! solapeMinimo ni aperturaPinza. Con agarreModo 0 o 1 el PC usa lo que diga su configuracion (celda.cuerda_altura_mm).
     PERS num giroPinza := 0;
-    PERS num agarreModo := 0;
+    PERS num agarreModo := 1;
     PERS num agarrePorcentaje := 50;
     PERS num agarreHundimiento := 30;
     PERS num agarreMinimo := 10;

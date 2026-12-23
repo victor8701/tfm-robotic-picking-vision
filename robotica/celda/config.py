@@ -85,7 +85,7 @@ class Config:
     # Agarre. Altura h del punto de agarre sobre la base de la caja: 'porcentaje' = alto * agarre_porcentaje / 100;
     # 'tapa' = alto - agarre_hundimiento. Despues h >= agarre_minimo (los dedos sobresalen bajo el TCP) y la caja se
     # rechaza si alto < solape_minimo. apertura_pinza y grosor_dedo: 0 = sin comprobar.
-    agarre_modo: str = "porcentaje"
+    agarre_modo: str = "tapa"
     agarre_porcentaje: float = 50.0
     agarre_hundimiento: float = 30.0
     agarre_minimo: float = 10.0

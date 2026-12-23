@@ -29,6 +29,8 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | P19 | 22-dic | La mesa de depósito sale al lado contrario | La esquina se tomaba como la de x e y menores y el sentido era fijo | El sentido se elige en la app | Sin probar | Diario, puntos 26 y 29 |
 | P20 | 23-dic | La app marca «Las pongo yo», RAPID genera cajas automáticas y no hay botón CAJA EN POSICIÓN | Probable, sin comprobar: la app se abrió antes de cargar el módulo nuevo y no volvía a buscar las PERS. El botón lo escondía la propia app en ese modo | La app vuelve a buscarlas; botón siempre a la vista | Pruebas con RAPID simulado; sin probar en RobotStudio | [Simulación] |
 | P21 | 23-dic | Las cajas del 3D miden todas lo mismo | El complemento intentaba cambiar el sólido y `CajaGrande` es una pieza solo con dibujo: `NullReferenceException` en `Body.MoveToPart` (traza en `CajasVariables.log`) | Estirar el dibujo (`Part.Shape.ApplyTransform`, no público) | Compila para RobotStudio 2023; sin ver en RobotStudio | [Simulación] |
+| P22 | 23-dic | En las cajas altas la pinza del 3D se hunde en la caja | El agarre al 50 % del alto pone la tapa a medio alto sobre el TCP, y el cuerpo de la pinza empieza unos 62 mm por encima del TCP (medido en el CAD) | Agarre por defecto desde la tapa, 30 mm | Pruebas simuladas; sin ver en RobotStudio |
+| P23 | 23-dic | El EGM para con «close to singularity» al levantar una caja de 200 mm | Subida vertical a z = 650 a 776 mm del eje: codo casi estirado (916 de 926 mm) | El PC limita el estiramiento a 900 mm: sube parte en la recogida y el resto acercándose al eje | Caso rehecho sin robot (886 mm); sin probar en RobotStudio |
 
 ## 2. Decisiones
 
@@ -51,6 +53,7 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | D15 | 22-dic | En la celda 2, `recogida_estricta` = false y zona de 200 mm por defecto (revisa D11) | Mantener el bloqueo con una zona mayor | El bloqueo paraba las pruebas (decisión de Víctor) | El robot va a lo que vea la cámara; queda un aviso en la consola | Víctor |
 | D16 | 22-dic | La mesa de depósito se llena sin anunciar la capacidad: «hasta que no entren» por defecto | Calcular al principio cuántas caben (lo que hacía la app) | Lo pidió Víctor; con cajas de medidas distintas el número calculado no vale | La tanda acaba cuando una no entra; el número fijo sigue disponible | Víctor |
 | D17 | 23-dic | La mesa se llena desde la esquina más cercana a la base del robot | Elegir la esquina con la que más cajas caben (lo que se hacía, D16) | Lo pidió Víctor | En el caso medido cabe una caja menos (11 de 12) | Víctor |
+| D18 | 23-dic | La pinza coge las cajas 30 mm bajo la tapa (`agarreModo` = 1) | A media altura (lo que se hacía) | La profundidad de la pinza es la misma para cualquier alto y el cuerpo no toca la caja | Con el robot real habrá que ajustarlo a la pinza que haya | Víctor |
 
 ## 3. Lecciones aprendidas (borrador para la discusión)
 

@@ -8,7 +8,8 @@ const F = L.FASES;
 
 // Estado de una tanda en marcha: el programa corre, el PC esta conectado, 5 cajas en simulacion.
 function estado(cambios) {
-    return Object.assign(L.estadoInicial(), {
+    // las alturas de estas pruebas son las del agarre al 50 % (agarreModo 0); el de por defecto es desde la tapa
+    return Object.assign(L.estadoInicial(), {agarreModo: 0,
         rws: true, ejecucion: 'running', usarHmi: true, pcConectado: true, nCajas: 5, semilla: 1234, indiceFijo: 0,
         egmMaxPos: 1500, modoTanda: 0,      // tanda de numero fijo; «hasta llenar» y «a mano» se prueban al final
         // La zona de la mesa de la simulacion antes de colocarla donde esta ahora (mesa_marron en -1120, 342):
@@ -302,7 +303,9 @@ test('el limite del EGM, el alcance y el espacio del puente descartan huecos', (
     assert.equal(L.puntoPermitido({x: -60, y: 800, z: 420}, {egmMaxPos: 1500, alcanceMax: 790}), false);   // radio 802 > 790
     // el espacio del puente ya no recorta la mesa (x e y de -1500 a 1500): manda el alcance y, en el EGM, el controlador
     assert.equal(L.puntoPermitido({x: -650, y: 300, z: 420}, {egmMaxPos: 1500, alcanceMax: 790}), true);
-    assert.equal(L.puntoPermitido({x: -1400, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), true);
+    assert.equal(L.puntoPermitido({x: -700, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), true);
+    // a 1,4 m el brazo no llega a esa altura sin quedar estirado (singularidad)
+    assert.equal(L.puntoPermitido({x: -1400, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), false);
     assert.equal(L.puntoPermitido({x: -1600, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), false); // fuera del puente (x < -1500)
     assert.equal(L.puntoPermitido({x: 100, y: 300, z: 700}, {egmMaxPos: 1500, alcanceMax: 790}), false);   // brida a 847 > 800
 });
@@ -557,7 +560,7 @@ test('las ordenes de pinza se cuentan por la senal PinzaCerrar y se reponen al e
 test('los ajustes de puesta en marcha tienen por defecto los de RAPID', () => {
     const e = L.estadoInicial();
     assert.deepEqual([e.recogidaModo, e.recogidaX, e.recogidaY, e.zCinta], [0, 700, 0, 220]);
-    assert.deepEqual([e.agarreModo, e.agarrePorcentaje, e.agarreMinimo, e.solapeMinimo, e.aperturaPinza], [0, 50, 10, 10, 0]);
+    assert.deepEqual([e.agarreModo, e.agarrePorcentaje, e.agarreMinimo, e.solapeMinimo, e.aperturaPinza], [1, 50, 10, 10, 0]);
     assert.deepEqual([e.tAntesAgarrar, e.tAgarre, e.tSuelta, e.tMaxPinza, e.tMaxCaja, e.tiempoConv], [0, 0, 0, 3, 40, 1]);
     assert.deepEqual([e.velocidad, e.zMinima, e.seguroX, e.seguroY, e.seguroZ, e.tcpZ, e.margenAproximacion], [100, 0, 600, -6.5, 543, 147, 65]);
     // todo ajuste de la ventana es una PERS que la app lee y escribe
@@ -689,7 +692,7 @@ test('cambiosHacia dice que ajustes cambian, de que a que y cuales son protegido
 });
 
 test('el CSV de ajustes tiene cabecera, una linea por ajuste y se lee de vuelta tal cual', () => {
-    const e = Object.assign(L.estadoInicial(), {velocidad: 40, seguroY: -12.5, tAgarre: 1.5, agarreModo: 1, mesaX0: -850});
+    const e = Object.assign(L.estadoInicial(), {velocidad: 40, seguroY: -12.5, tAgarre: 1.5, agarreModo: 0, mesaX0: -850});
     const csv = L.aCsv(e);
     const lineas = csv.trim().split('\r\n');
     assert.equal(lineas[0], 'parametro;valor;unidad;descripcion');

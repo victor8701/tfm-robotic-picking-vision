@@ -570,7 +570,7 @@
             // Puesta en marcha (ventana Parametros): los valores por defecto de MOD_CajaPinza.mod
             recogidaModo: 0, recogidaX: 700, recogidaY: 0, recogidaTolX: 200, recogidaTolY: 200,
             camaraOffsetX: 0, camaraOffsetY: 0, camaraOffsetGiro: 0, tMaxCamara: 5, zCinta: 220,
-            giroPinza: 0, agarreModo: 0, agarrePorcentaje: 50, agarreHundimiento: 30, agarreMinimo: 10, solapeMinimo: 10,
+            giroPinza: 0, agarreModo: 1, agarrePorcentaje: 50, agarreHundimiento: 30, agarreMinimo: 10, solapeMinimo: 10,
             aperturaPinza: 0, grosorDedo: 0, tcpZ: 147, margenAproximacion: 65, holguraSuelta: 0, confirmarPinza: true,
             pinzaMasa: 0.5, pinzaCdgX: 0, pinzaCdgY: 0, pinzaCdgZ: 50,
             tAntesAgarrar: 0, tAgarre: 0, tSuelta: 0, tMaxPinza: 3, tMaxCaja: 40, tiempoConv: 1,
@@ -891,11 +891,20 @@
         const h = ag.error === undefined ? ag.h : caja.alto / 2;   // sin agarre posible, solo para el dibujo
         const zDeposito = d.zMesa + h + (l.holgura || 0);           // holgura: la caja se suelta unos mm por encima de la mesa
         const zViaje = Math.max(zCinta + Math.max(caja.alto, h) + margen, zDeposito + margen);   // con cuerda, h puede pasar de la tapa
-        const zSalida = Math.max(PC.zSeguro, d.zMesa + Math.max(caja.alto, d.altoLibre) + margen);
+        const zSalida = Math.min(Math.max(PC.zSeguro, d.zMesa + Math.max(caja.alto, d.altoLibre) + margen),
+            Math.max(zViaje, zSinSingularidad(d.x, d.y, l.tcp !== undefined ? l.tcp : PC.tcp)));
         return [{x: d.xEntrada, y: d.y, z: zViaje}, {x: d.x, y: d.y, z: zViaje}, {x: d.x, y: d.y, z: zDeposito}, {x: d.x, y: d.y, z: zSalida}];
     }
 
     // validar_puntos del PC: espacio del puente (en la brida), ventana por eje, limite del EGM y alcance.
+    // z_sin_singularidad del PC (CODO_*): la z mas alta del TCP sobre (x, y) sin que el brazo quede casi estirado.
+    const CODO = Object.freeze({z: 265, dentro: 80, arriba: 101, max: 900});
+
+    function zSinSingularidad(x, y, tcp) {
+        const muneca = Math.hypot(x, y) - CODO.dentro;
+        return CODO.z + Math.sqrt(Math.max(CODO.max * CODO.max - muneca * muneca, 0)) - CODO.arriba - tcp;
+    }
+
     function puntoPermitido(p, lim) {
         const inicio = lim.inicio || PC.inicio;
         const x0 = inicio[0];
@@ -909,6 +918,7 @@
         }
         if (p.x < PC.puente.x[0] || p.x > PC.puente.x[1] || p.y < PC.puente.y[0] || p.y > PC.puente.y[1]
                 || brida < PC.puente.z[0] || brida > PC.puente.z[1]) { return false; }
+        if (p.z > zSinSingularidad(p.x, p.y, brida - p.z) + 1e-6) { return false; }   // con el brazo casi estirado el EGM para
         const semiancho = lim.egmMaxPos - 100;
         if (Math.abs(p.x - x0) > semiancho || Math.abs(p.y - y0) > semiancho || Math.abs(p.z - z0) > semiancho) { return false; }
         if (Math.sqrt(Math.pow(p.x - x0, 2) + Math.pow(p.y - y0, 2) + Math.pow(p.z - z0, 2)) > lim.egmMaxPos - 1) { return false; }
