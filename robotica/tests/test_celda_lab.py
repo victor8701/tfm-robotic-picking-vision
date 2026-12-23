@@ -59,8 +59,9 @@ def test_sin_destino_el_deposito_tambien_lleva_la_holgura():
 
 def test_la_holgura_cuenta_para_la_altura_que_admite_el_robot():
     # con la mesa en su limite alto, 10 mm mas de holgura la dejan fuera (y el mensaje lo dice)
-    mesa = Mesa(450.0, -200.0, 500.0, 400.0, 418.0, 20.0)
-    colocar(mesa, holgura_suelta=10.0)
+    # (tan arriba ya no llega el brazo estirado, pero eso es otra causa: «camino»)
+    mesa = Mesa(450.0, -200.0, 500.0, 400.0, 568.0, 20.0)
+    assert causa(mesa, holgura_suelta=10.0).causa == "camino"
     assert causa(mesa, holgura_suelta=11.0).causa == "altura"
 
 
@@ -73,11 +74,11 @@ def test_una_caja_mayor_que_la_zona_de_la_mesa_dice_que_no_cabe():
 
 def test_una_mesa_demasiado_baja_o_alta_dice_el_rango_de_mesaz_que_vale():
     # cuerda de 40 sobre una caja de 120 (h = 160) y 10 de holgura: el TCP no baja del plano de la base ni sube mas de lo que admite el puente
-    for z in (-171.0, -250.0, 419.0, 600.0):
+    for z in (-171.0, -250.0, 569.0, 700.0):
         e = causa(Mesa(450.0, -200.0, 500.0, 400.0, z, 20.0))
         assert e.causa == "altura", z
-        assert "entre -170 y 418 mm" in e.detalle and f"ahora es {z:g} mm" in e.detalle and e.resumen.startswith("Altura de la mesa")
-    for z in (-170.0, -100.0, 0.0, 100.0, 418.0):               # y justo en los limites si vale
+        assert "entre -170 y 568 mm" in e.detalle and f"ahora es {z:g} mm" in e.detalle and e.resumen.startswith("Altura de la mesa")
+    for z in (-170.0, -100.0, 0.0, 100.0, 418.0):               # y dentro si vale (mas arriba manda el alcance del brazo)
         colocar(Mesa(450.0, -200.0, 500.0, 400.0, z, 20.0))
 
 
@@ -104,7 +105,7 @@ def test_una_mesa_fuera_del_limite_del_egm_dice_que_es_el_egm():
 
 def test_una_ventana_vertical_del_egm_pequena_se_diagnostica_como_altura():
     e = causa(Mesa(450.0, -200.0, 500.0, 400.0, 100.0, 20.0), ventana_semiancho=200.0)
-    assert e.causa == "altura" and "entre 173 y 418 mm" in e.detalle and "ventana vertical del EGM (+-200 mm sobre seguroZ = 543)" in e.detalle
+    assert e.causa == "altura" and "entre 173 y 508 mm" in e.detalle and "ventana vertical del EGM (+-200 mm sobre seguroZ = 543)" in e.detalle
 
 
 def test_la_mesa_llena_dice_cuantas_caben():

@@ -54,6 +54,8 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | D16 | 22-dic | La mesa de depósito se llena sin anunciar la capacidad: «hasta que no entren» por defecto | Calcular al principio cuántas caben (lo que hacía la app) | Lo pidió Víctor; con cajas de medidas distintas el número calculado no vale | La tanda acaba cuando una no entra; el número fijo sigue disponible | Víctor |
 | D17 | 23-dic | La mesa se llena desde la esquina más cercana a la base del robot | Elegir la esquina con la que más cajas caben (lo que se hacía, D16) | Lo pidió Víctor | En el caso medido cabe una caja menos (11 de 12) | Víctor |
 | D18 | 23-dic | La pinza coge las cajas 30 mm bajo la tapa (`agarreModo` = 1) | A media altura (lo que se hacía) | La profundidad de la pinza es la misma para cualquier alto y el cuerpo no toca la caja | Con el robot real habrá que ajustarlo a la pinza que haya | Víctor |
+| D19 | 23-dic | Cada caja va donde más conviene para que quepan las siguientes (revisa D16 y D17) | Filas desde la esquina más cercana a la base | Lo pidió Víctor; en el banco sin robot entran un 30 % más | La primera caja ya no va junto a la esquina del robot | Víctor |
+| D20 | 23-dic | El techo del puente para la brida pasa de 800 a 950 mm | Dejarlo en 800 | Con el agarre desde la tapa la pinza viaja más alta y se perdían sitios | El límite del codo (900 mm) sigue activo; el puente hay que reiniciarlo | Víctor |
 
 ## 3. Lecciones aprendidas (borrador para la discusión)
 

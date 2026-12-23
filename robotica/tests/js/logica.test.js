@@ -307,7 +307,7 @@ test('el limite del EGM, el alcance y el espacio del puente descartan huecos', (
     // a 1,4 m el brazo no llega a esa altura sin quedar estirado (singularidad)
     assert.equal(L.puntoPermitido({x: -1400, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), false);
     assert.equal(L.puntoPermitido({x: -1600, y: 300, z: 420}, {egmMaxPos: 5000, alcanceMax: 5000}), false); // fuera del puente (x < -1500)
-    assert.equal(L.puntoPermitido({x: 100, y: 300, z: 700}, {egmMaxPos: 1500, alcanceMax: 790}), false);   // brida a 847 > 800
+    assert.equal(L.puntoPermitido({x: 100, y: 300, z: 820}, {egmMaxPos: 1500, alcanceMax: 790}), false);   // brida a 967 > 950
 });
 
 test('INICIAR se bloquea si la tanda no cabe en la mesa y dice cuantas caben', () => {
@@ -638,7 +638,7 @@ test('el reparto de la mesa usa los ajustes de puesta en marcha: altura de agarr
     assert.equal(L.puntoPermitido(p, Object.assign({inicio: [-900, 400, 543]}, lim)), true);
     assert.equal(L.puntoPermitido(p, {inicio: [600, -6.5, 543], egmMaxPos: 900, alcanceMax: 790}), false);   // a 995 mm de su punto de espera, con limite 900
     assert.equal(L.puntoPermitido({x: 0, y: 300, z: 600}, Object.assign({tcp: 147}, lim)), true);   // brida 747
-    assert.equal(L.puntoPermitido({x: 0, y: 300, z: 600}, Object.assign({tcp: 250}, lim)), false);  // brida 850 > 800
+    assert.equal(L.puntoPermitido({x: 0, y: 300, z: 600}, Object.assign({tcp: 360}, lim)), false);  // brida 960 > 950
     // suelo del TCP: por debajo de zMinima o de las superficies, no
     assert.equal(L.puntoPermitido({x: 0, y: 300, z: 300}, Object.assign({zMesa: 320, zCinta: 220}, lim)), true);
     assert.equal(L.puntoPermitido({x: 0, y: 300, z: 200}, Object.assign({zMesa: 320, zCinta: 220}, lim)), false);

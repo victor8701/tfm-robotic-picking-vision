@@ -75,7 +75,7 @@ Los valores que ya tenía el robot (alturas, posiciones, `confirmarPinza`...) **
 | 2 ★ | **Recogida X, Y** (Recogida) | **858, 242**, o lo que tomes con «Usar X / Y del robot» con los dedos sobre la marca | El robot baja donde no hay caja | Consola: `recoge en (858, 242)`; primer descenso mirando, sin cerrar |
 | 3 ★ | **Altura de la cinta** (Recogida) | **La que midas tocando.** Ayer 100 (tecleada), otra fuente decía 0, el trabajo antiguo −7 | Muy baja: los dedos aplastan la caja o la mesa. Muy alta: cierran en el aire | Consola: `El TCP agarra a z = …` = esta altura + 150 |
 | 4 ★ | **Altura de la mesa** (pestaña Mesa de depósito) | **La que midas tocando** | Suelta la caja desde demasiado alto, o la empuja contra la mesa | Consola: `suelta a z = …` |
-| 5 ★ | **Esquina X, Y y tamaño** de la zona (Mesa de depósito) | **−152,5 · 357,5 · 460 × 330** | La caja se deja donde no hay mesa | **Mira que hay mesa** en x −137,5…237,5 e y 407,5…647,5; consola: `-> mesa (50, 528)` |
+| 5 ★ | **Esquina X, Y y tamaño** de la zona (Mesa de depósito) | **−152,5 · 357,5 · 460 × 330** | La caja se deja donde no hay mesa | **Mira que hay mesa** en x −82,5…292,5 e y 407,5…647,5; consola: `-> mesa (105, 528)` |
 | 6 ★ | **Largo de la pinza**, `tcpZ` (Pinza y agarre) | **147** (de la brida a la punta de los dedos, con regla) | Todas las alturas se desplazan lo que falle. **No lo cambies después de medir las alturas** | Consola: `largo de la pinza 147 mm` |
 | 7 | **Cuerda sobre la tapa** (Pinza y agarre, con el agarre en *Cuerda*) | **20 mm** | Los dedos cierran por encima o por debajo de la cuerda | Consola: `AGARRE: CUERDA +20 mm`; primer descenso |
 | 8 | **Alto de la caja** (**no está en la app**: es `caja_fija` del JSON del PC) | **130 mm** | La z de agarre sale mal | Consola: `alto de la caja 130 mm`; mide la caja real |
@@ -139,7 +139,7 @@ Referencia (no son verdad aquí, solo orientan): trabajo antiguo, recogida ≈ *
    - `!!! SIN CAMARA: la caja es la fija del JSON (375 x 240 x 130 mm ...)`
    - `ALTURAS: z_cinta … mm, z_mesa … mm … El TCP agarra a z = …`: **tienen que ser las que mediste en el paso 6**.
    - `PARAMETROS A VIGILAR: caja FIJA en (858, 242) | z_cinta … | z_mesa … | largo de la pinza 147 mm | … | velocidad 30 mm/s | …`: **compárala con la tabla del paso 4**.
-   - al arrancar la caja: `caja 1 de 1 (375 x 240 x 130 mm, giro 0 grados, recoge en (858, 242), a 891 mm de la base) -> mesa (50, 528)`.
+   - al arrancar la caja: `caja 1 de 1 (375 x 240 x 130 mm, giro 0 grados, recoge en (858, 242), a 891 mm de la base) -> mesa (105, 528)`.
    - Si algo no es lo que esperas, **para**.
 4. **CAJA EN POSICIÓN.** Primer descenso a 30 mm/s, **mano en el paro**: mira los dedos hasta la cuerda **sin que cierren**. Si bajan a un lado, ajusta la posición; si no llegan o se pasan, ajusta *Cuerda sobre la tapa* (1 mm de cuerda = 1 mm de z).
 5. Cierra, sube 10 cm y comprueba que la caja **cuelga bien**. Cruza, suelta a 10 mm de la mesa y vuelve a la espera.

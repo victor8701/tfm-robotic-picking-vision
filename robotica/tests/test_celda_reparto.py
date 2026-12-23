@@ -156,9 +156,16 @@ def test_el_signo_del_largo_y_del_ancho_dice_hacia_donde_sigue_la_mesa_desde_la_
     assert (round(girada.x0, 1), round(girada.y0, 1)) == (50.0, -100.0)
 
 
-def test_la_primera_caja_va_a_la_esquina_de_la_mesa_mas_cercana_a_la_base():
-    mesa = Mesa.desde_esquina(-900.0, 150.0, 1200.0, 1000.0, 320.0, 40.0)   # la de la simulacion: la esquina cercana es (300, 150)
-    destino = Reparto(mesa).colocar(Caja(200.0, 200.0, 160.0, 0.0, (700.0, 0.0)), CFG)
-    assert math.hypot(destino.x, destino.y) < 350.0
-    assert math.hypot(destino.x - 300.0, destino.y - 150.0) < math.hypot(destino.x + 900.0, destino.y - 150.0)
+def test_en_la_mesa_de_la_simulacion_entran_muchas_cajas_de_las_automaticas():
+    # medidas como las automaticas de RAPID, al azar; rellenando en filas desde una esquina entraban unas 13
+    mesa = Mesa.desde_esquina(-900.0, 150.0, 1200.0, 1000.0, 320.0, 20.0)
+    azar = np.random.default_rng(1)
+    reparto = Reparto(mesa)
+    for _ in range(40):
+        largo, ancho = sorted(200.0 * (0.6 + 0.1 * azar.integers(0, 5, 2)), reverse=True)
+        try:
+            reparto.colocar(Caja(float(largo), float(ancho), float(200 * (0.5 + 0.1 * azar.integers(0, 6))), 0.0, (700.0, 0.0)), CFG)
+        except SinSitio:
+            break
+    assert reparto.colocadas >= 15
 

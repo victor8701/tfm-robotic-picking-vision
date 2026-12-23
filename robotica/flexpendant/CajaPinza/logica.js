@@ -169,7 +169,7 @@
     // puente_egm/config.celda.json). test_flexpendant.py comprueba que siguen siendo las mismas.
     const PC = Object.freeze({
         inicio: [600, -6.5, 543], zCinta: 220, zSeguro: 485, margen: 65, tcp: 147,
-        puente: {x: [-1500, 1500], y: [-1500, 1500], z: [0, 800]}
+        puente: {x: [-1500, 1500], y: [-1500, 1500], z: [0, 950]}
     });
 
     // ---- Ventana Parametros: ajustes de puesta en marcha (PERS de MOD_CajaPinza.mod; el PC los pide a RAPID con los
@@ -845,7 +845,7 @@
 
     // Lo que hara la pinza con una caja de esa altura: donde la coge, o por que no puede. El techo es el del puente (la brida
     // no sube de BRIDA_Z_MAX, LIMITE_Z_MM del PC): para llevar la caja sube su alto mas el margen sobre la cinta y la mesa.
-    const BRIDA_Z_MAX = 800;
+    const BRIDA_Z_MAX = 950;
 
     function alturaDeLaCaja(caja, e, lim) {
         const agarre = alturaAgarre(caja, lim);
@@ -1441,7 +1441,8 @@
         const enCaja = (fase >= FASES.COLOCANDO && fase <= FASES.VUELTA) || fase === FASES.MIDIENDO;
         const aMano = sim && e.cajasAMano;               // las pone el usuario, de una en una
         const llenar = e.modoTanda === 1;                // como el Tetris: hasta que una no entre, sin decir antes cuantas caben
-        const reales = llenar || aMano;                  // no se preve donde iran: se dibujan las que de verdad estan en la mesa
+        // El PC elige cada sitio al ver la caja: en cuanto hay cajas en la mesa (o una en camino) se dibujan esas, no una prevision.
+        const reales = llenar || aMano || e.cajasPuestas > 0 || e.puestaAlto[0] < 0;
         const total = llenar ? MAX_CAJAS : limitarCajas(e.nCajas);
         const puedeActuar = e.rws && e.usarHmi && !parado;
 

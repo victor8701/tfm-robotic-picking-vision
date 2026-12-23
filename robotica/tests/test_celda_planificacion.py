@@ -112,8 +112,8 @@ def test_a_brida_sigue_al_eje_de_la_herramienta_si_se_inclina():
 
 
 def test_la_brida_fuera_del_espacio_del_puente_se_rechaza():
-    # con z_seguro 700 el TCP cabe, pero la brida (847 mm) supera el limite de 800 del puente
-    cfg = cfg_prueba(z_seguro=700.0)
+    # con z_seguro 850 el TCP cabe, pero la brida (997 mm) supera el limite de 950 del puente
+    cfg = cfg_prueba(z_seguro=850.0)
     with pytest.raises(ValueError, match="brida"):
         validar_puntos(planificar(Caja(300.0, 200.0, 120.0, 0.0), cfg), cfg)
 

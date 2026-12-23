@@ -20,9 +20,9 @@
 ## Reparto (`celda/planificacion.py`, `Reparto`)
 - Una capa; cajas alineadas con la mesa o giradas 90°.
 - Deja `mesaJunta` entre cajas y con el borde, y `mesaHueco` por fuera de las caras largas para las mordazas (`anchoDedo` de ancho; 0 = toda la cara).
-- Se llena desde la esquina de la mesa más cercana a la base del robot (pedido el 23-dic-2026); a lo largo o a lo ancho, según con qué entren más. Antes se elegía la esquina con la que más cabían: en la mesa de simulación, con cajas de 200 × 200 × 160, pasa de caber 12 a 11 (la primera, de 782 a 310 mm de la base).
+- **Sin orden fijo** (23-dic-2026): cada caja va donde más conviene para que quepan las siguientes, girada si hace falta. A cada sitio se le pone nota por lo que toca (bordes, otras cajas, zona a la que no se llega), por lo lejos que está y por el hueco que deja para cajas de referencia (`PESO_*`, `CAJAS_REFERENCIA`).
 - Entra desde arriba, 30 mm por encima de la caja más alta; si a esa altura no llega, a baja altura en recta por un lado libre.
-- Comparado con las filas de antes, en tandas al azar caben entre un 17 % y un 47 % más (mesa por defecto).
+- Medido sin robot con la mesa de la simulación, 120 tandas al azar hasta la primera que no entra: con las cajas automáticas, de 13,4 a 17,5 de media; con medidas muy distintas (100 a 600 mm), de 7,1 a 9,4. Unas 2,4 y 0,6 de esas cajas se deben a subir el techo del puente de 800 a 950 mm.
 
 ## Sin frenos propios
 RobotStudio y el puente ya protegen al robot, pero **no saben dónde está la caja**: por eso el PC **sí se para** si la cámara pone la caja fuera de la zona permitida de la recogida (`celda.recogida_estricta`, `true` por defecto desde el 22-dic-2026; con `false` solo avisa y va igualmente). Una medida que no se estabiliza sigue sin parar el PC (avisa y sigue; `camara.medida.estricta` lo activa). Lo que sí sigue comprobando es lo que el puente rechazaría igualmente (espacio del puente, alcance, ventana del EGM).

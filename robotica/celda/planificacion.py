@@ -185,7 +185,15 @@ HOLGURA_MM = 10.0             # distancia minima en planta entre la caja que via
 HOLGURA_ALTURA_MM = 30.0      # al entrar desde arriba, lo que pasa la base de la caja por encima de la mas alta
 ENTRADAS_MM = (150.0, 100.0, 60.0)   # al entrar de lado, lo que va en recta hasta quedar sobre el hueco (de mas a menos)
 INTENTOS_RUTA = 150           # sitios a los que se busca camino antes de darse por vencido
-CAJAS_PRUEBA = 24             # para elegir por que esquina se llena la mesa
+# Como se elige el sitio. No se sabe que cajas vendran: a cada sitio posible se le pone nota por lo que toca (bordes, otras cajas, zona
+# a la que no se llega), por lo lejos que esta (lo cercano se alcanza siempre y desde mas alturas) y por el hueco que deja para cajas de
+# referencia. Los pesos salen de probar 120 tandas al azar hasta llenar: entran un 30 % mas que rellenando en filas desde una esquina.
+REJILLA_MM = 10.0             # celda de la rejilla con la que se puntua
+ANILLO = 3                    # celdas alrededor de la caja en las que se mira con que toca
+PESO_LEJOS = 0.5
+PESO_LIBRE = 1.0
+SITIOS_PUNTUADOS = 40         # a los que se les mira el hueco que dejan
+CAJAS_REFERENCIA = ((120, 100), (200, 160), (300, 200), (400, 300))
 # La caja gira mientras sale de la recogida: recorre a lo sumo (angulo x velocidad / velocidad de giro) mm, mas el retraso.
 RETRASO_MM = 40.0
 
@@ -216,15 +224,14 @@ def alcanzable_xy(cfg, x, y, z: float):
 class Reparto:
     """Coloca las cajas en la mesa segun llegan, tipo tetris, en una sola capa.
 
-    Cada caja, alineada con la mesa o girada 90 grados, va al sitio libre mas pegado a la esquina de la mesa mas cercana a la
-    base del robot (se llena a lo largo o a lo ancho, segun con que entren mas, que se prueba al llegar la primera), dejando `junta` con las demas y con el borde, y sitio (`hueco`) para las dos
+    Cada caja, alineada con la mesa o girada 90 grados, va al sitio libre que mas cosas deja sitio para las siguientes (ver
+    REJILLA_MM y compania), sin un orden fijo, dejando `junta` con las demas y con el borde, y sitio (`hueco`) para las dos
     mordazas. Solo valen sitios a los que el robot llega: entrando desde arriba, por encima de lo ya dejado, o, si a esa altura no
     llega, a baja altura entrando en recta por un lado libre. Si no cabe, SinSitio y el reparto no cambia."""
 
     def __init__(self, mesa: Mesa):
         self.mesa = mesa
         self.puestas: list[Puesta] = []
-        self._esquina: tuple[bool, bool, bool] | None = None      # (u al final, v al final, primero se llena a lo largo de u)
 
     @property
     def colocadas(self) -> int:
@@ -232,7 +239,7 @@ class Reparto:
 
     def copia(self) -> "Reparto":
         otro = Reparto(self.mesa)
-        otro.puestas, otro._esquina = list(self.puestas), self._esquina
+        otro.puestas = list(self.puestas)
         return otro
 
     def cambiar_mesa(self, mesa: Mesa) -> None:
@@ -303,43 +310,81 @@ class Reparto:
             return None
         return tuple(np.concatenate([s[i] for s in salida]) for i in range(4))
 
-    def _orden(self, c, esquina: tuple[bool, bool, bool]):
-        """Los candidatos del mas pegado a la esquina al menos."""
-        u, v, du, dv = c
-        au, av, primero_u = esquina
-        # hasta donde llega la caja medido desde la esquina por la que se llena (su borde mas alejado de ella)
-        eu = self.mesa.largo - (u - du / 2) if au else u + du / 2
-        ev = self.mesa.ancho - (v - dv / 2) if av else v + dv / 2
-        primero, segundo = (eu, ev) if primero_u else (ev, eu)
-        return np.lexsort((np.round(segundo, 1), np.round(primero, 1)))
-
-    def _elegir_esquina(self, caja: Caja, cfg) -> tuple[bool, bool, bool]:
-        """Se llena desde la esquina de la mesa mas cercana a la base del robot. A lo largo o a lo ancho: se prueba con cajas como
-        esta y se queda con lo que mas mete."""
+    # ------------------------------------------------------------ cual de los sitios libres
+    def _rejilla(self, caja: Caja, cfg):
+        """La mesa en celdas: (ocupado, alcanzable). Ocupado: el borde y cada caja dejada con su separacion."""
         m = self.mesa
-        au, av = min(((a, b) for a in (False, True) for b in (False, True)),
-                     key=lambda e: math.hypot(*m.a_base(m.largo if e[0] else 0.0, m.ancho if e[1] else 0.0)))
-        mejor = None
-        for primero_u in (False, True):
-            puestas = list(self.puestas)
-            for _ in range(CAJAS_PRUEBA):
-                c = self._candidatos(caja, cfg, puestas)
-                if c is None:
+        nu, nv = max(int(m.largo / REJILLA_MM), 1), max(int(m.ancho / REJILLA_MM), 1)
+        u, v = np.meshgrid((np.arange(nu) + 0.5) * REJILLA_MM, (np.arange(nv) + 0.5) * REJILLA_MM, indexing="ij")
+        alcanzable = alcanzable_xy(cfg, *m.a_base(u, v), m.z + 100.0 + cfg.margen_aproximacion)
+        ocupado = np.zeros((nu, nv), dtype=bool)
+        b = int(math.ceil(m.junta / REJILLA_MM))
+        if b:
+            ocupado[:b] = ocupado[-b:] = True
+            ocupado[:, :b] = ocupado[:, -b:] = True
+        for p in self.puestas:
+            self._ocupar(ocupado, p)
+        return ocupado, alcanzable
+
+    def _ocupar(self, ocupado, p: Puesta) -> None:
+        m = self.mesa
+        girada = p.dv > p.du
+        gu = max(m.junta, m.hueco) if girada else m.junta          # las mordazas salen por las caras largas
+        gv = m.junta if girada else max(m.junta, m.hueco)
+        a, b, c, d = (max(int(math.floor(x / REJILLA_MM + 0.5)), 0) for x in (
+            p.u - p.du / 2 - gu, p.u + p.du / 2 + gu, p.v - p.dv / 2 - gv, p.v + p.dv / 2 + gv))
+        ocupado[a:b, c:d] = True
+
+    def _hueco_que_deja(self, ocupado, alcanzable) -> float:
+        """En cuantos sitios cabrian todavia las cajas de referencia."""
+        total = np.pad(ocupado, 1, constant_values=True).cumsum(0, dtype=np.int32).cumsum(1, dtype=np.int32)
+        sitios = 0
+        for largo, ancho in CAJAS_REFERENCIA:
+            for lu, lv in ((largo, ancho), (ancho, largo)):
+                p, q = int(lu / REJILLA_MM), int(lv / REJILLA_MM)
+                dentro = total[p:-1, q:-1] - total[:-p - 1, q:-1] - total[p:-1, :-q - 1] + total[:-p - 1, :-q - 1]
+                h, g = dentro.shape
+                sitios += int(((dentro == 0) & alcanzable[p // 2:p // 2 + h, q // 2:q // 2 + g]).sum())
+        return sitios / 2000.0
+
+    def _preferencia(self, caja: Caja, cfg, c) -> list[int]:
+        """Los candidatos, del que mas conviene al que menos."""
+        u, v, du, dv = c
+        ocupado, alcanzable = self._rejilla(caja, cfg)
+        nu, nv = ocupado.shape
+        r = ANILLO
+        muro = np.pad(ocupado | ~alcanzable, r + 1, constant_values=True).cumsum(0, dtype=np.int32).cumsum(1, dtype=np.int32)
+        i = np.clip(np.ceil(du / REJILLA_MM - 1e-6).astype(int), 1, nu)
+        j = np.clip(np.ceil(dv / REJILLA_MM - 1e-6).astype(int), 1, nv)
+        a = np.clip(np.round((u - du / 2) / REJILLA_MM).astype(int), 0, nu - i)
+        b = np.clip(np.round((v - dv / 2) / REJILLA_MM).astype(int), 0, nv - j)
+
+        def suma(a0, a1, b0, b1):
+            return muro[a1, b1] - muro[a0, b1] - muro[a1, b0] + muro[a0, b0]
+
+        toca = (suma(a, a + i + 2 * r, b, b + j + 2 * r) - suma(a + r, a + r + i, b + r, b + r + j)) / ((i + 2 * r) * (j + 2 * r) - i * j)
+        nota = toca + PESO_LEJOS * np.hypot(*self.mesa.a_base(u, v)) / cfg.alcance_max
+        orden = [int(k) for k in np.argsort(-nota, kind="stable")]
+        mejores: list[int] = []                    # los primeros que no sean casi el mismo sitio
+        for k in orden:
+            if all(abs(u[k] - u[e]) > 45.0 or abs(v[k] - v[e]) > 45.0 or du[k] != du[e] for e in mejores):
+                mejores.append(k)
+                if len(mejores) >= SITIOS_PUNTUADOS:
                     break
-                i = self._orden(c, (au, av, primero_u))[0]
-                puestas.append(Puesta(float(c[0][i]), float(c[1][i]), float(c[2][i]), float(c[3][i]), caja.alto))
-            if mejor is None or len(puestas) > mejor[0]:
-                mejor = (len(puestas), primero_u)
-        return au, av, mejor[1]
+        final = {}
+        for k in mejores:
+            con_ella = ocupado.copy()
+            self._ocupar(con_ella, Puesta(float(u[k]), float(v[k]), float(du[k]), float(dv[k]), caja.alto))
+            final[k] = 0.9 * nota[k] + PESO_LIBRE * self._hueco_que_deja(con_ella, alcanzable)
+        vistos = set(mejores)
+        return sorted(mejores, key=lambda k: -final[k]) + [k for k in orden if k not in vistos]
 
     def colocar(self, caja: Caja, cfg) -> Destino:
         inicio = caja.centro if caja.centro is not None else cfg.centro_recogida
-        if self._esquina is None:
-            self._esquina = self._elegir_esquina(caja, cfg)
         c = self._candidatos(caja, cfg, self.puestas)
         if c is not None:
             fallidos: list[tuple[float, float]] = []
-            for i in self._orden(c, self._esquina):
+            for i in self._preferencia(caja, cfg, c):
                 u, v, du, dv = (float(a[i]) for a in c)
                 if any(abs(u - a) < 35.0 and abs(v - b) < 35.0 for a, b in fallidos):
                     continue                          # pegado a uno sin camino: se salta
@@ -432,7 +477,7 @@ class Reparto:
             return ("llena", "Mesa llena", f"Caben {self.colocadas} {'caja' if self.colocadas == 1 else 'cajas'} ({self.ocupacion():.0f} % de la superficie) y no cabe otra como esta.")
         return ("camino", "Sin camino libre hasta ningun sitio alcanzable de la mesa",
                 f"Mira la zona que se rodea alrededor de la base (radio_base, {cfg.radio_base:g} mm) y si la mesa esta junto a ella; prueba a "
-                "mover la mesa.")
+                "mover la mesa. Si la mesa esta alta, puede que el brazo quedara casi estirado: bajala.")
 
 
 def _ruta(caja: Caja, cfg, mesa: Mesa, puesta: Puesta, puestas: list[Puesta], inicio) -> Destino | None:
