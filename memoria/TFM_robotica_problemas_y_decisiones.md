@@ -31,6 +31,7 @@ Catálogo ordenado por tema, alimentado por `TFM_robotica_diario.md` (que tiene 
 | P21 | 23-dic | Las cajas del 3D miden todas lo mismo | El complemento intentaba cambiar el sólido y `CajaGrande` es una pieza solo con dibujo: `NullReferenceException` en `Body.MoveToPart` (traza en `CajasVariables.log`) | Estirar el dibujo (`Part.Shape.ApplyTransform`, no público) | Compila para RobotStudio 2023; sin ver en RobotStudio | [Simulación] |
 | P22 | 23-dic | En las cajas altas la pinza del 3D se hunde en la caja | El agarre al 50 % del alto pone la tapa a medio alto sobre el TCP, y el cuerpo de la pinza empieza unos 62 mm por encima del TCP (medido en el CAD) | Agarre por defecto desde la tapa, 30 mm | Pruebas simuladas; sin ver en RobotStudio |
 | P23 | 23-dic | El EGM para con «close to singularity» al levantar una caja de 200 mm | Subida vertical a z = 650 a 776 mm del eje: codo casi estirado (916 de 926 mm) | El PC limita el estiramiento a 900 mm: sube parte en la recogida y el resto acercándose al eje | Caso rehecho sin robot (886 mm); sin probar en RobotStudio |
+| P24 | 23-dic | Error 50027 «Joint Out of Range» (eje 1) al llevar la tercera caja | El camino que evita las cajas rodeaba la base por detrás, y el eje 1 solo gira ±180° | El PC no admite caminos que crucen la línea de detrás de la base | Mismas tres cajas rehechas sin robot y prueba nueva; falta RobotStudio | [RobotStudio] |
 
 ## 2. Decisiones
 

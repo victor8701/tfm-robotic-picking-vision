@@ -23,7 +23,7 @@ from nucleo.geometria import Pose, a_matriz, multiplicar, normalizar
 
 from .config import GIRO_PUENTE_RAD_S, LIMITE_X_MM, LIMITE_Y_MM, LIMITE_Z_MM, VELOCIDAD_PUENTE_MM_S
 from .percepcion import Caja
-from .recorrido import camino, cruza
+from .recorrido import camino, cruza, por_detras
 
 Q_BASE = np.array([0.0, 0.0, 1.0, 0.0])  # herramienta hacia abajo (w, x, y, z)
 
@@ -510,7 +510,7 @@ def _ruta(caja: Caja, cfg, mesa: Mesa, puesta: Puesta, puestas: list[Puesta], in
                                               _pose(x, y, z_salida, q)), None)], cfg)
         except ValueError:
             return None
-        if any(z_viaje > z_sin_singularidad(cfg, px, py) for px, py in (entrada, (x, y))):
+        if any(z_viaje > z_sin_singularidad(cfg, px, py) for px, py in (entrada, (x, y))) or por_detras(entrada, (x, y)):
             return None
         puntos = camino(inicio, entrada, cfg.radio_base, obstaculos, esquinas, valido_a(z_viaje))
         if puntos is None:

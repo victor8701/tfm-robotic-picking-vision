@@ -10,6 +10,8 @@ Cada caja pasaba por dos puntos comunes y se deslizaba hasta 1 m por la mesa: el
 ## Ahora
 Va directo al hueco, rodeando la zona de la base y las cajas ya dejadas, y entra justo al lado. Si no encuentra camino, va como antes.
 
+**Nunca por detrás de la base** (23-dic-2026): el eje 1 del GoFa gira ±180°, así que no puede cruzar la línea de detrás (y = 0, x < 0). Si por delante no hay camino, ese sitio de la mesa no se usa.
+
 ![Recorrido nuevo](img/recorrido_nuevo.png)
 
 ## Medido (las dos cajas del 1-dic, puente real y robot simulado)

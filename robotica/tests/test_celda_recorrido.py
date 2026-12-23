@@ -36,6 +36,15 @@ def test_rodea_la_zona_de_la_base_sin_entrar_en_ella():
     assert _largo(puntos) < 1250.0                       # la tangente y el arco, no un rodeo
 
 
+def test_nunca_pasa_por_detras_de_la_base():
+    # el eje 1 gira +-180 grados: aunque por delante haya que rodear, no vale dar la vuelta por detras (salio «Joint Out of Range»)
+    delante = (-60.0, 60.0, 250.0, 700.0)                                     # un obstaculo que tapa el paso por delante
+    puntos = camino((700.0, 40.0), (-400.0, 500.0), 300.0, [delante], [delante], _todo)
+    assert puntos is None or all(y > 0.0 for _, y in puntos)
+    tapiado = (-60.0, 60.0, 250.0, 3000.0)                                    # y si por delante no se puede, no hay camino
+    assert camino((700.0, 40.0), (-400.0, 500.0), 300.0, [tapiado], [], _todo) is None
+
+
 def test_un_destino_mas_cerca_que_el_radio_se_alcanza_igual():
     puntos = camino((700.0, 0.0), (-100.0, 260.0), 300.0, [], [], _todo)
     assert puntos[-1] == (-100.0, 260.0)

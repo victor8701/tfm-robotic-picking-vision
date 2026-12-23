@@ -1,6 +1,7 @@
 """Recorrido directo del transporte: en planta, de la recogida al hueco de la mesa rodeando solo la base del robot y las cajas ya dejadas.
 
 El viaje va entero a la altura de viaje. Se busca el camino mas corto (grafo de visibilidad y Dijkstra) que:
+- no pasa por detras de la base: el eje 1 gira +-180 grados y no puede cruzar esa linea (hay que volver por delante);
 - no entra en el circulo de radio `radio` alrededor del eje de la base (si el principio o el final estan mas cerca, hasta su distancia);
 - no mete el punto de la pinza en ningun obstaculo (las cajas ya dejadas, engordadas con la caja que se lleva);
 - solo gira en puntos a los que el robot llega.
@@ -31,6 +32,16 @@ def distancia_al_eje(a: Punto, b: Punto) -> float:
     l2 = dx * dx + dy * dy
     t = 0.0 if l2 == 0.0 else max(0.0, min(1.0, -(a[0] * dx + a[1] * dy) / l2))
     return math.hypot(a[0] + t * dx, a[1] + t * dy)
+
+
+def por_detras(a: Punto, b: Punto) -> bool:
+    """El segmento a-b toca o cruza la linea de detras de la base (y = 0, x < 0): ahi el eje 1 tendria que pasar de 180 grados."""
+    (ax, ay), (bx, by) = a, b
+    if ay * by > 0.0:
+        return False
+    if ay == by:                       # los dos sobre y = 0
+        return min(ax, bx) < 0.0
+    return ax + (bx - ax) * ay / (ay - by) < 0.0
 
 
 def cruza(a: Punto, b: Punto, forma, eps: float = 1e-6) -> bool:
@@ -71,7 +82,8 @@ def camino(inicio: Punto, fin: Punto, radio: float, obstaculos: list, esquinas: 
     radio = max(0.0, min(radio, math.hypot(*inicio) - 0.5, math.hypot(*fin) - 0.5))
 
     def libre(a: Punto, b: Punto) -> bool:
-        return distancia_al_eje(a, b) >= radio - 1e-6 and not any(cruza(a, b, r) for r in obstaculos)
+        return (distancia_al_eje(a, b) >= radio - 1e-6 and not por_detras(a, b)
+                and not any(cruza(a, b, r) for r in obstaculos))
 
     if libre(inicio, fin):
         return [inicio, fin]
