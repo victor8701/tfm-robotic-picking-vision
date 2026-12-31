@@ -1058,6 +1058,34 @@ def pedir_json(url: str, espera: int = 25):
         raise
 
 
+def pedir_fx(url: str):
+    """Como pedir_json, pero un error del servidor o un corte de FxTwitter también es «no ha contestado» (None): se reintenta."""
+    try:
+        return pedir_json(url)
+    except urllib.error.HTTPError as e:
+        if e.code >= 500:
+            return None
+        raise
+    except (urllib.error.URLError, TimeoutError):
+        return None
+
+
+def posts_x(handle: str, esperas=(0, 4, 8, 12)):
+    """Últimos posts de una cuenta según FxTwitter, o None si no contesta. Si falla la dirección normal (avería conocida desde dic-2026), se prueba
+    con ?with_replies=1, que trae además respuestas y posts ajenos del hilo: se quitan."""
+    url = f"{FXTWITTER}/2/profile/{handle}/statuses"
+    for espera in esperas:   # FxTwitter responde 404/500 a veces la primera vez que se pide una cuenta y 200 unos segundos después
+        time.sleep(espera)
+        d = pedir_fx(url)
+        if d is not None:
+            return d
+    d = pedir_fx(url + "?with_replies=1")
+    if d is None:
+        return None
+    propios = [p for p in d.get("results") or [] if not p.get("replying_to") and str((p.get("author") or {}).get("screen_name", "")).lower() == handle.lower()]
+    return {**d, "results": propios}
+
+
 def cuenta_x(handle: str):
     """Datos públicos de una cuenta de X (nombre, seguidores) o None si no existe. FxTwitter contesta «User not found» a veces la primera vez que
     se pide una cuenta que sí existe (y 200 unos segundos después): solo se da por inexistente tras 3 intentos seguidos."""
@@ -1079,19 +1107,18 @@ def actualizar_candidatas(cambios: dict) -> None:
         modificar_json(CANDIDATOS, cambio)
 
 
-def cosechar_cuenta_x(handle: str, estilo: str | None, fuente_id: str | None, existentes: dict, mercado: str | None = None):
+def cosechar_cuenta_x(handle: str, estilo: str | None, fuente_id: str | None, existentes: dict, mercado: str | None = None, esperas=(0, 4, 8, 12)):
     """Fotos de los últimos ~20 posts propios (sin reposts) de una cuenta de X, a través del servicio público FxTwitter. Cada foto guarda de dónde es
     (autor, idioma del post, ubicación declarada del autor) y su popularidad (likes, reposts, vistas, seguidores del autor).
     Devuelve (candidatas nuevas, datos puestos al día de las que ya estaban, {"ultima_foto_hace_dias": …} para avisar de cuentas inactivas)."""
-    d = None
-    for espera in (0, 4, 8, 12):   # FxTwitter responde 404 a veces la primera vez que se pide una cuenta y 200 unos segundos después
-        time.sleep(espera)
-        d = pedir_json(f"{FXTWITTER}/2/profile/{handle}/statuses")
-        if d is not None:
-            break
+    d = posts_x(handle, esperas)
     if d is None:
-        if cuenta_x(handle) is None:
-            raise ValueError("la cuenta no existe en X (o es privada): ¿está bien escrita?")
+        try:
+            existe = cuenta_x(handle) is not None
+        except (urllib.error.URLError, TimeoutError):
+            existe = None
+        if existe is False:
+            raise ValueError("FxTwitter no encuentra la cuenta: puede que no exista, que sea privada o que el servicio esté fallando")
         raise ValueError("el servicio FxTwitter no devolvió los posts de esta cuenta (a veces falla): inténtalo de nuevo en unos minutos")
     posts = [p for p in d.get("results") or [] if not p.get("reposted_by")]
     nuevas, puestas_al_dia, con_foto, edades = {}, {}, 0, []

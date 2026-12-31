@@ -39,6 +39,7 @@ sys.path.insert(0, str(AQUI))
 import tendencia_prenda as tp  # noqa: E402  (FAMILIA, valida, temporada, MIN_FOTOS…)
 
 TD = tp.TD
+PETICIONES = AQUI / "peticiones.json"  # lo que hace falta que decida o haga Víctor y no se deduce de los datos (se edita a mano)
 PRIMERA = dt.date(2026, 10, 12)      # lunes de la primera edición programada (Nº 1)
 VENTANA = 28                          # días de «las últimas semanas» frente a «las anteriores»
 MIN_VENTANA = 8                       # fotos mínimas en cada ventana para compararlas
@@ -55,8 +56,8 @@ NOMBRE_TEMP = lambda t: {"muestra": "muestra de referencia"}.get(t, t.replace("O
 INK, PAPEL, TARJETA, LINEA, SUAVE = "#1d1b16", "#f1ebdf", "#fffdf8", "#ddd4c3", "#6b655a"
 COL = {"urbano": "#b5441f", "geek": "#6b4ba1", "clasico": "#2f4a6b", "old_money": "#4d6b3a", "lujo": "#a37b16", "bohemio": "#b0527a", "convencional": "#5c6670"}
 OK, AVISO, MAL, AZUL = "#2e7d4f", "#a86a10", "#a8433a", "#2f4a6b"
-SERIF = "Georgia,'Times New Roman',Times,serif"
-SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+SERIF = "Georgia,serif"   # listas cortas: se repiten cientos de veces y Gmail recorta el correo
+SANS = "Helvetica,Arial,sans-serif"
 esc = html.escape
 
 
@@ -313,16 +314,126 @@ def comparar_ventanas(as_of: dt.datetime, fotos_d: dict, prendas: dict) -> tuple
     return cambios, resumen
 
 
+def lunes_de(d: dt.datetime) -> dt.datetime:
+    return (d - dt.timedelta(days=d.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+
+
 def novedades(fotos_d: dict, estado: dict, as_of: dt.datetime) -> dict:
-    """Lo que entró en los últimos 7 días (fecha de captura) y el estado de cada fuente."""
-    sem = as_of - dt.timedelta(days=7)
-    nuevas = [v for v in fotos_d.values() if v.get("capturada") and fecha_iso(v["capturada"]) >= sem]
+    """Lo que ha entrado desde el lunes de esta semana (fecha de captura). Con una ventana de 7 días se volvía a contar la segunda pasada del lunes anterior."""
+    lunes = lunes_de(as_of)
+    nuevas = [v for v in fotos_d.values() if v.get("capturada") and fecha_iso(v["capturada"]) >= lunes]
     utiles = [v for v in nuevas if not v.get("descartada")]
     motivos = collections.Counter(v["descartada"] for v in nuevas if v.get("descartada"))
     por_fuente = collections.Counter((v.get("referente") or "Biblioteca") for v in utiles)
-    errores = [(e["referente"], e["tipo"], e["error"]) for e in estado.values() if e.get("error") and e.get("ultima") and fecha_iso(e["ultima"]) >= sem]
     ultima = max((fecha_iso(e["ultima"]) for e in estado.values() if e.get("ultima")), default=None)
-    return {"nuevas": len(nuevas), "utiles": len(utiles), "motivos": motivos, "por_fuente": por_fuente, "errores": errores, "ultima": ultima}
+    return {"nuevas": len(nuevas), "utiles": len(utiles), "motivos": motivos, "por_fuente": por_fuente, "ultima": ultima}
+
+
+PLATAFORMAS = (("instagram", "Instagram"), ("noticias", "Prensa"), ("x", "X"), ("reddit", "Reddit"))
+CAUSA = {"x": "El servicio gratuito con el que se lee X (FxTwitter) falla a ratos; se reintenta varias veces y cada lunes."}
+
+
+def nombres(fuentes: list[dict], tope: int = 8) -> str:
+    n = [s["referente"] for s in fuentes]
+    return ", ".join(n[:tope]) + (f" y {len(n) - tope} más" if len(n) > tope else "")
+
+
+def parte_semana(fotos_d: dict, estado: dict, fuentes_cfg: list, avisos: dict, peticiones: list, ahora: dt.datetime) -> dict:
+    """Qué ha fallado esta semana, de dónde salen las fotos (nuevas y acumuladas) y qué hace falta por parte de Víctor."""
+    lunes = lunes_de(ahora)
+    semanas, total = collections.Counter(), collections.Counter()
+    for v in fotos_d.values():
+        if v.get("descartada"):
+            continue
+        f = v.get("fuente") or "biblioteca"
+        total[f] += 1
+        if f != "biblioteca" and v.get("capturada"):
+            c = fecha_iso(v["capturada"])
+            semanas[(f, 0 if c >= lunes else -((c - lunes) // dt.timedelta(weeks=1)))] += 1   # 0 = esta semana, 1 = la anterior…
+    unicas = {tp.sid_fuente(s): s for s in fuentes_cfg}
+    filas, problemas, pide = [], [], []
+    for clave, nombre in PLATAFORMAS:
+        propias = [(s, estado.get(sid, {})) for sid, s in unicas.items() if s["tipo"] == clave]
+        if not propias and not total[clave]:
+            continue
+        al_dia = [(s, e) for s, e in propias if e.get("ultima") and fecha_iso(e["ultima"]) >= lunes]
+        fallan = [s for s, e in al_dia if e.get("error")]
+        sin_leer = [(s, e) for s, e in al_dia if e.get("sin_lectura")]
+        cerrada = tp.CERRADAS.get(clave)
+        nuevas, anterior = semanas[(clave, 0)], semanas[(clave, 1)]
+        media = sum(semanas[(clave, k)] for k in range(1, 5)) / 4
+        responden = 0 if cerrada else len(al_dia) - len(fallan) - len(sin_leer)
+        filas.append({"nombre": nombre, "responden": responden, "fuentes": len(propias), "nuevas": nuevas, "anterior": anterior, "total": total[clave],
+                      "mal": bool(cerrada or fallan or (propias and not al_dia))})
+        if cerrada:
+            if propias:
+                problemas.append(f"{nombre}: {cerrada}. Sus {len(propias)} fuentes ya no dan fotos.")
+            continue
+        if propias and not al_dia:
+            problemas.append(f"{nombre}: esta semana no se ha consultado.")
+            continue
+        if fallan:
+            problemas.append(f"{nombre}: {len(fallan)} de {len(propias)} fuentes no han respondido ({nombres(fallan)}). {CAUSA.get(clave, '')}".strip())
+        if sin_leer:
+            sin_perfil = [s for s, e in sin_leer if "profesional" in str(e.get("motivo", ""))]
+            resto = [s for s, e in sin_leer if s not in sin_perfil]
+            if resto:
+                problemas.append(f"{nombre}: {len(resto)} de {len(propias)} cuentas sin ninguna publicación leída ({nombres(resto)}).")
+            if sin_perfil:
+                pide.append(f"Estas cuentas de {nombre} no se pueden leer (no son profesionales o ya no existen): {nombres(sin_perfil)}. Dime si las quito o las cambio.")
+        if media >= 20 and nuevas < media / 2:
+            problemas.append(f"{nombre}: {nuevas} fotos nuevas, cuando lo normal venía siendo unas {round(media)} por semana.")
+        if clave == "instagram" and al_dia and len(fallan) == len(al_dia):
+            if any("API access blocked" in estado.get(sid, {}).get("error", "") for sid, s in unicas.items() if s["tipo"] == clave):
+                pide.append("Entra en developers.facebook.com y mira si te pide confirmar la cuenta (es lo que bloqueó la lectura en noviembre).")
+            else:
+                pide.append("La lectura de Instagram ha fallado entera: escríbeme en el chat y lo miro.")
+    if not any(f["nuevas"] for f in filas):
+        problemas.insert(0, "Esta semana no ha entrado ninguna foto nueva: las cifras son las de semanas anteriores.")
+    problemas += [str(a) for a in avisos.values()]
+    if "caduca" in str(avisos.get("instagram", "")):
+        pide.append("Renueva el token de Instagram (guía de la app de Meta, parte 4).")
+    pide += [str(p) for p in peticiones]
+    filas.append({"nombre": "Tus fotos aprobadas", "responden": None, "fuentes": None, "nuevas": None, "anterior": None, "total": total["biblioteca"], "mal": False})
+    return {"desde": lunes, "filas": filas, "problemas": problemas, "peticiones": pide,
+            "nuevas": sum(f["nuevas"] or 0 for f in filas), "anterior": sum(f["anterior"] or 0 for f in filas), "total": sum(total.values())}
+
+
+def bloque_estado(p: dict) -> str:
+    """El parte, arriba del todo: qué falla, qué necesito de ti y de dónde salen las fotos."""
+    def lista(items: list[str], vacia: str) -> str:
+        if not items:
+            return f'<div style="font:14px/1.5 {SANS};margin-top:4px">{vacia}</div>'
+        return (f'<ul style="margin:6px 0 0;padding-left:18px;font:14px/1.5 {SANS}">'
+                + "".join(f'<li style="margin:0 0 5px">{esc(i)}</li>' for i in items) + "</ul>")
+    color = MAL if p["problemas"] else OK
+    n = len(p["problemas"])
+    rotulo = f'{n} {"aviso" if n == 1 else "avisos"}' if n else "todo en orden"
+    cab = lambda s, d="right": f'<td align="{d}" style="padding:0 0 4px 6px;font:700 10px {SANS};letter-spacing:.04em;color:{SUAVE}">{s}</td>'
+    celda = lambda s, extra="", d="right": f'<td align="{d}" style="padding:5px 0 5px 6px;border-top:1px solid {LINEA};font:13px {SANS};{extra}">{s}</td>'
+    vacio = lambda x: "—" if x is None else num(x)
+    filas = "".join("<tr>" + celda(esc(f["nombre"]), "padding-left:0;", "left")
+                    + celda("—" if f["fuentes"] is None else f'{f["responden"]} de {f["fuentes"]}', f"color:{MAL};font-weight:700" if f["mal"] else "")
+                    + celda(vacio(f["nuevas"]), "font-weight:700") + celda(vacio(f["anterior"]), f"color:{SUAVE}") + celda(num(f["total"])) + "</tr>" for f in p["filas"])
+    filas += ("<tr>" + celda("<b>Total</b>", "padding-left:0;", "left") + celda("") + celda(f'<b>{num(p["nuevas"])}</b>')
+              + celda(num(p["anterior"]), f"color:{SUAVE}") + celda(f'<b>{num(p["total"])}</b>') + "</tr>")
+    titulito = lambda s: f'<div style="font:700 15px {SERIF};margin-top:14px">{s}</div>'
+    return (f'<tr><td style="padding:18px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{TARJETA};border:1px solid {LINEA};border-left:4px solid {color}">'
+            f'<tr><td style="padding:14px 18px"><div style="font:700 12px {SANS};letter-spacing:.14em;color:{color}">ESTADO DE ESTA SEMANA · {rotulo.upper()}</div>'
+            + titulito("Qué falla") + lista(p["problemas"], "Nada: todas las fuentes han respondido.")
+            + titulito("Qué necesito de ti") + lista(p["peticiones"], "Nada.")
+            + titulito("De dónde salen las fotos")
+            + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px"><tr>{cab("ORIGEN", "left")}{cab("RESPONDEN")}{cab("NUEVAS")}{cab("SEM. ANT.")}{cab("TOTAL")}</tr>{filas}</table>'
+            + nota(f'Fotos útiles (con persona y ropa, sin repetidas). «Nuevas»: desde el lunes {p["desde"].day} de {MESES[p["desde"].month - 1]}.')
+            + "</td></tr></table></td></tr>")
+
+
+def texto_estado(p: dict) -> list[str]:
+    out = ["ESTADO DE ESTA SEMANA", "Qué falla:"] + ([f"- {x}" for x in p["problemas"]] or ["- Nada."])
+    out += ["Qué necesito de ti:"] + ([f"- {x}" for x in p["peticiones"]] or ["- Nada."])
+    out += ["Fotos útiles (nuevas esta semana / acumuladas):"]
+    out += [f'- {f["nombre"]}: {"—" if f["nuevas"] is None else f["nuevas"]} / {f["total"]}' + ("" if f["fuentes"] is None else f' · responden {f["responden"]} de {f["fuentes"]}') for f in p["filas"]]
+    return out + [f'- Total: {p["nuevas"]} / {p["total"]}']
 
 
 def fp(x: float) -> str:
@@ -399,12 +510,19 @@ def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
 
     # --- 30 segundos
     nov = novedades(fotos_d, estado, ahora)
+    try:
+        avisos = json.loads((TD / "avisos.json").read_text(encoding="utf-8")) if (TD / "avisos.json").exists() else {}
+        peticiones = json.loads(PETICIONES.read_text(encoding="utf-8")) if PETICIONES.exists() else []
+    except Exception:  # noqa: BLE001 -- un aviso mal escrito no puede dejar sin revista
+        avisos, peticiones = {"lectura": "No se han podido leer los avisos de la cosecha."}, []
+    parte = parte_semana(fotos_d, estado, fuentes_cfg, avisos, peticiones, ahora)
+    info["problemas"] = len(parte["problemas"])
     cambios, resumen_v = comparar_ventanas(ahora, fotos_d, prendas)
     claros = [c for c in cambios if c["p"] < 0.05]
     seg = []
     seg.append(f'<b>Fotos:</b> {num(sum(1 for v in fotos_d.values() if not v.get("descartada")))} fotos útiles acumuladas'
                + ("; es la edición inaugural: todo lo reunido hasta hoy cuenta como novedad." if nº == 1 else
-                  f'; esta semana entraron {nov["utiles"]} nuevas ({nov["nuevas"]} vistas).' if nov["ultima"] and (ahora - nov["ultima"]).days <= 8 else "; esta semana no hubo cosecha nueva."))
+                  f'; esta semana entraron {nov["utiles"]} nuevas ({nov["nuevas"]} vistas).' if nov["ultima"] and nov["ultima"] >= parte["desde"] else "; esta semana no hubo cosecha nueva."))
     for g in bloques[:2]:
         top = [f for f in g["prendas"] if f["cuota"] is not None][:3]
         seg.append(f'<b>{ESTILO[g["estilo"]]} · {MERCADO[g["mercado"]]}:</b> ' + ", ".join(f'{esc(f["tipo"].lower())} {pct(f["cuota"])}' + (" (dudosa)" if f.get("aviso") else "") for f in top) + ".")
@@ -432,7 +550,8 @@ def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
              f'<div style="font:700 40px/1.05 {SERIF};margin-top:4px;letter-spacing:-.01em">La revista semanal</div>'
              f'<div style="font:13px {SANS};color:{SUAVE};margin-top:8px">Nº {nº} · semana {semana} · {fecha_larga}</div>'
              f'<div style="height:3px;background:{INK};margin-top:16px;font-size:0;line-height:0">&nbsp;</div>'
-             f'<div style="font:12px {SANS};color:{SUAVE};padding-top:6px">{"Siete estilos" if multi else "Urbano y geek"} · España y EEUU · fotos públicas de X, prensa y Reddit</div></td></tr>')
+             f'<div style="font:12px {SANS};color:{SUAVE};padding-top:6px">{"Siete estilos" if multi else "Urbano y geek"} · España y EEUU · fotos públicas de {", ".join(f["nombre"].lower() if f["nombre"] == "Prensa" else f["nombre"] for f in parte["filas"][:-1] if f["nuevas"]) or "semanas anteriores"}</div></td></tr>')
+    h.append(bloque_estado(parte))
     h.append(f'<tr><td style="padding:26px 28px 6px"><h1 style="margin:0;font:700 31px/1.18 {SERIF};color:{INK}">{esc(titular)}</h1>'
              f'<p style="margin:10px 0 0;font:17px/1.5 {SANS};color:{SUAVE}">{esc(deck)}</p></td></tr>')
     h.append(f'<tr><td style="padding:18px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{TARJETA};border:1px solid {LINEA};border-left:4px solid {COL["urbano"]}">'
@@ -469,12 +588,10 @@ def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
     if nº == 1:
         txt = (f'<b>Edición inaugural:</b> la primera cosecha reunió {nov["nuevas"]} fotos, {nov["utiles"]} útiles; descartadas: '
                + (", ".join(f"{n} {m.replace('_', ' ')}" for m, n in nov["motivos"].most_common()) or "ninguna") + ". A partir de la próxima edición, esta línea contará solo lo nuevo de cada semana.")
-    elif nov["ultima"] and (ahora - nov["ultima"]).days <= 8:
+    elif nov["ultima"] and nov["ultima"] >= parte["desde"]:
         mot = ", ".join(f"{n} {m.replace('_', ' ')}" for m, n in nov["motivos"].most_common()) or "ninguna descartada"
         fu = ", ".join(f"{esc(k)} {n}" for k, n in nov["por_fuente"].most_common(6)) or "ninguna"
         txt = f'<b>Novedades de la semana:</b> {nov["nuevas"]} fotos vistas, {nov["utiles"]} útiles ({esc(fu)}); descartadas: {esc(mot)}.'
-        if nov["errores"]:
-            txt += f' <span style="color:{MAL}">Fuentes con error: ' + esc("; ".join(f"{a} ({b}): {c[:60]}" for a, b, c in nov["errores"][:5])) + ".</span>"
     else:
         txt = f'<b>Novedades de la semana:</b> no hubo cosecha nueva (la última fue el {nov["ultima"].strftime("%d/%m/%Y") if nov["ultima"] else "—"}).'
     h.append(caja(txt, "10px 28px 0"))
@@ -545,39 +662,34 @@ def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
 
     # --- 05 qué ha considerado
     h.append(seccion("05", "Qué ha considerado", "De dónde salen las fotos y qué filtros pasan antes de contar."))
-    util = collections.Counter((v.get("referente") or "Biblioteca") for v in fotos_d.values() if not v.get("descartada"))
-    filas_c, sin_fotos, sin_lectura, vistos = [], [], [], set()
+    util = collections.Counter((v.get("referente") or "Biblioteca", v.get("fuente") or "biblioteca") for v in fotos_d.values() if not v.get("descartada"))
+    frescas = collections.Counter((v.get("referente"), v.get("fuente")) for v in fotos_d.values()
+                                  if not v.get("descartada") and v.get("capturada") and fecha_iso(v["capturada"]) >= parte["desde"])
+    grupos_f, vistos = collections.defaultdict(list), set()
     for s_ in fuentes_cfg:
-        sid = hashlib.sha1(f"{s_['tipo']}|{s_['valor']}|{s_['referente']}".encode()).hexdigest()[:8]
-        e = estado.get(sid, {})
+        sid = tp.sid_fuente(s_)
         clave = (s_["referente"], s_["tipo"])
         if clave in vistos:
             continue
         vistos.add(clave)
-        medio = "X" if s_["tipo"] == "x" else "prensa" if s_["tipo"] == "noticias" else s_["tipo"]
-        if e.get("error"):
-            est = f'<span style="color:{MAL}">error</span>'
+        e = estado.get(sid, {})
+        if s_["tipo"] in tp.CERRADAS:
+            marca = ""
+        elif e.get("error"):
+            marca = f' <b style="color:{MAL}">error</b>'
         elif e.get("ultima_foto_hace_dias") is not None and e["ultima_foto_hace_dias"] > 60:
-            est = f'<span style="color:{AVISO}">sin fotos recientes</span>'
+            marca = f' <span style="color:{AVISO}">sin fotos recientes</span>'
         else:
-            est = f'<span style="color:{OK}">ok</span>'
-        n_ = util.get(s_["referente"], 0)
-        if e.get("sin_lectura") and n_ == 0 and not e.get("error"):
-            sin_lectura.append(s_["referente"])
+            marca = ""
+        grupos_f[s_["tipo"]].append((frescas.get(clave, 0), util.get(clave, 0), esc(s_["referente"]), marca))
+    for clave, nombre in PLATAFORMAS:
+        lst = sorted(grupos_f.get(clave, []), key=lambda x: (-x[0], -x[1], x[2].lower()))
+        if not lst:
             continue
-        if n_ == 0 and not e.get("error"):
-            sin_fotos.append(f'{s_["referente"]} ({medio})')
-            continue
-        filas_c.append((n_, f'<tr><td style="padding:5px 0;border-top:1px solid {LINEA};font:13px {SANS}">{esc(s_["referente"])} <span style="color:{SUAVE}">· {medio}</span>'
-                           f'<div style="font:11px {SANS};color:{SUAVE}">{ESTILO[s_["estilo"]]} · {s_["mercado"]}</div></td>'
-                           f'<td align="right" style="padding:5px 6px;border-top:1px solid {LINEA};font:13px {SANS}">{n_}</td>'
-                           f'<td align="right" style="padding:5px 0 5px 6px;border-top:1px solid {LINEA};font:12px {SANS}">{est}</td></tr>'))
-    filas_c.sort(key=lambda t: -t[0])
-    cab_c = f'<td style="font:700 11px {SANS};letter-spacing:.06em;color:{SUAVE}">FUENTE</td><td align="right" style="font:700 11px {SANS};letter-spacing:.06em;color:{SUAVE}">FOTOS ÚTILES</td><td align="right" style="font:700 11px {SANS};letter-spacing:.06em;color:{SUAVE}">ESTADO</td>'
-    h.append(caja(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{cab_c}</tr>{"".join(t for _, t in filas_c)}</table>'
-                  + nota(f'Además, tus {util.get("Biblioteca", 0)} fotos aprobadas (galería) sirven de muestra de referencia, sin fecha ni mercado. '
-                         + ("Sin ninguna foto útil hasta ahora: " + esc(", ".join(sin_fotos)) + "." if sin_fotos else "")
-                         + (f' Instagram: {len(sin_lectura)} cuentas de las fuentes todavía no se leen (no están dadas de alta en el plan de lectura actual; no es un fallo).' if sin_lectura else "")), "14px 28px 0"))
+        cuerpo_f = " · ".join(f"{n} {nv}/{tot}{marca}" for nv, tot, n, marca in lst)
+        cerr = " (cerrado: solo queda lo ya reunido)" if clave in tp.CERRADAS else ""
+        h.append(caja(f'<div style="font:700 13px {SANS}">{nombre}{cerr}</div><div style="font:12px/1.7 {SANS}">{cuerpo_f}</div>', "10px 28px 0"))
+    h.append(caja(nota(f'Cada fuente: fotos útiles <b>nuevas/acumuladas</b>. Además, tus {util.get(("Biblioteca", "biblioteca"), 0)} fotos aprobadas (galería) sirven de muestra de referencia, sin fecha ni mercado.'), "14px 28px 0"))
     metodo = ["<b>Quién da el estilo:</b> la persona de referencia (la cuenta o el nombre en el titular), no la foto. No hay reconocimiento facial.",
               "<b>Qué foto entra:</b> persona con ropa visible (CLIP) y no repetida; las prendas se localizan con un detector DeepFashion2 y Florence-2; se ignoran los recuadros del «torso» y las prendas vistas a medias.",
               "<b>Qué dice cada prenda:</b> tipo, estampado, tejido y forma los estima Qwen3-VL de 8 000 millones en Kaggle, con tu vocabulario. Las fotos se suben a un dataset privado que se borra al terminar.",
@@ -591,11 +703,6 @@ def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
         pend.append("Conseguir fotos geek del mercado: hoy casi no hay (X, prensa y Reddit dan muy poco).")
     if sin_fuentes:
         pend.append("Elegir personas de referencia y fuentes de mercado para " + ", ".join(ESTILO[e] for e in sin_fuentes) + ".")
-    try:   # avisos de la cosecha (p. ej. el token de Instagram a punto de caducar): arriba del todo, en ámbar
-        for aviso in (json.loads((TD / "avisos.json").read_text(encoding="utf-8")) if (TD / "avisos.json").exists() else {}).values():
-            pend.insert(0, f'<b style="color:{AVISO}">Aviso:</b> {esc(str(aviso))}')
-    except Exception:  # noqa: BLE001
-        pass
     pend.append("Repetir la revisión «OK / más o menos / No» cada mes con recortes nuevos para seguir midiendo el acierto.")
     h.append(seccion("06", "Para la próxima", ""))
     h.append(caja('<ul style="margin:0;padding-left:18px;font:14px/1.55 ' + SANS + '">' + "".join(f'<li style="margin:0 0 6px">{s}</li>' for s in pend) + "</ul>", "10px 28px 0"))
@@ -611,11 +718,11 @@ def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{PAPEL}"><tr><td align="center" style="padding:14px 8px">'
            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:{TARJETA};color:{INK}">{cuerpo}</table>'
            f'</td></tr></table></body></html>')
-    texto = [f"TENDENCIAS DE PRENDA · La revista semanal · Nº {nº} · semana {semana} · {fecha_larga}", "", titular, deck, "", "EN 30 SEGUNDOS"]
+    texto = [f"TENDENCIAS DE PRENDA · La revista semanal · Nº {nº} · semana {semana} · {fecha_larga}", ""] + texto_estado(parte) + ["", titular, deck, "", "EN 30 SEGUNDOS"]
     import re
     texto += ["- " + re.sub(r"<[^>]+>", "", s.replace("&nbsp;", " ")) for s in seg]
     texto += ["", "Abre este correo en HTML para ver las barras, las fotos y las tablas completas."]
-    info.update(titular=titular, asunto=f"Tendencias de prenda · Nº {nº} · {titular}")
+    info.update(titular=titular, asunto=("⚠ " if parte["problemas"] else "") + f"Tendencias de prenda · Nº {nº} · {titular}")
     return doc, "\n".join(texto), fotos, info
 
 

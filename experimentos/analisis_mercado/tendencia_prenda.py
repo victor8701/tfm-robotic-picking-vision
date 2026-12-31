@@ -93,6 +93,16 @@ PESO_FUERA_DE_CATEGORIA = 0.2        # el detector solo orienta: los tipos que n
 FIABILIDAD = TD / "fiabilidad.json"   # aciertos medidos de cada atributo (`fiabilidad_prenda.py`): ponen el techo de confianza de sus cifras
 
 
+CERRADAS = {"reddit": "Reddit cerró sus canales públicos (RSS) en noviembre de 2026"}   # ya no existen: no se piden y la revista lo dice una vez
+IG_MOTIVOS: dict[str, str] = {}
+RONDAS_X = 3                 # vueltas extra para las cuentas de X que fallan (FxTwitter suele contestar al empezar cada cuarto de hora)
+REINTENTOS_MAX_S = 40 * 60   # tope de tiempo para todas esas vueltas
+
+
+def sid_fuente(s: dict) -> str:
+    return hashlib.sha1(f"{s['tipo']}|{s['valor']}|{s['referente']}".encode()).hexdigest()[:8]
+
+
 def ahora_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -125,8 +135,8 @@ def registro(cid, s, fecha, url, enlace, titulo, **extra) -> dict:
             "titulo": (titulo or "")[:140], "capturada": ahora_iso(), **{k: v for k, v in extra.items() if v is not None}}
 
 
-def cosechar_x(s, existentes):
-    nuevas, al_dia, info = m.cosechar_cuenta_x(s["valor"], None, None, existentes, None)
+def cosechar_x(s, existentes, esperas=(0, 4, 8, 12)):
+    nuevas, al_dia, info = m.cosechar_cuenta_x(s["valor"], None, None, existentes, None, esperas)
     out = {}
     for cid, c in nuevas.items():
         out[cid] = registro(cid, s, c.get("fecha"), c.get("imagen_url"), c.get("permalink"), c.get("titulo"), likes=c.get("likes"), reposts=c.get("reposts"),
@@ -269,14 +279,18 @@ def windsor_filas(handles: list[str], dias: int = IG_DIAS, abrir=urllib.request.
 
 
 def aviso_instagram(texto: str | None) -> None:
-    """Deja (o quita) un aviso de Instagram en `avisos.json`; la revista lo enseña en «Para la próxima». Nunca lleva claves."""
+    aviso("instagram", texto)
+
+
+def aviso(clave: str, texto: str | None) -> None:
+    """Deja (o quita) un aviso en `avisos.json`; la revista lo enseña arriba, en «Estado de esta semana». Nunca lleva claves."""
     try:
         f = TD / "avisos.json"
         av = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         if texto:
-            av["instagram"] = texto
+            av[clave] = texto
         else:
-            av.pop("instagram", None)
+            av.pop(clave, None)
         f.write_text(json.dumps(av, ensure_ascii=False, indent=1), encoding="utf-8")
     except Exception:  # noqa: BLE001 -- un aviso no puede romper la cosecha
         pass
@@ -296,6 +310,7 @@ def instagram_filas(handles: list[str], dias: int = IG_DIAS) -> dict[str, list[d
             print(f"   Instagram · Meta (token de {res['tipo_token']}, {res['detalle']}): publicaciones de {res['leidas']} de las {len(handles)} cuentas", flush=True)
             if res.get("esperado_s"):
                 print(f"   Instagram · Meta limita la app por tiempo de proceso: se esperó {res['esperado_s'] / 60:.0f} min a que liberara cuota", flush=True)
+            IG_MOTIVOS.update(res.get("sin_lectura") or {})
             for a in res["avisos"]:
                 print(f"   ⚠ Meta: {a}", flush=True)
             d_ = res.get("dias_restantes")
@@ -380,7 +395,8 @@ def cosechar_instagram(s, existentes):
     if not filas:
         # No es un fallo: lo normal es que la cuenta no esté dada de alta en el plan actual (la prueba gratuita de Windsor lee 14) o no haya publicado en la ventana.
         # Se anota como «sin lectura» (la revista lo cuenta aparte) y no como error para no llenar de rojo la revista cada lunes.
-        return {}, {"publicaciones": 0, "sin_lectura": True}
+        motivo = IG_MOTIVOS.get(s["valor"].lstrip("@").lower())
+        return {}, {"publicaciones": 0, "sin_lectura": True, **({"motivo": motivo} if motivo else {})}
     return instagram_registros(filas, s, existentes)
 
 
@@ -459,27 +475,53 @@ def filtrar_nuevas(fotos: dict, nuevas: dict) -> tuple[int, int, int]:
     return buenas, sinp, dup
 
 
+def cosechar_fuente(s: dict, fotos: dict, estado: dict, **opciones) -> None:
+    """Lee una fuente y apunta en `estado` cómo ha ido; un fallo no para las demás."""
+    sid, base = sid_fuente(s), {"referente": s["referente"], "tipo": s["tipo"]}
+    if s["tipo"] in CERRADAS:
+        estado[sid] = {**base, "ultima": ahora_iso(), "cerrada": CERRADAS[s["tipo"]]}
+        print("   – servicio cerrado: no se pide", flush=True)
+    else:
+        try:
+            nuevas, info = COSECHA[s["tipo"]](s, fotos, **opciones)
+            b, sp, du = filtrar_nuevas(fotos, nuevas)
+            estado[sid] = {**base, "ultima": ahora_iso(), "nuevas": len(nuevas), "buenas": b, **info}
+            print(f"   {len(nuevas)} fotos bajadas → {b} nuevas con persona y ropa ({sp} sin persona, {du} repetidas)", flush=True)
+        except Exception as e:  # noqa: BLE001
+            estado[sid] = {**base, "ultima": ahora_iso(), "error": f"{type(e).__name__}: {e}"[:160]}
+            print(f"   ✖ {estado[sid]['error']}", flush=True)
+    guardar(FOTOS, fotos)
+    guardar(TD / "estado.json", estado)
+
+
+def reintentar_x(cfg: list, fotos: dict, estado: dict, dormir=time.sleep, reloj=time.time) -> None:
+    """Vuelve a pedir las cuentas de X que han fallado, al empezar el siguiente cuarto de hora. Con tope de rondas y de tiempo."""
+    limite = reloj() + REINTENTOS_MAX_S
+    for ronda in range(1, RONDAS_X + 1):
+        falladas = [s for s in cfg if s["tipo"] == "x" and estado.get(sid_fuente(s), {}).get("error")]
+        espera = 900 - reloj() % 900 + 20
+        if not falladas or reloj() + espera > limite:
+            return
+        print(f"\nX: {len(falladas)} cuentas sin leer; vuelta {ronda}/{RONDAS_X} dentro de {espera / 60:.0f} min", flush=True)
+        dormir(espera)
+        for s in falladas:
+            if reloj() > limite:
+                return
+            print(f"   {s['referente']} · x {s['valor']}", flush=True)
+            cosechar_fuente(s, fotos, estado, esperas=(0, 5))
+
+
 def cmd_cosechar(args):
     TD.mkdir(parents=True, exist_ok=True)
     m.IMG.mkdir(parents=True, exist_ok=True)
     cfg = json.loads(FUENTES.read_text(encoding="utf-8"))["fuentes"]
     fotos, estado = cargar(FOTOS), cargar(TD / "estado.json")
-    for k, s in enumerate(cfg, 1):
-        if args.solo and norm(args.solo) not in norm(s["referente"] + " " + s["valor"]):
-            continue
-        sid = hashlib.sha1(f"{s['tipo']}|{s['valor']}|{s['referente']}".encode()).hexdigest()[:8]
-        print(f"[{k}/{len(cfg)}] {s['referente']} · {s['tipo']} {s['valor']} → {s['estilo']} {s['mercado']}", flush=True)
-        try:
-            nuevas, info = COSECHA[s["tipo"]](s, fotos)
-            b, sp, du = filtrar_nuevas(fotos, nuevas)
-            estado[sid] = {"referente": s["referente"], "tipo": s["tipo"], "ultima": ahora_iso(), "nuevas": len(nuevas), "buenas": b, **info}
-            print(f"   {len(nuevas)} fotos bajadas → {b} nuevas con persona y ropa ({sp} sin persona, {du} repetidas)", flush=True)
-        except Exception as e:  # noqa: BLE001
-            estado[sid] = {"referente": s["referente"], "tipo": s["tipo"], "ultima": ahora_iso(), "error": f"{type(e).__name__}: {e}"[:160]}
-            print(f"   ✖ {estado[sid]['error']}", flush=True)
-        guardar(FOTOS, fotos)
-        guardar(TD / "estado.json", estado)
+    elegidas = [s for s in cfg if not args.solo or norm(args.solo) in norm(s["referente"] + " " + s["valor"])]
+    for k, s in enumerate(elegidas, 1):
+        print(f"[{k}/{len(elegidas)}] {s['referente']} · {s['tipo']} {s['valor']} → {s['estilo']} {s['mercado']}", flush=True)
+        cosechar_fuente(s, fotos, estado)
         time.sleep(1.5)
+    reintentar_x(elegidas, fotos, estado)
     n = sum(1 for v in fotos.values() if not v.get("descartada"))
     print(f"\nFotos útiles acumuladas: {n} ({len(fotos)} vistas en total)")
 
@@ -1106,8 +1148,10 @@ def main():
         try:
             cmd_vlm(a)
             vlm_ok = True
+            aviso("modelo", None)
         except Exception as e:  # noqa: BLE001 -- sin Kaggle el informe sale igual, con el tipo de CLIP; las prendas siguen pendientes para la próxima semana
             print(f"\n⚠ El modelo grande de Kaggle falló ({type(e).__name__}: {e}). Sigo sin él; se reintenta la próxima vez.", flush=True)
+            aviso("modelo", f"El modelo grande (Kaggle) falló esta semana ({type(e).__name__}): las prendas nuevas van sin tejido, forma ni estampado. Se reintenta el lunes.")
     if a.cmd in ("informe", "todo"):
         cmd_informe(a)
     if slug_fotos and vlm_ok:   # solo si el análisis y el modelo grande han ido bien: si no, el dataset se queda para reintentarlo
