@@ -399,6 +399,26 @@ def parte_semana(fotos_d: dict, estado: dict, fuentes_cfg: list, avisos: dict, p
             "nuevas": sum(f["nuevas"] or 0 for f in filas), "anterior": sum(f["anterior"] or 0 for f in filas), "total": sum(total.values())}
 
 
+def parte_cuentas(auto: dict, fotos_d: dict, ahora: dt.datetime) -> list[str]:
+    """Qué ha hecho esta semana el descubridor de cuentas (cuentas_auto.json), en frases cortas. Vacío si nunca se ha ejecutado."""
+    u = (auto or {}).get("ultima") or {}
+    if not u:
+        return []
+    hace = (ahora.date() - dt.date.fromisoformat(u["fecha"])).days
+    if hace > 8:
+        return [f"El buscador de cuentas nuevas no se ejecuta desde hace {hace} días."]
+    utiles = collections.Counter(str(v.get("referente", "")).lower() for v in fotos_d.values() if not v.get("descartada") and v.get("fuente") == "instagram")
+    por = {c["usuario"]: c for c in auto.get("cuentas", [])}
+    nuevas = [f'@{n} ({por[n]["estilo"].replace("_", " ")}{"" if por[n].get("claro") else ", estilo dudoso"}; {utiles[n]} fotos útiles)' for n in u.get("anadidas", []) if n in por]
+    out = ["Añadidas solas: " + "; ".join(nuevas) + "." if nuevas else "Esta semana no se ha añadido ninguna cuenta."]
+    if u.get("sin"):
+        out.append("Sin cuenta nueva en: " + ", ".join(e.replace("_", " ") for e in u["sin"]) + ".")
+    out += [f'Quitada @{b["usuario"]}: {b["motivo"]}.' for b in u.get("bajas", [])]
+    out += list(u.get("problemas", []))
+    out.append(f"Cuentas añadidas solas que se leen ahora: {len(por)}.")
+    return out
+
+
 def bloque_estado(p: dict) -> str:
     """El parte, arriba del todo: qué falla, qué necesito de ti y de dónde salen las fotos."""
     def lista(items: list[str], vacia: str) -> str:
@@ -422,6 +442,7 @@ def bloque_estado(p: dict) -> str:
             f'<tr><td style="padding:14px 18px"><div style="font:700 12px {SANS};letter-spacing:.14em;color:{color}">ESTADO DE ESTA SEMANA · {rotulo.upper()}</div>'
             + titulito("Qué falla") + lista(p["problemas"], "Nada: todas las fuentes han respondido.")
             + titulito("Qué necesito de ti") + lista(p["peticiones"], "Nada.")
+            + ((titulito("Cuentas nuevas") + lista(p["cuentas"], "")) if p.get("cuentas") else "")
             + titulito("De dónde salen las fotos")
             + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px"><tr>{cab("ORIGEN", "left")}{cab("RESPONDEN")}{cab("NUEVAS")}{cab("SEM. ANT.")}{cab("TOTAL")}</tr>{filas}</table>'
             + nota(f'Fotos útiles (con persona y ropa, sin repetidas). «Nuevas»: desde el lunes {p["desde"].day} de {MESES[p["desde"].month - 1]}.')
@@ -431,6 +452,7 @@ def bloque_estado(p: dict) -> str:
 def texto_estado(p: dict) -> list[str]:
     out = ["ESTADO DE ESTA SEMANA", "Qué falla:"] + ([f"- {x}" for x in p["problemas"]] or ["- Nada."])
     out += ["Qué necesito de ti:"] + ([f"- {x}" for x in p["peticiones"]] or ["- Nada."])
+    out += (["Cuentas nuevas:"] + [f"- {x}" for x in p["cuentas"]]) if p.get("cuentas") else []
     out += ["Fotos útiles (nuevas esta semana / acumuladas):"]
     out += [f'- {f["nombre"]}: {"—" if f["nuevas"] is None else f["nuevas"]} / {f["total"]}' + ("" if f["fuentes"] is None else f' · responden {f["responden"]} de {f["fuentes"]}') for f in p["filas"]]
     return out + [f'- Total: {p["nuevas"]} / {p["total"]}']
@@ -477,7 +499,7 @@ def tarjetas_estilos(p7: dict) -> list[str]:
 def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
     informe, fiab = leer("informe.json"), leer("fiabilidad.json", {})
     sep, fotos_d, prendas = leer("separacion_estilos.json"), leer("fotos.json", {}), leer("prendas.json", {})
-    estado, fuentes_cfg = leer("estado.json", {}), json.loads(tp.FUENTES.read_text(encoding="utf-8"))["fuentes"]
+    estado, fuentes_cfg = leer("estado.json", {}), tp.leer_fuentes()
     ahora = dt.datetime.combine(as_of, dt.time(12, 0), tzinfo=dt.timezone.utc)
     nº, semana, fecha_larga = edicion(as_of)
     hoy_temp = tp.temporada(ahora.isoformat())
@@ -516,6 +538,7 @@ def componer(as_of: dt.date, con_fotos: bool) -> tuple[str, str, Fotos, dict]:
     except Exception:  # noqa: BLE001 -- un aviso mal escrito no puede dejar sin revista
         avisos, peticiones = {"lectura": "No se han podido leer los avisos de la cosecha."}, []
     parte = parte_semana(fotos_d, estado, fuentes_cfg, avisos, peticiones, ahora)
+    parte["cuentas"] = parte_cuentas(leer("cuentas_auto.json", {}), fotos_d, ahora)
     info["problemas"] = len(parte["problemas"])
     cambios, resumen_v = comparar_ventanas(ahora, fotos_d, prendas)
     claros = [c for c in cambios if c["p"] < 0.05]

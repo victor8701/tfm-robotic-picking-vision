@@ -379,11 +379,22 @@ def instagram_registros(filas: list[dict], s: dict, existentes: dict, bajar=None
     return out, {"publicaciones": len(filas), "sin_foto": sin_foto}
 
 
+def leer_fuentes() -> list[dict]:
+    """Las fuentes elegidas a mano (tendencia_fuentes.json) más las cuentas de Instagram que añade sola descubrir_cuentas.py (cuentas_auto.json, en los datos), sin repetir."""
+    cfg = json.loads(FUENTES.read_text(encoding="utf-8"))["fuentes"]
+    ya = {s["valor"].lstrip("@").lower() for s in cfg if s["tipo"] == "instagram"}
+    try:
+        auto = json.loads((TD / "cuentas_auto.json").read_text(encoding="utf-8")).get("cuentas", [])
+    except (OSError, ValueError):
+        auto = []
+    return cfg + [{"referente": c["usuario"], "estilo": c["estilo"], "mercado": c["mercado"], "tipo": "instagram", "valor": c["usuario"], "auto": True} for c in auto if c["usuario"] not in ya]
+
+
 def cosechar_instagram(s, existentes):
     if "error" in _IG_CACHE:
         raise ValueError(_IG_CACHE["error"])
     if "filas" not in _IG_CACHE:
-        cfg = json.loads(FUENTES.read_text(encoding="utf-8"))["fuentes"]
+        cfg = leer_fuentes()
         pedidas = sorted({x["valor"].lstrip("@").lower() for x in cfg if x["tipo"] == "instagram"})
         try:
             _IG_CACHE["filas"] = instagram_filas(pedidas)
@@ -514,7 +525,7 @@ def reintentar_x(cfg: list, fotos: dict, estado: dict, dormir=time.sleep, reloj=
 def cmd_cosechar(args):
     TD.mkdir(parents=True, exist_ok=True)
     m.IMG.mkdir(parents=True, exist_ok=True)
-    cfg = json.loads(FUENTES.read_text(encoding="utf-8"))["fuentes"]
+    cfg = leer_fuentes()
     fotos, estado = cargar(FOTOS), cargar(TD / "estado.json")
     elegidas = [s for s in cfg if not args.solo or norm(args.solo) in norm(s["referente"] + " " + s["valor"])]
     for k, s in enumerate(elegidas, 1):

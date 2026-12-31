@@ -23,6 +23,7 @@ AQUI = Path(__file__).resolve().parent
 TD = Path(os.environ.get("TENDENCIA_DATOS") or AQUI / "tendencia_datos")
 RAMA = "datos-tendencia"
 GENERADOS = ["fotos.json", "prendas.json", "estado.json", "informe.json", "separacion_estilos.json", "embeddings.npz", "registro_semanal.txt", "fotos_kaggle.txt", "ultima_revista.txt"]
+SOLO_TRAER = ["cuentas_auto.json"]   # lo escribe solo su propia tarea (descubrir_cuentas.py): la semanal lo lee y no lo devuelve, para no pisarlo
 
 
 def _ayudante() -> list[str]:
@@ -38,7 +39,7 @@ def git(*args, cwd=AQUI, check=True, **kw):
 def traer(carpeta: Path) -> None:
     TD.mkdir(parents=True, exist_ok=True)
     n = 0
-    for f in GENERADOS:
+    for f in GENERADOS + SOLO_TRAER:
         if (carpeta / f).exists():
             shutil.copy(carpeta / f, TD / f)
             n += 1
@@ -61,7 +62,7 @@ def bajar() -> None:
     git("fetch", "origin", RAMA)
     TD.mkdir(parents=True, exist_ok=True)
     n = 0
-    for f in GENERADOS:
+    for f in GENERADOS + SOLO_TRAER:
         r = subprocess.run(["git", "show", f"origin/{RAMA}:{f}"], cwd=AQUI, capture_output=True)
         if r.returncode == 0:
             (TD / f).write_bytes(r.stdout)
