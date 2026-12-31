@@ -3,7 +3,8 @@
 Descubridor de cuentas de Instagram (2026-12-31). Cada semana busca cuentas nuevas y añade como mucho UNA por estilo a las fuentes de la tarea semanal, sin que Víctor tenga que marcar nada.
   candidatas    cuentas de Instagram enlazadas o incrustadas en artículos recientes de revistas de moda (RSS) y menciones @ en los pies de foto de cuentas que ya se leen
   comprobación  API oficial de Meta (Business Discovery): cuenta profesional pública, activa, con seguidores; al menos el 60 % de sus fotos con una persona vestida (puerta CLIP)
-  estilo        el de las fotos ya acumuladas a las que más se parecen las suyas (centroide CLIP por estilo; medido sin la cuenta evaluada: 71 % de acierto en 109 cuentas el 31-dic-2026, azar 14 %)
+  estilo        el de las fotos ya acumuladas a las que más se parecen las suyas (centroide CLIP por estilo; medido sin la cuenta evaluada: 71 % de acierto en 109 cuentas el 31-dic-2026, azar 14 %).
+                Si los dos estilos más parecidos casi empatan (diferencia < 0,01: ahí acierta 29-40 %; por encima, 79 %) la cuenta no entra
 No sigue a nadie ni da «me gusta» en Instagram: solo apunta qué cuentas leer, en `cuentas_auto.json` (rama de datos; este programa es el único que lo escribe).
 Las que pasan pero no entran quedan en reserva 60 días. Poda: una cuenta añadida sola que en 3 semanas no ha dado ninguna foto útil se quita; tope de 35 (la cuota de Meta es por tiempo).
 
@@ -62,7 +63,7 @@ SEGUIDORES = (5_000, 5_000_000)
 MIN_PUBLICACIONES_30D = 3
 MIN_FOTOS = 4
 MIN_CON_ROPA = 0.6
-MARGEN_CLARO = 0.02         # diferencia de similitud entre el primer y el segundo estilo para llamarlo «claro»
+MARGEN_CLARO = 0.01         # diferencia mínima de similitud entre el primer y el segundo estilo; por debajo el estilo es casi un sorteo y la cuenta no entra
 TOPE_AUTO = 35
 DIAS_PODA = 21
 DIAS_RESERVA = 60
@@ -213,7 +214,9 @@ def evaluar(usuario: str, ig_id: str, token: str, centros: dict, carpeta: Path, 
     if len(con_ropa) < MIN_CON_ROPA * miradas:
         return None, "pocas fotos con ropa", cab
     estilo, margen = estilo_de(vectores, centros)
-    return {"usuario": usuario, "estilo": estilo, "margen": round(margen, 4), "claro": margen >= MARGEN_CLARO, "seguidores": int(seg), "publicaciones_30d": len(filas),
+    if margen < MARGEN_CLARO:
+        return None, "estilo poco claro", cab
+    return {"usuario": usuario, "estilo": estilo, "margen": round(margen, 4), "seguidores": int(seg), "publicaciones_30d": len(filas),
             "fotos_ropa": f"{len(con_ropa)} de {miradas}", "ejemplos": [f.get("media_permalink") for f in filas[:3] if f.get("media_permalink")],
             "miniaturas": [str(r) for r in con_ropa[:3]]}, "", cab
 
@@ -232,9 +235,9 @@ def orden_candidatas(cands: dict) -> list[str]:
 
 
 def elegir(aptas: dict) -> dict[str, str]:
-    """Como mucho una cuenta por estilo: la de estilo claro, más citada y con más margen."""
+    """Como mucho una cuenta por estilo: la más citada y, a igualdad, la de estilo más claro."""
     mejor = {}
-    for h, f in sorted(aptas.items(), key=lambda kv: (kv[1]["claro"], len(kv[1].get("donde", [])), kv[1]["margen"]), reverse=True):
+    for h, f in sorted(aptas.items(), key=lambda kv: (len(kv[1].get("donde", [])), kv[1]["margen"]), reverse=True):
         mejor.setdefault(f["estilo"], h)
     return mejor
 
@@ -300,15 +303,15 @@ def ejecutar(ahora: datetime | None = None, abrir=urllib.request.urlopen, revist
     ya = propias | RECHAZADAS | {c["usuario"] for c in estado["cuentas"]} | {b["usuario"] for b in estado["bajas"]}
     limite_vista = (hoy - timedelta(days=DIAS_RESERVA)).isoformat()
     estado["vistas"] = {u: f for u, f in estado["vistas"].items() if f >= limite_vista}
-    reserva = {u: f for u, f in estado["reserva"].items() if f["vista"] >= limite_vista and u not in ya}
+    reserva = {u: f for u, f in estado["reserva"].items() if f["vista"] >= limite_vista and u not in ya and f["margen"] >= MARGEN_CLARO}
     cands = {h: c for h, c in cands.items() if h not in ya and h not in estado["vistas"] and h not in reserva}
     print(f"Candidatas nuevas: {len(cands)} (en reserva de otras semanas: {len(reserva)})", flush=True)
 
     carpeta = Path(tempfile.mkdtemp(prefix="descubridor_"))
     aptas, evaluadas, motivos = {}, 0, collections.Counter()
     for h in orden_candidatas(cands):
-        claros = {f["estilo"] for f in list(aptas.values()) + list(reserva.values()) if f["claro"]}
-        if evaluadas >= MAX_EVALUADAS or uso >= CUOTA_TOPE or len(claros) >= len(ESTILOS):
+        cubiertos = {f["estilo"] for f in list(aptas.values()) + list(reserva.values())}
+        if evaluadas >= MAX_EVALUADAS or uso >= CUOTA_TOPE or len(cubiertos) >= len(ESTILOS):
             break
         try:
             ficha, motivo, cab = (evaluar_ or evaluar)(h, ig_id, token, centros, carpeta, ahora)
@@ -323,7 +326,7 @@ def ejecutar(ahora: datetime | None = None, abrir=urllib.request.urlopen, revist
             continue
         c = cands[h]
         aptas[h] = {**ficha, "mercado": c["mercado"], "origen": c["origen"], "donde": sorted(c["donde"]), "vista": hoy.isoformat()}
-        print(f"  apta: {h} → {ficha['estilo']}{'' if ficha['claro'] else ' (dudoso)'} · {ficha['fotos_ropa']} con ropa", flush=True)
+        print(f"  apta: {h} → {ficha['estilo']} · {ficha['fotos_ropa']} con ropa", flush=True)
 
     todas = {**reserva, **aptas}
     mejores = elegir(todas)
@@ -368,7 +371,7 @@ def componer(datos: dict) -> tuple[str, str, str, list[tuple[str, Path]]]:
             trozos.append(f"<h3 style='margin:18px 0 2px'>{esc(nombre)}</h3><div style='color:#777'>{esc(u['sin'].get(e, 'sin cuenta nueva'))}.</div>")
             continue
         url = f"https://www.instagram.com/{f['usuario']}/"
-        datos_f = f"{f['mercado']} · {f['seguidores']:,}".replace(",", ".") + f" seguidores · {f['fotos_ropa']} fotos con ropa · {donde_salio(f)}" + ("" if f["claro"] else " · ESTILO DUDOSO")
+        datos_f = f"{f['mercado']} · {f['seguidores']:,}".replace(",", ".") + f" seguidores · {f['fotos_ropa']} fotos con ropa · {donde_salio(f)}"
         texto += [f"{nombre}: @{f['usuario']}  {url}", f"   {datos_f}"]
         imgs = ""
         for i, ruta in enumerate(f.get("miniaturas", [])):

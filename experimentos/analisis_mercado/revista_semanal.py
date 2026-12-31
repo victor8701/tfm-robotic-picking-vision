@@ -413,7 +413,7 @@ def parte_cuentas(auto: dict, fotos_d: dict, ahora: dt.datetime) -> list[str]:
     out = [f"El buscador de cuentas nuevas no se ejecuta desde hace {hace} días."] if hace > 8 else []
     for c in nuevas:
         n = utiles[c["usuario"]]
-        out.append(f'Nueva: @{c["usuario"]} · {c["estilo"].replace("_", " ")}{"" if c.get("claro") else " (estilo dudoso)"} · {n} {"foto útil" if n == 1 else "fotos útiles"} hasta ahora')
+        out.append(f'Nueva: @{c["usuario"]} · {c["estilo"].replace("_", " ")} · {n} {"foto útil" if n == 1 else "fotos útiles"} hasta ahora')
     if not nuevas:
         out.append("Esta semana no se ha añadido ninguna cuenta.")
     if u.get("sin") and hace <= 8:

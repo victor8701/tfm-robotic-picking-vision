@@ -38,9 +38,9 @@ def test_estilo_por_parecido_solo_con_cuentas_elegidas_a_mano():
 
 
 def test_elegir_una_por_estilo():
-    aptas = {"a": {"estilo": "urbano", "claro": False, "donde": ["x", "y"], "margen": 0.01}, "b": {"estilo": "urbano", "claro": True, "donde": ["x"], "margen": 0.03},
-             "c": {"estilo": "geek", "claro": False, "donde": ["x"], "margen": 0.001}}
-    assert dc.elegir(aptas) == {"urbano": "b", "geek": "c"}
+    aptas = {"a": {"estilo": "urbano", "donde": ["x", "y"], "margen": 0.01}, "b": {"estilo": "urbano", "donde": ["x"], "margen": 0.03},
+             "c": {"estilo": "geek", "donde": ["x"], "margen": 0.001}}
+    assert dc.elegir(aptas) == {"urbano": "a", "geek": "c"}
 
 
 def test_podar_quita_las_que_no_dan_fotos():
@@ -64,7 +64,7 @@ def test_ejecutar_anade_una_por_estilo_y_la_semanal_la_lee(tmp_path, monkeypatch
         if h == "mala":
             return None, "publica poco", {}
         estilo = "geek" if h.startswith("geek") else "urbano"
-        return {"usuario": h, "estilo": estilo, "margen": 0.05, "claro": True, "seguidores": 9000, "publicaciones_30d": 5, "fotos_ropa": "6 de 8", "ejemplos": [], "miniaturas": []}, "", {}
+        return {"usuario": h, "estilo": estilo, "margen": 0.05, "seguidores": 9000, "publicaciones_30d": 5, "fotos_ropa": "6 de 8", "ejemplos": [], "miniaturas": []}, "", {}
 
     def lanzar():
         return dc.ejecutar(AHORA, revistas=lambda abrir: (cands, []), evaluar_=evaluar_, preparar=lambda t, i: (["x"], "1", "persona", ""),
@@ -111,4 +111,6 @@ def test_evaluar_descarta_y_aprueba(tmp_path):
     assert dc.evaluar("x", "1", "t", centros, tmp_path, AHORA, leer=leer(100), **kw, puerta=lambda X: np.ones(len(X)))[1] == "pocos seguidores"
     assert dc.evaluar("x", "1", "t", centros, tmp_path, AHORA, leer=leer(9000), **kw, puerta=lambda X: np.zeros(len(X)))[1] == "pocas fotos con ropa"
     ficha = dc.evaluar("x", "1", "t", centros, tmp_path, AHORA, leer=leer(9000), **kw, puerta=lambda X: np.ones(len(X)))[0]
-    assert ficha["estilo"] == "urbano" and ficha["claro"] and ficha["fotos_ropa"] == "6 de 6"
+    assert ficha["estilo"] == "urbano" and ficha["fotos_ropa"] == "6 de 6"
+    empate = {"urbano": np.eye(512)[0], "geek": np.eye(512)[0]}
+    assert dc.evaluar("x", "1", "t", empate, tmp_path, AHORA, leer=leer(9000), **kw, puerta=lambda X: np.ones(len(X)))[1] == "estilo poco claro"
