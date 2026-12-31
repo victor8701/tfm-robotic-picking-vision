@@ -1,30 +1,9 @@
 {
  "cuentas": [
   {
-   "usuario": "gqspain",
-   "estilo": "urbano",
-   "margen": 0.0036,
-   "claro": false,
-   "seguidores": 625401,
-   "publicaciones_30d": 12,
-   "fotos_ropa": "6 de 8",
-   "ejemplos": [
-    "https://www.instagram.com/reel/Dhm22TNBtg0/",
-    "https://www.instagram.com/reel/DhmpMO6C4cI/",
-    "https://www.instagram.com/reel/DhlP8jgSZm_/"
-   ],
-   "mercado": "ES",
-   "origen": "revista",
-   "donde": [
-    "revistagq.com"
-   ],
-   "alta": "2026-12-31"
-  },
-  {
    "usuario": "sebastiancroft",
    "estilo": "old_money",
    "margen": 0.0327,
-   "claro": true,
    "seguidores": 1672470,
    "publicaciones_30d": 12,
    "fotos_ropa": "6 de 8",
@@ -44,7 +23,6 @@
    "usuario": "permanentstylelondon",
    "estilo": "clasico",
    "margen": 0.0554,
-   "claro": true,
    "seguidores": 226262,
    "publicaciones_30d": 12,
    "fotos_ropa": "7 de 8",
@@ -64,7 +42,6 @@
    "usuario": "neo2_magazine",
    "estilo": "lujo",
    "margen": 0.0182,
-   "claro": false,
    "seguidores": 122568,
    "publicaciones_30d": 12,
    "fotos_ropa": "6 de 8",
@@ -84,7 +61,6 @@
    "usuario": "pau_eche",
    "estilo": "convencional",
    "margen": 0.0743,
-   "claro": true,
    "seguidores": 3720612,
    "publicaciones_30d": 12,
    "fotos_ropa": "7 de 8",
@@ -145,14 +121,14 @@
   "joecalata": "2026-12-31",
   "andrew_mcutchen": "2026-12-31",
   "hemkade48": "2026-12-31",
-  "hanapruz": "2026-12-31"
+  "hanapruz": "2026-12-31",
+  "gqspain": "2026-12-31"
  },
  "reserva": {
   "nlmarilyn": {
    "usuario": "nlmarilyn",
    "estilo": "convencional",
    "margen": 0.0302,
-   "claro": true,
    "seguidores": 63489,
    "publicaciones_30d": 12,
    "fotos_ropa": "8 de 8",
@@ -172,7 +148,6 @@
    "usuario": "sylviemus_",
    "estilo": "convencional",
    "margen": 0.0186,
-   "claro": false,
    "seguidores": 118583,
    "publicaciones_30d": 8,
    "fotos_ropa": "6 de 8",
@@ -188,31 +163,10 @@
    ],
    "vista": "2026-12-31"
   },
-  "dara._": {
-   "usuario": "dara._",
-   "estilo": "lujo",
-   "margen": 0.0077,
-   "claro": false,
-   "seguidores": 197239,
-   "publicaciones_30d": 5,
-   "fotos_ropa": "5 de 5",
-   "ejemplos": [
-    "https://www.instagram.com/p/DhlUa80Fgx6/",
-    "https://www.instagram.com/p/Dgn37efEsiq/",
-    "https://www.instagram.com/p/DgiIO4Hm6ND/"
-   ],
-   "mercado": "ES",
-   "origen": "revista",
-   "donde": [
-    "vogue.es"
-   ],
-   "vista": "2026-12-31"
-  },
   "ash_kholm": {
    "usuario": "ash_kholm",
    "estilo": "lujo",
    "margen": 0.0106,
-   "claro": false,
    "seguidores": 1256733,
    "publicaciones_30d": 12,
    "fotos_ropa": "6 de 8",
@@ -228,51 +182,10 @@
    ],
    "vista": "2026-12-31"
   },
-  "glamourmag": {
-   "usuario": "glamourmag",
-   "estilo": "lujo",
-   "margen": 0.0079,
-   "claro": false,
-   "seguidores": 2814068,
-   "publicaciones_30d": 12,
-   "fotos_ropa": "5 de 8",
-   "ejemplos": [
-    "https://www.instagram.com/reel/DhlgIEpCaFT/",
-    "https://www.instagram.com/p/DhlI4TaD4vD/",
-    "https://www.instagram.com/p/Dhk7f4hj6Qp/"
-   ],
-   "mercado": "US",
-   "origen": "revista",
-   "donde": [
-    "glamour.com"
-   ],
-   "vista": "2026-12-31"
-  },
-  "thepouf": {
-   "usuario": "thepouf",
-   "estilo": "convencional",
-   "margen": 0.0025,
-   "claro": false,
-   "seguidores": 186593,
-   "publicaciones_30d": 12,
-   "fotos_ropa": "7 de 8",
-   "ejemplos": [
-    "https://www.instagram.com/reel/Dhl4M5EhZ3R/",
-    "https://www.instagram.com/p/Dhk2GryJIsE/",
-    "https://www.instagram.com/reel/DhiTymChdWX/"
-   ],
-   "mercado": "US",
-   "origen": "revista",
-   "donde": [
-    "whowhatwear.com"
-   ],
-   "vista": "2026-12-31"
-  },
   "fisicamr": {
    "usuario": "fisicamr",
    "estilo": "convencional",
    "margen": 0.0179,
-   "claro": false,
    "seguidores": 962137,
    "publicaciones_30d": 11,
    "fotos_ropa": "5 de 8",
@@ -288,31 +201,10 @@
    ],
    "vista": "2026-12-31"
   },
-  "patriciaperezblanco": {
-   "usuario": "patriciaperezblanco",
-   "estilo": "lujo",
-   "margen": 0.0074,
-   "claro": false,
-   "seguidores": 71043,
-   "publicaciones_30d": 12,
-   "fotos_ropa": "8 de 8",
-   "ejemplos": [
-    "https://www.instagram.com/p/DhfjogaHiiA/",
-    "https://www.instagram.com/p/DhdIYcgHlJ0/",
-    "https://www.instagram.com/p/DhalLb3njaH/"
-   ],
-   "mercado": "ES",
-   "origen": "revista",
-   "donde": [
-    "elle.com"
-   ],
-   "vista": "2026-12-31"
-  },
   "carlotaaaatorres": {
    "usuario": "carlotaaaatorres",
    "estilo": "convencional",
    "margen": 0.0473,
-   "claro": true,
    "seguidores": 397085,
    "publicaciones_30d": 11,
    "fotos_ropa": "7 de 8",
@@ -332,7 +224,6 @@
    "usuario": "elle_spain",
    "estilo": "convencional",
    "margen": 0.0424,
-   "claro": true,
    "seguidores": 2163505,
    "publicaciones_30d": 12,
    "fotos_ropa": "5 de 8",
@@ -352,7 +243,6 @@
    "usuario": "whowhatwear",
    "estilo": "convencional",
    "margen": 0.0344,
-   "claro": true,
    "seguidores": 4414016,
    "publicaciones_30d": 12,
    "fotos_ropa": "6 de 8",
@@ -372,7 +262,6 @@
    "usuario": "jaggernautjewellery",
    "estilo": "convencional",
    "margen": 0.0229,
-   "claro": true,
    "seguidores": 14137,
    "publicaciones_30d": 5,
    "fotos_ropa": "3 de 5",
@@ -392,7 +281,6 @@
  "ultima": {
   "fecha": "2026-12-31",
   "anadidas": [
-   "gqspain",
    "sebastiancroft",
    "permanentstylelondon",
    "neo2_magazine",
@@ -400,7 +288,8 @@
   ],
   "sin": {
    "geek": "ninguna cuenta nueva de este estilo ha pasado el filtro",
-   "bohemio": "ninguna cuenta nueva de este estilo ha pasado el filtro"
+   "bohemio": "ninguna cuenta nueva de este estilo ha pasado el filtro",
+   "urbano": "ninguna cuenta nueva de este estilo ha pasado el filtro"
   },
   "bajas": [],
   "candidatas": 237,
@@ -415,6 +304,6 @@
   },
   "medios_sin_nada": [],
   "problemas": [],
-  "en_reserva": 12
+  "en_reserva": 8
  }
 }
