@@ -25,6 +25,7 @@ import io
 import json
 import math
 import os
+import re
 import smtplib
 import ssl
 import sys
@@ -400,32 +401,44 @@ def parte_semana(fotos_d: dict, estado: dict, fuentes_cfg: list, avisos: dict, p
 
 
 def parte_cuentas(auto: dict, fotos_d: dict, ahora: dt.datetime) -> list[str]:
-    """Qué ha hecho esta semana el descubridor de cuentas (cuentas_auto.json), en frases cortas. Vacío si nunca se ha ejecutado."""
+    """Qué ha hecho el descubridor de cuentas (cuentas_auto.json), en líneas cortas; cada @cuenta sale luego como enlace a su perfil. Vacío si nunca se ha ejecutado."""
     u = (auto or {}).get("ultima") or {}
     if not u:
         return []
     hace = (ahora.date() - dt.date.fromisoformat(u["fecha"])).days
-    if hace > 8:
-        return [f"El buscador de cuentas nuevas no se ejecuta desde hace {hace} días."]
     utiles = collections.Counter(str(v.get("referente", "")).lower() for v in fotos_d.values() if not v.get("descartada") and v.get("fuente") == "instagram")
-    por = {c["usuario"]: c for c in auto.get("cuentas", [])}
-    nuevas = [f'@{n} ({por[n]["estilo"].replace("_", " ")}{"" if por[n].get("claro") else ", estilo dudoso"}; {utiles[n]} fotos útiles)' for n in u.get("anadidas", []) if n in por]
-    out = ["Añadidas solas: " + "; ".join(nuevas) + "." if nuevas else "Esta semana no se ha añadido ninguna cuenta."]
-    if u.get("sin"):
-        out.append("Sin cuenta nueva en: " + ", ".join(e.replace("_", " ") for e in u["sin"]) + ".")
+    nuevas, antes = [], []
+    for c in auto.get("cuentas", []):
+        (nuevas if (ahora.date() - dt.date.fromisoformat(c["alta"])).days <= 7 else antes).append(c)
+    out = [f"El buscador de cuentas nuevas no se ejecuta desde hace {hace} días."] if hace > 8 else []
+    for c in nuevas:
+        n = utiles[c["usuario"]]
+        out.append(f'Nueva: @{c["usuario"]} · {c["estilo"].replace("_", " ")}{"" if c.get("claro") else " (estilo dudoso)"} · {n} {"foto útil" if n == 1 else "fotos útiles"} hasta ahora')
+    if not nuevas:
+        out.append("Esta semana no se ha añadido ninguna cuenta.")
+    if u.get("sin") and hace <= 8:
+        out.append("Última búsqueda sin cuenta nueva en: " + ", ".join(e.replace("_", " ") for e in u["sin"]) + ".")
+    if antes:
+        out.append("De semanas anteriores: " + ", ".join(f'@{c["usuario"]}' for c in antes) + ".")
     out += [f'Quitada @{b["usuario"]}: {b["motivo"]}.' for b in u.get("bajas", [])]
     out += list(u.get("problemas", []))
-    out.append(f"Cuentas añadidas solas que se leen ahora: {len(por)}.")
+    if nuevas or antes:
+        out.append("Toca un nombre para abrir el perfil y dar a «Seguir» (hazlo desde tendencias.moda_ si quieres que aprenda su algoritmo).")
     return out
+
+
+def enlazar_cuentas(texto: str) -> str:
+    """El texto escapado, con cada @cuenta convertida en enlace a su perfil de Instagram."""
+    return re.sub(r"@([A-Za-z0-9._]*[A-Za-z0-9_])", lambda x: f'<a href="https://www.instagram.com/{x[1]}/" style="font-weight:700">@{x[1]}</a>', esc(texto))
 
 
 def bloque_estado(p: dict) -> str:
     """El parte, arriba del todo: qué falla, qué necesito de ti y de dónde salen las fotos."""
-    def lista(items: list[str], vacia: str) -> str:
+    def lista(items: list[str], vacia: str, pintar=esc) -> str:
         if not items:
             return f'<div style="font:14px/1.5 {SANS};margin-top:4px">{vacia}</div>'
         return (f'<ul style="margin:6px 0 0;padding-left:18px;font:14px/1.5 {SANS}">'
-                + "".join(f'<li style="margin:0 0 5px">{esc(i)}</li>' for i in items) + "</ul>")
+                + "".join(f'<li style="margin:0 0 5px">{pintar(i)}</li>' for i in items) + "</ul>")
     color = MAL if p["problemas"] else OK
     n = len(p["problemas"])
     rotulo = f'{n} {"aviso" if n == 1 else "avisos"}' if n else "todo en orden"
@@ -442,7 +455,7 @@ def bloque_estado(p: dict) -> str:
             f'<tr><td style="padding:14px 18px"><div style="font:700 12px {SANS};letter-spacing:.14em;color:{color}">ESTADO DE ESTA SEMANA · {rotulo.upper()}</div>'
             + titulito("Qué falla") + lista(p["problemas"], "Nada: todas las fuentes han respondido.")
             + titulito("Qué necesito de ti") + lista(p["peticiones"], "Nada.")
-            + ((titulito("Cuentas nuevas") + lista(p["cuentas"], "")) if p.get("cuentas") else "")
+            + ((titulito("Cuentas nuevas para seguir") + lista(p["cuentas"], "", enlazar_cuentas)) if p.get("cuentas") else "")
             + titulito("De dónde salen las fotos")
             + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px"><tr>{cab("ORIGEN", "left")}{cab("RESPONDEN")}{cab("NUEVAS")}{cab("SEM. ANT.")}{cab("TOTAL")}</tr>{filas}</table>'
             + nota(f'Fotos útiles (con persona y ropa, sin repetidas). «Nuevas»: desde el lunes {p["desde"].day} de {MESES[p["desde"].month - 1]}.')
@@ -452,7 +465,8 @@ def bloque_estado(p: dict) -> str:
 def texto_estado(p: dict) -> list[str]:
     out = ["ESTADO DE ESTA SEMANA", "Qué falla:"] + ([f"- {x}" for x in p["problemas"]] or ["- Nada."])
     out += ["Qué necesito de ti:"] + ([f"- {x}" for x in p["peticiones"]] or ["- Nada."])
-    out += (["Cuentas nuevas:"] + [f"- {x}" for x in p["cuentas"]]) if p.get("cuentas") else []
+    out += (["Cuentas nuevas para seguir:"] + [f"- {x}" for x in p["cuentas"]]) if p.get("cuentas") else []
+    out += [f"  https://www.instagram.com/{h}/" for x in p.get("cuentas", []) if x.startswith("Nueva: ") for h in re.findall(r"@([A-Za-z0-9._]*[A-Za-z0-9_])", x)]
     out += ["Fotos útiles (nuevas esta semana / acumuladas):"]
     out += [f'- {f["nombre"]}: {"—" if f["nuevas"] is None else f["nuevas"]} / {f["total"]}' + ("" if f["fuentes"] is None else f' · responden {f["responden"]} de {f["fuentes"]}') for f in p["filas"]]
     return out + [f'- Total: {p["nuevas"]} / {p["total"]}']

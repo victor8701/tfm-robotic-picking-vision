@@ -78,7 +78,11 @@ def test_ejecutar_anade_una_por_estilo_y_la_semanal_la_lee(tmp_path, monkeypatch
     asunto, texto, doc, _ = dc.componer(json.loads(dc.correo_fichero().read_text(encoding="utf-8")))
     assert "2 añadidas" in asunto and "@geek_uno" in texto and "Clásico" in texto
     frases = rs.parte_cuentas(estado, {}, AHORA)
-    assert frases[0].startswith("Añadidas solas: ") and "@urb_dos" in frases[0]
+    assert sum(x.startswith("Nueva: ") for x in frases) == 2 and any("@urb_dos · urbano" in x for x in frases)
+    assert 'href="https://www.instagram.com/urb_dos/"' in rs.enlazar_cuentas(next(x for x in frases if "urb_dos" in x))
+    assert rs.enlazar_cuentas("@a.b. <x>") == '<a href="https://www.instagram.com/a.b/" style="font-weight:700">@a.b</a>. &lt;x&gt;'
+    parte = {"problemas": [], "peticiones": [], "cuentas": frases, "filas": [], "nuevas": 0, "total": 0}
+    assert "https://www.instagram.com/urb_dos/" in "\n".join(rs.texto_estado(parte))
     # la semana siguiente entra la que quedó en reserva, sin volver a comprobarla
     estado2 = lanzar()
     assert "urb_uno" in [c["usuario"] for c in estado2["cuentas"]] and not estado2["reserva"]
