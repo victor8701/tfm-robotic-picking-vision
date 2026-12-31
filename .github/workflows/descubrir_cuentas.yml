@@ -1,0 +1,107 @@
+name: Descubridor de cuentas
+
+# Cada semana busca cuentas de Instagram nuevas (revistas de moda y menciones), las comprueba con la API oficial de Meta y añade como mucho una por estilo
+# a las que lee la revista del lunes. No sigue a nadie ni da «me gusta». El código está en la rama `analisis-mercado` (descubrir_cuentas.py) y apunta el resultado en la rama `datos-tendencia`.
+# Lanzarlo ahora y recibir el resultado por correo: Actions → «Descubridor de cuentas» → Run workflow, o subir a main un cambio de .github/lanzar_descubridor.txt
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/lanzar_descubridor.txt'
+  workflow_dispatch: {}
+  schedule:
+    # Domingo 12:00 UTC: con los retrasos de GitHub (2-7 h) sigue acabando antes de la lectura del lunes.
+    - cron: '0 12 * * 0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: descubridor-cuentas
+  cancel-in-progress: false
+
+jobs:
+  descubrir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+      TENDENCIA_DATOS: ${{ github.workspace }}/codigo/experimentos/analisis_mercado/tendencia_datos
+    steps:
+      - name: Código (rama analisis-mercado)
+        uses: actions/checkout@v4
+        with:
+          ref: analisis-mercado
+          path: codigo
+
+      - name: Datos (rama datos-tendencia)
+        uses: actions/checkout@v4
+        with:
+          ref: datos-tendencia
+          path: datos
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Dependencias
+        shell: bash
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy>=2.0" "pillow>=12.0" open_clip_torch==3.3.0
+
+      - name: Modelos en caché (Hugging Face)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-modelos-${{ runner.os }}-v1
+
+      - name: Traer los datos
+        shell: bash
+        run: python3 codigo/experimentos/analisis_mercado/sincronizar_nube.py traer datos
+
+      - name: Buscar y comprobar cuentas
+        shell: bash
+        working-directory: codigo/experimentos/analisis_mercado
+        env:
+          META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: python3 descubrir_cuentas.py ejecutar
+
+      - name: Guardar las cuentas en la rama datos-tendencia
+        shell: bash
+        run: |
+          cp "$TENDENCIA_DATOS/cuentas_auto.json" datos/cuentas_auto.json
+          cd datos
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cuentas_auto.json
+          if git diff --staged --quiet; then echo "Sin cambios que guardar."; exit 0; fi
+          git commit -m "Descubridor de cuentas: $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:datos-tendencia && exit 0
+            sleep $((i * 5))
+            git pull --rebase origin datos-tendencia || exit 1
+          done
+          exit 1
+
+      - name: Resultado por correo (solo cuando se lanza a mano)
+        if: github.event_name != 'schedule'
+        shell: bash
+        working-directory: codigo/experimentos/analisis_mercado
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 descubrir_cuentas.py correo
+
+      - name: Aviso por correo si algo falla
+        if: failure()
+        shell: bash
+        working-directory: codigo/experimentos/analisis_mercado
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 revista_semanal.py aviso-fallo --paso "el buscador de cuentas nuevas" --enlace "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
