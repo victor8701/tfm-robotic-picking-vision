@@ -29,6 +29,7 @@ from flask import Flask, jsonify, redirect, render_template_string, request, ses
 # búsqueda, compartida con buscar_x.py y lanzar_busquedas_automaticas.py (que corren en GitHub
 # Actions, no aquí), para no tener dos copias que se puedan desincronizar.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+import prendas  # noqa: E402 - catálogo de prendas reales (/prendas), módulo de esta misma carpeta
 from textos_busqueda import (  # noqa: E402
     CALIFICADOR_OCASION, CATEGORIAS, ESTILOS_CHIP, NOMBRE_CATEGORIA, NOMBRE_OCASION,
     OCASIONES, TEXTO_PREDETERMINADO_ESTILO, calcular_texto_busqueda,
@@ -61,6 +62,10 @@ URL_FOTOS_BASE = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{RUTA_FOTOS
 
 def ahora_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+# Catálogo de prendas reales: página pública (sin contraseña, a propósito) que guarda en la rama datos-catalogo. Ver prendas.py.
+prendas.registrar(app, GITHUB_TOKEN, REPO)
 
 
 API = "https://api.github.com"
@@ -679,6 +684,7 @@ NAV_COMUN = """
       <a href="{{ url_for('buscar_x') }}"%(activa_buscar)s>Buscar en X</a>
       <a href="{{ url_for('panel') }}"%(activa_automatizacion)s>Automatización X</a>
       <a href="{{ url_for('pedido') }}"%(activa_pedido)s>Pedido</a>
+      <a href="{{ url_for('prendas.pagina') }}">Prendas</a>
     </nav>
 """
 

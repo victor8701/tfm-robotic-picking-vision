@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Catálogo de prendas</title>
+<link rel="stylesheet" href="/prendas/prendas.css">
+</head>
+<body>
+<header id="cabecera">
+  <h1>Catálogo de prendas</h1>
+  <nav aria-label="Secciones">
+    <button type="button" data-vista="lista" aria-current="page">Hacer fotos</button>
+    <button type="button" data-vista="catalogo">Catálogo</button>
+    <button type="button" data-vista="cajas">Cajas</button>
+  </nav>
+</header>
+
+<p id="aviso-cerrado" class="banda aviso" hidden></p>
+
+<main>
+  <p id="cargando">Cargando el catálogo… (si el servidor estaba dormido tarda alrededor de un minuto)</p>
+
+  <section id="v-lista" hidden>
+    <div class="progreso"><p id="progreso"></p><div class="barra"><div id="relleno"></div></div></div>
+    <div class="fila">
+      <label>Ver <select id="f-alcance"><option value="imprescindibles">★ Imprescindibles</option><option value="todas">Las 60</option></select></label>
+      <label>Estilo <select id="f-estilo"><option value="">Todos</option></select></label>
+      <label class="marca"><input type="checkbox" id="f-pendientes" checked> Solo pendientes</label>
+    </div>
+    <ul id="lista" class="filas"></ul>
+    <button type="button" id="otra" class="secundario ancho">Otra prenda que no está en la lista</button>
+  </section>
+
+  <section id="v-catalogo" hidden>
+    <p id="resumen-catalogo" class="suave"></p>
+    <ul id="catalogo" class="rejilla"></ul>
+  </section>
+
+  <section id="v-cajas" hidden>
+    <p class="suave">Mide la caja por fuera, cerrada, en milímetros. Cada prenda va en una caja; una caja puede servir para varias.</p>
+    <ul id="cajas" class="filas"></ul>
+    <button type="button" id="nueva-caja" class="ancho">Nueva caja</button>
+  </section>
+
+  <section id="v-caja" hidden>
+    <form id="form-caja" novalidate>
+      <h2 id="titulo-caja"></h2>
+      <div class="tres">
+        <label>Largo (mm)<input name="largo_mm" type="number" inputmode="numeric" min="20" max="2000" required></label>
+        <label>Ancho (mm)<input name="ancho_mm" type="number" inputmode="numeric" min="20" max="2000" required></label>
+        <label>Alto (mm)<input name="alto_mm" type="number" inputmode="numeric" min="20" max="2000" required></label>
+      </div>
+      <label>Nota<input name="nota" maxlength="120" placeholder="Ej.: marrón, con cuerda"></label>
+      <fieldset id="caja-prendas"><legend>Prendas que van en esta caja</legend><div></div></fieldset>
+      <p class="error" role="alert"></p>
+      <div class="acciones"><button type="button" class="secundario" data-volver>Volver</button><button type="submit">Guardar caja</button></div>
+    </form>
+  </section>
+
+  <section id="v-ficha" hidden>
+    <form id="form-ficha" novalidate>
+      <h2 id="titulo-ficha"></h2>
+      <p class="sku" id="sku" aria-live="polite"></p>
+      <label>Nombre<input name="nombre" maxlength="80"></label>
+      <div class="dos" id="campos"></div>
+      <label class="marca" id="l-capucha"><input type="checkbox" name="capucha"> Con capucha</label>
+      <label>Caja<select name="caja"></select></label>
+      <div id="caja-rapida" class="tres" hidden>
+        <label>Largo (mm)<input id="cr-largo" type="number" inputmode="numeric"></label>
+        <label>Ancho (mm)<input id="cr-ancho" type="number" inputmode="numeric"></label>
+        <label>Alto (mm)<input id="cr-alto" type="number" inputmode="numeric"></label>
+      </div>
+      <details>
+        <summary>Datos opcionales</summary>
+        <fieldset id="temporada"><legend>Temporada</legend><div></div></fieldset>
+        <fieldset id="mercado_destino"><legend>Mercados</legend><div></div></fieldset>
+        <div class="dos">
+          <label>Género<select name="genero"></select></label>
+          <label>Precio (€)<input name="precio_eur" type="number" inputmode="decimal" step="0.01" min="0"></label>
+          <label>Stock<input name="stock" type="number" inputmode="numeric" min="0"></label>
+          <label>Ubicación<input name="ubicacion_almacen" maxlength="40"></label>
+        </div>
+        <label>Nota<input name="nota" maxlength="200"></label>
+        <label class="marca"><input type="checkbox" name="prueba_app"> Es una prueba de la app (no cuenta para el catálogo)</label>
+      </details>
+      <p class="error" role="alert"></p>
+      <div class="acciones">
+        <button type="button" class="secundario" data-volver>Volver</button>
+        <button type="submit">Guardar y hacer fotos</button>
+      </div>
+      <button type="button" id="baja" class="peligro ancho" hidden></button>
+    </form>
+  </section>
+
+  <section id="v-camara" hidden>
+    <div class="cam-cabecera">
+      <button type="button" class="secundario" data-volver aria-label="Volver">←</button>
+      <div><strong id="cam-sku"></strong><span id="cam-nombre"></span></div>
+      <button type="button" class="secundario" id="cam-ficha">Ficha</button>
+    </div>
+    <div id="huecos" role="group" aria-label="Fotos de la prenda"></div>
+    <p id="instruccion" aria-live="polite"></p>
+    <div id="visor">
+      <div id="lienzo-video"><video id="video" playsinline muted autoplay></video><div id="marco"></div></div>
+      <div id="tapa" hidden><p></p><button type="button"></button></div>
+    </div>
+    <div class="cam-pie">
+      <label id="l-camara" hidden>Cámara<select id="camara"></select></label>
+      <button type="button" id="disparo" disabled>Hacer la foto</button>
+      <label class="enlace">o elegir un archivo<input type="file" id="archivo" accept="image/*" hidden></label>
+    </div>
+  </section>
+</main>
+
+<footer id="cola" role="status"><span id="cola-texto"></span><button type="button" id="cola-reintentar" hidden>Reintentar</button><button type="button" id="cola-descartar" class="peligro" hidden>Descartar</button></footer>
+
+<script src="/prendas/nucleo.js"></script>
+<script src="/prendas/prendas.js"></script>
+</body>
+</html>

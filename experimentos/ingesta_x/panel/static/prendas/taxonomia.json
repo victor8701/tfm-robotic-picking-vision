@@ -1,0 +1,132 @@
+{
+ "_nota": "Listas cerradas de la ficha (Estado_arte §3.3 y §3.4) y su equivalencia con las etiquetas del análisis de tendencias (campo tendencia; null = allí no existe). Sudadera con capucha = Hoodie y Pantalón bermuda/short = Short en tendencias: ver tipo_tendencia en nucleo.js.",
+ "sub_estilo": [
+  {"valor": "Urbano", "codigo": "URB", "tendencia": "urbano"},
+  {"valor": "Alternativo-geek", "codigo": "GEK", "tendencia": "geek"},
+  {"valor": "Old money", "codigo": "OLD", "tendencia": "old_money"},
+  {"valor": "Clásico-tradicional", "codigo": "CLA", "tendencia": "clasico"},
+  {"valor": "Lujo ostentoso", "codigo": "LUJ", "tendencia": "lujo"},
+  {"valor": "Bohemio", "codigo": "BOH", "tendencia": "bohemio"},
+  {"valor": "Convencional", "codigo": "CON", "tendencia": "convencional"}
+ ],
+ "tipo_yolo": [
+  {"valor": "Camiseta manga corta", "codigo": "CTA", "tendencia": "Camiseta manga corta"},
+  {"valor": "Camiseta de tirantes", "codigo": "TIR", "tendencia": "Camiseta de tirantes"},
+  {"valor": "Camiseta manga larga", "codigo": "CML", "tendencia": "Camiseta manga larga"},
+  {"valor": "Top", "codigo": "TOP", "tendencia": "Top"},
+  {"valor": "Camisa", "codigo": "CMS", "tendencia": "Camisa"},
+  {"valor": "Polo", "codigo": "POL", "tendencia": "Polo"},
+  {"valor": "Sudadera", "codigo": "SUD", "tendencia": "Sudadera"},
+  {"valor": "Jersey", "codigo": "JER", "tendencia": "Jersey"},
+  {"valor": "Chaleco sin mangas", "codigo": "CHL", "tendencia": "Chaleco sin mangas"},
+  {"valor": "Pantalón", "codigo": "PAN", "tendencia": "Pantalón"},
+  {"valor": "Falda", "codigo": "FAL", "tendencia": "Falda"},
+  {"valor": "Legging/Malla", "codigo": "LEG", "tendencia": "Legging/Malla"},
+  {"valor": "Vestido", "codigo": "VES", "tendencia": "Vestido"},
+  {"valor": "Mono", "codigo": "MON", "tendencia": "Mono"},
+  {"valor": "Chaqueta", "codigo": "CHA", "tendencia": "Chaqueta"},
+  {"valor": "Americana", "codigo": "AME", "tendencia": "Americana"},
+  {"valor": "Abrigo", "codigo": "ABR", "tendencia": "Abrigo"},
+  {"valor": "Plumas", "codigo": "PLU", "tendencia": "Plumas"},
+  {"valor": "Zapatillas deportivas", "codigo": "ZDE", "tendencia": "Zapatillas deportivas"},
+  {"valor": "Zapatillas casual/lifestyle", "codigo": "ZCA", "tendencia": "Zapatillas casual/lifestyle"},
+  {"valor": "Zapatos planos de vestir", "codigo": "ZPL", "tendencia": "Zapatos de vestir"},
+  {"valor": "Zapatos de tacón", "codigo": "TAC", "tendencia": "Zapatos de tacón"},
+  {"valor": "Sandalias", "codigo": "SAN", "tendencia": "Sandalias"},
+  {"valor": "Botas", "codigo": "BOT", "tendencia": "Botas"},
+  {"valor": "Bolso", "codigo": "BOL", "tendencia": "Bolso"},
+  {"valor": "Riñonera", "codigo": "RIN", "tendencia": "Riñonera"},
+  {"valor": "Cinturón", "codigo": "CIN", "tendencia": null},
+  {"valor": "Bufanda/Pañuelo", "codigo": "BUF", "tendencia": null},
+  {"valor": "Gorra/Gorro/Sombrero", "codigo": "GOR", "tendencia": "Gorra/Gorro/Sombrero"}
+ ],
+ "color_primario": [
+  {"valor": "negro", "codigo": "NEG"},
+  {"valor": "blanco", "codigo": "BLA"},
+  {"valor": "gris", "codigo": "GRI"},
+  {"valor": "beige", "codigo": "BEI"},
+  {"valor": "camel", "codigo": "CAM"},
+  {"valor": "marrón", "codigo": "MAR"},
+  {"valor": "navy", "codigo": "NAV"},
+  {"valor": "azul", "codigo": "AZU"},
+  {"valor": "rojo", "codigo": "ROJ"},
+  {"valor": "burdeos", "codigo": "BUR"},
+  {"valor": "verde", "codigo": "VER"},
+  {"valor": "menta", "codigo": "MEN"},
+  {"valor": "rosa", "codigo": "ROS"},
+  {"valor": "fucsia", "codigo": "FUC"},
+  {"valor": "lavanda", "codigo": "LAV"},
+  {"valor": "amarillo", "codigo": "AMA"},
+  {"valor": "naranja", "codigo": "NAR"},
+  {"valor": "dorado", "codigo": "DOR"},
+  {"valor": "plateado", "codigo": "PLA"}
+ ],
+ "estampado": [
+  {"valor": "liso", "tendencia": "liso"},
+  {"valor": "rayas", "tendencia": "rayas"},
+  {"valor": "cuadros", "tendencia": "cuadros"},
+  {"valor": "dibujo", "tendencia": "gráfico / dibujo"},
+  {"valor": "logo o texto", "tendencia": "texto / logo"},
+  {"valor": "floral", "tendencia": "otro"},
+  {"valor": "geométrico", "tendencia": "otro"},
+  {"valor": "animal print", "tendencia": "otro"},
+  {"valor": "tie-dye", "tendencia": "otro"},
+  {"valor": "camuflaje", "tendencia": "camuflaje"}
+ ],
+ "material": [
+  {"valor": "algodón", "tendencia": "algodón"},
+  {"valor": "denim", "tendencia": "denim (vaquero)"},
+  {"valor": "punto", "tendencia": "punto"},
+  {"valor": "lino", "tendencia": "lino"},
+  {"valor": "seda/satén", "tendencia": "seda / satén"},
+  {"valor": "cuero/vinilo", "tendencia": "cuero / vinilo"},
+  {"valor": "técnico", "tendencia": "técnico / impermeable"},
+  {"valor": "impermeable", "tendencia": "técnico / impermeable"},
+  {"valor": "tela de traje", "tendencia": null},
+  {"valor": "tweed", "tendencia": null},
+  {"valor": "pana", "tendencia": "pana"},
+  {"valor": "terciopelo", "tendencia": "terciopelo"},
+  {"valor": "felpa/polar", "tendencia": "felpa / polar"},
+  {"valor": "tul/encaje", "tendencia": "tul / encaje"}
+ ],
+ "fit": [
+  {"valor": "ajustado", "tendencia": "ajustada"},
+  {"valor": "slim", "tendencia": "ajustada"},
+  {"valor": "regular", "tendencia": "regular"},
+  {"valor": "suelto", "tendencia": "oversized / baggy"},
+  {"valor": "oversize", "tendencia": "oversized / baggy"},
+  {"valor": "ancho", "tendencia": "oversized / baggy"},
+  {"valor": "corto", "tendencia": "corta / cropped"},
+  {"valor": "no aplica", "tendencia": "no aplica"}
+ ],
+ "grupo_estilo": [
+  {"valor": "Casual"},
+  {"valor": "Streetwear"},
+  {"valor": "De vestir"},
+  {"valor": "Fiesta/Noche"},
+  {"valor": "Deportivo"},
+  {"valor": "Playa/Resort"}
+ ],
+ "largo": [
+  {"valor": "largo", "tipos": ["Pantalón"]},
+  {"valor": "bermuda", "tipos": ["Pantalón"]},
+  {"valor": "short", "tipos": ["Pantalón"]},
+  {"valor": "mini", "tipos": ["Falda", "Vestido"]},
+  {"valor": "midi", "tipos": ["Falda", "Vestido"]},
+  {"valor": "maxi", "tipos": ["Falda", "Vestido"]}
+ ],
+ "temporada": [
+  {"valor": "primavera-verano"},
+  {"valor": "otoño-invierno"}
+ ],
+ "genero": [
+  {"valor": "femenino"},
+  {"valor": "masculino"},
+  {"valor": "neutro"}
+ ],
+ "mercado_destino": [
+  {"valor": "ES"},
+  {"valor": "EU"},
+  {"valor": "US"}
+ ]
+}
