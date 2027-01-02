@@ -1,6 +1,33 @@
 {
  "cajas": {},
  "prendas": {
+  "OLD-POL-NAV-02": {
+   "baja": false,
+   "caja": null,
+   "capucha": false,
+   "color_primario": "navy",
+   "creada": "2027-01-02T13:20:58+00:00",
+   "estampado": "floral",
+   "fit": "oversize",
+   "genero": null,
+   "grupo_estilo": "De vestir",
+   "largo": null,
+   "lista": null,
+   "material": "técnico",
+   "mercado_destino": [],
+   "modificada": "2027-01-02T13:20:58+00:00",
+   "nombre": "Prueba",
+   "nota": "",
+   "precio_eur": null,
+   "prueba_app": false,
+   "sku": "OLD-POL-NAV-02",
+   "stock": null,
+   "sub_estilo": "Old money",
+   "temporada": [],
+   "tipo_yolo": "Polo",
+   "ubicacion_almacen": "",
+   "uid": "cd8b25a5865f740ded6a"
+  },
   "URB-SUD-NEG-01": {
    "baja": false,
    "caja": null,
