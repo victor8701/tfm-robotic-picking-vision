@@ -1,5 +1,33 @@
 {
  "cajas": {},
- "prendas": {},
+ "prendas": {
+  "URB-SUD-NEG-01": {
+   "baja": false,
+   "caja": null,
+   "capucha": true,
+   "color_primario": "negro",
+   "creada": "2027-01-02T12:59:40+00:00",
+   "estampado": "liso",
+   "fit": "oversize",
+   "genero": null,
+   "grupo_estilo": "Streetwear",
+   "largo": null,
+   "lista": 1,
+   "material": "algodón",
+   "mercado_destino": [],
+   "modificada": "2027-01-02T12:59:40+00:00",
+   "nombre": "Sudadera con capucha",
+   "nota": "",
+   "precio_eur": null,
+   "prueba_app": false,
+   "sku": "URB-SUD-NEG-01",
+   "stock": null,
+   "sub_estilo": "Urbano",
+   "temporada": [],
+   "tipo_yolo": "Sudadera",
+   "ubicacion_almacen": "",
+   "uid": "e0285c11a219d86b376a"
+  }
+ },
  "version": 1
 }
